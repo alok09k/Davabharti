@@ -26,4 +26,3 @@ Customers can browse medicines, book lab tests, consult doctors, and manage heal
 - **SEO**: Next SEO + sitemap + meta tags  
 - **Hosting**: Vercel / Netlify  
 
-
