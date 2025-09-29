@@ -50,7 +50,7 @@ const BlogSection = () => {
           {blogs.map((blog) => (
             <div
               key={blog.id}
-              className="bg-white rounded-lg sr-only shadow hover:shadow-lg transition overflow-hidden"
+              className="bg-white rounded-lg sr-only shadow hover:shadow-lg transition overflow-hidden "
             >
               {/* Blog Image */}
               <div className="relative w-full h-48">

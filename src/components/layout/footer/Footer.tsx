@@ -4,6 +4,7 @@ import { FaFacebookF, FaInstagram, FaTwitter, FaLinkedinIn } from "react-icons/f
 import googlePlay from "@/assets/google_play.png";
 import appStore from "@/assets/apple_store.png";
 import Image from "next/image";
+import logo from '@/assets/logo.png'
 
 const Icons = [googlePlay, appStore];
 
@@ -13,7 +14,7 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
         {/* Logo & About */}
         <div>
-          <h2 className="text-2xl font-bold text-white mb-4">Davabharti</h2>
+          <Image src={logo}  alt="Logo" className="h-12 w-auto"/>
           <p className="text-sm leading-relaxed">
             Your trusted pharmacy partner. Delivering genuine medicines,
             healthcare essentials, and wellness products at your doorstep.

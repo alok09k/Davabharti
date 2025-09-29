@@ -1,4 +1,4 @@
-import AboutUs from "@/components/shared/AboutUs";
+import AboutUs from "@/components/AboutUs";
 import BlogSection from "@/components/shared/BlogSection";
 import ConsultationCards from "@/components/shared/ConsultationCards";
 import DownloadAppSection from "@/components/shared/DownloadAppSection";
@@ -8,6 +8,7 @@ import HeroSection from "@/components/shared/HeroSection";
 import ProductCard from "@/components/shared/ProductCard";
 import ProductCard_2 from "@/components/shared/ProductCard_2";
 import ReferSection from "@/components/shared/ReferSection";
+import WhyChooseUs from "@/components/WhyChooseus";
 
 
 export default function Home() {
@@ -19,6 +20,7 @@ export default function Home() {
      <ConsultationCards/>
      <ProductCard/>
      <AboutUs/>
+     <WhyChooseUs/>
      <ReferSection/>
      <BlogSection/>
      <DownloadAppSection/>

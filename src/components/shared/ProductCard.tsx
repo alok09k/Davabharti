@@ -114,9 +114,12 @@ const ProductCard = () => {
   return (
     <section className="py-24 relative">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 group relative">
-        <h2 className="font-manrope font-bold text-4xl text-black mb-8 max-lg:text-center">
-          Product list
-        </h2>
+        <div className="flex item-center justify-between">
+          <h2 className="font-manrope font-bold text-4xl text-black mb-8 max-lg:text-center">
+            Product list
+          </h2>
+          <button className="bg-primary text-white px-6 h-10 rounded-sm cursor-pointer">See all</button>
+        </div>
 
         {/* ✅ Arrows now detect group-hover */}
         <Slider {...settings}>
