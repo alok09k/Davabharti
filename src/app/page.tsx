@@ -1,13 +1,17 @@
-// src/app/page.tsx
-import React from "react";
-import type { Metadata } from "next";
-import HeroClient from "@/app/components/HeroClient";
-import FeatureSection from "@/app/components/FeatureSection";
-import FeatureMobileCarouselClient from "@/app/components/FeatureMobileCarouselClient";
-import ConsultationCards from "@/app/components/ConsultationCards";
-import ProductCarouselClient from "@/app/components/ProductCarouselClient";
-import ProductCard from "./components/ProductCard";
-import ProductCarouselHydrator from "./components/ProductCarouselHydrator";
+
+import AboutUs from "@/components/AboutUs";
+import BlogSection from "@/components/shared/BlogSection";
+import ConsultationCards from "@/components/shared/ConsultationCards";
+import DownloadAppSection from "@/components/shared/DownloadAppSection";
+import FeatureCards from "@/components/shared/FeatureCards";
+import FeatureSection from "@/components/shared/FeatureSection";
+import HeroSection from "@/components/shared/HeroSection";
+import ProductCard from "@/app/components/ProductCard";
+// import ProductCard_2 from "@/components/shared/ProductCard_2";
+import ReferSection from "@/components/shared/ReferSection";
+import WhyChooseUs from "@/components/WhyChooseus";
+import { Metadata } from "next";
+
 
 // Static product list (used server-side for SEO fallback)
 // In real app replace with server fetch (fetch(url, { next: { revalidate: 60 } }))
@@ -55,64 +59,19 @@ export default  function Home() {
   };
 
   return (
-    <main>
-      {/* JSON-LD for site & product list */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productsJsonLd) }}
-      />
 
-      {/* Hero: client carousel for visual impact */}
-      <header aria-label="Homepage hero">
-        <HeroClient />
-      </header>
+    <main>  
+     <HeroSection />
+     <FeatureSection/>
+     <FeatureCards/>
+     <ConsultationCards/>
+     <ProductCard/>
+     <AboutUs/>
+     <WhyChooseUs/>
+     <ReferSection/>
+     <BlogSection/>
+     <DownloadAppSection/>
 
-      {/* Feature / promo section (server-rendered; good for SEO) */}
-      <FeatureSection />
-
-      {/* Mobile-only carousel implemented as client component */}
-      <div aria-hidden={false}>
-        <FeatureMobileCarouselClient />
-      </div>
-
-      {/* Services / Consultation cards */}
-      <section aria-labelledby="consultations-heading" className="mt-6">
-        <h2 id="consultations-heading" className="sr-only">Consultations and services</h2>
-        <ConsultationCards />
-      </section>
-
-      {/* Product area:
-          - Server-rendered product grid fallback for crawlers.
-          - Client carousel hydrates for users with JS (ProductCarouselClient).
-       */}
-      <section aria-labelledby="product-list-heading" className="prose-container py-10">
-        <h2 id="product-list-heading" className="text-3xl font-semibold mb-6">Product list</h2>
-
-        {/* Server-rendered fallback grid (SEO) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 ssr-grid" role="list">
-          {PRODUCTS.map((p) => (
-            <article key={p.id} role="listitem" className="bg-white p-4 rounded-md shadow-sm">
-              <a href={`/product/${p.id}`} aria-label={p.name}>
-                <img src={p.image} alt={p.name} className="w-full aspect-square object-cover rounded-md" />
-                <h3 className="mt-3 text-lg font-medium">{p.name}</h3>
-                <p className="text-sm text-muted">{p.description}</p>
-                <div className="mt-2 font-semibold">₹{p.price}</div>
-                
-              </a>
-            </article>
-          ))}
-        </div>
-
-        {/* Client carousel (hydrates and replaces/augments UI) */}
-        <div aria-live="polite">
-          <ProductCarouselClient initialProducts={PRODUCTS} />
-        </div>
-      </section>
-      
     </main>
   );
 }

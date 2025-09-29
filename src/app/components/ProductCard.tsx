@@ -22,7 +22,7 @@ export default function ProductCard() {
       <h2 id="product-list-heading" className="text-3xl font-semibold mb-6">Product list</h2>
 
       {/* SSR grid for SEO */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" role="list">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 ssr-grid" role="list">
         {PRODUCTS.map(p => (
           <article key={p.id} role="listitem" className="bg-white p-4 rounded-md shadow-sm">
             <a href={`/product/${p.id}`} aria-label={p.name}>
