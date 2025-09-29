@@ -1,6 +1,6 @@
 import Image from "next/image";
 import hero_1 from "@/assets/hero_1.png";
-import HeroSectionCarouselWrapper from "./Hero/HeroSectionCarouselWrapper";
+import HeroSectionCarouselWrapper from "./HeroSectionCarouselWrapper";
 
 const HeroSection = () => {
   return (

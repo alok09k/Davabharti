@@ -3,7 +3,7 @@ import images_1 from '@/assets/Cosmetic.png'
 import images_2 from '@/assets/Cosmetic2.png'
 import images_3 from '@/assets/winterscare.png'
 import Image from 'next/image'
-import FeatureCarousel from './FeatureCarousel/FeatureCarousel'
+import FeatureCarousel from '@/components/shared/page-components/FeatureCarousel/FeatureCarousel'
 
 const Images = [images_1, images_2, images_3]
 

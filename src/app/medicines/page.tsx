@@ -1,5 +1,5 @@
-import Filter from "@/components/Filter";
-import MedicineCard from "@/components/shared/MedicineCard";
+import Filter from "@/components/shared/filter/Filter";
+import MedicineCard from "@/components/shared/card/MedicineCard";
 
 const products = [
   {

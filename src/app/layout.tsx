@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/header/Header";
 import Footer from "@/components/layout/footer/Footer";
-import HydrationMarker from "./components/HydrationMarker";
+import HydrationMarker from "./home/components/HydrationMarker";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

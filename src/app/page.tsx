@@ -1,15 +1,14 @@
 
-import AboutUs from "@/components/AboutUs";
-import BlogSection from "@/components/shared/BlogSection";
-import ConsultationCards from "@/components/shared/ConsultationCards";
-import DownloadAppSection from "@/components/shared/DownloadAppSection";
-import FeatureCards from "@/components/shared/FeatureCards";
-import FeatureSection from "@/components/shared/FeatureSection";
-import HeroSection from "@/components/shared/HeroSection";
-import ProductCard from "@/app/components/ProductCard";
-// import ProductCard_2 from "@/components/shared/ProductCard_2";
-import ReferSection from "@/components/shared/ReferSection";
-import WhyChooseUs from "@/components/WhyChooseus";
+import AboutUs from "@/components/shared/page-components/about-us/AboutUs";
+import BlogSection from "@/components/shared/page-components/BlogSection";
+import ConsultationCards from "@/components/shared/page-components/ConsultationCards";
+import DownloadAppSection from "@/components/shared/page-components/DownloadAppSection";
+import FeatureCards from "@/components/shared/card/FeatureCards";
+import FeatureSection from "@/components/shared/page-components/FeatureSection";
+import HeroSection from "@/app/home/components/Hero/HeroSection";
+import ProductCard from "@/app/home/components/ProductCard";
+import ReferSection from "@/components/shared/page-components/ReferSection";
+import WhyChooseUs from "@/components/shared/page-components/why-choose-us/WhyChooseus";
 import { Metadata } from "next";
 
 
@@ -20,10 +19,10 @@ const PRODUCTS = [
   { id: 2, name: "Plastic bottle", price: 40, description: "Black color", image: "https://pagedone.io/asset/uploads/1700726174.png" },
   { id: 3, name: "Men cream", price: 100, description: "Aloe Vera and Neem", image: "https://pagedone.io/asset/uploads/1700726191.png" },
   { id: 4, name: "Cold Perfume", price: 100, description: "White perfume", image: "https://pagedone.io/asset/uploads/1700726207.png" },
-  // { id: 5, name: "Luxury Soap", price: 20, description: "Lavender fragrance", image: "https://pagedone.io/asset/uploads/1700726210.png" },
-  // { id: 6, name: "Hair Oil", price: 15, description: "Coconut & Almond", image: "https://pagedone.io/asset/uploads/1700726222.png" },
-  // { id: 7, name: "Shampoo", price: 25, description: "Herbal extracts", image: "https://pagedone.io/asset/uploads/1700726234.png" },
-  // { id: 8, name: "Body Lotion", price: 30, description: "Moisturizing Aloe", image: "https://pagedone.io/asset/uploads/1700726248.png" },
+    { id: 5, name: "Luxury Soap", price: 20, description: "Lavender fragrance", image: "https://pagedone.io/asset/uploads/1700726210.png" },
+  { id: 6, name: "Hair Oil", price: 15, description: "Coconut & Almond", image: "https://pagedone.io/asset/uploads/1700726222.png" },
+  { id: 7, name: "Shampoo", price: 25, description: "Herbal extracts", image: "https://pagedone.io/asset/uploads/1700726234.png" },
+  { id: 8, name: "Body Lotion", price: 30, description: "Moisturizing Aloe", image: "https://pagedone.io/asset/uploads/1700726248.png" },
 ];
 
 export const metadata: Metadata = {
