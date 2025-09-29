@@ -29,6 +29,29 @@ body {
   background-color: var(--bg-color);
 }
 
+/* Ensure default SSR grid shows normally */
+.ssr-grid {
+  display: grid;
+}
+
+/* When hydrated, hide SSR grid — use !important to win over utilities if needed */
+body.hydrated .ssr-grid {
+  display: none !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Optional: prepare a CSS class so carousel can fade in when hydrated */
+.hydrated-show {
+  opacity: 0;
+  transition: opacity .28s ease;
+  height: auto;
+}
+body.hydrated .hydrated-show {
+  opacity: 1;
+}
+
 
 
 

@@ -7,6 +7,7 @@ import Image from 'next/image';
 import logo from '@/assets/logo.png';
 import { FiSearch } from 'react-icons/fi';
 import { IoIosArrowDown, IoIosClose } from 'react-icons/io';
+import Link from 'next/link';
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -101,9 +102,9 @@ function Header() {
 
           {/* Login and Cart */}
           <div className="flex items-center gap-4">
-            <a href="#" className="flex items-center gap-1 hover:text-blue-600">
+           <Link href="#" className="flex items-center gap-1 hover:text-blue-600">
               <FaRegUser className="text-xl text-gray-700" />
-            </a>
+            </Link> 
             <a href="#" className="flex items-center gap-1 hover:text-blue-600">
               <IoCartOutline className="text-xl" />
             </a>
