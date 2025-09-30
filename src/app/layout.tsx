@@ -4,6 +4,7 @@ import './globals.css';
 import Header from '@/components/layout/header/Header';
 import Footer from '@/components/layout/footer/Footer';
 import HydrationMarker from './home/components/HydrationMarker';
+import ReduxProvider from '@/store/ReduxProvider';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -28,10 +29,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <Header />
+        
+         <ReduxProvider>
+         <Header />
         {children}
         <Footer />
         <HydrationMarker /> {/* ✅ Marks hydration */}
+        </ReduxProvider>
       </body>
     </html>
   );

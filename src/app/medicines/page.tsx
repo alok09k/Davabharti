@@ -1,133 +1,102 @@
-import Filter from '@/components/shared/filter/Filter';
-import MedicineCard from '@/components/shared/card/MedicineCard';
+"use client";
 
-const products = [
-  {
-    id: 1,
-    name: 'Paracetamol 500mg',
-    description: 'Used to reduce fever and relieve mild to moderate pain.',
-    price: '₹50',
-    rating: 5,
-    reviewCount: 38,
-    imageSrc:
-      'https://tailwindcss.com/plus-assets/img/ecommerce-images/category-page-05-image-card-01.jpg',
-    imageAlt: 'Paracetamol 500mg tablets',
-    href: '#',
-  },
-  {
-    id: 2,
-    name: 'Amoxicillin 250mg',
-    description: 'An antibiotic for bacterial infections like throat, chest, and urinary tract.',
-    price: '₹120',
-    rating: 5,
-    reviewCount: 18,
-    imageSrc:
-      'https://tailwindcss.com/plus-assets/img/ecommerce-images/category-page-05-image-card-02.jpg',
-    imageAlt: 'Amoxicillin capsules',
-    href: '#',
-  },
-  {
-    id: 3,
-    name: 'Cetirizine 10mg',
-    description: 'Antihistamine for allergies, runny nose, and sneezing.',
-    price: '₹30',
-    rating: 5,
-    reviewCount: 14,
-    imageSrc:
-      'https://tailwindcss.com/plus-assets/img/ecommerce-images/category-page-05-image-card-03.jpg',
-    imageAlt: 'Cetirizine tablets',
-    href: '#',
-  },
-  {
-    id: 4,
-    name: 'Ibuprofen 400mg',
-    description: 'Helps reduce inflammation, pain, and fever.',
-    price: '₹80',
-    rating: 4,
-    reviewCount: 21,
-    imageSrc:
-      'https://tailwindcss.com/plus-assets/img/ecommerce-images/category-page-05-image-card-04.jpg',
-    imageAlt: 'Ibuprofen tablets',
-    href: '#',
-  },
-  {
-    id: 5,
-    name: 'Azithromycin 500mg',
-    description: 'Antibiotic for respiratory tract and skin infections.',
-    price: '₹150',
-    rating: 4,
-    reviewCount: 22,
-    imageSrc:
-      'https://tailwindcss.com/plus-assets/img/ecommerce-images/category-page-05-image-card-05.jpg',
-    imageAlt: 'Azithromycin tablets',
-    href: '#',
-  },
-  {
-    id: 6,
-    name: 'Vitamin C Tablets',
-    description: 'Boosts immunity and helps in recovery from cold & flu.',
-    price: '₹60',
-    rating: 5,
-    reviewCount: 64,
-    imageSrc:
-      'https://tailwindcss.com/plus-assets/img/ecommerce-images/category-page-05-image-card-06.jpg',
-    imageAlt: 'Vitamin C tablets',
-    href: '#',
-  },
-  {
-    id: 7,
-    name: 'Metformin 500mg',
-    description: 'Used to control blood sugar levels in type 2 diabetes.',
-    price: '₹90',
-    rating: 4,
-    reviewCount: 12,
-    imageSrc:
-      'https://tailwindcss.com/plus-assets/img/ecommerce-images/category-page-05-image-card-07.jpg',
-    imageAlt: 'Metformin tablets',
-    href: '#',
-  },
-  {
-    id: 8,
-    name: 'Omeprazole 20mg',
-    description: 'Reduces stomach acid, useful in acidity and ulcers.',
-    price: '₹70',
-    rating: 4,
-    reviewCount: 41,
-    imageSrc:
-      'https://tailwindcss.com/plus-assets/img/ecommerce-images/category-page-05-image-card-08.jpg',
-    imageAlt: 'Omeprazole capsules',
-    href: '#',
-  },
-  {
-    id: 9,
-    name: 'Calcium + Vitamin D3',
-    description: 'Strengthens bones and prevents calcium deficiency.',
-    price: '₹110',
-    rating: 5,
-    reviewCount: 24,
-    imageSrc:
-      'https://tailwindcss.com/plus-assets/img/ecommerce-images/category-page-05-image-card-09.jpg',
-    imageAlt: 'Calcium + Vitamin D3 tablets',
-    href: '#',
-  },
-];
+import { useEffect, useRef, useCallback } from "react";
+import Filter from "@/components/shared/filter/Filter";
+import MedicineCard from "@/components/shared/card/MedicineCard";
+import Shimmer from "@/components/shared/shimmer/Shimmer";
+import { fetchMedicines } from "@/features/medicines/medicinesThunks";
+import { useAppDispatch, useAppSelector } from "@/store/hooks"; // typed hooks
+import PlaceholderImg from "@/assets/placeholder.jpg"
+
+const LIMIT = 12;
 
 const Medicines = () => {
+  const dispatch = useAppDispatch();
+  const { items: medicines, loading, error, total, offset } = useAppSelector(
+    (state) => state.medicines
+  );
+
+  const hasMore = offset < total;
+  const observerRef = useRef<IntersectionObserver | null>(null);
+
+  const lastMedicineRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      if (loading) return;
+      if (observerRef.current) observerRef.current.disconnect();
+
+      observerRef.current = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && hasMore) {
+          dispatch(fetchMedicines({ limit: LIMIT, offset }));
+        }
+      });
+
+      if (node) observerRef.current.observe(node);
+    },
+    [loading, hasMore, dispatch, offset]
+  );
+
+  // Initial load
+  useEffect(() => {
+    if (medicines.length === 0) {
+      dispatch(fetchMedicines({ limit: LIMIT, offset: 0 }));
+    }
+  }, [dispatch, medicines.length]);
+
   return (
     <div className="bg-white w-full">
-      <div className="mx-auto  px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:gap-x-8">
+      <div className="mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:gap-x-8">
         {/* Filter Section */}
         <aside className="w-full lg:w-55 mb-6 lg:mb-0">
           <Filter />
         </aside>
+
         {/* Medicines Grid */}
         <main className="flex-1">
           <h2 className="sr-only">Medicines</h2>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-            {products.map((product) => (
-              <MedicineCard key={product.id} product={product} />
-            ))}
+            {medicines.map((medicine, idx) => {
+              const isLast = idx === medicines.length - 1;
+              const card = (
+                <MedicineCard
+                  key={medicine.id}
+                  product={{
+                    id: idx,
+                    name: medicine.product_name,
+                    description: medicine.packaging_size ?? "",
+                    price: `₹${medicine.sale_price ?? medicine.mrp ?? 0}`,
+                    rating: 4,
+                    reviewCount: 0,
+                    imageSrc:"/placeholder.jpg"
+                      , // backend has no images
+                    imageAlt: medicine.product_name,
+                    href: "#",
+                  }}
+                />
+              );
+              return isLast ? <div ref={lastMedicineRef} key={medicine.id}>{card}</div> : card;
+            })}
+
+            {/* Shimmer Loader */}
+            {loading &&
+              Array.from({ length: 8 }).map((_, i) => (
+                <Shimmer
+                  key={i}
+                  className="p-2"
+                  elements={[
+                    { width: "w-full", height: "h-40", rounded: "rounded-lg" },
+                    { width: "w-3/4", height: "h-4" },
+                    { width: "w-1/2", height: "h-4" },
+                  ]}
+                />
+              ))}
           </div>
+
+          {/* Error State */}
+          {error && (
+            <div className="text-red-500 mt-4 text-center">
+              Failed to load medicines: {error}
+            </div>
+          )}
         </main>
       </div>
     </div>

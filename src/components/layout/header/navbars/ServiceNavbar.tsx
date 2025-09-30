@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import React from 'react';
 
 const ServiceNavbar = () => {
@@ -33,10 +34,7 @@ const ServiceNavbar = () => {
         <div className="items-center justify-center font-medium hidden w-full md:flex md:w-auto md:order-1">
           <ul className="flex items-center gap-8 font-medium">
             <li className="block py-2 px-3 cursor-pointer text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0">
-              Medicine
-            </li>
-            <li className="block py-2 px-3 cursor-pointer text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0">
-              Healthcare
+             <Link href={"/medicines"}> Medicine </Link>
             </li>
             <li className="block py-2 px-3 cursor-pointer text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0">
               Healthcare

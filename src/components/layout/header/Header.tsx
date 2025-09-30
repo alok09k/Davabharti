@@ -17,7 +17,7 @@ function Header() {
     setIsMenuOpen(!isMenuOpen);
   };
 
-  const toggleDropdown = (index) => {
+  const toggleDropdown = (index:any) => {
     setActiveDropdown(activeDropdown === index ? null : index);
   };
 
@@ -58,13 +58,30 @@ function Header() {
   ];
 
   const serviceMenuItems = [
-    'Medicine',
-    'Healthcare',
-    'Healthcare',
-    'Doctor Consult',
-    'Lab Test',
-    'Health Insights',
-    'Offers',
+    {
+      name:'Medicine',
+      href:"/medicines"
+    },
+     {
+      name:'Healthcare',
+      href:"#"
+    },
+     {
+      name:'Doctor Consult',
+      href:"#"
+    },
+     {
+      name:'Lab Test',
+      href:"#"
+    },
+     {
+      name:'Health Insights',
+      href:"#"
+    },
+     {
+      name:'Offers',
+      href:"#"
+    }
   ];
 
   return (
@@ -156,7 +173,7 @@ function Header() {
               <ul className="space-y-2">
                 {serviceMenuItems.map((item, index) => (
                   <li key={index} className="py-2 px-3 text-gray-700 border-b border-gray-100">
-                    {item}
+                    <Link href={item.href}>{item.name}</Link>
                   </li>
                 ))}
               </ul>
@@ -209,7 +226,7 @@ function Header() {
                     key={index}
                     className="block py-2 px-3 cursor-pointer text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0"
                   >
-                    {item}
+                    <Link href={item.href}>{item.name}</Link>
                   </li>
                 ))}
               </ul>

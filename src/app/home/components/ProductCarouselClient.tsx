@@ -2,6 +2,7 @@ import { useRef, useEffect, useState } from 'react';
 import Carousel from '@/components/shared/carousel/Carousel';
 import ShimmerProductCard from '@/components/shared/shimmer/ShimmerProductCard';
 import ProductCard, { Product } from '@/components/shared/card/ProductCard';
+import Link from 'next/link';
 
 interface ProductCarouselClientProps {
   products: Product[];
@@ -29,6 +30,10 @@ export default function ProductCarouselClient({ products }: ProductCarouselClien
   }, []);
 
   return (
+  <>
+    <div className='flex justify-end px-6'>
+      <Link href={"/medicines"} className='bg-primary px-3 py-1 text-white rounded hover:opacity-[0.8]'>See All</Link>
+    </div>
     <Carousel<Product>
       items={products}
       loading={false}
@@ -49,5 +54,7 @@ export default function ProductCarouselClient({ products }: ProductCarouselClien
       )}
       renderLoader={() => <ShimmerProductCard />}
     />
+  
+  </>
   );
 }

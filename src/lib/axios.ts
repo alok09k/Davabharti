@@ -1,6 +1,8 @@
 import axios from 'axios';
 
-const baseURL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000';
+const baseURL = process.env.NEXT_PUBLIC_API_BASE_URL
+  ? `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/v1`
+  : 'http://localhost:3000/api/v1';
 
 const api = axios.create({
   baseURL,
@@ -9,7 +11,7 @@ const api = axios.create({
   },
 });
 
-// dummy interceptors for auth token
+// dummy interceptor for auth token
 api.interceptors.request.use((config) => {
   const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
   if (token) {
