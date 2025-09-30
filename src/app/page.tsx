@@ -9,6 +9,7 @@ import ProductCard from '@/app/home/components/ProductCard';
 import ReferSection from '@/components/shared/page-components/ReferSection';
 import WhyChooseUs from '@/components/shared/page-components/why-choose-us/WhyChooseus';
 import { Metadata } from 'next';
+import Membership from '@/components/shared/page-components/Membership';
 
 // Static product list (used server-side for SEO fallback)
 // In real app replace with server fetch (fetch(url, { next: { revalidate: 60 } }))
@@ -107,6 +108,7 @@ export default function Home() {
     <main>
       <HeroSection />
       <FeatureSection />
+      <Membership/>
       <FeatureCards />
       <ConsultationCards />
       <ProductCard />

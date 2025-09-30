@@ -9,10 +9,10 @@ const AboutUs = () => {
         {/* Heading */}
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-800">
-            About <span className="text-blue-600">Us</span>
+            About <span className="text-primary">Us</span>
           </h2>
           <p className="mt-3 text-gray-600 max-w-2xl mx-auto">
-            Welcome to <span className="font-semibold text-blue-600">Dava Bharti</span>, your
+            Welcome to <span className="font-semibold text-primary">Dava Bharti</span>, your
             trusted online pharmacy and healthcare partner in India.
           </p>
         </div>

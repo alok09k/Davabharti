@@ -1,47 +1,69 @@
-import React from 'react';
-import Image from 'next/image';
+"use client";
 
-// Sample images (replace with your real ones)
-import mobileMockup from '@/assets/daunload_app.png';
-import googlePlay from '@/assets/google_play.png';
-import appStore from '@/assets/apple_store.png';
+import Image from "next/image";
+import mobile from '@/assets/mobile.png'
+import mobile_2 from '@/assets/mobile_2.png'
+import apple_store from '@/assets/apple_store.png'
+import google_play from '@/assets/google_play.png'
 
-const Icons = [googlePlay, appStore];
 
-const DownloadAppSection = () => {
+const Icons = [apple_store, google_play];
+
+const AppDownloadSection = () => {
   return (
-    <section className="w-full bg-primary py-6 sm:py-10 lg:py-0">
-      <div className="max-w-6xl mx-auto px-6 lg:px-12 flex flex-col lg:flex-row items-center gap-5">
-        {/* Left Text Section */}
-        <div className="flex flex-col text-center lg:text-left flex-1">
-          <h2 className="text-2xl md:text-3xl font-bold text-white">
-            Download the App for <span className="text-yellow-300">FREE!</span>
-          </h2>
-          <div className="w-full sm:w-7/12 h-[2px] bg-white mx-auto lg:mx-0 my-4"></div>
-          <p className="text-white text-sm md:text-base leading-relaxed max-w-md mx-auto lg:mx-0">
-            Carry this platform in your pocket with Dava Bharti app! Explore the offers and
-            thousands of products for the need of your health.
-          </p>
-          {/* Store Buttons */}
-          <div className="flex flex-wrap justify-center lg:justify-start gap-4 mt-4">
-            {Icons.map((image, index) => (
-              <Image
-                key={index}
-                src={image}
-                alt={`Store Button ${index}`}
-                className=" w-40 cursor-pointer rounded-md"
-              />
-            ))}
-          </div>
-        </div>
+    <section className="w-full bg-[#a4c2ee]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-4">
+        {/* Flex wrapper */}
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-10">
 
-        {/* Right Mobile Image */}
-        <div className="hidden md:block">
-          <Image src={mobileMockup} alt="Mobile App" className="" />
+          {/* Left Phone Image */}
+          <div className="w-full lg:w-1/3 flex justify-center">
+            {/* Replace with your image */}
+            <Image
+              src={mobile}
+              alt="App preview left"
+              className="hidden md:block w-60 sm:w-72 lg:w-80 object-contain"
+            />
+          </div>
+
+          {/* Center Text */}
+          <div className="flex flex-col text-center lg:text-left flex-1">
+            <h2 className="text-2xl  font-bold text-black">
+              Download the App for <span className="text-primary">FREE!</span>
+            </h2>
+            <div className="w-11/12 h-[2px] bg-black mx-auto lg:mx-0 my-4"></div>
+
+
+            <p className="text-black text-sm md:text-base leading-relaxed max-w-md mx-auto lg:mx-0">
+              Carry this platform in your pocket with Dava Bharti app! Explore the
+              offers and thousands of products for the need of your health.
+            </p>
+            {/* Store Buttons */}
+            <div className="flex flex-wrap justify-center lg:justify-start gap-4 mt-4">
+              {Icons.map((image, index) => (
+                <Image
+                  key={index}
+                  src={image}
+                  alt={`Store Button ${index}`}
+                  className=" w-35 cursor-pointer rounded-md"
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Right Phone Image */}
+          <div className="w-full lg:w-1/3 flex justify-center">
+            {/* Replace with your image */}
+            <Image
+              src={mobile_2}
+              alt="App preview right"
+              className="w-60 hidden md:block sm:w-72 lg:w-80 object-contain"
+            />
+          </div>
         </div>
       </div>
     </section>
   );
 };
 
-export default DownloadAppSection;
+export default AppDownloadSection;

@@ -1,5 +1,12 @@
 import React from 'react';
-import { FaTruck, FaRupeeSign, FaGift, FaShieldAlt, FaUndo, FaMobileAlt } from 'react-icons/fa';
+import {
+  FaTruck,
+  FaRupeeSign,
+  FaGift,
+  FaShieldAlt,
+  FaUndo,
+  FaMobileAlt,
+} from 'react-icons/fa';
 
 const WhyChooseUs = () => {
   const features = [
@@ -47,7 +54,7 @@ const WhyChooseUs = () => {
         {/* Heading */}
         <div className="text-center">
           <h2 className="text-3xl font-bold leading-tight text-gray-900 sm:text-4xl xl:text-5xl">
-            Why Choose <span className="text-blue-600">Dava Bharti?</span>
+            Why Choose <span className="text-primary">Dava Bharti?</span>
           </h2>
           <p className="mt-4 text-base text-gray-600 max-w-2xl mx-auto">
             From medicines to doctor consultations and lab tests — Dava Bharti is your one-stop
@@ -56,13 +63,16 @@ const WhyChooseUs = () => {
         </div>
 
         {/* Features Grid */}
-        <div className="grid grid-cols-1 mt-12 text-center sm:grid-cols-2 md:grid-cols-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 mt-12 text-center">
           {features.map((feature, index) => (
             <div
               key={index}
-              className={`p-8 flex flex-col justify-center items-center border-gray-200 
-              ${index % 3 !== 2 ? 'md:border-r' : ''} 
-              ${index < features.length - 3 ? 'md:border-b' : ''}`}
+              className={`p-6 flex flex-col justify-center items-center 
+              border-gray-200
+              ${index % 2 === 0 ? 'border-r' : ''} 
+              ${index < features.length - 2 ? 'border-b' : ''} 
+              md:${index % 3 !== 2 ? 'border-r' : ''} 
+              md:${index < features.length - 3 ? 'border-b' : ''}`}
             >
               <div
                 className={`w-14 h-14 rounded-full ${feature.color} flex justify-center items-center`}
