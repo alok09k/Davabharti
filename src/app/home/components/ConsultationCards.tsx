@@ -1,59 +1,67 @@
-// src/components/shared/ConsultationCards.tsx
-import React from 'react';
-import { Video, Home, Phone } from 'lucide-react';
+import React from "react";
+import Link from "next/link";
+import { Pill, Stethoscope, ShieldCheck, PhoneCall } from "lucide-react"; // temp icons, replace with images
 
-export default function ConsultationCards() {
+const ConsultationCards = () => {
   const cards = [
     {
-      icon: <Video className="w-8 h-8 text-gray-600" />,
-      title: 'Video Consultation',
-      desc: 'No need to step outside for medical consultation. Meet the doctor online.',
-      href: '/consult/video',
+      title: "Get 20%* off on Medicines",
+      desc: "Upload your prescription and save instantly on medicines.",
+      cta: "UPLOAD NOW",
+      href: "/medicines",
+      icon: <Pill className="w-8 h-8 text-gray-700" />,
+      bg: "bg-green-50",
     },
     {
-      icon: <Home className="w-8 h-8 text-gray-600" />,
-      title: 'Clinic Visit',
-      desc: 'Book prior appointments online and reserve your slot.',
-      href: '/consult/clinic',
+      title: "Doctor Appointment",
+      desc: "Book your doctor appointments hassle-free with Davabharti.",
+      cta: "BOOK NOW",
+      href: "/doctor-appointment",
+      icon: <Stethoscope className="w-8 h-8 text-gray-700" />,
+      bg: "bg-purple-50",
     },
     {
-      icon: <Phone className="w-8 h-8 text-gray-600" />,
-      title: 'Phone Consultation',
-      desc: 'Connect with healthcare professionals by phone at your convenience.',
-      href: '/consult/phone',
+      title: "Health Insurance",
+      desc: "Explore affordable health insurance plans for your family.",
+      cta: "EXPLORE PLANS",
+      href: "/insurance",
+      icon: <ShieldCheck className="w-8 h-8 text-gray-700" />,
+      bg: "bg-amber-50",
+    },
+    {
+      title: "24x7 Support",
+      desc: "Call our support team for medicine orders or consultations.",
+      cta: "CALL NOW",
+      href: "/support",
+      icon: <PhoneCall className="w-8 h-8 text-gray-700" />,
+      bg: "bg-blue-50",
     },
   ];
 
   return (
-    <div className="max-w-8xl mx-auto p-6 px-4 sm:px-6 lg:px-20 mt-5">
-      <div
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 bg-gray-100 rounded-md p-4"
-        role="list"
-      >
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-20 my-10">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {cards.map((c) => (
-          <article
+          <Link
             key={c.title}
-            role="listitem"
-            className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md hover:bg-[#1f539f] transition-all duration-200 cursor-pointer group h-full"
+            href={c.href}
+            className={`${c.bg} rounded-lg p-5 flex items-start gap-4 hover:shadow-md transition`}
           >
-            <a
-              href={c.href}
-              className="flex items-start gap-4 focus:outline-none focus-visible:ring-2"
-              aria-label={c.title}
-            >
-              <div>{c.icon}</div>
-              <div className="flex-1">
-                <h3 className="text-lg font-semibold text-gray-900 group-hover:text-white">
-                  {c.title}
-                </h3>
-                <p className="text-gray-600 text-sm leading-relaxed group-hover:text-white">
-                  {c.desc}
-                </p>
-              </div>
-            </a>
-          </article>
+            <div>{c.icon}</div>
+            <div className="flex-1">
+              <h3 className="text-lg font-semibold text-gray-900">
+                {c.title}
+              </h3>
+              <p className="text-sm text-gray-600 mt-1">{c.desc}</p>
+              <span className="text-sm font-medium text-indigo-600 mt-2 block">
+                {c.cta}
+              </span>
+            </div>
+          </Link>
         ))}
       </div>
     </div>
   );
 }
+
+export default ConsultationCards;

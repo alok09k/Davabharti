@@ -198,7 +198,7 @@ export default function Carousel<T>({
       {/* Left arrow */}
       <button
         ref={prevRef}
-        className={`absolute left-0 top-1/2 -translate-y-1/2 z-10
+        className={`absolute -left-3 top-1/3 -translate-y-1/2 z-10
           bg-gray-700 text-white p-3 rounded-full shadow-md transition
           ${isBeginning ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto'}`}
       >
@@ -208,7 +208,7 @@ export default function Carousel<T>({
       {/* Right arrow */}
       <button
         ref={nextRef}
-        className={`absolute right-0 top-1/2 -translate-y-1/2 z-10
+        className={`absolute -right-3 top-1/3 -translate-y-1/2 z-10
           bg-gray-700 text-white p-3 rounded-full shadow-md transition
           ${isEnd ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto'}`}
       >

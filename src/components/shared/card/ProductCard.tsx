@@ -47,29 +47,13 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onClick }) => {
       <div className="mt-4 flex justify-between items-center">
         <h2 className="font-semibold text-lg">{product.name}</h2>
         <div className="flex flex-col items-end">
-          {discountedPrice ? (
-            <>
-              <span
-                className="text-gray-400 text-sm line-through"
-                aria-label={`Original price ₹${product.price}`}
-              >
-                ₹{product.price}
-              </span>
-              <span
-                className="text-indigo-600 font-bold"
-                aria-label={`Discounted price ₹${discountedPrice}`}
-              >
-                ₹{discountedPrice}
-              </span>
-            </>
-          ) : (
+          
             <span className="text-indigo-600 font-bold" aria-label={`Price ₹${product.price}`}>
               ₹{product.price}
             </span>
-          )}
+        
         </div>
       </div>
-
       <p className="text-sm text-gray-500">{product.description}</p>
     </article>
   );

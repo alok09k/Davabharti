@@ -8,6 +8,7 @@ import logo from '@/assets/logo.png';
 import { FiSearch } from 'react-icons/fi';
 import { IoIosArrowDown, IoIosClose } from 'react-icons/io';
 import Link from 'next/link';
+import { BsBoxSeam } from "react-icons/bs";
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -17,7 +18,7 @@ function Header() {
     setIsMenuOpen(!isMenuOpen);
   };
 
-  const toggleDropdown = (index:any) => {
+  const toggleDropdown = (index: any) => {
     setActiveDropdown(activeDropdown === index ? null : index);
   };
 
@@ -59,28 +60,36 @@ function Header() {
 
   const serviceMenuItems = [
     {
-      name:'Medicine',
-      href:"/medicines"
+      name: 'Medicine',
+      href: "/medicines"
     },
-     {
-      name:'Healthcare',
-      href:"#"
+    {
+      name: 'Healthcare',
+      href: "#"
     },
-     {
-      name:'Doctor Consult',
-      href:"#"
+    {
+      name: 'Doctor Consult',
+      href: "#"
     },
-     {
-      name:'Lab Test',
-      href:"#"
+    {
+      name: 'Lab Test',
+      href: "#"
     },
-     {
-      name:'Health Insights',
-      href:"#"
+    {
+      name: 'Health Insights',
+      href: "#"
     },
-     {
-      name:'Offers',
-      href:"#"
+    {
+      name: 'Ayurveda',
+      href: "#"
+    },
+    {
+      name: 'Care Plan',
+      href: "#"
+    },
+    {
+      name: 'Offers',
+      href: "#"
     }
   ];
 
@@ -89,8 +98,8 @@ function Header() {
       {/* Top Navbar - Always visible */}
       <div className="w-full bg-primary text-white">
         <div className="max-w-8xl mx-auto items-center justify-center px-3 sm:px-6 py-2 gap-2 sm:gap-0">
-          <h3 className="text-center font-medium text-sm sm:text-base">
-            * Cold Storage Products Will Be Deliverable All Over India*
+          <h3 className="text-center text-xs md:text-lg">
+            Exclusive Online Offer: Get Upto 10% Off + Extra 15% Savings on Medicines & Healthcare Products
           </h3>
         </div>
       </div>
@@ -220,7 +229,7 @@ function Header() {
         <div className="w-full bg-white border-b border-gray-200">
           <div className="flex flex-wrap items-center justify-center mx-auto max-w-screen-xl p-4">
             <div className="items-center justify-center font-medium w-full md:flex md:w-auto md:order-1">
-              <ul className="flex items-center gap-8 font-medium">
+              <ul className="flex items-center gap-8 font-medium f">
                 {serviceMenuItems.map((item, index) => (
                   <li
                     key={index}
@@ -232,59 +241,68 @@ function Header() {
               </ul>
             </div>
           </div>
+
         </div>
 
         {/* MainNavbar*/}
         <div className="w-full border-b border-gray-200 bg-white text-black">
-          <div className="max-w-7xl mx-auto flex items-center justify-center gap-5 px-4 sm:px-6 lg:px-8 py-3 relative">
+          <div className="max-w-8xl mx-auto flex items-center justify-between gap-5 px-4 sm:px-6 lg:px-20 py-3 relative">
+
             {/* Left Section */}
             <div className="flex items-center gap-4">
-              <Image src={logo} alt="Logo" className="h-10 sm:h-12 w-auto" />
+              <Image src={logo} alt="Logo" className="h-16 sm:h-14 w-auto" />
               <div className="hidden sm:block w-px h-8 bg-gray-300" />
-              <div className="hidden sm:flex items-center gap-2 bg-gray-100 px-3 py-2 rounded-md">
-                <IoLocation className="text-gray-600 cursor-pointer" />
+              <div className="hidden sm:flex items-center gap-2 bg-gray-200 px-3 py-2 rounded-md w-48 sm:w-64 ">
+                <IoLocation className="text-gray-600 cursor-pointer text-xl" />
                 <input
                   type="text"
-                  className="flex-1 min-w-[120px] outline-none bg-transparent text-sm placeholder-gray-500"
+                  className="flex-1 outline-none bg-transparent text-sm placeholder-gray-500 py-1"
                   placeholder="Enter location"
                 />
-                <MdOutlineMyLocation className="text-gray-600 cursor-pointer" />
+                <MdOutlineMyLocation className="text-gray-600 cursor-pointer text-xl" />
               </div>
             </div>
 
             {/* Search bar */}
-            <div className="flex flex-1 items-center max-w-md gap-2 bg-gray-100 px-3 py-2 rounded-md">
-              <input
-                type="text"
-                className="flex-1 outline-none bg-transparent text-sm placeholder-gray-500"
-                placeholder="Search for Medicine"
-              />
-              <FiSearch className="cursor-pointer text-gray-600" />
+            <div className="flex flex-1 items-center">
+              <div className="flex flex-1 items-center gap-2 bg-gray-200 px-3 py-2 rounded-md">
+                <FiSearch className="text-gray-600 text-xl" />
+                <input
+                  type="text"
+                  className="flex-1 outline-none bg-transparent text-sm placeholder-gray-500 py-1"
+                  placeholder="Search for Medicine"
+                />
+              </div>
+              <button className="bg-primary p-3 rounded-md ml-2 cursor-pointer">
+                <FiSearch className="text-white text-xl" />
+              </button>
             </div>
 
             {/* Right Section */}
             <div className="flex items-center gap-6 text-sm sm:text-base">
               <a href="#" className="flex items-center gap-1 hover:text-blue-600">
-                <FaRegUser className="text-lg sm:text-xl text-gray-700" />
-                <span className="hidden sm:inline">Hello, Log in</span>
+                <FaRegUser className="text-xl sm:text-2xl text-gray-700" />
+                <span className="hidden sm:inline">Log in</span>
                 <span className="hidden sm:inline ml-1 w-2 h-2 rounded-full bg-pink-400"></span>
               </a>
               <a href="#" className="flex items-center gap-1 hover:text-blue-600">
-                <IoCartOutline className="text-lg sm:text-xl" />
+                <IoCartOutline className="text-xl sm:text-3xl" />
                 <span className="hidden sm:inline">Cart</span>
               </a>
             </div>
+
           </div>
         </div>
 
+
         {/* Desktop Categories Navbar */}
-        <div className="hidden md:block bg-white border-b shadow-sm ">
-          <div className="max-w-7xl mx-auto px-4">
-            <div className="flex items-center justify-start space-x-6">
+        <div className="hidden md:block bg-white border-b shadow-sm  ">
+          <div className=" mx-auto px-4">
+            <div className="flex items-center justify-center space-x-6 ">
               {categories.map((category, index) => (
                 <div key={index} className="relative group py-4 flex-shrink-0">
                   {/* Category Name */}
-                  <div className="flex items-center text-gray-800 font-medium text-sm gap-1 whitespace-nowrap cursor-pointer hover:text-blue-600">
+                  <div className="flex items-center text-gray-800 font-medium text-md gap-1 whitespace-nowrap cursor-pointer hover:text-blue-600">
                     {category.name} <IoIosArrowDown className="h-3 w-3" />
                   </div>
 
