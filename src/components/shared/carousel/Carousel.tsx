@@ -122,6 +122,7 @@ import { FaArrowLeft, FaArrowRight } from 'react-icons/fa';
 
 import 'swiper/css';
 import 'swiper/css/navigation';
+import { IoIosArrowBack, IoIosArrowDropleftCircle, IoIosArrowDroprightCircle, IoIosArrowForward } from 'react-icons/io';
 
 interface CarouselProps<T> {
   items: T[];
@@ -169,51 +170,67 @@ export default function Carousel<T>({
   };
 
   return (
-    <div className="relative w-full">
-      <Swiper
-        modules={[Navigation]}
-        spaceBetween={spaceBetween}
-        slidesPerView={slidesPerViewDesktop}
-        onSwiper={setSwiperInstance}
-        onSlideChange={handleSlideChange}
-        breakpoints={{
-          1024: { slidesPerView: slidesPerViewDesktop },
-          640: { slidesPerView: slidesPerViewTablet },
-          0: { slidesPerView: slidesPerViewMobile },
-        }}
-      >
-        {loading
-          ? Array.from({ length: slidesPerViewDesktop }).map((_, index) => (
-              <SwiperSlide key={index}>
-                {renderLoader ? (
-                  renderLoader(index)
-                ) : (
-                  <div className="p-4 bg-gray-200 rounded-md">Loading...</div>
-                )}
-              </SwiperSlide>
-            ))
-          : items.map((item, idx) => <SwiperSlide key={idx}>{renderItem(item, idx)}</SwiperSlide>)}
-      </Swiper>
+   
+<div className="relative w-full">
+  <Swiper
+    modules={[Navigation]}
+    spaceBetween={spaceBetween}
+    slidesPerView={slidesPerViewDesktop}
+    onSwiper={setSwiperInstance}
+    onSlideChange={handleSlideChange}
+    breakpoints={{
+      1024: { slidesPerView: slidesPerViewDesktop },
+      640: { slidesPerView: slidesPerViewTablet },
+      0: { slidesPerView: slidesPerViewMobile },
+    }}
+  >
+    {loading
+      ? Array.from({ length: slidesPerViewDesktop }).map((_, index) => (
+          <SwiperSlide key={index}>
+            {renderLoader ? (
+              renderLoader(index)
+            ) : (
+              <div className="p-4 bg-gray-200 rounded-md">Loading...</div>
+            )}
+          </SwiperSlide>
+        ))
+      : items.map((item, idx) => (
+          <SwiperSlide key={idx}>{renderItem(item, idx)}</SwiperSlide>
+        ))}
+  </Swiper>
 
-      {/* Left arrow */}
-      <button
-        ref={prevRef}
-        className={`absolute -left-3 top-1/3 -translate-y-1/2 z-10
-          bg-gray-700 text-white p-3 rounded-full shadow-md transition
-          ${isBeginning ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto'}`}
-      >
-        <FaArrowLeft />
-      </button>
+  {/* Left overlay + arrow (hidden on mobile) */}
+  <div
+    className={`absolute inset-y-0 left-0 w-24 z-10 pointer-events-none bg-gradient-to-r from-white via-white/60 to-transparent transition-opacity duration-300 hidden sm:block ${
+      isBeginning ? "opacity-0" : "opacity-100"
+    }`}
+  />
+  <button
+    ref={prevRef}
+    className={`absolute -left-4 top-1/2 -translate-y-12 z-20
+      bg-gray-700 text-white p-3 rounded-full shadow-md transition hidden sm:flex
+      ${isBeginning ? "opacity-0 pointer-events-none" : "opacity-100 pointer-events-auto"}`}
+  >
+    <IoIosArrowBack className="text-3xl" />
+  </button>
 
-      {/* Right arrow */}
-      <button
-        ref={nextRef}
-        className={`absolute -right-3 top-1/3 -translate-y-1/2 z-10
-          bg-gray-700 text-white p-3 rounded-full shadow-md transition
-          ${isEnd ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto'}`}
-      >
-        <FaArrowRight />
-      </button>
-    </div>
+  {/* Right overlay + arrow (hidden on mobile) */}
+  <div
+    className={`absolute inset-y-0 right-0 w-24 z-10 pointer-events-none bg-gradient-to-l from-white via-white/60 to-transparent transition-opacity duration-300 hidden sm:block ${
+      isEnd ? "opacity-0" : "opacity-100"
+    }`}
+  />
+  <button
+    ref={nextRef}
+    className={`absolute -right-4 top-1/2 -translate-y-12 z-20
+      bg-gray-700 text-white p-3 rounded-full shadow-md transition hidden sm:flex
+      ${isEnd ? "opacity-0 pointer-events-none" : "opacity-100 pointer-events-auto"}`}
+  >
+    <IoIosArrowForward className="text-3xl" />
+  </button>
+</div>
+
+
+
   );
 }

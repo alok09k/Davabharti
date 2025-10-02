@@ -31,23 +31,22 @@ export default function ProductCarouselClient({ products }: ProductCarouselClien
 
   return (
   <>
-    <div className='flex justify-end px-6'>
-      <Link href={"/medicines"} className='bg-primary px-3 py-1 text-white rounded hover:opacity-[0.8]'>See All</Link>
-    </div>
+   
     <Carousel<Product>
       items={products}
       loading={false}
-      slidesPerViewDesktop={4}
+      slidesPerViewDesktop={7}
       slidesPerViewTablet={2}
-      slidesPerViewMobile={1}
-      spaceBetween={20}
+      slidesPerViewMobile={1.4}
+      spaceBetween={6}
       renderItem={(product, idx) => (
         <div
           ref={(el) => {
             cardRefs.current[idx] = el;
           }}
           // Only set height after measurement
-          style={maxHeight ? { height: maxHeight } : undefined}
+          style={maxHeight ? { minHeight: maxHeight } : undefined}
+          
         >
           <ProductCard product={product} onClick={(p) => console.log('Clicked product:', p)} />
         </div>

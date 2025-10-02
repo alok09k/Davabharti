@@ -3,9 +3,12 @@ export const ENDPOINTS = Object.freeze({
     DUMMY1: 'dummy/dummy1',
     DUMMY2: 'dummy/dummy2',
   },
-   MEDICINES: {
+  MEDICINES: {
     LIST: '/medicine',
     DETAIL: (id: string) => `/medicine/${id}`,
+  },
+  SECTIONS: {
+    LIST: '/section',
   },
   //add endpoints for future features
 });
