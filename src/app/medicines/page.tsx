@@ -1,18 +1,188 @@
-"use client";
-import { useEffect, useRef, useCallback } from "react";
-import Filter from "@/components/shared/filter/Filter";
+// 'use client';
+
+// import { useEffect, useRef, useCallback, useState } from "react";
+// import Filter, { filters as allFilters, AppliedFilters } from "@/components/shared/filter/Filter";
+// import MedicineCard from "@/components/shared/card/MedicineCard";
+// import Shimmer from "@/components/shared/shimmer/Shimmer";
+// import { fetchMedicines } from "@/features/medicines/medicinesThunks";
+// import { useAppDispatch, useAppSelector } from "@/store/hooks"; 
+// import { useSearchParams } from "next/navigation";
+// import { XMarkIcon } from "@heroicons/react/24/outline";
+
+// const LIMIT = 12;
+
+// const Medicines = () => {
+//   const searchParams = useSearchParams();
+//   const categoryIds = searchParams.get('categoryIds');
+
+//   const dispatch = useAppDispatch();
+//   const { items: medicines, loading, error, total, offset } = useAppSelector(
+//     (state) => state.medicines
+//   );
+
+//   const hasMore = offset < total;
+//   const observerRef = useRef<IntersectionObserver | null>(null);
+
+//   const lastMedicineRef = useCallback(
+//     (node: HTMLDivElement | null) => {
+//       if (loading) return;
+//       if (observerRef.current) observerRef.current.disconnect();
+
+//       observerRef.current = new IntersectionObserver((entries) => {
+//         if (entries[0].isIntersecting && hasMore) {
+//           dispatch(fetchMedicines({ limit: LIMIT, offset }));
+//         }
+//       });
+
+//       if (node) observerRef.current.observe(node);
+//     },
+//     [loading, hasMore, dispatch, offset]
+//   );
+
+//   // ----------------- Filters State -----------------
+//   const [appliedFilters, setAppliedFilters] = useState<AppliedFilters>({});
+//   const [tempFilters, setTempFilters] = useState<AppliedFilters>({});
+//   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+
+//   // Fetch medicines when appliedFilters change
+//   useEffect(() => {
+//     const categoryFilter = appliedFilters['category'] ? Array.from(appliedFilters['category']).join(',') : undefined;
+//     dispatch(fetchMedicines({ limit: LIMIT, offset: 0, categoryIds: categoryFilter }));
+//   }, [appliedFilters, dispatch]);
+
+//   // ----------------- Chips -----------------
+//   const renderChips = () => {
+//     const chips: { section: string; value: string; label: string }[] = [];
+//     Object.entries(appliedFilters).forEach(([sectionId, values]) => {
+//       const section = allFilters.find(f => f.id === sectionId);
+//       if (!section) return;
+//       values.forEach(val => {
+//         const option = section.options.find(o => o.value === val);
+//         if (option) chips.push({ section: sectionId, value: option.value, label: option.label });
+//       });
+//     });
+//     return chips;
+//   };
+//   const chips = renderChips();
+
+//   const removeFilter = (sectionId: string, value: string) => {
+//     setAppliedFilters(prev => {
+//       const updated = { ...prev };
+//       updated[sectionId]?.delete(value);
+//       if (updated[sectionId]?.size === 0) delete updated[sectionId];
+//       return updated;
+//     });
+//   };
+
+//   const clearAll = () => setAppliedFilters({});
+
+//   // ----------------- JSX -----------------
+//   return (
+//     <div className="bg-white w-full sm:px-6 md:px-1">
+//       <div className="mx-auto   flex flex-col lg:flex-row lg:gap-x-8">
+
+//         {/* Sidebar Filter */}
+//         <aside className="w-full lg:w-56 mb-4 lg:mb-0">
+//           <Filter
+//             appliedFilters={appliedFilters}
+//             setAppliedFilters={setAppliedFilters}
+//             tempFilters={tempFilters}
+//             setTempFilters={setTempFilters}
+//             mobileFiltersOpen={mobileFiltersOpen}
+//             setMobileFiltersOpen={setMobileFiltersOpen}
+//           />
+//         </aside>
+
+//         {/* Main Content */}
+//         <main className="flex-1 flex flex-col">
+
+//           {/* Chips */}
+//           {chips.length > 0 && (
+//   <div className="flex gap-2 mb-4 items-center overflow-x-auto whitespace-nowrap scrollbar-hidden md:mt-2">
+//     {chips.map(chip => (
+//       <span
+//         key={`${chip.section}-${chip.value}`}
+//         className="inline-flex items-center gap-1 bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded-full flex-shrink-0"
+//       >
+//         {chip.label}
+//         <button onClick={() => removeFilter(chip.section, chip.value)}>
+//           <XMarkIcon className="h-3 w-3" />
+//         </button>
+//       </span>
+//     ))}
+//     <button
+//       onClick={clearAll}
+//       className="text-sm text-red-500 underline ml-2 flex-shrink-0 hover:text-red-700"
+//     >
+//       Clear All
+//     </button>
+//   </div>
+// )}
+
+//           {/* Product Grid */}
+//           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+//             {medicines.map((medicine, idx) => {
+//               const isLast = idx === medicines.length - 1;
+//               const card = (
+//                 <MedicineCard
+//                   key={medicine.id}
+//                   product={{
+//                     id: idx,
+//                     name: medicine.product_name,
+//                     description: medicine.packaging_size ?? "",
+//                     price: `₹${medicine.sale_price ?? medicine.mrp ?? 0}`,
+//                     rating: 4,
+//                     reviewCount: 0,
+//                     imageSrc: "/placeholder.jpg",
+//                     imageAlt: medicine.product_name,
+//                     href: "#",
+//                   }}
+//                 />
+//               );
+//               return isLast ? <div ref={lastMedicineRef} key={medicine.id}>{card}</div> : card;
+//             })}
+
+//             {loading &&
+//               Array.from({ length: 8 }).map((_, i) => (
+//                 <Shimmer
+//                   key={i}
+//                   className="p-2"
+//                   elements={[
+//                     { width: "w-full", height: "h-40", rounded: "rounded-lg" },
+//                     { width: "w-3/4", height: "h-4" },
+//                     { width: "w-1/2", height: "h-4" },
+//                   ]}
+//                 />
+//               ))}
+//           </div>
+
+//           {error && (
+//             <div className="text-red-500 mt-4 text-center">
+//               Failed to load medicines: {error}
+//             </div>
+//           )}
+
+//         </main>
+//       </div>
+//     </div>
+//   );
+// };
+
+// export default Medicines;
+
+'use client';
+
+import { useEffect, useRef, useCallback, useState } from "react";
+import Filter, { filterSections, AppliedFilters } from "@/components/shared/filter/Filter";
 import MedicineCard from "@/components/shared/card/MedicineCard";
 import Shimmer from "@/components/shared/shimmer/Shimmer";
 import { fetchMedicines } from "@/features/medicines/medicinesThunks";
 import { useAppDispatch, useAppSelector } from "@/store/hooks"; 
-import { useSearchParams } from "next/navigation"; // 👈 correct hook
+import { XMarkIcon } from "@heroicons/react/24/outline";
 
 const LIMIT = 12;
 
 const Medicines = () => {
-  const searchParams = useSearchParams();
-  const categoryIds = searchParams.get('categoryIds'); // 👈 get value
-
   const dispatch = useAppDispatch();
   const { items: medicines, loading, error, total, offset } = useAppSelector(
     (state) => state.medicines
@@ -21,6 +191,7 @@ const Medicines = () => {
   const hasMore = offset < total;
   const observerRef = useRef<IntersectionObserver | null>(null);
 
+  // Infinite Scroll Observer
   const lastMedicineRef = useCallback(
     (node: HTMLDivElement | null) => {
       if (loading) return;
@@ -34,65 +205,150 @@ const Medicines = () => {
 
       if (node) observerRef.current.observe(node);
     },
-    [loading, hasMore, dispatch, offset, categoryIds]
+    [loading, hasMore, dispatch, offset]
   );
 
-  // Initial load
-  useEffect(() => {
-    if (categoryIds) {
-      dispatch(fetchMedicines({ limit: LIMIT, offset: 0, categoryIds }));
-    }
-  }, [dispatch, categoryIds]);
+  // ----------------- Filters State -----------------
+  const [appliedFilters, setAppliedFilters] = useState<AppliedFilters>({});
+  const [tempFilters, setTempFilters] = useState<AppliedFilters>({});
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
+  // Fetch medicines when appliedFilters change
+  useEffect(() => {
+    const categoryFilter = appliedFilters["category"]?.join(",") || undefined;
+    const brandFilter = appliedFilters["brand"]?.join(",") || undefined;
+    const conditionFilter = appliedFilters["condition"]?.join(",") || undefined;
+    const formFilter = appliedFilters["form"]?.join(",") || undefined;
+
+    dispatch(
+      fetchMedicines({
+        limit: LIMIT,
+        offset: 0,
+        categoryIds: categoryFilter,
+        brand: brandFilter,
+        condition: conditionFilter,
+        form: formFilter,
+      })
+    );
+  }, [appliedFilters, dispatch]);
+
+  // ----------------- Chips -----------------
+  const renderChips = () => {
+    const chips: { section: string; value: string; label: string }[] = [];
+    Object.entries(appliedFilters).forEach(([sectionId, values]) => {
+      const section = filterSections.find(f => f.id === sectionId);
+      if (!section) return;
+      values.forEach((val: string) => {
+        const option = section.options.find(o => o.value === val);
+        if (option) chips.push({ section: sectionId, value: option.value, label: option.label });
+      });
+    });
+    return chips;
+  };
+
+  const chips = renderChips();
+
+  const removeFilter = (sectionId: string, value: string) => {
+    setAppliedFilters(prev => {
+      const updated = { ...prev };
+      updated[sectionId] = updated[sectionId]?.filter(v => v !== value) || [];
+      if (updated[sectionId].length === 0) delete updated[sectionId];
+      return updated;
+    });
+  };
+
+  const clearAll = () => setAppliedFilters({});
+
+  // ----------------- JSX -----------------
   return (
-    <div className="bg-white w-full">
-      <div className="mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:gap-x-8">
-        {/* Filter Section */}
-        <aside className="w-full lg:w-55 mb-6 lg:mb-0">
-          <Filter />
+    <div className="bg-white w-full sm:px-6 md:px-1">
+      <div className="mx-auto flex flex-col lg:flex-row lg:gap-x-8">
+
+        {/* Sidebar Filter */}
+        <aside className="w-full lg:w-56 mb-4 lg:mb-0">
+          <Filter
+            appliedFilters={appliedFilters}
+            setAppliedFilters={setAppliedFilters}
+            tempFilters={tempFilters}
+            setTempFilters={setTempFilters}
+            mobileFiltersOpen={mobileFiltersOpen}
+            setMobileFiltersOpen={setMobileFiltersOpen}
+          />
         </aside>
 
-        {/* Medicines Grid */}
-        <main className="flex-1">
-          <h2 className="sr-only">Medicines</h2>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-            {medicines.map((medicine, idx) => {
-              const isLast = idx === medicines.length - 1;
-              const card = (
-                <MedicineCard
-                  key={medicine.id}
-                  product={{
-                    id: idx,
-                    name: medicine.product_name,
-                    description: medicine.packaging_size ?? "",
-                    price: `₹${medicine.sale_price ?? medicine.mrp ?? 0}`,
-                    rating: 4,
-                    reviewCount: 0,
-                    imageSrc: "/placeholder.jpg",
-                    imageAlt: medicine.product_name,
-                    href: "#",
-                  }}
-                />
-              );
-              return isLast ? <div ref={lastMedicineRef} key={medicine.id}>{card}</div> : card;
-            })}
+        {/* Main Content */}
+        <main className="flex-1 flex flex-col">
 
-            {/* Shimmer Loader */}
-            {loading &&
-              Array.from({ length: 8 }).map((_, i) => (
-                <Shimmer
-                  key={i}
-                  className="p-2"
-                  elements={[
-                    { width: "w-full", height: "h-40", rounded: "rounded-lg" },
-                    { width: "w-3/4", height: "h-4" },
-                    { width: "w-1/2", height: "h-4" },
-                  ]}
-                />
+          {/* Chips */}
+          {chips.length > 0 && (
+            <div className="flex gap-2 mb-4 items-center overflow-x-auto whitespace-nowrap scrollbar-hidden md:mt-2">
+              {chips.map(chip => (
+                <span
+                  key={`${chip.section}-${chip.value}`}
+                  className="inline-flex items-center gap-1 bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded-full flex-shrink-0"
+                >
+                  {chip.label}
+                  <button onClick={() => removeFilter(chip.section, chip.value)}>
+                    <XMarkIcon className="h-3 w-3" />
+                  </button>
+                </span>
               ))}
-          </div>
+              <button
+                onClick={clearAll}
+                className="text-sm text-red-500 underline ml-2 flex-shrink-0 hover:text-red-700"
+              >
+                Clear All
+              </button>
+            </div>
+          )}
 
-          {/* Error State */}
+          {/* Product Grid */}
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+  {medicines.map((medicine, idx) => {
+    const isLast = idx === medicines.length - 1;
+
+    // Parse numbers safely
+    const mrp = parseFloat(medicine.mrp ?? "0");
+    const salePrice = parseFloat(medicine.sale_price ?? medicine.mrp ?? "0");
+    const discount = mrp ? Math.round(((mrp - salePrice) / mrp) * 100) : 0;
+
+    const card = (
+      <MedicineCard
+        key={medicine.id}
+        product={{
+          id: medicine.id,
+          name: medicine.product_name,
+          description: medicine.packaging_size ?? "",
+          price: `₹${salePrice.toFixed(2)}`,
+          mrp: mrp ? `₹${mrp.toFixed(2)}` : undefined,
+          discount: discount > 0 ? `${discount}% OFF` : undefined,
+          rating: 4,
+          reviewCount: 0,
+          imageSrc: "/placeholder.jpg",
+          imageAlt: medicine.product_name,
+          href: "#",
+        }}
+      />
+    );
+
+    return isLast ? <div ref={lastMedicineRef} key={medicine.id}>{card}</div> : card;
+  })}
+
+  {loading &&
+    Array.from({ length: 8 }).map((_, i) => (
+      <Shimmer
+        key={i}
+        className="p-2"
+        elements={[
+          { width: "w-full", height: "h-40", rounded: "rounded-lg" },
+          { width: "w-3/4", height: "h-4" },
+          { width: "w-1/2", height: "h-4" },
+        ]}
+      />
+    ))}
+</div>
+
+
           {error && (
             <div className="text-red-500 mt-4 text-center">
               Failed to load medicines: {error}

@@ -4,7 +4,7 @@ import Image from "next/image";
 export interface Product {
   id: string;
   name: string;
-  image: string;
+  images: string;
   price: number;
   discount?: number;
   description: string;
@@ -32,7 +32,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onClick }) => {
       <div className="p-4 rounded-xl  border border-gray-200 flex justify-center items-center">
         <div className="relative w-[90px] h-[100px] md:w-[160px] md:h-[170px] rounded-xl overflow-hidden transition-transform duration-300 hover:scale-105">
           <Image
-            src={product.image}
+            src={product.images}
             alt={product.name}
             fill
             className="object-cover"

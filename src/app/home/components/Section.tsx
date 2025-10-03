@@ -19,7 +19,7 @@ seeAllFilter?: string | null;
 
 // Fallback static grid if products empty
 const fallbackProducts = [
-{ id: 'placeholder-1', name: 'Product', price: 0, description: 'Description', image: '/placeholder.png' },
+{ id: 'placeholder-1', name: 'Product', price: 0, description: 'Description', images: '/placeholder.png' },
 ];
 
 
@@ -46,7 +46,7 @@ return (
 {gridProducts.map((p) => (
 <article key={p.id} role="listitem" className="bg-white p-4 rounded-md shadow-sm">
 <a href={`/product/${p.id}`} aria-label={p.name}>
-<img src={p.image} alt={p.name} className="w-full aspect-square object-cover rounded-md" />
+<img src={p.images} alt={p.name} className="w-full aspect-square object-cover rounded-md" />
 <h3 className="mt-3 text-lg font-medium">{p.name}</h3>
 <p className="text-sm text-gray-500">{p.description}</p>
 <div className="mt-2 font-semibold text-indigo-600">{p.price}</div>

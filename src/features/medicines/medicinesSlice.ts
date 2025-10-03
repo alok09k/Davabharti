@@ -57,11 +57,17 @@ const medicinesSlice = createSlice({
       })
       .addCase(fetchMedicines.fulfilled, (state, action) => {
   state.loading = false;
-  // Append new items instead of replacing
-  state.items = [...state.items, ...action.payload.items];
+
+  if ((action.payload.offset ?? 0) === 0) {
+    // ✅ First page → replace items
+    state.items = action.payload.items;
+  } else {
+    // ✅ Next page (infinite scroll) → append
+    state.items = [...state.items, ...action.payload.items];
+  }
+ 
   state.total = action.payload.total;
   state.limit = action.payload.limit ?? state.limit;
-  // Update offset to the new offset for next fetch
   state.offset = (action.payload.offset ?? 0) + action.payload.items.length;
 })
       .addCase(fetchMedicines.rejected, (state, action) => {

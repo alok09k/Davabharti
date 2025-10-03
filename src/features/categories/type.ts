@@ -1,6 +1,6 @@
 export interface Categories {
   id: string;
-  nama: string;
+  name: string;
   is_active: true;
   image_url: string;
 }

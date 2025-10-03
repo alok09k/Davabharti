@@ -45,4 +45,8 @@ export interface MedicinesListResponse {
   total: number;
   limit?: number;
   offset?: number;
+  categoryIds?: string;
+   brand?: string;
+  form?: string;
+  condition?: string;
 }

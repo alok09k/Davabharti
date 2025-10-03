@@ -47,7 +47,7 @@ export interface Product {
   price: number;
   discount?: number;
   description: string; // required for ProductCard
-  image: string;
+  images: string;
 }
 
 const PLACEHOLDER_IMAGE = '/placeholder.jpg'; // make sure file exists in public/
@@ -62,7 +62,7 @@ export const mapMedicineToProduct = (m: SectionMedicine): Product => ({
       ? Math.round(((m.mrp - m.sale_price) / m.mrp) * 100)
       : undefined,
   description: m.packaging_size ?? 'Health product', // always string
-  image: PLACEHOLDER_IMAGE,
+  images: PLACEHOLDER_IMAGE,
 });
 
 // Maps an array of medicines

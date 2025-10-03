@@ -87,3 +87,15 @@ body.hydrated .hydrated-show {
 .word-spacing {
   word-spacing: 0.2rem; /* adjust value */
 }
+
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hidden {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.clip-polygon {
+  clip-path: polygon(36% 0, 59% 48%, 34% 100%, 0% 100%, 27% 48%, 0% 0%);
+  -webkit-clip-path: polygon(36% 0, 59% 48%, 34% 100%, 0% 100%, 27% 48%, 0% 0%); /* Safari support */
+}

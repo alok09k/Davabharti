@@ -1,11 +1,14 @@
 import { AiOutlineShoppingCart } from 'react-icons/ai';
+import { IoStar } from 'react-icons/io5';
 
 interface MedicineCardProps {
   product: {
-    id: number;
+    id: string;
     name: string;
     description: string;
-    price: string;
+    price: string;         // Sale price
+    mrp?: string;          // Original price (optional)
+    discount?: string;     // Discount string like "10% OFF" (optional)
     rating: number;
     reviewCount: number;
     imageSrc: string;
@@ -13,8 +16,8 @@ interface MedicineCardProps {
     href: string;
   };
 }
-
 const MedicineCard: React.FC<MedicineCardProps> = ({ product }) => {
+  console.log(product)
   return (
     <div className="group relative border-r border-b border-gray-200 p-2 sm:p-4 md:p-6">
       {/* Image + Cart */}
@@ -29,40 +32,51 @@ const MedicineCard: React.FC<MedicineCardProps> = ({ product }) => {
 
       {/* Content */}
       <div className="pt-2 sm:pt-4 pb-2 sm:pb-4 text-left">
-        <h3 className="text-sm sm:text-md md:text-base font-medium text-black">
+        <h3 className="text-sm sm:text-md md:text-base font-medium text-gray-700 line-clamp-2 tracking-[0.03em] word-spacing-[0.5rem]  ">
           <a href={product.href}>
             <span aria-hidden="true" className="absolute inset-0" />
             {product.name}
           </a>
         </h3>
-        <p className="mt-1 sm:mt-2 text-xs sm:text-sm text-gray-500 line-clamp-2">
+        <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-gray-500 line-clamp-2">
           {product.description}
         </p>
-
-        <div className="mt-2 sm:mt-3 flex items-center justify-between">
-          {/* Price */}
-          <p className="text-sm sm:text-base md:text-lg font-medium text-gray-900">
-            {product.price}
-          </p>
-
           {/* Rating */}
-          <div className="flex items-center">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              className="-mt-0.5 h-5 w-5 text-yellow-400"
-            >
-              <path
-                fillRule="evenodd"
-                d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z"
-                clipRule="evenodd"
-              />
-            </svg>
-            <p className="text-sm sm:text-base md:text-lg font-medium text-gray-900">
+          <div className='mt-1 sm:mt-2 flex gap-2 items-center'>
+            <div className="max-w-[50px] flex bg-green-600 items-center rounded px-3 py-0.5 space-x-0.5 justify-center">
+           
+            <p className="text-sm sm:text-base md:text-base font-medium text-white pt-0.5">
               {product.rating}
             </p>
+             <IoStar className='text-white text-sm sm:text-base md:text-base ' />
           </div>
+           <div>
+            <p className='text-gray-500 text-sm sm:text-base md:text-base'>90 ratings</p>
+           </div>
+          </div>
+        <div className={`mt-2 sm:mt-3 flex  justify-between`}>
+          {/* Price */}
+         {product.discount ? (
+          <div className='flex flex-col mt-1 sm:mt-2'>
+            <h3 className="text-red-400 font-semibold text-start text-[12px] md:text-[16px] tracking-[0.03em] word-spacing-[0.5rem]">
+              MRP <span className=" line-through">
+                {product.mrp}
+              </span>
+            </h3>
+            <div className="mt-1.4 md:mt-2">
+              <span className="text-gray-600 font-bold text-[12px] md:text-[14px] text-start text-[14px] md:text-[16px] tracking-[0.03em] word-spacing-[0.5rem]">
+              {product.price} 
+            </span>
+            <span className="text-primary font-bold text-[10px] md:text-[12px] ml-[8px] tracking-[0.03em] word-spacing-[0.5rem]">
+              ({product.discount}%)
+            </span>
+            </div>
+          </div>
+        ) : (
+          <span className=" text-gray-600 font-bold text-[12px] md:text-[14px] text-start text-[14px] md:text-[16px] tracking-[0.03em] word-spacing-[0.5rem]">
+            {product.price}
+          </span>
+        )}
         </div>
       </div>
     </div>

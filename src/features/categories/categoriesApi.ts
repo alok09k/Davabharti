@@ -8,6 +8,5 @@ export interface Category {
 
 export const fetchCategoriesApi = async (): Promise<Category[]> => {
   const { data } = await api.get('/category'); // adjust ENDPOINT
-  console.log('stat', data.data);
   return data?.data.categories ;
 };
