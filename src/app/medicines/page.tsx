@@ -1,16 +1,18 @@
 "use client";
-
 import { useEffect, useRef, useCallback } from "react";
 import Filter from "@/components/shared/filter/Filter";
 import MedicineCard from "@/components/shared/card/MedicineCard";
 import Shimmer from "@/components/shared/shimmer/Shimmer";
 import { fetchMedicines } from "@/features/medicines/medicinesThunks";
-import { useAppDispatch, useAppSelector } from "@/store/hooks"; // typed hooks
-import PlaceholderImg from "@/assets/placeholder.jpg"
+import { useAppDispatch, useAppSelector } from "@/store/hooks"; 
+import { useSearchParams } from "next/navigation"; // 👈 correct hook
 
 const LIMIT = 12;
 
 const Medicines = () => {
+  const searchParams = useSearchParams();
+  const categoryIds = searchParams.get('categoryIds'); // 👈 get value
+
   const dispatch = useAppDispatch();
   const { items: medicines, loading, error, total, offset } = useAppSelector(
     (state) => state.medicines
@@ -32,15 +34,15 @@ const Medicines = () => {
 
       if (node) observerRef.current.observe(node);
     },
-    [loading, hasMore, dispatch, offset]
+    [loading, hasMore, dispatch, offset, categoryIds]
   );
 
   // Initial load
   useEffect(() => {
-    if (medicines.length === 0) {
-      dispatch(fetchMedicines({ limit: LIMIT, offset: 0 }));
+    if (categoryIds) {
+      dispatch(fetchMedicines({ limit: LIMIT, offset: 0, categoryIds }));
     }
-  }, [dispatch, medicines.length]);
+  }, [dispatch, categoryIds]);
 
   return (
     <div className="bg-white w-full">
@@ -66,8 +68,7 @@ const Medicines = () => {
                     price: `₹${medicine.sale_price ?? medicine.mrp ?? 0}`,
                     rating: 4,
                     reviewCount: 0,
-                    imageSrc:"/placeholder.jpg"
-                      , // backend has no images
+                    imageSrc: "/placeholder.jpg",
                     imageAlt: medicine.product_name,
                     href: "#",
                   }}

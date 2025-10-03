@@ -14,6 +14,7 @@ import BlogSection from '@/components/shared/page-components/BlogSection';
 import { fetchSectionsApi } from '@/features/sections/sectionsApi';
 import { mapMedicinesToProducts } from '@/features/sections/mapper';
 import type { SectionsApiResponse } from '@/features/sections/types';
+import CategorySection from '@/components/shared/page-components/Category/CategorySection';
 
 
 export const metadata = {
@@ -46,6 +47,7 @@ return (
 <Membership />
 <FeatureCards />
 <ConsultationCards />
+<CategorySection/>
 
 
 {/* Render dynamic sections from API */}
