@@ -4,7 +4,7 @@ import DownloadAppSection from '@/components/shared/page-components/DownloadAppS
 import FeatureCards from '@/components/shared/card/FeatureCards';
 import FeatureSection from '@/components/shared/page-components/FeatureSection';
 import HeroSection from '@/app/home/components/Hero/HeroSection';
-import ProductCard from '@/app/home/components/ProductCard';
+import Section from '@/app/home/components/Section';
 import ReferSection from '@/components/shared/page-components/ReferSection';
 import WhyChooseUs from '@/components/shared/page-components/why-choose-us/WhyChooseus';
 import Membership from '@/components/shared/page-components/Membership';
@@ -50,7 +50,7 @@ return (
 
 {/* Render dynamic sections from API */}
 {sections.map((section) => (
-<ProductCard
+<Section
 key={section.id}
 title={section.name}
 products={mapMedicinesToProducts(section.medicines)}

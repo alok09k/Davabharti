@@ -23,15 +23,15 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onClick }) => {
 
   return (
     <article
-      className=" px-4 py-6 bg-white rounded-lg hover:border-r hover:border-l border-gray-100 transition cursor-pointer flex flex-col"
+      className=" px-4 py-1 md:py-2 bg-white rounded-lg hover:border-r hover:border-l border-gray-100 transition cursor-pointer flex flex-col mt-1 md:mt2"
       onClick={() => onClick?.(product)}
       aria-label={`Product card for ${product.name}`}
     >
 
 
       {/* Fixed-size Image */}
-      <div className="p-6 rounded-xl shadow border border-gray-100 flex justify-center items-center">
-        <div className="relative w-[110px] h-[130px] md:w-[150px] md:h-[170px] rounded-xl overflow-hidden transition-transform duration-300 hover:scale-105">
+      <div className="p-4 rounded-xl  border border-gray-200 flex justify-center items-center">
+        <div className="relative w-[90px] h-[100px] md:w-[160px] md:h-[170px] rounded-xl overflow-hidden transition-transform duration-300 hover:scale-105">
           <Image
             src={product.image}
             alt={product.name}
@@ -43,35 +43,36 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onClick }) => {
 
 
       {/* Product Info */}
-    <div className="ml-0.8">
-      
-      <h2 className="mt-2 font-semibold text-gray-600 text-start text-base md:text-xl truncate ">
-        {product.name}
-      </h2>
-      <div className="flex flex-col items-start mt-2">
+    <div className="ml-0.8 mt-2 md:mt-4">
+     <h2
+  className="mt-1.5 md:mt-2 font-semibold text-gray-600 text-start text-[12px] md:text-[16px] line-clamp-2 tracking-[0.03em] word-spacing-[0.5rem]"
+>
+  {product.name}
+</h2>
+      <div className="flex flex-col items-start mt-1.5 md:mt-2 tracking-[0.03em] word-spacing-[0.5rem]">
         {discountedPrice ? (
           <>
-            <h3 className="text-gray-400 font-semibold">
+            <h3 className="text-red-400 font-semibold text-start text-[12px] md:text-[16px] tracking-[0.03em] word-spacing-[0.5rem]">
               MRP <span className=" line-through">
                 ₹{product.price}
               </span>
             </h3>
-            <div className="mt-1">
-              <span className="text-gray-600 font-bold text-sm md:text-xl">
+            <div className="mt-1.4 md:mt-2">
+              <span className="text-gray-600 font-bold text-[12px] md:text-[14px] text-start text-[14px] md:text-[16px] tracking-[0.03em] word-spacing-[0.5rem]">
               ₹{discountedPrice} 
             </span>
-            <span className="text-primary font-bold text-sm md:text-xl ml-[8px]">
+            <span className="text-primary font-bold text-[10px] md:text-[12px] ml-[8px] tracking-[0.03em] word-spacing-[0.5rem]">
               ({product.discount}%)
             </span>
             </div>
           </>
         ) : (
-          <span className=" text-gray-600 font-bold text-sm md:text-xl">
+          <span className=" text-gray-600 font-bold text-[12px] md:text-[14px] text-start text-[14px] md:text-[16px] tracking-[0.03em] word-spacing-[0.5rem]">
             ₹{product.price}
           </span>
         )}
       </div>
-      <p className="text-xs md:text-base text-gray-500 mt-1 truncate">
+      <p className="text-[12px] md:text-[14px] text-gray-500 mt-1 tracking-[0.03em] word-spacing-[0.5rem] truncate">
         {product.description}
       </p>
     </div>

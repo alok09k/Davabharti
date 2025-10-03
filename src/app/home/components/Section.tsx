@@ -3,7 +3,7 @@ import Link from "next/link";
 import ProductCarouselHydrator from "./ProductCarouselHydrator";
 
 
-export default function ProductCard({
+export default function Section({
 title,
 products = [],
 seeAllFilter,
@@ -30,14 +30,14 @@ const seeAllHref = seeAllFilter ? `/medicines?category=${encodeURIComponent(seeA
 
 
 return (
-<section aria-labelledby="product-list-heading" className="py-10 mx-auto px-4 sm:px-6 ">
-<div className='flex justify-between py-3 bg-[#faf7f7] px-6 '>
-<h2 id="product-list-heading" className="text-3xl text-gray-500 font-semibold ">
+<section aria-labelledby="product-list-heading" className="py-0.5 sm:py-2 mx-auto px-4 sm:px-6 ">
+<div className='flex justify-between py-1 sm:py-2 px-4 '>
+<h2 id="product-list-heading" className="text-[14px] text-[24px] text-gray-600 font-semibold ">
 {title}
 </h2>
-<div className='flex justify-end'>
+{/* <div className='flex justify-end'>
 <Link href={seeAllHref} className='bg-primary px-3 py-1 text-white text-lg rounded hover:opacity-[0.8]'>See All</Link>
-</div>
+</div> */}
 </div>
 
 
@@ -57,7 +57,7 @@ return (
 
 
 {/* CSR Carousel Hydrator */}
-<div className="py-2">
+<div className=" py-0.5 md:py-2">
 <ProductCarouselHydrator products={gridProducts} />
 </div>
 </section>
