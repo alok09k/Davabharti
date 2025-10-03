@@ -10,6 +10,7 @@ export const fetchMedicines = createAsyncThunk<
 >('medicines/fetchMedicines', async (params, thunkAPI) => {
   try {
     const resp = await fetchMedicinesApi(params);
+    console.log('hello', resp);
     return resp;
   } catch (err: any) {
     // normalize error shape
