@@ -141,6 +141,16 @@ export default function LoginPage() {
       type={auth.stage === 'phone' ? 'login' : 'otp'}
       onSubmit={auth.stage === 'phone' ? auth.handleSendOtp : auth.handleVerifyOtp}
       onGoogleLogin={auth.handleGoogle}
+      loading={auth.stage === 'phone' ? auth.sending : auth.verifying}
+  loadingText={
+    auth.stage === 'phone'
+      ? auth.sending
+        ? 'Requesting OTP...'
+        : undefined
+      : auth.verifying
+      ? 'Verifying...'
+      : undefined
+  }
     >
       {auth.stage === 'phone' && (
         <input

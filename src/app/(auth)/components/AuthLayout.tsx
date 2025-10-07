@@ -286,9 +286,11 @@ interface AuthLayoutProps {
   onGoogleLogin: () => void;
   children: ReactNode;
   onSwitchAuth?: () => void;
+   loading?: boolean;
+  loadingText?: string;
 }
 
-const AuthLayout: React.FC<AuthLayoutProps> = ({ type, onSubmit, onGoogleLogin, children, onSwitchAuth }) => {
+const AuthLayout: React.FC<AuthLayoutProps> = ({ type, onSubmit, onGoogleLogin, children, onSwitchAuth,loading,loadingText }) => {
   const isLogin = type === 'login';
   const title = isLogin ? 'Login' : type === 'signup' ? 'Sign Up' : 'Enter OTP';
   const description =
@@ -374,12 +376,44 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ type, onSubmit, onGoogleLogin, 
               )}
 
               {/* Submit button */}
-              <button
-                onClick={onSubmit}
-                className="w-full bg-primary py-1 md:py-2 text-base md:text-xl lg:text-2xl font-bold rounded-lg text-white"
-              >
-                {isLogin ? 'Login' : type === 'signup' ? 'Sign Up' : 'Verify & Continue'}
-              </button>
+              {/* Submit button */}
+<button
+  onClick={onSubmit}
+  disabled={loading}
+  className={`w-full bg-primary py-1 md:py-2 text-base md:text-xl lg:text-2xl font-bold rounded-lg text-white flex justify-center items-center gap-2 transition-all ${
+    loading ? 'opacity-70 cursor-not-allowed' : 'hover:bg-primary/90'
+  }`}
+>
+  {loading ? (
+    <>
+      <svg
+        className="animate-spin h-5 w-5 text-white"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          className="opacity-25"
+          cx="12"
+          cy="12"
+          r="10"
+          stroke="currentColor"
+          strokeWidth="4"
+        />
+        <path
+          className="opacity-75"
+          fill="currentColor"
+          d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+        />
+      </svg>
+      <span>{loadingText}</span>
+    </>
+  ) : (
+    <span>
+      {isLogin ? 'Login' : type === 'signup' ? 'Sign Up' : 'Verify & Continue'}
+    </span>
+  )}
+</button>
 
               {/* Bottom links for login/signup */}
               {type !== 'otp' && (
