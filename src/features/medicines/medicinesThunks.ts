@@ -26,7 +26,7 @@ export const fetchMedicineById = createAsyncThunk<
 >('medicines/fetchMedicineById', async (id, thunkAPI) => {
   try {
     const resp = await fetchMedicineByIdApi(id);
-    return resp;
+    return resp.data.medicine;
   } catch (err: any) {
     const message = err?.response?.data?.message ?? err?.message ?? 'Failed to fetch medicine';
     return thunkAPI.rejectWithValue(message);

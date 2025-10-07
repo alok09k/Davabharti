@@ -280,7 +280,7 @@ function Header() {
 
             {/* Right Section */}
             <div className="flex items-center gap-6 text-sm sm:text-base">
-              <a href="/auth/login" className="flex items-center gap-1 hover:text-blue-600">
+              <a href="/login" className="flex items-center gap-1 hover:text-blue-600">
                 <FaRegUser className="text-xl sm:text-2xl text-gray-700" />
                 <span className="hidden sm:inline">Log in</span>
                 <span className="hidden sm:inline ml-1 w-2 h-2 rounded-full bg-pink-400"></span>

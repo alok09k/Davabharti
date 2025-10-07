@@ -1,5 +1,6 @@
 import { AiOutlineShoppingCart } from 'react-icons/ai';
 import { IoStar } from 'react-icons/io5';
+import { useRouter } from 'next/navigation';
 
 interface MedicineCardProps {
   product: {
@@ -17,9 +18,14 @@ interface MedicineCardProps {
   };
 }
 const MedicineCard: React.FC<MedicineCardProps> = ({ product }) => {
-  console.log(product)
+  
+   const router = useRouter();
+  const handleClick  = (id : string) => {
+    router.push(`/medicines/${id}`);
+  }
+
   return (
-    <div className="group relative border-r border-b border-gray-200 p-2 sm:p-4 md:p-6">
+    <div className="group relative border-r border-b border-gray-200 p-2 sm:p-4 md:p-6 " onClick={() => handleClick(product.id)}>
       {/* Image + Cart */}
       <div className="relative">
         <img
