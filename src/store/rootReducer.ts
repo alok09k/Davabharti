@@ -1,15 +1,16 @@
 import { combineReducers } from '@reduxjs/toolkit';
-import exampleReducer from '@/features/exampleSlice';
 import medicinesReducer from '@/features/medicines/medicinesSlice';
 import sectionsReducer from "@/features/sections/sectionsSlice"
 import CategoriesReducer from "@/features/categories/categoriesSlice"
+import authReducer from "@/features/auth/authSlice"
 // import other reducers here
 
 export const rootReducer = combineReducers({
-  example: exampleReducer,
+ 
   medicines:medicinesReducer,
   sections:sectionsReducer,
   categories:CategoriesReducer,
+  auth:authReducer,
   
   // add other slices
 });

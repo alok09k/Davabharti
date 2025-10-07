@@ -105,7 +105,7 @@ function Header() {
       </div>
 
       {/* Mobile Header - Always visible search bar */}
-      <div className="w-full bg-white border-b border-gray-200 md:hidden">
+      <div className="w-full bg-white border-b border-gray-200  md:hidden">
         <div className="flex items-center justify-between p-4">
           {/* Hamburger Menu Button */}
           <button
@@ -189,7 +189,7 @@ function Header() {
             </div>
 
             {/* Categories Section with Dropdowns */}
-            <div>
+            <div >
               <h3 className="font-semibold text-gray-900 mb-3">Categories</h3>
               <ul className="space-y-2">
                 {categories.map((category, index) => (
@@ -280,7 +280,7 @@ function Header() {
 
             {/* Right Section */}
             <div className="flex items-center gap-6 text-sm sm:text-base">
-              <a href="#" className="flex items-center gap-1 hover:text-blue-600">
+              <a href="/auth/login" className="flex items-center gap-1 hover:text-blue-600">
                 <FaRegUser className="text-xl sm:text-2xl text-gray-700" />
                 <span className="hidden sm:inline">Log in</span>
                 <span className="hidden sm:inline ml-1 w-2 h-2 rounded-full bg-pink-400"></span>

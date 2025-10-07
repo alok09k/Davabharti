@@ -9,7 +9,7 @@ import { FiSearch } from 'react-icons/fi';
 
 const MainNavbar = () => {
   return (
-    <div className="w-full border-b border-gray-200 bg-white text-black">
+    <div className="w-full border-b border-gray-200 bg-white text-black sticky top-0 left-0 z-30 bg-red-500">
       <div className="max-w-7xl mx-auto flex items-center justify-center gap-5 px-4 sm:px-6 lg:px-8 py-3 relative">
         {/* Left Section */}
         <div className="flex items-center gap-4">

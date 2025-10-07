@@ -28,6 +28,9 @@ body {
 .bg-primary {
   background-color: var(--bg-color);
 }
+.border-primary {
+  border-color: var(--bg-color);
+}
 
 /* globals.css additions for buttons */
 .btn {
@@ -99,3 +102,4 @@ body.hydrated .hydrated-show {
   clip-path: polygon(36% 0, 59% 48%, 34% 100%, 0% 100%, 27% 48%, 0% 0%);
   -webkit-clip-path: polygon(36% 0, 59% 48%, 34% 100%, 0% 100%, 27% 48%, 0% 0%); /* Safari support */
 }
+
