@@ -1,5 +1,5 @@
 'use client'
-import { Fragment } from 'react'
+import { Fragment, useState } from 'react'
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { useEffect } from 'react';
 import { useParams } from 'next/navigation';
@@ -38,6 +38,7 @@ import { ChevronDownIcon } from 'lucide-react';
 import FeatureCard from '../components/FeatureCard';
 import MedicineInfoCard from '../components/MedicineInfoCard';
 import Faq from '../components/Faq';
+import ShimmerMedicineDetails from '@/components/shared/shimmer/ShimmerMedicineDetails';
 
 const product = {
   name: 'Zip Tote Basket',
@@ -208,10 +209,9 @@ const faqData = [
 ];
 
 
-function classNames(...classes) {
-  return classes.filter(Boolean).join(' ')
+function classNames(...classes: (string | undefined | null | false)[]): string {
+  return classes.filter(Boolean).join(' ');
 }
-
 
 
 const medicine = () => {
@@ -219,14 +219,51 @@ const medicine = () => {
 
   const { id } = useParams(); // Extract ID from URL
   const dispatch = useAppDispatch();
-  useEffect(() => {
-    if (id) {
-      dispatch(fetchMedicineById(id)); // Fetch medicine by ID
-    }
-  }, [id, dispatch]);
+//   useEffect(() => {
+//     if (id) {
+//         dispatch(fetchMedicineById(id as string)); // Fetch medicine by ID
+//     }
+//   }, [id, dispatch]);
 
-  const medicine = useAppSelector((state) => state.medicines.current);
-  console.log(medicine)
+//   const {current,loading,error} = useAppSelector((state) => state.medicines);
+//   const medicine = current
+// if (loading || !medicine) {
+//   return <ShimmerMedicineDetails/>;
+// }
+
+// if (error) {
+//   return <div className="text-center text-red-600 py-20">{error}</div>;
+// }
+
+// if (!medicine) {
+//   return <div className="text-center py-20">No medicine found.</div>;
+
+
+const [startedFetch, setStartedFetch] = useState<boolean>(false);
+
+useEffect(() => {
+  if (id) {
+    setStartedFetch(true); // mark that fetch has started
+    dispatch(fetchMedicineById(id as string));
+  }
+}, [id, dispatch]);
+
+const { current: medicine, loading, error } = useAppSelector(
+  (state) => state.medicines
+);
+
+// Show shimmer if fetching started or loading is true
+if (!medicine && (loading || !startedFetch)) {
+  return <ShimmerMedicineDetails />;
+}
+
+if (error) {
+  return <div className="text-center text-red-600 py-20">{error}</div>;
+}
+
+if (startedFetch && !medicine) {
+  return <div className="text-center py-20">No medicine found.</div>;
+}
 
   return (
     <div className="bg-white">

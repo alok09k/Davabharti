@@ -1,17 +1,17 @@
-import api from '@/lib/axios';
-import type { Medicine, MedicinesListResponse } from './types';
-import { ENDPOINTS } from '@/constants/endpoints';
+// import api from '@/lib/axios';
+// import type { Medicine, MedicinesListResponse } from './types';
+// import { ENDPOINTS } from '@/constants/endpoints';
 
-export interface FetchMedicinesParams {
-  limit?: number;
-  offset?: number;
-  search_term?: string;
-  categoryIds?: string;      // comma-separated
-  subCategoryIds?: string;   // comma-separated
-  brand?: string;            // comma-separated
-  form?: string;             // comma-separated
-  condition?: string;        // comma-separated
-}
+// export interface FetchMedicinesParams {
+//   limit?: number;
+//   offset?: number;
+//   search_term?: string;
+//   categoryIds?: string;      // comma-separated
+//   subCategoryIds?: string;   // comma-separated
+//   brand?: string;            // comma-separated
+//   form?: string;             // comma-separated
+//   condition?: string;        // comma-separated
+// }
 
 /**
  * Fetches medicines. The server response shape may vary while the API is in progress,
@@ -30,10 +30,62 @@ export interface FetchMedicinesParams {
 
 //   return { items: medicines, total, limit, offset };
 // };
+
+
+// export const fetchMedicinesApi = async (
+//   params: FetchMedicinesParams = {}
+// ): Promise<MedicinesListResponse> => {
+//   const { data } = await api.get(ENDPOINTS.MEDICINES.LIST, { params });
+//   const medicines = data?.data?.medicines ?? [];
+//   const total = data?.data?.total_count ?? medicines.length;
+
+//   return {
+//     items: medicines,
+//     total,
+//     limit: params.limit ?? 10,
+//     offset: params.offset ?? 0,
+//   };
+// };
+
+
+// export const fetchMedicineByIdApi = async (id: string): Promise<Medicine> => {
+//   const { data } = await api.get(ENDPOINTS.MEDICINES.DETAIL(id));
+//   return data as Medicine;
+// };
+
+
+
+
+
+
+
+
+
+
+
+
+
+import api from '@/lib/axios';
+import type { Medicine, MedicinesListResponse, MedicineDetail } from './types';
+import { ENDPOINTS } from '@/constants/endpoints';
+
+export interface FetchMedicinesParams {
+  limit?: number;
+  offset?: number;
+  search_term?: string;
+  categoryIds?: string;
+  subCategoryIds?: string;
+  brand?: string;
+  form?: string;
+  condition?: string;
+}
+
+// ✅ Fetch list of medicines
 export const fetchMedicinesApi = async (
   params: FetchMedicinesParams = {}
 ): Promise<MedicinesListResponse> => {
   const { data } = await api.get(ENDPOINTS.MEDICINES.LIST, { params });
+
   const medicines = data?.data?.medicines ?? [];
   const total = data?.data?.total_count ?? medicines.length;
 
@@ -45,8 +97,10 @@ export const fetchMedicinesApi = async (
   };
 };
 
-
-export const fetchMedicineByIdApi = async (id: string): Promise<Medicine> => {
+// ✅ Fetch single medicine by ID (detailed response)
+export const fetchMedicineByIdApi = async (id: string): Promise<MedicineDetail> => {
   const { data } = await api.get(ENDPOINTS.MEDICINES.DETAIL(id));
-  return data as Medicine;
+
+  // Response structure: { data: { medicine: {...} }, status, message, errors }
+  return data?.data?.medicine as MedicineDetail;
 };
