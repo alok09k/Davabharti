@@ -73,13 +73,13 @@ export default function AccountSidebar() {
         <div className="flex flex-col justify-between h-[calc(100%-4rem)] overflow-y-auto">
           <div className="p-5 space-y-2">
             <a
-              href="/profile"
+              href="/user"
               className="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:bg-gray-100 transition"
             >
               <FaRegUser className="text-gray-500" /> My Profile
             </a>
             <a
-              href="/orders"
+              href="/user/orders"
               className="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:bg-gray-100 transition"
             >
               <FaShoppingBag className="text-gray-500" /> Orders
@@ -91,7 +91,7 @@ export default function AccountSidebar() {
               <FaHeart className="text-gray-500" /> Wishlist
             </a>
             <a
-              href="/address"
+              href="/user/addresses"
               className="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:bg-gray-100 transition"
             >
               <FaMapMarkedAlt className="text-gray-500" /> My Addresses
