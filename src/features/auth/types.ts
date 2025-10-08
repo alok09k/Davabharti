@@ -33,8 +33,10 @@ message?: string;
 
 export interface User {
 id: string;
+dob:string;
 name?: string;
 phone_number?: string;
+gender:string;
 email?: string;
 roles?: string[];
 }

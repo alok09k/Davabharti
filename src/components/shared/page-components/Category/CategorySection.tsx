@@ -12,7 +12,6 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 const CategorySection = () => {
 
   const { items: categories } = useAppSelector((s) => s.categories);
-  console.log('test_1', categories);
   const dispatch = useAppDispatch();
   useEffect(() => {
     dispatch(fetchCategories());

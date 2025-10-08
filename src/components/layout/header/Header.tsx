@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { FaRegUser } from 'react-icons/fa';
 import { IoLocation, IoCartOutline } from 'react-icons/io5';
 import { MdOutlineMyLocation } from 'react-icons/md';
@@ -9,10 +9,23 @@ import { FiSearch } from 'react-icons/fi';
 import { IoIosArrowDown, IoIosClose } from 'react-icons/io';
 import Link from 'next/link';
 import { BsBoxSeam } from "react-icons/bs";
+import { useAuth } from '@/features/auth/hook/useAuth';
+import { getToken, setToken } from "@/features/auth/utils/tokenManager";
+import AccountDropdown from './components/AccountDropdown';
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
+  const { user, restore, loading } = useAuth();
+
+  useEffect(() => {
+    const token = getToken();
+    console.log("token", token);
+    if (token) {
+      setToken(token);
+      restore();
+    }
+  }, []);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -140,7 +153,7 @@ function Header() {
           {/* Login and Cart */}
           <div className="flex items-center gap-4">
             <Link href="#" className="flex items-center gap-1 hover:text-blue-600">
-              <FaRegUser className="text-xl text-gray-700" />
+              {user ? <AccountDropdown /> : <FaRegUser className="text-xl text-gray-700" />}
             </Link>
             <a href="#" className="flex items-center gap-1 hover:text-blue-600">
               <IoCartOutline className="text-xl" />
@@ -280,15 +293,25 @@ function Header() {
 
             {/* Right Section */}
             <div className="flex items-center gap-6 text-sm sm:text-base">
-              <a href="/login" className="flex items-center gap-1 hover:text-blue-600">
-                <FaRegUser className="text-xl sm:text-2xl text-gray-700" />
-                <span className="hidden sm:inline">Log in</span>
-                <span className="hidden sm:inline ml-1 w-2 h-2 rounded-full bg-pink-400"></span>
-              </a>
-              <a href="#" className="flex items-center gap-1 hover:text-blue-600">
+              {/* 👤 User Section */}
+              {user ? (
+                // ✅ Show custom component (placeholder for now)
+                <div className="flex items-center gap-2 cursor-pointer">
+                  <AccountDropdown />
+                </div>
+              ) : (
+                // 🚪 Show Login link if no user
+                <Link href="/login" className="flex items-center gap-1 hover:text-blue-600">
+                  <FaRegUser className="text-xl sm:text-2xl text-gray-700" />
+                  <span className="hidden sm:inline">Login</span>
+                </Link>
+              )}
+
+              {/* 🛒 Cart Section */}
+              <Link href="/cart" className="flex items-center gap-1 hover:text-blue-600">
                 <IoCartOutline className="text-xl sm:text-3xl" />
                 <span className="hidden sm:inline">Cart</span>
-              </a>
+              </Link>
             </div>
 
           </div>

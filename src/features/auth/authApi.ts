@@ -25,7 +25,7 @@ return data as OtpVerifyResponse;
 
 
 export const getMeApi = async (): Promise<{ data: { user: User } }> => {
-const { data } = await api.get('/customer/getMe');
+const { data } = await api.get('/customer/me');
 return data as { data: { user: User } };
 };
 
