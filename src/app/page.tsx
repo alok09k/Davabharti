@@ -137,52 +137,112 @@ const medicines1=[
 ]
 
 
+// export default async function Home() {
+// // Server-side fetch sections for SSR (SEO and initial HTML)
+// let sectionsData: SectionsApiResponse | null = null;
+// try {
+// const res = await fetchSectionsApi({ limit: 10, offset: 1 });
+// sectionsData = res;
+// } catch (err) {
+// // swallow: we still render the rest of the page even if sections fail
+// sectionsData = null;
+// }
+
+
+// const sections = sectionsData?.data?.sections ?? [];
+// return (
+// <main>
+// <HeroSection />
+// <FeatureSection />
+// <Membership />
+// <FeatureCards />
+// <ConsultationCards />
+// <CategorySection/>
+
+
+// {/* Render dynamic sections from API */}
+// {sections.map((section) => (
+// <Section
+// key={section.id}
+// title={section.name}
+// products={mapMedicinesToProducts(section.medicines)}
+// seeAllFilter={section.see_all_filter ?? section.id}
+// />
+// ))}
+
+// <Section
+// key={"abcd111"}
+// title={"Test"}
+// products={mapMedicinesToProducts(medicines1)}
+
+// />
+
+// <AboutUs />
+// <WhyChooseUs />
+// <ReferSection />
+// <BlogSection />
+// <DownloadAppSection />
+// </main>
+// );
+// }
+
 export default async function Home() {
-// Server-side fetch sections for SSR (SEO and initial HTML)
-let sectionsData: SectionsApiResponse | null = null;
-try {
-const res = await fetchSectionsApi({ limit: 10, offset: 1 });
-sectionsData = res;
-} catch (err) {
-// swallow: we still render the rest of the page even if sections fail
-sectionsData = null;
-}
+  // Server-side fetch sections for SSR (SEO and initial HTML)
+  let sectionsData: SectionsApiResponse | null = null;
+  try {
+    const res = await fetchSectionsApi({ limit: 10, offset: 1 });
+    sectionsData = res;
+  } catch (err) {
+    // swallow: we still render the rest of the page even if sections fail
+    sectionsData = null;
+  }
 
+  // ✅ Extract and process sections
+  const sections =
+  (sectionsData?.data?.sections ?? [])
+    // ✅ Filter hidden/empty
+    .filter(
+      (section) =>
+        !section.is_hidden &&
+        Array.isArray(section.medicines) &&
+        section.medicines.length > 0
+    )
+    // ✅ Strong numeric sort
+    .sort((a, b) => {
+      const seqA = typeof a.sequence === 'number' ? a.sequence : parseInt(a.sequence as any) || Number.MAX_SAFE_INTEGER;
+      const seqB = typeof b.sequence === 'number' ? b.sequence : parseInt(b.sequence as any) || Number.MAX_SAFE_INTEGER;
+      return seqA - seqB;
+    });
+console.log(sections)
+  return (
+    <main>
+      <HeroSection />
+      <FeatureSection />
+      <Membership />
+      <FeatureCards />
+      <ConsultationCards />
+      <CategorySection />
 
-const sections = sectionsData?.data?.sections ?? [];
-return (
-<main>
-<HeroSection />
-<FeatureSection />
-<Membership />
-<FeatureCards />
-<ConsultationCards />
-<CategorySection/>
+      {/* ✅ Render sorted, filtered dynamic sections */}
+      {sections.map((section) => (
+        <Section
+          key={section.id}
+          title={section.name}
+          products={mapMedicinesToProducts(section.medicines)}
+          seeAllFilter={section.see_all_filter ?? section.id}
+        />
+      ))}
 
+      <Section
+        key={"abcd111"}
+        title={"Test"}
+        products={mapMedicinesToProducts(medicines1)}
+      />
 
-{/* Render dynamic sections from API */}
-{sections.map((section) => (
-<Section
-key={section.id}
-title={section.name}
-products={mapMedicinesToProducts(section.medicines)}
-seeAllFilter={section.see_all_filter ?? section.id}
-/>
-))}
-
-<Section
-key={"abcd111"}
-title={"Test"}
-products={mapMedicinesToProducts(medicines1)}
-
-/>
-
-<AboutUs />
-<WhyChooseUs />
-<ReferSection />
-<BlogSection />
-<DownloadAppSection />
-</main>
-);
-}
-
+      <AboutUs />
+      <WhyChooseUs />
+      <ReferSection />
+      <BlogSection />
+      <DownloadAppSection />
+    </main>
+  );}

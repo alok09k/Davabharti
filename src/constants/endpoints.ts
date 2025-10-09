@@ -10,5 +10,8 @@ export const ENDPOINTS = Object.freeze({
   SECTIONS: {
     LIST: '/section',
   },
+  CUSTOMER: {
+    PROFILE: '/customer/me',
+  },
   //add endpoints for future features
 });

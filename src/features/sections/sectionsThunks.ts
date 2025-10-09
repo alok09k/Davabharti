@@ -13,3 +13,4 @@ return rejectWithValue(err?.message ?? 'Failed to fetch sections');
 }
 }
 );
+
