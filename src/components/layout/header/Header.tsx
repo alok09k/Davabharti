@@ -12,11 +12,16 @@ import { BsBoxSeam } from "react-icons/bs";
 import { useAuth } from '@/features/auth/hook/useAuth';
 import { getToken, setToken } from "@/features/auth/utils/tokenManager";
 import AccountDropdown from './components/AccountDropdown';
+import { usePathname } from "next/navigation";
+
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const { user, restore, loading } = useAuth();
+  const pathname = usePathname();
+  const isHomePage = pathname === "/";
+
 
   useEffect(() => {
     const token = getToken();
@@ -26,6 +31,7 @@ function Header() {
       restore();
     }
   }, []);
+
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -73,49 +79,39 @@ function Header() {
 
   const serviceMenuItems = [
     {
-      name: 'Medicine',
+      name: 'Medicines',
       href: "/medicines"
     },
     {
-      name: 'Healthcare',
+      name: 'Diagnostics',
       href: "#"
     },
     {
-      name: 'Doctor Consult',
+      name: 'Doctors',
       href: "#"
     },
     {
-      name: 'Lab Test',
+      name: 'Health Insight ',
       href: "#"
     },
     {
-      name: 'Health Insights',
+      name: 'Become a Partner',
       href: "#"
     },
-    {
-      name: 'Ayurveda',
-      href: "#"
-    },
-    {
-      name: 'Care Plan',
-      href: "#"
-    },
-    {
-      name: 'Offers',
-      href: "#"
-    }
   ];
 
   return (
     <header>
       {/* Top Navbar - Always visible */}
-      <div className="w-full bg-primary text-white">
-        <div className="max-w-8xl mx-auto items-center justify-center px-3 sm:px-6 py-2 gap-2 sm:gap-0">
-          <h3 className="text-center text-xs md:text-lg">
-            Exclusive Online Offer: Get Upto 10% Off + Extra 15% Savings on Medicines & Healthcare Products
-          </h3>
-        </div>
-      </div>
+      {isHomePage &&
+        <div className="w-full bg-primary text-white">
+          <div className="max-w-8xl mx-auto items-center justify-center px-3 sm:px-6 py-2 gap-2 sm:gap-0">
+            <h3 className="text-center text-xs md:text-lg">
+              Exclusive Online Offer: Get Upto 10% Off + Extra 15% Savings on Medicines & Healthcare Products
+            </h3>
+          </div>
+        </div>}
+
 
       {/* Mobile Header - Always visible search bar */}
       <div className="w-full bg-white border-b border-gray-200  md:hidden">
@@ -148,7 +144,8 @@ function Header() {
           </button>
 
           {/* Logo */}
-          <Image src={logo} alt="Logo" className="h-8 w-auto" />
+          <Link href="/" ><Image src={logo} alt="Logo" className="h-8 w-auto cursor-pointer" /></Link>
+
 
           {/* Login and Cart */}
           <div className="flex items-center gap-4">
@@ -238,24 +235,41 @@ function Header() {
 
       {/* Desktop Layout - Hidden on mobile */}
       <div className="hidden md:block">
-        {/* ServiceNavbar */}
+        {/* Service Navbar */}
         <div className="w-full bg-white border-b border-gray-200">
-          <div className="flex flex-wrap items-center justify-center mx-auto max-w-screen-xl p-4">
-            <div className="items-center justify-center font-medium w-full md:flex md:w-auto md:order-1">
-              <ul className="flex items-center gap-8 font-medium f">
+          <div className="flex flex-wrap items-center justify-center gap-10 mx-auto max-w-screen-xl px-4 py-3">
+
+            {/* Left Section - Service Menu Items */}
+            <div className="items-center justify-center font-medium w-full md:flex md:w-auto ">
+              <ul className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 font-medium">
                 {serviceMenuItems.map((item, index) => (
                   <li
                     key={index}
-                    className="block py-2 px-3 cursor-pointer text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0"
+                    className={`block text-sm sm:text-base px-2 sm:px-3 cursor-pointer rounded-sm transition-colors 
+              ${item.name === "Become a Partner"
+                        ? "text-primary font-semibold"
+                        : "text-gray-900 hover:text-primary"
+                      }`}
                   >
                     <Link href={item.href}>{item.name}</Link>
                   </li>
                 ))}
               </ul>
             </div>
-          </div>
 
+            {/* Right Section - Quick Order Button */}
+            <div className="hidden md:flex">
+              <Link
+                href="/select-prescription"
+                className="inline-flex items-center gap-2 bg-primary text-white text-sm sm:text-base font-medium px-4 sm:px-3 py-2 rounded-md shadow-sm hover:shadow-md hover:opacity-95 transition"
+              >
+                ⚡ Quick Order
+              </Link>
+            </div>
+          </div>
         </div>
+
+
 
         {/* MainNavbar*/}
         <div className="w-full border-b border-gray-200 bg-white text-black">
@@ -263,7 +277,10 @@ function Header() {
 
             {/* Left Section */}
             <div className="flex items-center gap-4">
-              <Image src={logo} alt="Logo" className="h-16 sm:h-14 w-auto" />
+              <Link href="/" >
+                <Image src={logo} alt="Logo" className="h-16 sm:h-14 w-auto cursor-pointer" onClick={() => clickHandler()} />
+
+              </Link>
               <div className="hidden sm:block w-px h-8 bg-gray-300" />
               <div className="hidden sm:flex items-center gap-2 bg-gray-200 px-3 py-2 rounded-md w-48 sm:w-64 ">
                 <IoLocation className="text-gray-600 cursor-pointer text-xl" />
@@ -319,32 +336,34 @@ function Header() {
 
 
         {/* Desktop Categories Navbar */}
-        <div className="hidden md:block bg-white border-b shadow-sm  ">
-          <div className=" mx-auto px-4">
-            <div className="flex items-center justify-center space-x-6 ">
-              {categories.map((category, index) => (
-                <div key={index} className="relative group py-4 flex-shrink-0">
-                  {/* Category Name */}
-                  <div className="flex items-center text-gray-800 font-medium text-md gap-1 whitespace-nowrap cursor-pointer hover:text-blue-600">
-                    {category.name} <IoIosArrowDown className="h-3 w-3" />
-                  </div>
+        {isHomePage &&
+          <div className="hidden md:block bg-white border-b shadow-sm  ">
+            <div className=" mx-auto px-4">
+              <div className="flex items-center justify-center space-x-6 ">
+                {categories.map((category, index) => (
+                  <div key={index} className="relative group py-4 flex-shrink-0">
+                    {/* Category Name */}
+                    <div className="flex items-center text-gray-800 font-medium text-md gap-1 whitespace-nowrap cursor-pointer hover:text-blue-600">
+                      {category.name} <IoIosArrowDown className="h-3 w-3" />
+                    </div>
 
-                  {/* Dropdown Content BELOW category */}
-                  <div className="absolute left-0 top-full hidden group-hover:block bg-white shadow-lg rounded-md w-56 py-2 z-50 border border-gray-200">
-                    {category.items.map((item, itemIndex) => (
-                      <div
-                        key={itemIndex}
-                        className="block px-4 py-2 text-gray-700 hover:bg-gray-100 cursor-pointer"
-                      >
-                        {item}
-                      </div>
-                    ))}
+                    {/* Dropdown Content BELOW category */}
+                    <div className="absolute left-0 top-full hidden group-hover:block bg-white shadow-lg rounded-md w-56 py-2 z-50 border border-gray-200">
+                      {category.items.map((item, itemIndex) => (
+                        <div
+                          key={itemIndex}
+                          className="block px-4 py-2 text-gray-700 hover:bg-gray-100 cursor-pointer"
+                        >
+                          {item}
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
-        </div>
+          </div>}
+
       </div>
     </header>
   );

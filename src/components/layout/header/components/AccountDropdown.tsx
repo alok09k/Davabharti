@@ -1,4 +1,5 @@
 "use client";
+
 import { useState, useRef, useEffect } from "react";
 import {
   FaRegUser,
@@ -12,26 +13,32 @@ import {
   FaSignOutAlt,
 } from "react-icons/fa";
 import { IoClose } from "react-icons/io5";
+import Link from "next/link";
+import { useAuth } from "@/features/auth/hook/useAuth";
 
 export default function AccountSidebar() {
   const [open, setOpen] = useState(false);
   const sidebarRef = useRef<HTMLDivElement>(null);
+  const { user } = useAuth();
 
-  // Close sidebar on outside click
+  // ✅ Close sidebar on outside click
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (sidebarRef.current && !sidebarRef.current.contains(e.target as Node)) {
+      if (
+        sidebarRef.current &&
+        !sidebarRef.current.contains(e.target as Node)
+      ) {
         setOpen(false);
       }
     };
+
     if (open) document.addEventListener("mousedown", handleClickOutside);
-    else document.removeEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [open]);
 
   return (
     <>
-      {/* Trigger Button */}
+      {/* 🧍 Trigger Button */}
       <button
         type="button"
         onClick={() => setOpen(true)}
@@ -40,15 +47,18 @@ export default function AccountSidebar() {
         <FaRegUser className="text-xl sm:text-2xl" />
       </button>
 
-      {/* Transparent Overlay */}
+      {/* 🩶 Overlay (behind sidebar, clickable to close) */}
       {open && (
-        <div className="fixed inset-0 bg-white/20 backdrop-blur-sm z-40 transition-opacity"></div>
+        <div
+          className="fixed inset-0 bg-black/30 backdrop-blur-sm z-40 transition-opacity"
+          onClick={() => setOpen(false)}
+        />
       )}
 
-      {/* Sidebar Drawer */}
+      {/* 📱 Sidebar Drawer */}
       <div
         ref={sidebarRef}
-        className={`fixed top-0 right-0 h-full w-80 sm:w-96 bg-white shadow-2xl z-50 transform transition-transform duration-300 ${
+        className={`fixed top-0 right-0 h-full w-72 sm:w-80 md:w-96 bg-white shadow-2xl z-50 transform transition-transform duration-300 ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -57,13 +67,18 @@ export default function AccountSidebar() {
           <div className="flex items-center gap-3">
             <FaUserCircle className="w-10 h-10 text-gray-700" />
             <div>
-              <p className="font-semibold text-gray-800">John Doe</p>
-              <p className="text-sm text-gray-500">john@example.com</p>
+              <p className="font-semibold text-gray-800">
+                {user?.name ?? "John Doe"}
+              </p>
+              <p className="text-sm text-gray-500">
+                {user?.email ?? "john@example.com"}
+              </p>
             </div>
           </div>
           <button
             onClick={() => setOpen(false)}
             className="p-2 rounded-full hover:bg-gray-100 transition"
+            aria-label="Close sidebar"
           >
             <IoClose className="text-2xl text-gray-600" />
           </button>
@@ -71,49 +86,63 @@ export default function AccountSidebar() {
 
         {/* Scrollable Content */}
         <div className="flex flex-col justify-between h-[calc(100%-4rem)] overflow-y-auto">
+          {/* Links */}
           <div className="p-5 space-y-2">
-            <a
+            <Link
               href="/user"
               className="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:bg-gray-100 transition"
+              onClick={() => setOpen(false)}
             >
               <FaRegUser className="text-gray-500" /> My Profile
-            </a>
-            <a
+            </Link>
+
+            <Link
               href="/user/orders"
               className="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:bg-gray-100 transition"
+              onClick={() => setOpen(false)}
             >
               <FaShoppingBag className="text-gray-500" /> Orders
-            </a>
-            <a
+            </Link>
+
+            <Link
               href="/wishlist"
               className="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:bg-gray-100 transition"
+              onClick={() => setOpen(false)}
             >
               <FaHeart className="text-gray-500" /> Wishlist
-            </a>
-            <a
+            </Link>
+
+            <Link
               href="/user/addresses"
               className="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:bg-gray-100 transition"
+              onClick={() => setOpen(false)}
             >
               <FaMapMarkedAlt className="text-gray-500" /> My Addresses
-            </a>
-            <a
+            </Link>
+
+            <Link
               href="/notifications"
               className="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:bg-gray-100 transition"
+              onClick={() => setOpen(false)}
             >
               <FaBell className="text-gray-500" /> Notifications
-            </a>
-            <a
+            </Link>
+
+            <Link
               href="/settings"
               className="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:bg-gray-100 transition"
+              onClick={() => setOpen(false)}
             >
               <FaCog className="text-gray-500" /> Account Settings
-            </a>
-            <a
+            </Link>
+
+            <Link
               href="/help"
               className="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:bg-gray-100 transition"
+              onClick={() => setOpen(false)}
             >
               <FaQuestionCircle className="text-gray-500" /> Need Help?
-            </a>
+            </Link>
           </div>
 
           {/* Logout */}
@@ -121,7 +150,10 @@ export default function AccountSidebar() {
             <button
               type="button"
               className="flex items-center justify-center gap-2 w-full py-2 rounded-md text-red-500 font-semibold hover:bg-red-50 transition"
-              onClick={() => alert("Logged out")}
+              onClick={() => {
+                alert("Logged out");
+                setOpen(false);
+              }}
             >
               <FaSignOutAlt className="text-lg" /> Log Out
             </button>
