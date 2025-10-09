@@ -1,6 +1,11 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { fetchUserProfile, updateUserProfile } from './UserProfileThunks';
-import type { UserProfile } from './types';
+import {
+  fetchUserProfile,
+  updateUserProfile,
+  createAddress,
+  updateAddress,
+} from './userProfileThunks';
+import type { UserProfile, Address } from './types';
 
 interface UserProfileState {
   user?: UserProfile | null;
@@ -27,6 +32,9 @@ const userProfileSlice = createSlice({
     },
     clearError: (state) => {
       state.error = undefined;
+    },
+    clearSuccess: (state) => {
+      state.successMessage = undefined;
     },
   },
   extraReducers: (builder) => {
@@ -59,9 +67,48 @@ const userProfileSlice = createSlice({
       .addCase(updateUserProfile.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload ?? 'Failed to update profile';
+      })
+
+      // ✅ Create address
+      .addCase(createAddress.pending, (state) => {
+        state.loading = true;
+        state.error = undefined;
+      })
+      .addCase(createAddress.fulfilled, (state, action) => {
+        state.loading = false;
+        if (state.user) {
+          state.user.addresses = [...state.user.addresses, action.payload];
+        }
+        state.successMessage = 'Address created successfully';
+      })
+      .addCase(createAddress.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload ?? 'Failed to create address';
+      })
+
+      // ✅ Update address
+      .addCase(updateAddress.pending, (state) => {
+        state.loading = true;
+        state.error = undefined;
+      })
+      .addCase(updateAddress.fulfilled, (state, action) => {
+        state.loading = false;
+        if (state.user?.addresses) {
+          const index = state.user.addresses.findIndex(
+            (addr) => addr.id === action.payload.id
+          );
+          if (index !== -1) {
+            state.user.addresses[index] = action.payload;
+          }
+        }
+        state.successMessage = 'Address updated successfully';
+      })
+      .addCase(updateAddress.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload ?? 'Failed to update address';
       });
   },
 });
 
-export const { clearUserProfile, clearError } = userProfileSlice.actions;
+export const { clearUserProfile, clearError, clearSuccess } = userProfileSlice.actions;
 export default userProfileSlice.reducer;
