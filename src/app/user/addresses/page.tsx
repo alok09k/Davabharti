@@ -1,9 +1,11 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { HiPlus } from "react-icons/hi";
 import { IoClose } from "react-icons/io5";
 import AddressCard, { Address } from "./components/AddressCard";
 import AddressForm, { AddressFormValues } from "./components/AddressForm";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { fetchUserProfile } from "@/features/user-profile/userProfileThunks";
 
 const initialAddresses: Address[] = [
   {
@@ -38,6 +40,14 @@ export default function Addresses() {
     setShowDrawer(false);
   };
 
+  const dispatch = useAppDispatch();
+  useEffect(() => {
+    dispatch(fetchUserProfile());
+  }, [])
+
+  const { user } = useAppSelector((state) => state.userProfile);
+  console.log(user?.addresses);
+
   return (
     <div className="bg-gray-50 p-4 sm:p-6">
       <div className="max-w-5xl mx-auto space-y-4">
@@ -49,7 +59,7 @@ export default function Addresses() {
         {/* Add New Button */}
         <button
           onClick={() => setShowDrawer(true)}
-          className="flex items-center gap-2 text-blue-600 font-medium text-sm border border-gray-200 rounded-md px-4 py-3 bg-white hover:bg-blue-50 transition"
+          className="flex items-center gap-2 text-blue-600 font-medium text-sm border border-gray-200 rounded-md px-4 py-3 bg-white hover:bg-blue-50 transition cursor-pointer"
         >
           <HiPlus className="w-5 h-5" />
           ADD A NEW ADDRESS
@@ -57,7 +67,7 @@ export default function Addresses() {
 
         {/* Address List */}
         <div className="space-y-3">
-          {addresses.map((addr) => (
+          {user?.addresses.map((addr) => (
             <AddressCard key={addr.id} data={addr} />
           ))}
         </div>
@@ -65,15 +75,13 @@ export default function Addresses() {
 
       {/* Slide Drawer */}
       <div
-        className={`fixed inset-0 z-50 flex justify-end transition-transform duration-300 ${
-          showDrawer ? "translate-x-0" : "translate-x-full"
-        }`}
+        className={`fixed inset-0 z-50 flex justify-end transition-transform duration-300 ${showDrawer ? "translate-x-0" : "translate-x-full"
+          }`}
       >
         {/* Transparent Overlay (click to close) */}
         <div
-          className={`flex-1 bg-black/30 backdrop-blur-sm transition-opacity duration-300 ${
-            showDrawer ? "opacity-100" : "opacity-0 pointer-events-none"
-          }`}
+          className={`flex-1 bg-black/30 backdrop-blur-sm transition-opacity duration-300 ${showDrawer ? "opacity-100" : "opacity-0 pointer-events-none"
+            }`}
           onClick={() => setShowDrawer(false)}
         ></div>
 
@@ -86,7 +94,7 @@ export default function Addresses() {
               onClick={() => setShowDrawer(false)}
               className="p-2 rounded-full hover:bg-gray-100 transition"
             >
-              <IoClose className="text-2xl text-gray-600" />
+              <IoClose className="text-2xl text-gray-600 cursor-pointer" />
             </button>
           </div>
 

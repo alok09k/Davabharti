@@ -39,6 +39,9 @@ import FeatureCard from '../components/FeatureCard';
 import MedicineInfoCard from '../components/MedicineInfoCard';
 import Faq from '../components/Faq';
 import ShimmerMedicineDetails from '@/components/shared/shimmer/ShimmerMedicineDetails';
+import { addToCart } from '@/features/cart/cartThunks';
+import { useForm, Controller } from 'react-hook-form';
+
 
 const product = {
   name: 'Zip Tote Basket',
@@ -219,51 +222,76 @@ const medicine = () => {
 
   const { id } = useParams(); // Extract ID from URL
   const dispatch = useAppDispatch();
-//   useEffect(() => {
-//     if (id) {
-//         dispatch(fetchMedicineById(id as string)); // Fetch medicine by ID
-//     }
-//   }, [id, dispatch]);
+  //   useEffect(() => {
+  //     if (id) {
+  //         dispatch(fetchMedicineById(id as string)); // Fetch medicine by ID
+  //     }
+  //   }, [id, dispatch]);
 
-//   const {current,loading,error} = useAppSelector((state) => state.medicines);
-//   const medicine = current
-// if (loading || !medicine) {
-//   return <ShimmerMedicineDetails/>;
-// }
+  //   const {current,loading,error} = useAppSelector((state) => state.medicines);
+  //   const medicine = current
+  // if (loading || !medicine) {
+  //   return <ShimmerMedicineDetails/>;
+  // }
 
-// if (error) {
-//   return <div className="text-center text-red-600 py-20">{error}</div>;
-// }
+  // if (error) {
+  //   return <div className="text-center text-red-600 py-20">{error}</div>;
+  // }
 
-// if (!medicine) {
-//   return <div className="text-center py-20">No medicine found.</div>;
+  // if (!medicine) {
+  //   return <div className="text-center py-20">No medicine found.</div>;
 
 
-const [startedFetch, setStartedFetch] = useState<boolean>(false);
+  const { control, handleSubmit, watch } = useForm({
+    defaultValues: {
+      quantity: 1,
+    },
+  });
 
-useEffect(() => {
-  if (id) {
-    setStartedFetch(true); // mark that fetch has started
-    dispatch(fetchMedicineById(id as string));
+
+  const [startedFetch, setStartedFetch] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (id) {
+      setStartedFetch(true); // mark that fetch has started
+      dispatch(fetchMedicineById(id as string));
+    }
+  }, [id, dispatch]);
+
+  const { current: medicine, loading, error } = useAppSelector(
+    (state) => state.medicines
+  );
+
+  const cartHandler = (data) => {
+    const { quantity } = data;
+    console.log("Medicine ID:", medicine?.id);
+    console.log("Selected Quantity:", quantity);
+
+    if (!medicine?.id) return;
+
+    dispatch(
+      addToCart({
+        medicineId: medicine.id,
+        quantity,
+      })
+    );
+  };
+
+
+
+
+  // Show shimmer if fetching started or loading is true
+  if (!medicine && (loading || !startedFetch)) {
+    return <ShimmerMedicineDetails />;
   }
-}, [id, dispatch]);
 
-const { current: medicine, loading, error } = useAppSelector(
-  (state) => state.medicines
-);
+  if (error) {
+    return <div className="text-center text-red-600 py-20">{error}</div>;
+  }
 
-// Show shimmer if fetching started or loading is true
-if (!medicine && (loading || !startedFetch)) {
-  return <ShimmerMedicineDetails />;
-}
-
-if (error) {
-  return <div className="text-center text-red-600 py-20">{error}</div>;
-}
-
-if (startedFetch && !medicine) {
-  return <div className="text-center py-20">No medicine found.</div>;
-}
+  if (startedFetch && !medicine) {
+    return <div className="text-center py-20">No medicine found.</div>;
+  }
 
   return (
     <div className="bg-white">
@@ -352,49 +380,55 @@ if (startedFetch && !medicine) {
 
               <div className="mt-3 line-clamp-3">
                 <h3 className="sr-only">packaging</h3>
-                <div className="space-y-6 text-base text-gray-700"/>
+                <div className="space-y-6 text-base text-gray-700" />
                 {medicine?.packagingSize}
               </div>
 
               <div className="mt-3 line-clamp-3">
                 <h3 className="sr-only">uses</h3>
-                <div className="space-y-6 text-base text-gray-700"/>
+                <div className="space-y-6 text-base text-gray-700" />
                 {medicine?.usesIndications}
               </div>
 
-              <form className="mt-6 flex items-center w-full gap-3 flex-wrap sm:flex-nowrap">
-
+              <form
+                onSubmit={handleSubmit(cartHandler)}
+                className="mt-6 flex items-center w-full gap-3 flex-wrap sm:flex-nowrap"
+              >
                 <div className="flex items-center h-10 w-24 relative">
-                  <select
-                    aria-label={`Quantity, ${product.name}`}
-                    className="w-full appearance-none rounded-md bg-white py-2 pr-8 pl-3 text-base text-gray-900 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm"
-                  >
-                    <option value={1}>1</option>
-                    <option value={2}>2</option>
-                    <option value={3}>3</option>
-                    <option value={4}>4</option>
-                    <option value={5}>5</option>
-                    <option value={6}>6</option>
-                    <option value={7}>7</option>
-                    <option value={8}>8</option>
-                  </select>
+                  <Controller
+                    name="quantity"
+                    control={control}
+                    render={({ field }) => (
+                      <select
+                        {...field}
+                        aria-label="Select quantity"
+                        className="w-full appearance-none rounded-md bg-white py-2 pr-8 pl-3 text-base text-gray-900 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm"
+                      >
+                        {[...Array(8)].map((_, i) => (
+                          <option key={i + 1} value={i + 1}>
+                            {i + 1}
+                          </option>
+                        ))}
+                      </select>
+                    )}
+                  />
                   <ChevronDownIcon
                     aria-hidden="true"
                     className="pointer-events-none absolute right-2 size-5 text-gray-500 sm:size-4"
                   />
                 </div>
 
-                <div className="flex-1 ">
+                <div className="flex-1">
                   <button
                     type="submit"
-                    className=" flex items-center gap-3 cursor-pointer justify-evenly rounded-md bg-primary px-4 py-2 text-base font-medium text-white "
+                    className="flex items-center gap-3 cursor-pointer justify-evenly rounded-md bg-primary px-4 py-2 text-base font-medium text-white"
                   >
                     <AiOutlineShoppingCart />
                     Add to bag
-
                   </button>
                 </div>
               </form>
+
               <MedicineInfoCard
                 returnable={medicine?.isReturnable}
                 prescriptionRequired={medicine?.prescriptionRequired}
