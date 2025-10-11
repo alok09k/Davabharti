@@ -4,17 +4,18 @@ import { useState, useRef, useEffect } from "react";
 import {
   FaRegUser,
   FaUserCircle,
-  FaHeart,
   FaShoppingBag,
   FaMapMarkedAlt,
   FaBell,
-  FaCog,
   FaQuestionCircle,
   FaSignOutAlt,
+  FaUserAlt
 } from "react-icons/fa";
 import { IoClose } from "react-icons/io5";
 import Link from "next/link";
 import { useAuth } from "@/features/auth/hook/useAuth";
+import { FaHospitalUser } from "react-icons/fa6";
+import { FaClipboardList } from "react-icons/fa6";
 
 export default function AccountSidebar() {
   const [open, setOpen] = useState(false);
@@ -93,7 +94,7 @@ export default function AccountSidebar() {
               className="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:bg-gray-100 transition"
               onClick={() => setOpen(false)}
             >
-              <FaRegUser className="text-gray-500" /> My Profile
+              <FaUserAlt className="text-gray-500" /> My Profile
             </Link>
 
             <Link
@@ -105,11 +106,11 @@ export default function AccountSidebar() {
             </Link>
 
             <Link
-              href="/wishlist"
+              href="/user/pacient"
               className="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:bg-gray-100 transition"
               onClick={() => setOpen(false)}
             >
-              <FaHeart className="text-gray-500" /> Wishlist
+              <FaHospitalUser className="text-gray-500" /> Pacients
             </Link>
 
             <Link
@@ -117,27 +118,19 @@ export default function AccountSidebar() {
               className="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:bg-gray-100 transition"
               onClick={() => setOpen(false)}
             >
-              <FaMapMarkedAlt className="text-gray-500" /> My Addresses
+              <FaMapMarkedAlt className="text-gray-500" /> Addresses Book
             </Link>
 
             <Link
-              href="/notifications"
+              href="/user/prescription"
               className="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:bg-gray-100 transition"
               onClick={() => setOpen(false)}
             >
-              <FaBell className="text-gray-500" /> Notifications
+              <FaClipboardList className="text-gray-500" /> Prescription
             </Link>
 
             <Link
-              href="/settings"
-              className="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:bg-gray-100 transition"
-              onClick={() => setOpen(false)}
-            >
-              <FaCog className="text-gray-500" /> Account Settings
-            </Link>
-
-            <Link
-              href="/help"
+              href="/user/help"
               className="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:bg-gray-100 transition"
               onClick={() => setOpen(false)}
             >

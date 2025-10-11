@@ -185,7 +185,7 @@ function AddressCardInner({ data, selected = false, onSelect, onEdit, onDelete }
             className="p-1 text-gray-500 hover:text-gray-700"
             aria-label="Open address options"
           >
-            <HiDotsVertical className="w-5 h-5" />
+            <HiDotsVertical className="w-5 h-5 cursor-pointer" />
           </button>
 
           {openMenu && (
@@ -196,7 +196,7 @@ function AddressCardInner({ data, selected = false, onSelect, onEdit, onDelete }
                   setOpenMenu(false);
                   onEdit?.();
                 }}
-                className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer"
               >
                 Edit
               </button>
@@ -206,7 +206,7 @@ function AddressCardInner({ data, selected = false, onSelect, onEdit, onDelete }
                   setOpenMenu(false);
                   onDelete?.();
                 }}
-                className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer"
               >
                 Delete
               </button>

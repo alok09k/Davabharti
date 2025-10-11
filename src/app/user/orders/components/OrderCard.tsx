@@ -1,6 +1,8 @@
+'use client'
 import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
 import { EllipsisVerticalIcon } from "@heroicons/react/24/outline";
 import { CheckCircleIcon } from "@heroicons/react/20/solid";
+import { useRouter } from "next/navigation";
 
 interface Product {
     id: number;
@@ -25,6 +27,12 @@ export interface Order {
 }
 
 export default function OrderCard({ order }: { order: Order }) {
+
+    const router = useRouter();
+    const clickHandler = (id ) => {
+        router.push(`/user/orders/${id}`)
+    }
+
     return (
         <div className="border-t border-b border-gray-200 bg-white shadow-xs sm:rounded-lg sm:border">
             {/* Order Header */}
@@ -106,7 +114,8 @@ export default function OrderCard({ order }: { order: Order }) {
                                 <img
                                     alt={product.imageAlt}
                                     src={product.imageSrc}
-                                    className="size-full object-cover"
+                                    className="size-full object-cover cursor-pointer"
+                                    onClick={() => clickHandler(product.id)}
                                 />
                             </div>
                             <div className="ml-6 flex-1 text-sm">

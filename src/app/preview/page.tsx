@@ -1,13 +1,15 @@
 "use client";
-
 import { useForm, Controller } from "react-hook-form";
-
 interface BillingSummaryForm {
     paymentOption: "online" | "cod";
 }
 import PreviewCard from "./components/PreviewCard"
 import Link from "next/link";
 import PrescriptionSection from "./components/PrescriptionSection";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { useEffect } from "react";
+import { fetchCart } from "@/features/cart/cartThunks";
+import { CartItem } from "@/features/cart/types";
 
 
 const medicines: Medicine[] = [
@@ -52,6 +54,18 @@ export default function preview() {
         console.log("Payment Option Selected:", data.paymentOption);
     };
 
+    const dispatch = useAppDispatch();
+    useEffect(() => {
+        dispatch(fetchCart());
+    }, [])
+
+    const { carts } = useAppSelector((state) => state.cart);
+    const currentCart = carts[0];
+
+      if (!carts || carts.length === 0) {
+    return <div className="text-center py-10">Your cart is empty.</div>;
+  }
+
     return (
         <div className="bg-gray-50">
             <div className="mx-auto max-w-2xl  sm:px-6 sm:py-5 lg:max-w-6xl lg:px-8">
@@ -61,8 +75,8 @@ export default function preview() {
                     <h2 className="sr-only">Products purchased</h2>
 
                     <div className="space-y-4">
-                        {medicines.map((medicine) => (
-                            <PreviewCard key={medicine.id} medicine={medicine} />
+                        {currentCart.items.map((item: CartItem) => (
+                            <PreviewCard key={item.id} item={item} />
                         ))}
                     </div>
                 </div>
@@ -70,11 +84,11 @@ export default function preview() {
                 {/* Prescription section */}
                 <div className="my-5">
                     <PrescriptionSection
-                    prescription={{
-                        id: 1,
-                        imageUrl: "/images/sample-prescription.webp",
-                    }}
-                />
+                        prescription={{
+                            id: 1,
+                            imageUrl: "/images/sample-prescription.webp",
+                        }}
+                    />
                 </div>
 
                 {/* Billing */}
@@ -145,19 +159,19 @@ export default function preview() {
                         <dl className="mt-8 divide-y divide-gray-200 text-sm lg:col-span-5 lg:mt-0">
                             <div className="flex items-center justify-between pb-4">
                                 <dt className="text-gray-600">Subtotal</dt>
-                                <dd className="font-medium text-gray-900">₹72</dd>
+                                <dd className="font-medium text-gray-900">₹{currentCart?.sub_total}</dd>
                             </div>
                             <div className="flex items-center justify-between py-4">
                                 <dt className="text-gray-600">Shipping</dt>
-                                <dd className="font-medium text-gray-900">₹5</dd>
+                                <dd className="font-medium text-gray-900">₹0.00</dd>
                             </div>
                             <div className="flex items-center justify-between py-4">
                                 <dt className="text-gray-600">Tax</dt>
-                                <dd className="font-medium text-gray-900">₹6.16</dd>
+                                <dd className="font-medium text-gray-900">₹0.00</dd>
                             </div>
                             <div className="flex items-center justify-between pt-4">
                                 <dt className="font-semibold text-gray-900">Order Total</dt>
-                                <dd className="font-semibold text-indigo-600">₹83.16</dd>
+                                <dd className="font-semibold text-indigo-600">₹{currentCart?.sub_total}</dd>
                             </div>
 
                             {/* ✅ Confirm Order Button */}

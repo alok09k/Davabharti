@@ -15,6 +15,9 @@ import {
   FaTimes,
 } from "react-icons/fa";
 import { HiChevronRight } from "react-icons/hi";
+import { FaClipboardList } from "react-icons/fa6";
+import { FaUserGroup } from "react-icons/fa6";
+
 
 export default function UserSidebar() {
   const pathname = usePathname();
@@ -23,9 +26,9 @@ export default function UserSidebar() {
   const menuItems = [
     { icon: <FaUserCog />, label: "Manage Profiles", href: "/user" },
     { icon: <FaBoxOpen />, label: "My Orders", href: "/user/orders" },
-    { icon: <FaMoneyBillWave />, label: "My Payments", href: "/user/payments" },
+    { icon: <FaUserGroup />, label: "Pacients", href: "/user/pacient" },
     { icon: <FaMapMarkerAlt />, label: "Address Book", href: "/user/addresses" },
-    { icon: <FaTicketAlt />, label: "Pharmacy Voucher Balance", href: "/user/vouchers" },
+    { icon: <FaClipboardList />, label: "Prescription", href: "/user/prescription" },
     { icon: <FaQuestionCircle />, label: "Need Help", href: "/user/help" },
   ];
 

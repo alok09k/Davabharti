@@ -1,16 +1,29 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAppSelector } from "@/store/hooks";
 import SelectAddress from "@/components/shared/select-address/SelectAddress";
 import { HiChevronRight } from "react-icons/hi";
 import { FaPercentage } from "react-icons/fa";
 import CouponsAndOffers from "./components/CouponsAndOffers"; // ✅ import modal
+import Link from "next/link";
+import { useAppDispatch } from "@/store/hooks";
+import { fetchCart } from "@/features/cart/cartThunks";
+import RequiresPrescription from "./components/RequiresPrescription";
+import SelectPatient from "@/components/shared/select-pacient/SelectPacient";
 
 export default function Checkout() {
-  const [prescription, setPrescription] = useState("no");
+
   const [showCoupon, setShowCoupon] = useState(false); // ✅ fixed typo
   const { user } = useAppSelector((state) => state.userProfile);
   const address = user?.addresses?.[0];
+  const dispatch = useAppDispatch();
+  useEffect(() => {
+    dispatch(fetchCart());
+  }, [])
+
+  const { carts } = useAppSelector((state) => state.cart);
+  const currentCart = carts[0];
+
 
   return (
     <>
@@ -25,48 +38,14 @@ export default function Checkout() {
           {/* 🧾 Left Section (Prescription + Address) */}
           <div className="lg:col-span-2 space-y-6 sm:space-y-8">
             {/* Prescription Section */}
-            <section className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6 md:p-7">
-              <h2 className="text-lg sm:text-xl font-semibold text-gray-800 mb-4">
-                Item in your cart requires Prescription
-              </h2>
-
-              <div className="space-y-4">
-                <label className="flex items-start gap-3 cursor-pointer border border-gray-200 rounded-md p-3 hover:border-primary transition">
-                  <input
-                    type="radio"
-                    name="prescription"
-                    checked={prescription === "no"}
-                    onChange={() => setPrescription("no")}
-                    className="mt-1 text-primary focus:ring-primary"
-                  />
-                  <div>
-                    <p className="font-medium text-gray-800">
-                      I don’t have a prescription
-                    </p>
-                    <p className="text-sm text-gray-600 leading-snug">
-                      Dava Bharti doctors will consult you without charges for your order.
-                    </p>
-                  </div>
-                </label>
-
-                <label className="flex items-start gap-3 cursor-pointer border border-gray-200 rounded-md p-3 hover:border-primary transition">
-                  <input
-                    type="radio"
-                    name="prescription"
-                    checked={prescription === "yes"}
-                    onChange={() => setPrescription("yes")}
-                    className="mt-1 text-primary focus:ring-primary"
-                  />
-                  <div>
-                    <p className="font-medium text-gray-800">I have a prescription</p>
-                    <p className="text-sm text-gray-600 leading-snug">
-                      Our pharmacist will dispense medicines only if the prescription is valid.
-                    </p>
-                  </div>
-                </label>
-              </div>
-            </section>
-
+            {
+              currentCart?.items?.some((item) => item?.medicine?.prescriptionRequired) && (
+                <RequiresPrescription/>
+              )
+            }
+            <div>
+              <SelectPatient/>
+            </div>
             {/* Address Section */}
             <section className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6 md:p-7">
               <SelectAddress />
@@ -101,17 +80,17 @@ export default function Checkout() {
               <dl className="space-y-3 text-sm sm:text-base">
                 <div className="flex justify-between">
                   <dt>Total</dt>
-                  <dd>Rs 344.12</dd>
+                  <dd>₹{currentCart?.sub_total}</dd>
                 </div>
 
                 <div className="flex justify-between border-t border-gray-200 pt-2">
                   <dt>Delivery Charge</dt>
-                  <dd className="font-medium">Rs 80.00</dd>
+                  <dd className="font-medium">₹ 0.00</dd>
                 </div>
 
                 <div className="flex justify-between border-t border-gray-200 pt-2 text-base font-semibold">
                   <dt>Total Amount</dt>
-                  <dd>Rs 424.12</dd>
+                  <dd>₹{currentCart?.sub_total}</dd>
                 </div>
               </dl>
 
@@ -119,9 +98,11 @@ export default function Checkout() {
                 Add Rs 156.88 worth of eligible items to get FREE Delivery
               </div>
 
-              <button className="mt-5 w-full bg-primary text-white font-semibold py-2.5 sm:py-3 rounded-md hover:bg-primary/90 transition cursor-pointer">
-                Preview Order
-              </button>
+              <Link href='/preview'>
+                <button className="mt-5 w-full bg-primary text-white font-semibold py-2.5 sm:py-3 rounded-md hover:bg-primary/90 transition cursor-pointer">
+                  Preview Order
+                </button>
+              </Link>
             </section>
           </div>
         </div>

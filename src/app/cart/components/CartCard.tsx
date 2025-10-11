@@ -1,8 +1,13 @@
+"use client";
+
 import { FiTrash2 } from "react-icons/fi";
 import shelcal from "@/assets/shelcal.webp";
 import Image from "next/image";
 import { useAppDispatch } from "@/store/hooks";
-import { deleteCartItem } from "@/features/cart/cartThunks";
+import {
+  deleteCartItem, // ✅ You’ll add this thunk below
+} from "@/features/cart/cartThunks";
+import { useState } from "react";
 
 interface CartCardProps {
   item: {
@@ -17,19 +22,35 @@ interface CartCardProps {
       packagingSize: string;
     };
   };
-  subTotal: string | number; // ✅ NEW PROP
-  onDelete: (id: string) => void;
 }
 
-export default function CartCard({ item, subTotal }: CartCardProps) {
-  const prescriptionLabel = item.medicine.requiresPrescription
-    ? "Item requires prescription"
-    : "Item not required prescription";
-
+export default function CartCard({ item }: CartCardProps) {
   const dispatch = useAppDispatch();
-  const deleteHandler = (id: string) => {
-    dispatch(deleteCartItem(id));
-  }
+
+  // Local state for instant UI update
+  const [quantity, setQuantity] = useState(item.quantity);
+
+  // ✅ Label fix — your field name is `prescriptionRequired`, not `requiresPrescription`
+  const prescriptionLabel = item.medicine.prescriptionRequired
+    ? "Item requires prescription"
+    : "Prescription not required";
+
+  // ✅ Quantity change handler
+  const handleQuantityChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const newQty = parseInt(e.target.value);
+    setQuantity(newQty);
+    console.log(newQty)
+
+    // Dispatch API call to update quantity in backend
+    // dispatch(updateCartItemQuantity({ id: item.id, quantity: newQty }));
+  };
+
+  // ✅ Delete handler
+  const handleDelete = (e: React.MouseEvent) => {
+    e.preventDefault();
+    dispatch(deleteCartItem(item.id));
+  };
+
   return (
     <div className="border border-gray-200 rounded-md bg-white shadow-sm my-4">
       {/* 💊 Prescription Info */}
@@ -57,9 +78,12 @@ export default function CartCard({ item, subTotal }: CartCardProps) {
             <h3 className="text-gray-900 font-medium text-sm sm:text-base cursor-pointer">
               {item?.medicine?.productName}
             </h3>
+
+            {/* ✅ Show backend quantity + handle update */}
             <select
+              value={quantity}
+              onChange={handleQuantityChange}
               className="rounded-md border border-gray-300 bg-white text-gray-700 text-xs sm:text-sm px-2 py-1 outline-none focus:ring-1 focus:ring-primary cursor-pointer"
-              defaultValue="1"
             >
               {[...Array(10)].map((_, i) => (
                 <option key={i + 1} value={i + 1}>
@@ -69,21 +93,22 @@ export default function CartCard({ item, subTotal }: CartCardProps) {
             </select>
           </div>
 
-          {/* Description & Price */}
-          {/* <p className="text-gray-600 text-xs sm:text-sm mt-1">{item?.medicine?.desc}</p> */}
-          <p className="text-gray-500 text-xs mt-1">{item.medicine.packagingSize}</p>
-          <p className="mt-1 font-semibold text-gray-900">{item.priceAtTime}</p>
+          <p className="text-gray-500 text-xs mt-1">
+            {item.medicine.packagingSize}
+          </p>
+
+          <p className="mt-1 font-semibold text-gray-900">
+            ₹{item.priceAtTime.toFixed(2)}
+          </p>
 
           {/* Delivery Info + Delete */}
           <div className="mt-3 flex items-center justify-between">
             <p className="text-xs sm:text-sm text-gray-600">
               Delivery in 5 days
             </p>
+
             <button
-              onClick={(e) => {
-                e.preventDefault(); // stops the default form submit refresh
-                deleteHandler(item.id);
-              }}
+              onClick={handleDelete}
               className="flex items-center gap-1 text-primary text-xs sm:text-sm cursor-pointer hover:opacity-80"
             >
               <FiTrash2 className="w-4 h-4" /> Delete
