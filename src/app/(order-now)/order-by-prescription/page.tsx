@@ -2,6 +2,7 @@ import SelectAddress from '@/components/shared/select-address/SelectAddress'
 import React from 'react'
 import Link from 'next/link'
 import Prescription from './components/Prescription' // make sure this path is correct
+import SelectedPrescription from './components/SelectedPrescription'
 
 const prescriptions = [
   { img: "/placeholder.jpg", id: 1 },
@@ -20,10 +21,11 @@ function Page() {
   </div>
 
   {/* Scrollable list */}
-  <div className="flex-1 overflow-y-auto px-8 py-4 flex flex-col md:flex-row justify-center md:justify-start items-center gap-4 flex-wrap">
-    {prescriptions.map((item) => (
+  <div className="flex-1 overflow-y-auto px-8 py-4">
+    {/* {prescriptions.map((item) => (
       <Prescription key={item.id} item={item} />
-    ))}
+    ))} */} 
+    <SelectedPrescription/>
   </div>
 </section>
 

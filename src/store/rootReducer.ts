@@ -5,6 +5,7 @@ import CategoriesReducer from "@/features/categories/categoriesSlice"
 import authReducer from "@/features/auth/authSlice"
 import cartReducer from "@/features/cart/cartSlice"
 import userProfileReducer from '@/features/user-profile/userProfileSlice'
+import prescriptionReducer from '@/features/prescriptions/prescriptionSlice';
 // import userProfileReducer from "@/features/user-profile/UserProfileSlice"
 // import other reducers here
 
@@ -16,7 +17,8 @@ export const rootReducer = combineReducers({
   auth:authReducer,
   cart: cartReducer,
   userProfile: userProfileReducer,
-  // userProfile:userProfileReducer,
+    prescription: prescriptionReducer,
+ 
   
   // add other slices
 });

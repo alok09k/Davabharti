@@ -12,6 +12,7 @@ export interface AddressFormValues {
   pincode: string;
   state: string;
   is_default: boolean;
+  tag?:string
 }
 
 export default function AddressForm({

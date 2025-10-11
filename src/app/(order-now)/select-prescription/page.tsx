@@ -3,11 +3,13 @@ import React from 'react'
 import UploadCard from './components/UploadCard'
 import SavedPrescription from './components/SavedPrescription'
 import { FaFilePrescription } from 'react-icons/fa'
+import ShowPrescriptions from './components/ShowPrescriptions'
+import UploadPrescription from '@/components/shared/upload-prescription/UploadPrescription'
 
 function page() {
   return (
     <main className='md:min-h-[80dvh] flex flex-col md:flex-row items-center justify-center gap-6 px-6 py-6'>
-        <section className='w-full md:w-[30dvw] md:min-h-[70dvh] border border-gray-300 shadow px-8 py-6 '>
+        {/* <section className='w-full md:w-[30dvw] md:min-h-[70dvh] border border-gray-300 shadow px-8 py-6 '>
            <div>
             <h1 className='font-bold text-xl'>Upload Prescription</h1>
             <p className='mt-2 text-gray-600'>Please attach a prescription to proceed</p>
@@ -21,15 +23,16 @@ function page() {
              <div className='flex flex-wrap items-center gap-4 py-4 ' >
                 <div className='w-30 h-30 bg-gray-100 flex justify-center items-center'>
                   <FaFilePrescription className='text-5xl text-gray-400' />
+                
                 </div>
-                <p className='text-gray-500'>
-                  Uploaded prescriptions <br/>will be shown here
-                </p>
+                {/* here add a component that will show the uploaded prescription */}
+                {/* <ShowPrescriptions/>
              </div>
            </div>
 
-           </div>
-        </section>
+           </div> */}
+        {/* </section>  */}
+        <UploadPrescription href='/order-by-prescription' orderType='quickOrder'/>
        
           <article className="w-full md:w-[40dvw] min-h-[76dvh] rounded border border-gray-300 shadow overflow-hidden flex flex-col">
 {/* Heading row */}

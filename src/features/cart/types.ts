@@ -36,3 +36,15 @@ export interface AddToCartResponse {
   message: string;
   errors: any;
 }
+
+export interface UpdateCartPayload {
+  name?: string;
+  imageUrl?: string;
+}
+
+export interface UpdateCartResponse {
+  data: { cart: Cart };
+  status: string;
+  message: string;
+  errors: any;
+}

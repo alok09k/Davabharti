@@ -1,15 +1,97 @@
+// import { createAsyncThunk } from '@reduxjs/toolkit';
+// import {
+//   fetchUserProfileApi,
+//   updateUserProfileApi,
+//   createAddressApi,
+//   updateAddressApi,
+// } from './userProfileApi';
+// import type {
+//   UserProfile,
+//   UpdateUserProfilePayload,
+//   Address,
+//   CreateAddressPayload,
+// } from './types';
+
+// // ✅ Fetch user profile
+// export const fetchUserProfile = createAsyncThunk<
+//   UserProfile,
+//   void,
+//   { rejectValue: string }
+// >('userProfile/fetchUserProfile', async (_, thunkAPI) => {
+//   try {
+//     return await fetchUserProfileApi();
+//   } catch (err: any) {
+//     const message =
+//       err?.response?.data?.message ?? err?.message ?? 'Failed to fetch user profile';
+//     return thunkAPI.rejectWithValue(message);
+//   }
+// });
+
+// // ✅ Update user profile
+// export const updateUserProfile = createAsyncThunk<
+//   UserProfile,
+//   UpdateUserProfilePayload,
+//   { rejectValue: string }
+// >('userProfile/updateUserProfile', async (payload, thunkAPI) => {
+//   try {
+//     return await updateUserProfileApi(payload);
+//   } catch (err: any) {
+//     const message =
+//       err?.response?.data?.message ?? err?.message ?? 'Failed to update user profile';
+//     return thunkAPI.rejectWithValue(message);
+//   }
+// });
+
+// // ✅ Create address
+// export const createAddress = createAsyncThunk<
+//   Address,
+//   CreateAddressPayload,
+//   { rejectValue: string }
+// >('userProfile/createAddress', async (payload, thunkAPI) => {
+//   try {
+//     return await createAddressApi(payload);
+//   } catch (err: any) {
+//     const message =
+//       err?.response?.data?.message ?? err?.message ?? 'Failed to create address';
+//     return thunkAPI.rejectWithValue(message);
+//   }
+// });
+
+// // ✅ Update address
+// export const updateAddress = createAsyncThunk<
+//   Address,
+//   { id: string; payload: CreateAddressPayload },
+//   { rejectValue: string }
+// >('userProfile/updateAddress', async ({ id, payload }, thunkAPI) => {
+//   try {
+//     return await updateAddressApi(id, payload);
+//   } catch (err: any) {
+//     const message =
+//       err?.response?.data?.message ?? err?.message ?? 'Failed to update address';
+//     return thunkAPI.rejectWithValue(message);
+//   }
+// });
+
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import {
   fetchUserProfileApi,
   updateUserProfileApi,
   createAddressApi,
   updateAddressApi,
+  fetchFamilyMembersApi,
+  createFamilyMemberApi,
+  updateFamilyMemberApi,
+  deleteFamilyMemberApi,
+  fetchPrescriptionsApi,
 } from './userProfileApi';
 import type {
   UserProfile,
   UpdateUserProfilePayload,
   Address,
   CreateAddressPayload,
+  FamilyMember,
+  CreateFamilyMemberPayload,
+  Prescription,
 } from './types';
 
 // ✅ Fetch user profile
@@ -21,8 +103,7 @@ export const fetchUserProfile = createAsyncThunk<
   try {
     return await fetchUserProfileApi();
   } catch (err: any) {
-    const message =
-      err?.response?.data?.message ?? err?.message ?? 'Failed to fetch user profile';
+    const message = err?.response?.data?.message ?? 'Failed to fetch user profile';
     return thunkAPI.rejectWithValue(message);
   }
 });
@@ -36,13 +117,12 @@ export const updateUserProfile = createAsyncThunk<
   try {
     return await updateUserProfileApi(payload);
   } catch (err: any) {
-    const message =
-      err?.response?.data?.message ?? err?.message ?? 'Failed to update user profile';
+    const message = err?.response?.data?.message ?? 'Failed to update user profile';
     return thunkAPI.rejectWithValue(message);
   }
 });
 
-// ✅ Create address
+// ✅ Address
 export const createAddress = createAsyncThunk<
   Address,
   CreateAddressPayload,
@@ -51,13 +131,11 @@ export const createAddress = createAsyncThunk<
   try {
     return await createAddressApi(payload);
   } catch (err: any) {
-    const message =
-      err?.response?.data?.message ?? err?.message ?? 'Failed to create address';
+    const message = err?.response?.data?.message ?? 'Failed to create address';
     return thunkAPI.rejectWithValue(message);
   }
 });
 
-// ✅ Update address
 export const updateAddress = createAsyncThunk<
   Address,
   { id: string; payload: CreateAddressPayload },
@@ -66,8 +144,69 @@ export const updateAddress = createAsyncThunk<
   try {
     return await updateAddressApi(id, payload);
   } catch (err: any) {
-    const message =
-      err?.response?.data?.message ?? err?.message ?? 'Failed to update address';
+    const message = err?.response?.data?.message ?? 'Failed to update address';
     return thunkAPI.rejectWithValue(message);
+  }
+});
+
+// ✅ Family Members
+export const fetchFamilyMembers = createAsyncThunk<
+  FamilyMember[],
+  void,
+  { rejectValue: string }
+>('userProfile/fetchFamilyMembers', async (_, thunkAPI) => {
+  try {
+    return await fetchFamilyMembersApi();
+  } catch (err: any) {
+    return thunkAPI.rejectWithValue('Failed to fetch family members');
+  }
+});
+
+export const createFamilyMember = createAsyncThunk<
+  FamilyMember,
+  CreateFamilyMemberPayload,
+  { rejectValue: string }
+>('userProfile/createFamilyMember', async (payload, thunkAPI) => {
+  try {
+    return await createFamilyMemberApi(payload);
+  } catch (err: any) {
+    return thunkAPI.rejectWithValue('Failed to create family member');
+  }
+});
+
+export const updateFamilyMember = createAsyncThunk<
+  FamilyMember,
+  { id: string; payload: CreateFamilyMemberPayload },
+  { rejectValue: string }
+>('userProfile/updateFamilyMember', async ({ id, payload }, thunkAPI) => {
+  try {
+    return await updateFamilyMemberApi(id, payload);
+  } catch (err: any) {
+    return thunkAPI.rejectWithValue('Failed to update family member');
+  }
+});
+
+export const deleteFamilyMember = createAsyncThunk<
+  string,
+  string,
+  { rejectValue: string }
+>('userProfile/deleteFamilyMember', async (id, thunkAPI) => {
+  try {
+    return await deleteFamilyMemberApi(id);
+  } catch (err: any) {
+    return thunkAPI.rejectWithValue('Failed to delete family member');
+  }
+});
+
+// ✅ Prescriptions
+export const fetchPrescriptions = createAsyncThunk<
+  Prescription[],
+  void,
+  { rejectValue: string }
+>('userProfile/fetchPrescriptions', async (_, thunkAPI) => {
+  try {
+    return await fetchPrescriptionsApi();
+  } catch (err: any) {
+    return thunkAPI.rejectWithValue('Failed to fetch prescriptions');
   }
 });

@@ -1,6 +1,90 @@
+// import { createSlice } from '@reduxjs/toolkit';
+// import {
+//   createOrder,
+//   fetchOrders,
+//   fetchOrderDetail,
+// } from './orderThunks';
+// import type { OrderSummary, OrderDetail } from './types';
+
+// interface OrderState {
+//   orders: OrderSummary[];
+//   selectedOrder?: OrderDetail | null;
+//   loading: boolean;
+//   error?: string;
+//   successMessage?: string;
+// }
+
+// const initialState: OrderState = {
+//   orders: [],
+//   selectedOrder: null,
+//   loading: false,
+// };
+
+// const orderSlice = createSlice({
+//   name: 'order',
+//   initialState,
+//   reducers: {
+//     clearOrderState: (state) => {
+//       state.error = undefined;
+//       state.successMessage = undefined;
+//     },
+//     clearSelectedOrder: (state) => {
+//       state.selectedOrder = null;
+//     },
+//   },
+//   extraReducers: (builder) => {
+//     builder
+//       // ✅ Create order
+//       .addCase(createOrder.pending, (state) => {
+//         state.loading = true;
+//         state.error = undefined;
+//         state.successMessage = undefined;
+//       })
+//       .addCase(createOrder.fulfilled, (state, action) => {
+//         state.loading = false;
+//         state.successMessage = action.payload; // message from API
+//       })
+//       .addCase(createOrder.rejected, (state, action) => {
+//         state.loading = false;
+//         state.error = action.payload;
+//       })
+
+//       // ✅ Fetch orders list
+//       .addCase(fetchOrders.pending, (state) => {
+//         state.loading = true;
+//         state.error = undefined;
+//       })
+//       .addCase(fetchOrders.fulfilled, (state, action) => {
+//         state.loading = false;
+//         state.orders = action.payload;
+//       })
+//       .addCase(fetchOrders.rejected, (state, action) => {
+//         state.loading = false;
+//         state.error = action.payload;
+//       })
+
+//       // ✅ Fetch order detail
+//       .addCase(fetchOrderDetail.pending, (state) => {
+//         state.loading = true;
+//         state.error = undefined;
+//       })
+//       .addCase(fetchOrderDetail.fulfilled, (state, action) => {
+//         state.loading = false;
+//         state.selectedOrder = action.payload;
+//       })
+//       .addCase(fetchOrderDetail.rejected, (state, action) => {
+//         state.loading = false;
+//         state.error = action.payload;
+//       });
+//   },
+// });
+
+// export const { clearOrderState, clearSelectedOrder } = orderSlice.actions;
+// export default orderSlice.reducer;
 import { createSlice } from '@reduxjs/toolkit';
 import {
-  createOrder,
+  createProductOrder,
+  createPrescriptionOrder,
   fetchOrders,
   fetchOrderDetail,
 } from './orderThunks';
@@ -34,17 +118,32 @@ const orderSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      // ✅ Create order
-      .addCase(createOrder.pending, (state) => {
+      // ✅ Create product order
+      .addCase(createProductOrder.pending, (state) => {
         state.loading = true;
         state.error = undefined;
         state.successMessage = undefined;
       })
-      .addCase(createOrder.fulfilled, (state, action) => {
+      .addCase(createProductOrder.fulfilled, (state, action) => {
         state.loading = false;
-        state.successMessage = action.payload; // message from API
+        state.successMessage = action.payload;
       })
-      .addCase(createOrder.rejected, (state, action) => {
+      .addCase(createProductOrder.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+      // ✅ Create prescription order
+      .addCase(createPrescriptionOrder.pending, (state) => {
+        state.loading = true;
+        state.error = undefined;
+        state.successMessage = undefined;
+      })
+      .addCase(createPrescriptionOrder.fulfilled, (state, action) => {
+        state.loading = false;
+        state.successMessage = action.payload;
+      })
+      .addCase(createPrescriptionOrder.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })

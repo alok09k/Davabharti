@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { fetchCart, addToCart, deleteCartItem } from './cartThunks';
+import { fetchCart, addToCart, deleteCartItem, updateCart } from './cartThunks';
 import type { Cart } from './types';
 
 interface CartState {
@@ -39,6 +39,22 @@ const cartSlice = createSlice({
       .addCase(addToCart.fulfilled, (state, action) => {
         state.successMessage = 'Item added to cart';
       })
+      .addCase(updateCart.pending, (state) => {
+      state.loading = true;
+      state.error = undefined;
+    })
+    .addCase(updateCart.fulfilled, (state, action) => {
+      state.loading = false;
+      const updatedCart = action.payload;
+      state.carts = state.carts.map(cart =>
+        cart.id === updatedCart.id ? updatedCart : cart
+      );
+      state.successMessage = 'Cart updated successfully';
+    })
+    .addCase(updateCart.rejected, (state, action) => {
+      state.loading = false;
+      state.error = action.payload ?? 'Failed to update cart';
+    })
       .addCase(deleteCartItem.fulfilled, (state, action) => {
         state.carts = state.carts.map(cart => ({
           ...cart,
