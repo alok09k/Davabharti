@@ -320,9 +320,10 @@ import { fetchUserProfile } from "@/features/user-profile/userProfileThunks";
 interface Props {
   onEdit?: (address: Address) => void;
   onDelete?: (id: string) => void;
+  showGrayButton?:boolean
 }
 
-export default function SelectAddress({ onEdit, onDelete }: Props) {
+export default function SelectAddress({ onEdit, onDelete,showGrayButton }: Props) {
   const dispatch = useDispatch();
   
   // Get addresses and selected address from Redux store
@@ -412,7 +413,7 @@ export default function SelectAddress({ onEdit, onDelete }: Props) {
         <h2 className="text-lg md:text-xl font-semibold mb-4">Select Delivery Address</h2>
         <div className="text-center py-8">
           <p className="text-gray-500 mb-4">No addresses found</p>
-          <AddressDrawer onAdd={handleAddAddress} buttonLabel="Add Your First Address" />
+          <AddressDrawer onAdd={handleAddAddress} buttonLabel="Add Your First Address" showGrayButton={showGrayButton} />
         </div>
       </div>
     );
@@ -428,7 +429,7 @@ export default function SelectAddress({ onEdit, onDelete }: Props) {
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 md:gap-8"
       >
         {/* Add New Address Drawer */}
-        <AddressDrawer onAdd={handleAddAddress} buttonLabel="Add New Address" />
+        <AddressDrawer onAdd={handleAddAddress} buttonLabel="Add New Address" showGrayButton={showGrayButton}/>
 
         {/* Address Cards */}
         {localAddresses.map((addr: Address) => (

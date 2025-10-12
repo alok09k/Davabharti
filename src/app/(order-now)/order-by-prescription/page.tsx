@@ -1,14 +1,9 @@
 import SelectAddress from '@/components/shared/select-address/SelectAddress'
 import React from 'react'
 import Link from 'next/link'
-import Prescription from './components/Prescription' // make sure this path is correct
 import SelectedPrescription from './components/SelectedPrescription'
+import PlaceOrderButton from './components/PlaceOrderButton'
 
-const prescriptions = [
-  { img: "/placeholder.jpg", id: 1 },
-  { img: "/placeholder.jpg", id: 2 },
-  { img: "/placeholder.jpg", id: 3 },
-]
 
 function Page() {
   return (
@@ -33,17 +28,12 @@ function Page() {
      <section className="w-full md:w-[50dvw] md:max-h-[80dvh] flex flex-col border border-gray-300 shadow">
   {/* Scrollable content */}
   <div className="flex-1 overflow-y-auto px-4 md:px-10 py-4">
-    <SelectAddress />
+    <SelectAddress showGrayButton={true} />
   </div>
 
   {/* Fixed footer */}
   <div className="w-full flex justify-between md:justify-end py-2 px-6 ">
-    <Link
-      href={"#"}
-      className=" w-full md:w-[50%] text-center px-4 py-1 bg-primary text-white rounded hover:opacity-70"
-    >
-      Place Order
-    </Link>
+   <PlaceOrderButton/>
   </div>
 </section>
 

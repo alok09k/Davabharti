@@ -25,7 +25,7 @@ export default function Checkout() {
   const { carts } = useAppSelector((state) => state.cart);
   const currentCart = carts[0];
 
-  const { saved } = useAppSelector((state) => state.prescription);
+  const  saved  = useAppSelector((state) => state.prescription.orderSelectedPrescription);
   console.log('saved', saved);
 
 

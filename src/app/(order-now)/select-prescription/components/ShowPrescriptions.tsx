@@ -209,6 +209,124 @@
 
 
 
+// 'use client';
+// import React, { useState } from 'react';
+// import { useAppDispatch, useAppSelector } from '@/store/hooks';
+// import { 
+//   removeSavedPrescription, 
+//   setOrderSelectedPrescriptions, 
+//   setQuickOrderSelectedPrescriptions 
+// } from '@/features/prescriptions/prescriptionSlice';
+// import Link from 'next/link';
+// import { FaTrash } from 'react-icons/fa';
+// import { useRouter } from 'next/navigation';
+
+// export default function ShowPrescriptions({href,orderType}:{href:string,orderType:"order"|"quickOrder"}) {
+//   const dispatch = useAppDispatch();
+//   const router = useRouter();
+
+//   // Get saved prescriptions directly from Redux state (already stored after upload)
+//   const prescriptions = useAppSelector((state) => state.prescription.saved);
+//   const [selected, setSelected] = useState<string[]>([]);
+
+//   // Toggle selection
+//   const handleSelect = (id: string) => {
+//     setSelected((prev) =>
+//       prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+//     );
+//   };
+
+//   // Delete prescription
+//   const handleDelete = (id: string) => {
+//     dispatch(removeSavedPrescription({ id }));
+//     setSelected((prev) => prev.filter((x) => x !== id));
+//   };
+
+//   // Continue button - store in quickOrderSelectedPrescription and navigate
+//   const handleContinue = () => {
+//   if (selected.length === 0) return;
+  
+//   // Get the selected prescription URLs
+//   const selectedUrls = prescriptions
+//     .filter(p => selected.includes(p.id))
+//     .map(p => p.url); // ✅ Store URLs instead of IDs
+  
+//   // Store selected prescription URLs in quickOrderSelectedPrescription Redux state
+//   if(orderType==="quickOrder")dispatch(setQuickOrderSelectedPrescriptions(selectedUrls));
+//   if(orderType==="order")dispatch(setOrderSelectedPrescriptions(selectedUrls))
+  
+//   // Navigate to next page
+//   router.push(href);
+// };
+
+//   // Show all uploaded prescriptions with selection option
+//   return (
+//     <div className="w-full">
+//       {/* Prescriptions Grid */}
+//       <div className="flex flex-wrap items-center gap-4 py-4">
+//         {prescriptions.map((p) => (
+//           <div
+//             key={p.id}
+//             className="relative w-32 h-32 border rounded-lg overflow-hidden shadow flex-shrink-0"
+//           >
+//             {/* Checkbox */}
+//             <input
+//               type="checkbox"
+//               checked={selected.includes(p.id)}
+//               onChange={() => handleSelect(p.id)}
+//               className="absolute top-2 left-2 w-4 h-4 accent-primary cursor-pointer z-10"
+//             />
+
+//             {/* Delete button */}
+//             <button
+//               onClick={() => handleDelete(p.id)}
+//               className="absolute top-2 right-2 text-gray-500 hover:text-red-600 z-10"
+//               title="Delete prescription"
+//             >
+//               <FaTrash />
+//             </button>
+
+//             {/* Image / PDF preview */}
+//             {p.mimeType.includes('image') ? (
+//               <img
+//                 src={p.url}
+//                 alt={p.fileName}
+//                 className="w-full h-full object-cover"
+//               />
+//             ) : (
+//               <div className="flex flex-col items-center justify-center w-full h-full bg-gray-100 text-xs text-red-500 p-2 text-center">
+//                 <span>PDF File</span>
+//                 <span>{p.fileName}</span>
+//               </div>
+//             )}
+//           </div>
+//         ))}
+//       </div>
+
+//       {/* Continue button - shows when at least one file is selected */}
+//       {selected.length > 0 && (
+//         <div className="w-full flex justify-end mt-4">
+//           <button
+//             onClick={handleContinue}
+//             className="px-6 py-2 bg-primary text-white rounded hover:opacity-80 font-medium"
+//           >
+//             Continue ({selected.length} selected)
+//           </button>
+//         </div>
+//       )}
+
+//       {/* No selection message when prescriptions exist but none selected */}
+//       {prescriptions.length > 0 && selected.length === 0 && (
+//         <div className="flex flex-col items-center justify-center py-6 w-full">
+//           <p className="text-gray-500 text-sm mb-4">
+//             Select at least one prescription to continue
+//           </p>
+//         </div>
+//       )}
+//     </div>
+//   );
+// }
+
 'use client';
 import React, { useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
@@ -217,67 +335,71 @@ import {
   setOrderSelectedPrescriptions, 
   setQuickOrderSelectedPrescriptions 
 } from '@/features/prescriptions/prescriptionSlice';
-import Link from 'next/link';
-import { FaTrash } from 'react-icons/fa';
+import { FaTrash, FaFilePrescription } from 'react-icons/fa';
 import { useRouter } from 'next/navigation';
 
-export default function ShowPrescriptions({href,orderType}:{href:string,orderType:"order"|"quickOrder"}) {
+export default function ShowPrescriptions({
+  href,
+  orderType,
+}: {
+  href: string;
+  orderType: 'order' | 'quickOrder';
+}) {
   const dispatch = useAppDispatch();
   const router = useRouter();
 
-  // Get saved prescriptions directly from Redux state (already stored after upload)
   const prescriptions = useAppSelector((state) => state.prescription.saved);
   const [selected, setSelected] = useState<string[]>([]);
 
-  // Toggle selection
   const handleSelect = (id: string) => {
     setSelected((prev) =>
       prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
     );
   };
 
-  // Delete prescription
   const handleDelete = (id: string) => {
     dispatch(removeSavedPrescription({ id }));
     setSelected((prev) => prev.filter((x) => x !== id));
   };
 
-  // Continue button - store in quickOrderSelectedPrescription and navigate
   const handleContinue = () => {
-  if (selected.length === 0) return;
-  
-  // Get the selected prescription URLs
-  const selectedUrls = prescriptions
-    .filter(p => selected.includes(p.id))
-    .map(p => p.url); // ✅ Store URLs instead of IDs
-  
-  // Store selected prescription URLs in quickOrderSelectedPrescription Redux state
-  if(orderType==="quickOrder")dispatch(setQuickOrderSelectedPrescriptions(selectedUrls));
-  if(orderType==="order")dispatch(setOrderSelectedPrescriptions(selectedUrls))
-  
-  // Navigate to next page
-  router.push(href);
-};
+    if (selected.length === 0) return;
 
-  // Show all uploaded prescriptions with selection option
+    const selectedUrls = prescriptions
+      .filter((p) => selected.includes(p.id))
+      .map((p) => p.url);
+
+    if (orderType === 'quickOrder')
+      dispatch(setQuickOrderSelectedPrescriptions(selectedUrls));
+    if (orderType === 'order')
+      dispatch(setOrderSelectedPrescriptions(selectedUrls));
+
+    router.push(href);
+  };
+
   return (
-    <div className="w-full">
-      {/* Prescriptions Grid */}
-      <div className="flex flex-wrap items-center gap-4 py-4">
+    <div >
+
+      <div className="flex  overflow-y-auto items-center gap-4 py-4">
+        {/* 🧩 Empty state when no prescriptions */}
+        {prescriptions.length <= 0 && (
+          <div className="w-32 h-32 bg-gray-100 flex justify-center items-center rounded-lg shadow">
+            <FaFilePrescription className="text-5xl text-gray-400" />
+          </div>
+        )}
+
+        {/* 🩺 Show uploaded prescriptions */}
         {prescriptions.map((p) => (
           <div
             key={p.id}
             className="relative w-32 h-32 border rounded-lg overflow-hidden shadow flex-shrink-0"
           >
-            {/* Checkbox */}
             <input
               type="checkbox"
               checked={selected.includes(p.id)}
               onChange={() => handleSelect(p.id)}
               className="absolute top-2 left-2 w-4 h-4 accent-primary cursor-pointer z-10"
             />
-
-            {/* Delete button */}
             <button
               onClick={() => handleDelete(p.id)}
               className="absolute top-2 right-2 text-gray-500 hover:text-red-600 z-10"
@@ -286,7 +408,6 @@ export default function ShowPrescriptions({href,orderType}:{href:string,orderTyp
               <FaTrash />
             </button>
 
-            {/* Image / PDF preview */}
             {p.mimeType.includes('image') ? (
               <img
                 src={p.url}
@@ -303,7 +424,7 @@ export default function ShowPrescriptions({href,orderType}:{href:string,orderTyp
         ))}
       </div>
 
-      {/* Continue button - shows when at least one file is selected */}
+      {/* ✅ Continue button */}
       {selected.length > 0 && (
         <div className="w-full flex justify-end mt-4">
           <button
@@ -315,7 +436,7 @@ export default function ShowPrescriptions({href,orderType}:{href:string,orderTyp
         </div>
       )}
 
-      {/* No selection message when prescriptions exist but none selected */}
+      {/* ⚠️ Message when no selection but files exist */}
       {prescriptions.length > 0 && selected.length === 0 && (
         <div className="flex flex-col items-center justify-center py-6 w-full">
           <p className="text-gray-500 text-sm mb-4">

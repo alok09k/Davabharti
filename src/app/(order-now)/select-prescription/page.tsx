@@ -1,9 +1,5 @@
 
 import React from 'react'
-import UploadCard from './components/UploadCard'
-import SavedPrescription from './components/SavedPrescription'
-import { FaFilePrescription } from 'react-icons/fa'
-import ShowPrescriptions from './components/ShowPrescriptions'
 import UploadPrescription from '@/components/shared/upload-prescription/UploadPrescription'
 
 function page() {
@@ -34,7 +30,7 @@ function page() {
         {/* </section>  */}
         <UploadPrescription href='/order-by-prescription' orderType='quickOrder'/>
        
-          <article className="w-full md:w-[40dvw] min-h-[76dvh] rounded border border-gray-300 shadow overflow-hidden flex flex-col">
+          <article className="w-full md:w-[40dvw] min-h-[88dvh] rounded border border-gray-300 shadow overflow-hidden flex flex-col md:px-6 py-6">
 {/* Heading row */}
 <header className="flex items-center justify-between px-4 py-3">
 <h3 className="text-lg font-semibold">Guide for a valid prescription</h3>

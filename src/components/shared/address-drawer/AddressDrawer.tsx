@@ -1,19 +1,20 @@
-// components/shared/AddressDrawer.tsx
 "use client";
 
 import { useState } from "react";
 import { HiPlus } from "react-icons/hi";
-import { IoClose } from "react-icons/io5";
+import { IoAddCircleOutline, IoClose } from "react-icons/io5";
 import AddressForm, { AddressFormValues } from "@/app/user/addresses/components/AddressForm";
 
 interface AddressDrawerProps {
   onAdd: (data: AddressFormValues) => void;
   buttonLabel?: string;
+  showGrayButton?:boolean
 }
 
 export default function AddressDrawer({
   onAdd,
   buttonLabel = "Add New Address",
+  showGrayButton=false
 }: AddressDrawerProps) {
   const [showDrawer, setShowDrawer] = useState(false);
 
@@ -21,11 +22,22 @@ export default function AddressDrawer({
     onAdd(data);
     setShowDrawer(false);
   };
-
+console.log(showGrayButton)
   return (
     <>
       {/* Trigger Button */}
-      <button
+      {showGrayButton &&  <button
+          type="button"
+           onClick={() => setShowDrawer(true)}
+          className="flex min-h-[140px] bg-gray-50 items-center justify-center flex-col border-2 border-dashed border-gray-200 rounded-md p-4 text-sm text-gray-600 hover:border-primary hover:text-primary transition"
+          aria-label="Add new address"
+        >
+          <IoAddCircleOutline className="w-7 h-7 mb-2" />
+          <span className="font-medium">Add New Address</span>
+        </button>
+      }
+      {
+        !showGrayButton && <button
         type="button"
         onClick={() => setShowDrawer(true)}
         className="flex items-center gap-2 text-blue-600 font-medium text-sm border border-gray-200 rounded-md px-4 py-3 bg-white hover:bg-blue-50 transition cursor-pointer"
@@ -33,6 +45,7 @@ export default function AddressDrawer({
         <HiPlus className="w-5 h-5" />
         {buttonLabel}
       </button>
+      }
 
       {/* Drawer */}
       <div
