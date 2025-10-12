@@ -2,14 +2,17 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { HiOutlineDotsVertical } from "react-icons/hi";
+import { UserCircleIcon } from "@heroicons/react/24/outline";
 
 interface Patient {
-  id: string;
+  id?: string;
+  userId?: string;
   name: string;
-  age: number;
-  gender: "Male" | "Female" | "Other";
-  contact: string;
-  address: string;
+  relationship: "FATHER" | "MOTHER" | "SPOUSE" | "CHILD" | "OTHER";
+  dob: string;
+  gender: "MALE" | "FEMALE" | "OTHER";
+  isDeleted?: boolean;
+  age?: number;
 }
 
 interface PatientCardProps {
@@ -32,6 +35,19 @@ export default function PatientCard({
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
+  // 📅 Calculate Age
+  const getAge = (dob: string) => {
+    if (!dob) return "";
+    const birthDate = new Date(dob);
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const m = today.getMonth() - birthDate.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+    return age;
+  };
+
   // 🧠 Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -43,51 +59,67 @@ export default function PatientCard({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  // 🧍 Gender-based color
+  const genderColor =
+    patient.gender === "MALE"
+      ? "bg-blue-100 text-blue-600"
+      : patient.gender === "FEMALE"
+      ? "bg-pink-100 text-pink-600"
+      : "bg-gray-100 text-gray-600";
+
+  // 🧩 Gender-based avatar
+  const initials = patient.name
+    .split(" ")
+    .map((n) => n[0]?.toUpperCase())
+    .slice(0, 2)
+    .join("");
+
   return (
     <div
-      className={`relative border rounded-lg p-4 cursor-pointer transition-all ${
+      className={`relative border rounded-xl p-4 sm:p-5 transition-all bg-white shadow-sm hover:shadow-md cursor-pointer ${
         selected
-          ? "border-primary ring-2 ring-primary/30 shadow-sm"
-          : "border-gray-200 bg-white hover:border-primary/50"
+          ? "border-primary ring-2 ring-primary/30"
+          : "border-gray-200 hover:border-primary/40"
       }`}
     >
-      {/* Core Card Area */}
-      <label
-        onClick={() => onSelect?.(patient.id)}
-        className="flex items-start justify-between gap-3"
+      {/* Main Section */}
+      <div
+        onClick={() => patient.id && onSelect?.(patient.id)}
+        className="flex items-start justify-between"
       >
-        {/* Left: Radio + Info */}
-        <div className="flex items-start gap-3">
-          {showRadio && (
-            <input
-              type="radio"
-              checked={selected}
-              onChange={() => onSelect?.(patient.id)}
-              name="patient"
-              className="mt-1 accent-primary cursor-pointer"
-            />
-          )}
+        {/* Left Section: Avatar + Details */}
+        <div className="flex items-start gap-4">
+          {/* Avatar */}
+          {/* <div
+            className={`w-12 h-12 rounded-full flex items-center justify-center text-base font-semibold shadow-inner ${genderColor}`}
+          >
+            {initials || <UserCircleIcon className="w-8 h-8 text-gray-400" />}
+          </div> */}
 
           {/* Patient Details */}
-          <div>
-            <h3 className="text-gray-900 font-medium text-sm sm:text-base">
+          <div className="text-sm text-gray-700 space-y-1">
+            <p className="font-semibold text-gray-900 text-base capitalize">
               {patient.name}
-            </h3>
-            <p className="text-gray-600 text-xs sm:text-sm">
-              {patient.gender}, {patient.age} yrs
             </p>
-            <p className="text-gray-500 text-xs mt-1">{patient.contact}</p>
-            <p className="text-gray-400 text-xs mt-1">{patient.address}</p>
+            <p>
+              <span className="font-medium text-gray-600">Relationship:</span>{" "}
+              {patient.relationship}
+            </p>
+            <p>
+              <span className="font-medium text-gray-600">Gender:</span>{" "}
+              {patient.gender}
+            </p>
+            <p>
+              <span className="font-medium text-gray-600">Date of Birth:</span>{" "}
+              {new Date(patient.dob).toLocaleDateString("en-IN")}
+            </p>
+            <p>
+              <span className="font-medium text-gray-600">Age:</span>{" "}
+              {patient.age ?? getAge(patient.dob)} yrs
+            </p>
           </div>
         </div>
-
-        {/* Right: “Selected” Tag */}
-        {selected && (
-          <span className="text-xs font-medium text-primary border border-primary bg-primary/10 rounded-full px-2 py-0.5">
-            Selected
-          </span>
-        )}
-      </label>
+      </div>
 
       {/* ⋮ Menu Button + Dropdown */}
       <div className="absolute top-3 right-3" ref={menuRef}>
@@ -96,32 +128,32 @@ export default function PatientCard({
             e.stopPropagation();
             setMenuOpen((prev) => !prev);
           }}
-          className="p-1 rounded-full hover:bg-gray-100 transition"
+          className="p-1.5 rounded-full hover:bg-gray-100 transition"
         >
-          <HiOutlineDotsVertical className="w-4 h-4 text-gray-600 cursor-pointer" />
+          <HiOutlineDotsVertical className="w-5 h-5 text-gray-600 cursor-pointer" />
         </button>
 
         {menuOpen && (
-          <div className="absolute right-0 mt-2 w-28 bg-white border border-gray-200 rounded-md shadow-md z-10">
+          <div className="absolute right-0 mt-2 w-32 bg-white border border-gray-200 rounded-md shadow-lg z-20 overflow-hidden">
             <button
               onClick={(e) => {
                 e.stopPropagation();
-                onEdit?.(patient.id);
+                if (patient.id) onEdit?.(patient.id);
                 setMenuOpen(false);
               }}
-              className="block w-full text-left text-sm text-gray-700 hover:bg-gray-100 px-3 py-2 cursor-pointer"
+              className="block w-full text-left text-sm text-gray-700 hover:bg-gray-100 px-4 py-2 cursor-pointer"
             >
-              Edit
+              ✏️ Edit
             </button>
             <button
               onClick={(e) => {
                 e.stopPropagation();
-                onDelete?.(patient.id);
+                if (patient.id) onDelete?.(patient.id);
                 setMenuOpen(false);
               }}
-              className="block w-full text-left text-sm text-red-600 hover:bg-red-50 px-3 py-2 cursor-pointer"
+              className="block w-full text-left text-sm text-red-600 hover:bg-red-50 px-4 py-2 cursor-pointer"
             >
-              Delete
+              🗑️ Delete
             </button>
           </div>
         )}

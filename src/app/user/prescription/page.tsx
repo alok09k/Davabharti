@@ -1,7 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import PrescriptionCard from "@/components/shared/card/PrescriptionCard";
+import { useAppDispatch } from "@/store/hooks";
+import { fetchPrescriptions } from "@/features/user-profile/userProfileThunks";
 
 export default function PrescriptionsPage() {
   const [prescriptions, setPrescriptions] = useState([
@@ -14,6 +16,12 @@ export default function PrescriptionsPage() {
   const handleDelete = (id: number) => {
     setPrescriptions((prev) => prev.filter((p) => p.id !== id));
   };
+
+  const dispatch = useAppDispatch()
+  useEffect(() => {
+    dispatch(fetchPrescriptions());
+  }, [])
+  
 
   return (
     <div className="min-h-screen bg-gray-50 p-4 sm:p-6 md:p-8">

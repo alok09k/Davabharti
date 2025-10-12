@@ -5,7 +5,7 @@ interface BillingSummaryForm {
 }
 import PreviewCard from "./components/PreviewCard"
 import Link from "next/link";
-import PrescriptionSection from "./components/PrescriptionSection";
+import PrescriptionSection from "@/components/shared/prescription-section/PrescriptionSection";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { useEffect } from "react";
 import { fetchCart } from "@/features/cart/cartThunks";
@@ -62,9 +62,13 @@ export default function preview() {
     const { carts } = useAppSelector((state) => state.cart);
     const currentCart = carts[0];
 
-      if (!carts || carts.length === 0) {
-    return <div className="text-center py-10">Your cart is empty.</div>;
-  }
+    const { selectedAddressForOrder } = useAppSelector((state) => state.userProfile);
+    const address = selectedAddressForOrder;
+    console.log('selectedAddress', selectedAddressForOrder);
+
+    if (!carts || carts.length === 0) {
+        return <div className="text-center py-10">Your cart is empty.</div>;
+    }
 
     return (
         <div className="bg-gray-50">
@@ -83,12 +87,7 @@ export default function preview() {
 
                 {/* Prescription section */}
                 <div className="my-5">
-                    <PrescriptionSection
-                        prescription={{
-                            id: 1,
-                            imageUrl: "/images/sample-prescription.webp",
-                        }}
-                    />
+                    <PrescriptionSection />
                 </div>
 
                 {/* Billing */}
@@ -106,13 +105,20 @@ export default function preview() {
                                 <dt className="font-medium text-gray-900">Delivery address</dt>
                                 <dd className="mt-3 text-gray-500 leading-relaxed">
                                     <span className="block font-semibold text-gray-800">
-                                        Alok Kumar
+                                        {address.name}
                                     </span>
-                                    <span className="block">Flat No. 300, Bengluru</span>
-                                    <span className="block">ring Road, Bengluru</span>
-                                    <span className="block">Bengluru - 560001</span>
+                                    {address.address_line_1 && (
+                                        <span className="block">{address.address_line_1}</span>
+                                    )}
+                                    {address.address_line_2 && (
+                                        <span className="block">{address.address_line_2}</span>
+                                    )}
+                                    <span className="block">
+                                        {address.city_district} - {address.pincode}
+                                    </span>
+                                    <span className="block">{address.state}</span>
                                     <span className="block text-gray-600 text-xs mt-1">
-                                        +91 8709483371
+                                        +91 {address.phone_number}
                                     </span>
                                 </dd>
                             </div>

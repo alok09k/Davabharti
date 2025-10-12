@@ -316,6 +316,7 @@ import AddressDrawer from "@/components/shared/address-drawer/AddressDrawer";
 import { setSelectedAddressForOrder } from "@/features/user-profile/userProfileSlice";
 import { fetchUserProfile } from "@/features/user-profile/userProfileThunks";
 
+
 interface Props {
   onEdit?: (address: Address) => void;
   onDelete?: (id: string) => void;
@@ -353,8 +354,6 @@ export default function SelectAddress({ onEdit, onDelete }: Props) {
   useEffect(() => {
     setSelectedId(defaultSelectedId);
   }, [defaultSelectedId]);
-
-
 
   const handleSelect = useCallback(
     (id: string) => {

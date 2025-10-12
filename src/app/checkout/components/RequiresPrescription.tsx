@@ -17,7 +17,7 @@ export default function RequiresPrescription() {
 
   // Navigate when "yes" is selected
   if (selected === "yes") {
-    router.push("/upload-prescription");
+    router.push("/checkout/upload-prescription");
   }
 
   return (

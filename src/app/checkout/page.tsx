@@ -10,6 +10,7 @@ import { useAppDispatch } from "@/store/hooks";
 import { fetchCart } from "@/features/cart/cartThunks";
 import RequiresPrescription from "./components/RequiresPrescription";
 import SelectPatient from "@/components/shared/select-pacient/SelectPacient";
+import PrescriptionSection from "@/components/shared/prescription-section/PrescriptionSection";
 
 export default function Checkout() {
 
@@ -23,6 +24,11 @@ export default function Checkout() {
 
   const { carts } = useAppSelector((state) => state.cart);
   const currentCart = carts[0];
+
+  const { saved } = useAppSelector((state) => state.prescription);
+  console.log('saved', saved);
+
+
 
 
   return (
@@ -39,12 +45,17 @@ export default function Checkout() {
           <div className="lg:col-span-2 space-y-6 sm:space-y-8">
             {/* Prescription Section */}
             {
-              currentCart?.items?.some((item) => item?.medicine?.prescriptionRequired) && (
-                <RequiresPrescription/>
-              )
+              currentCart?.items?.some((item) => item?.medicine?.prescriptionRequired) &&
+              (saved.length > 0 ? (
+                <PrescriptionSection />
+
+              ) : (
+                <RequiresPrescription />
+              ))
             }
+
             <div>
-              <SelectPatient/>
+              <SelectPatient />
             </div>
             {/* Address Section */}
             <section className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6 md:p-7">

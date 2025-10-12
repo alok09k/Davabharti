@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import PatientCard from "@/components/shared/card/PacientCard";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { fetchFamilyMembers } from "@/features/user-profile/userProfileThunks";
 
 interface Patient {
   id: string;
@@ -43,6 +45,13 @@ export default function SelectPatient() {
     },
   ];
 
+      const dispatch = useAppDispatch();
+      useEffect(() => {
+          dispatch(fetchFamilyMembers());
+      }, [])
+  
+      const { familyMembers } = useAppSelector((state) => state.userProfile);
+
   return (
     <section className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6 md:p-7">
       {/* Title */}
@@ -60,7 +69,7 @@ export default function SelectPatient() {
 
       {/* Patient Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {patients.map((patient) => (
+        {familyMembers.map((patient) => (
           <PatientCard
             key={patient.id}
             patient={patient}
