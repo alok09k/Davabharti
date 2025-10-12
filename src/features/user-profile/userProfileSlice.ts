@@ -235,6 +235,7 @@ interface UserProfileState {
   familyMembers: FamilyMember[];
   prescriptions: Prescription[];
   selectedAddressForOrder: Address | null;
+   selectedFamilyMemberForOrder: string | null;
   loading: boolean;
   error?: string;
   successMessage?: string;
@@ -245,6 +246,7 @@ const initialState: UserProfileState = {
   familyMembers: [],
   prescriptions: [],
   selectedAddressForOrder: null,
+  selectedFamilyMemberForOrder:null,
   loading: false,
 };
 
@@ -269,8 +271,14 @@ const userProfileSlice = createSlice({
     setSelectedAddressForOrder: (state, action) => {
       state.selectedAddressForOrder = action.payload;
     },
+   setSelectedFamilyMemberForOrder: (state, action) => {
+      state.selectedFamilyMemberForOrder = action.payload;
+    },
     clearSelectedAddressForOrder: (state) => {
       state.selectedAddressForOrder = null;
+    },
+    clearSelectedFamilyMemberForOrder: (state) => {
+      state.selectedFamilyMemberForOrder = null;
     },
   },
   extraReducers: (builder) => {
@@ -438,7 +446,9 @@ export const {
   clearUserProfile, 
   clearError, 
   clearSuccess, 
-  setSelectedAddressForOrder, 
-  clearSelectedAddressForOrder 
+  setSelectedAddressForOrder,
+  setSelectedFamilyMemberForOrder,
+  clearSelectedAddressForOrder ,
+  clearSelectedFamilyMemberForOrder
 } = userProfileSlice.actions;
 export default userProfileSlice.reducer;
