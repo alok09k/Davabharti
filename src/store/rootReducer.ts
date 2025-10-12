@@ -34,6 +34,7 @@ import sectionsReducer from "@/features/sections/sectionsSlice";
 import categoriesReducer from "@/features/categories/categoriesSlice";
 import authReducer from "@/features/auth/authSlice";
 import cartReducer from "@/features/cart/cartSlice";
+import orderReducer from "@/features/order/orderSlice";
 import userProfileReducer from "@/features/user-profile/userProfileSlice";
 import prescriptionReducer from "@/features/prescriptions/prescriptionSlice";
 
@@ -54,6 +55,7 @@ export const rootReducer = combineReducers({
   categories: categoriesReducer,
   auth: authReducer,
   cart: cartReducer,
+  order:orderReducer,
   userProfile: persistReducer(userProfilePersistConfig, userProfileReducer),
   prescription: persistReducer(prescriptionPersistConfig, prescriptionReducer),
 });
