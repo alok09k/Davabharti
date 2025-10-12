@@ -38,8 +38,8 @@ export interface AddToCartResponse {
 }
 
 export interface UpdateCartPayload {
-  name?: string;
-  imageUrl?: string;
+  id: string;
+  quantity: string;
 }
 
 export interface UpdateCartResponse {

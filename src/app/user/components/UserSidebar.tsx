@@ -26,7 +26,7 @@ export default function UserSidebar() {
   const menuItems = [
     { icon: <FaUserCog />, label: "Manage Profiles", href: "/user" },
     { icon: <FaBoxOpen />, label: "My Orders", href: "/user/orders" },
-    { icon: <FaUserGroup />, label: "Pacients", href: "/user/pacient" },
+    { icon: <FaUserGroup />, label: "Patient", href: "/user/pacient" },
     { icon: <FaMapMarkerAlt />, label: "Address Book", href: "/user/addresses" },
     { icon: <FaClipboardList />, label: "Prescription", href: "/user/prescription" },
     { icon: <FaQuestionCircle />, label: "Need Help", href: "/user/help" },

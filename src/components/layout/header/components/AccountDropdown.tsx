@@ -110,7 +110,7 @@ export default function AccountSidebar() {
               className="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:bg-gray-100 transition"
               onClick={() => setOpen(false)}
             >
-              <FaHospitalUser className="text-gray-500" /> Pacients
+              <FaHospitalUser className="text-gray-500" /> Patient
             </Link>
 
             <Link

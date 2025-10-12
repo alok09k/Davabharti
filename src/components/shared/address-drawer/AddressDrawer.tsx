@@ -22,7 +22,6 @@ export default function AddressDrawer({
     onAdd(data);
     setShowDrawer(false);
   };
-console.log(showGrayButton)
   return (
     <>
       {/* Trigger Button */}

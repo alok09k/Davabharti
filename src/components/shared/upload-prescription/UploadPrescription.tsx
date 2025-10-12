@@ -7,7 +7,7 @@ import React from 'react'
 function UploadPrescription({href,orderType}:{href:string,orderType:"order"|"quickOrder"}) {
     
   return (
-     <section className='w-full md:w-[30dvw] md:min-h-[70dvh] border border-gray-300 shadow px-8 py-6 '>
+     <section className='w-full md:w-[30dvw] md:min-h-[70dvh] border bg-white border-gray-300 shadow px-8 py-6  rounded-md'>
            <div>
             <h1 className='font-bold text-xl'>Upload Prescription</h1>
             <p className='mt-2 text-gray-600'>Please attach a prescription to proceed</p>

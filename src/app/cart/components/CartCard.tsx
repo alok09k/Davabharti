@@ -5,7 +5,8 @@ import shelcal from "@/assets/shelcal.webp";
 import Image from "next/image";
 import { useAppDispatch } from "@/store/hooks";
 import {
-  deleteCartItem, // ✅ You’ll add this thunk below
+  deleteCartItem,
+  updateCart, // ✅ You’ll add this thunk below
 } from "@/features/cart/cartThunks";
 import { useState } from "react";
 
@@ -39,10 +40,7 @@ export default function CartCard({ item }: CartCardProps) {
   const handleQuantityChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const newQty = parseInt(e.target.value);
     setQuantity(newQty);
-    console.log(newQty)
-
-    // Dispatch API call to update quantity in backend
-    // dispatch(updateCartItemQuantity({ id: item.id, quantity: newQty }));
+    dispatch(updateCart({ id: item.id, quantity: newQty }));
   };
 
   // ✅ Delete handler
