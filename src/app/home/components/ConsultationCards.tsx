@@ -1,40 +1,40 @@
-import React from "react";
-import Link from "next/link";
-import { Pill, Stethoscope, ShieldCheck, PhoneCall } from "lucide-react"; // temp icons, replace with images
+import React from 'react';
+import Link from 'next/link';
+import { Pill, Stethoscope, ShieldCheck, PhoneCall } from 'lucide-react'; // temp icons, replace with images
 
 const ConsultationCards = () => {
   const cards = [
     {
-      title: "Get 20%* off on Medicines",
-      desc: "Upload your prescription and save instantly on medicines.",
-      cta: "UPLOAD NOW",
-      href: "/medicines",
+      title: 'Get 20%* off on Medicines',
+      desc: 'Upload your prescription and save instantly on medicines.',
+      cta: 'UPLOAD NOW',
+      href: '/medicines',
       icon: <Pill className="w-8 h-8 text-gray-700" />,
-      bg: "bg-green-50",
+      bg: 'bg-green-50',
     },
     {
-      title: "Doctor Appointment",
-      desc: "Book your doctor appointments hassle-free with Davabharti.",
-      cta: "BOOK NOW",
-      href: "/doctor-appointment",
+      title: 'Doctor Appointment',
+      desc: 'Book your doctor appointments hassle-free with Davabharti.',
+      cta: 'BOOK NOW',
+      href: '/doctor-appointment',
       icon: <Stethoscope className="w-8 h-8 text-gray-700" />,
-      bg: "bg-purple-50",
+      bg: 'bg-purple-50',
     },
     {
-      title: "Health Insurance",
-      desc: "Explore affordable health insurance plans for your family.",
-      cta: "EXPLORE PLANS",
-      href: "/insurance",
+      title: 'Health Insurance',
+      desc: 'Explore affordable health insurance plans for your family.',
+      cta: 'EXPLORE PLANS',
+      href: '/insurance',
       icon: <ShieldCheck className="w-8 h-8 text-gray-700" />,
-      bg: "bg-amber-50",
+      bg: 'bg-amber-50',
     },
     {
-      title: "24x7 Support",
-      desc: "Call our support team for medicine orders or consultations.",
-      cta: "CALL NOW",
-      href: "/support",
+      title: '24x7 Support',
+      desc: 'Call our support team for medicine orders or consultations.',
+      cta: 'CALL NOW',
+      href: '/support',
       icon: <PhoneCall className="w-8 h-8 text-gray-700" />,
-      bg: "bg-blue-50",
+      bg: 'bg-blue-50',
     },
   ];
 
@@ -49,19 +49,15 @@ const ConsultationCards = () => {
           >
             <div>{c.icon}</div>
             <div className="flex-1">
-              <h3 className="text-lg font-semibold text-gray-900">
-                {c.title}
-              </h3>
+              <h3 className="text-lg font-semibold text-gray-900">{c.title}</h3>
               <p className="text-sm text-gray-600 mt-1">{c.desc}</p>
-              <span className="text-sm font-medium text-indigo-600 mt-2 block">
-                {c.cta}
-              </span>
+              <span className="text-sm font-medium text-indigo-600 mt-2 block">{c.cta}</span>
             </div>
           </Link>
         ))}
       </div>
     </div>
   );
-}
+};
 
 export default ConsultationCards;

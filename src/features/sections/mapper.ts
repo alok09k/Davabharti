@@ -1,6 +1,5 @@
 // import type { SectionMedicine } from './types';
 
-
 // UI Product type used by ProductCard (adapt if your Product type lives elsewhere)
 // export interface Product {
 // id: string;
@@ -12,7 +11,6 @@
 // }
 
 // const PLACEHOLDER_IMAGE = '/placeholder.jpg'; // make sure file exists in public/
-
 
 // export const mapMedicineToProduct = (m: SectionMedicine): Product => ({
 // id: m.id,
@@ -57,10 +55,7 @@ export const mapMedicineToProduct = (m: SectionMedicine): Product => ({
   id: m.id,
   name: m.product_name,
   price: m.sale_price ?? m.mrp ?? 0,
-  discount:
-    m.mrp && m.sale_price
-      ? Math.round(((m.mrp - m.sale_price) / m.mrp) * 100)
-      : undefined,
+  discount: m.mrp && m.sale_price ? Math.round(((m.mrp - m.sale_price) / m.mrp) * 100) : undefined,
   description: m.packaging_size ?? 'Health product', // always string
   images: PLACEHOLDER_IMAGE,
 });
@@ -71,6 +66,4 @@ export const mapMedicinesToProducts = (medicines: SectionMedicine[]): Product[] 
 
 // Maps all sections -> flattened array of Products
 export const mapSectionMedicinesToProducts = (sections: Section[]): Product[] =>
-  sections.flatMap((section) =>
-    section.medicines.map(mapMedicineToProduct)
-  );
+  sections.flatMap((section) => section.medicines.map(mapMedicineToProduct));

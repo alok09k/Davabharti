@@ -24,7 +24,6 @@ export const addToCart = createAsyncThunk<string, AddToCartPayload, { rejectValu
   }
 );
 
-
 export const updateCart = createAsyncThunk<
   Cart,
   { id: string; payload: UpdateCartPayload },
@@ -36,8 +35,6 @@ export const updateCart = createAsyncThunk<
     return thunkAPI.rejectWithValue(err?.response?.data?.message ?? 'Failed to update cart');
   }
 });
-
-
 
 export const deleteCartItem = createAsyncThunk<string, string, { rejectValue: string }>(
   'cart/deleteCartItem',

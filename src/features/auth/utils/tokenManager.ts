@@ -1,6 +1,5 @@
 import api from '@/lib/axios';
 
-
 const TOKEN_KEY = 'app_access_token';
 
 export const setToken = (token: string | null) => {

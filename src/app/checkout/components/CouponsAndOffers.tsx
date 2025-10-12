@@ -1,7 +1,7 @@
-"use client";
-import React, { useEffect, useState } from "react";
-import { IoClose } from "react-icons/io5";
-import CouponCard from "./CouponCard";
+'use client';
+import React, { useEffect, useState } from 'react';
+import { IoClose } from 'react-icons/io5';
+import CouponCard from './CouponCard';
 
 interface Coupon {
   id: string;
@@ -9,42 +9,38 @@ interface Coupon {
   description: string;
 }
 
-export default function CouponsAndOffers({
-  onClose,
-}: {
-  onClose: () => void;
-}) {
-  const [input, setInput] = useState("");
+export default function CouponsAndOffers({ onClose }: { onClose: () => void }) {
+  const [input, setInput] = useState('');
   const [coupons] = useState<Coupon[]>([
     {
-      id: "1",
-      code: "DAVA10",
-      description: "Get extra 15% off on your First order (of medicines & health products)",
+      id: '1',
+      code: 'DAVA10',
+      description: 'Get extra 15% off on your First order (of medicines & health products)',
     },
     {
-      id: "2",
-      code: "DAVA10",
-      description: "Get extra 8% off on your First order (of medicines & health products)",
+      id: '2',
+      code: 'DAVA10',
+      description: 'Get extra 8% off on your First order (of medicines & health products)',
     },
     {
-      id: "1",
-      code: "DAVA10",
-      description: "Get extra 15% off on your First order (of medicines & health products)",
+      id: '1',
+      code: 'DAVA10',
+      description: 'Get extra 15% off on your First order (of medicines & health products)',
     },
     {
-      id: "2",
-      code: "DAVA10",
-      description: "Get extra 8% off on your First order (of medicines & health products)",
+      id: '2',
+      code: 'DAVA10',
+      description: 'Get extra 8% off on your First order (of medicines & health products)',
     },
     {
-      id: "1",
-      code: "DAVA10",
-      description: "Get extra 15% off on your First order (of medicines & health products)",
+      id: '1',
+      code: 'DAVA10',
+      description: 'Get extra 15% off on your First order (of medicines & health products)',
     },
     {
-      id: "2",
-      code: "DAVA10",
-      description: "Get extra 8% off on your First order (of medicines & health products)",
+      id: '2',
+      code: 'DAVA10',
+      description: 'Get extra 8% off on your First order (of medicines & health products)',
     },
   ]);
 
@@ -54,9 +50,9 @@ export default function CouponsAndOffers({
 
   // 🧠 Lock background scroll when modal opens
   useEffect(() => {
-    document.body.style.overflow = "hidden";
+    document.body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = "auto";
+      document.body.style.overflow = 'auto';
     };
   }, []);
 
@@ -65,9 +61,7 @@ export default function CouponsAndOffers({
       <div className="relative bg-white rounded-lg shadow-xl w-full max-w-md sm:max-w-lg md:max-w-xl max-h-[90vh] overflow-hidden flex flex-col">
         {/* Header */}
         <div className="flex justify-between items-center p-4 border-b border-gray-200">
-          <h2 className="text-lg sm:text-xl font-semibold text-gray-800">
-            Coupons & offers
-          </h2>
+          <h2 className="text-lg sm:text-xl font-semibold text-gray-800">Coupons & offers</h2>
           <button
             onClick={onClose}
             className="text-gray-500 hover:text-gray-700 transition cursor-pointer"
@@ -92,8 +86,8 @@ export default function CouponsAndOffers({
               onClick={() => handleApply(input)}
               className={`px-4 py-2 text-sm font-medium rounded-md ${
                 input
-                  ? "bg-primary text-white hover:bg-primary/90"
-                  : "bg-gray-200 text-gray-500 cursor-not-allowed"
+                  ? 'bg-primary text-white hover:bg-primary/90'
+                  : 'bg-gray-200 text-gray-500 cursor-not-allowed'
               }`}
             >
               Apply
@@ -102,9 +96,7 @@ export default function CouponsAndOffers({
 
           {/* Coupon List */}
           <div className="p-4">
-            <h3 className="text-base font-semibold text-gray-800 mb-4">
-              Available coupons
-            </h3>
+            <h3 className="text-base font-semibold text-gray-800 mb-4">Available coupons</h3>
 
             {coupons.map((c) => (
               <CouponCard

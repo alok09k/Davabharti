@@ -1,7 +1,7 @@
-"use client";
-import { useForm } from "react-hook-form";
-import { createAddress } from "@/features/user-profile/userProfileThunks";
-import { useAppDispatch } from "@/store/hooks";
+'use client';
+import { useForm } from 'react-hook-form';
+import { createAddress } from '@/features/user-profile/userProfileThunks';
+import { useAppDispatch } from '@/store/hooks';
 
 export interface AddressFormValues {
   name: string;
@@ -12,7 +12,7 @@ export interface AddressFormValues {
   pincode: string;
   state: string;
   is_default: boolean;
-  tag?:string
+  tag?: string;
 }
 
 export default function AddressForm({
@@ -42,32 +42,28 @@ export default function AddressForm({
         <div>
           <label className="text-sm text-gray-700">Full Name *</label>
           <input
-            {...register("name", { required: "Name is required" })}
+            {...register('name', { required: 'Name is required' })}
             className="w-full mt-1 border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-primary focus:border-primary outline-none"
             placeholder="Enter full name"
           />
-          {errors.name && (
-            <p className="text-xs text-red-500 mt-1">{errors.name.message}</p>
-          )}
+          {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name.message}</p>}
         </div>
 
         <div>
           <label className="text-sm text-gray-700">Phone Number *</label>
           <input
-            {...register("phone_number", {
-              required: "Phone number is required",
+            {...register('phone_number', {
+              required: 'Phone number is required',
               pattern: {
                 value: /^[0-9]{10}$/,
-                message: "Enter a valid 10-digit number",
+                message: 'Enter a valid 10-digit number',
               },
             })}
             className="w-full mt-1 border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-primary focus:border-primary outline-none"
             placeholder="Enter phone number"
           />
           {errors.phone_number && (
-            <p className="text-xs text-red-500 mt-1">
-              {errors.phone_number.message}
-            </p>
+            <p className="text-xs text-red-500 mt-1">{errors.phone_number.message}</p>
           )}
         </div>
       </div>
@@ -76,23 +72,21 @@ export default function AddressForm({
       <div>
         <label className="text-sm text-gray-700">Address Line 1 *</label>
         <input
-          {...register("address_line_1", {
-            required: "Address line 1 is required",
+          {...register('address_line_1', {
+            required: 'Address line 1 is required',
           })}
           className="w-full mt-1 border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-primary focus:border-primary outline-none"
           placeholder="Flat / House No. / Street"
         />
         {errors.address_line_1 && (
-          <p className="text-xs text-red-500 mt-1">
-            {errors.address_line_1.message}
-          </p>
+          <p className="text-xs text-red-500 mt-1">{errors.address_line_1.message}</p>
         )}
       </div>
 
       <div>
         <label className="text-sm text-gray-700">Address Line 2 (Optional)</label>
         <input
-          {...register("address_line_2")}
+          {...register('address_line_2')}
           className="w-full mt-1 border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-primary focus:border-primary outline-none"
           placeholder="Landmark / Apartment / Area"
         />
@@ -103,47 +97,41 @@ export default function AddressForm({
         <div>
           <label className="text-sm text-gray-700">City / District *</label>
           <input
-            {...register("city_district", {
-              required: "City / District is required",
+            {...register('city_district', {
+              required: 'City / District is required',
             })}
             className="w-full mt-1 border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-primary focus:border-primary outline-none"
             placeholder="Enter city or district"
           />
           {errors.city_district && (
-            <p className="text-xs text-red-500 mt-1">
-              {errors.city_district.message}
-            </p>
+            <p className="text-xs text-red-500 mt-1">{errors.city_district.message}</p>
           )}
         </div>
 
         <div>
           <label className="text-sm text-gray-700">State *</label>
           <input
-            {...register("state", { required: "State is required" })}
+            {...register('state', { required: 'State is required' })}
             className="w-full mt-1 border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-primary focus:border-primary outline-none"
             placeholder="Enter state"
           />
-          {errors.state && (
-            <p className="text-xs text-red-500 mt-1">{errors.state.message}</p>
-          )}
+          {errors.state && <p className="text-xs text-red-500 mt-1">{errors.state.message}</p>}
         </div>
 
         <div>
           <label className="text-sm text-gray-700">Pincode *</label>
           <input
-            {...register("pincode", {
-              required: "Pincode is required",
+            {...register('pincode', {
+              required: 'Pincode is required',
               pattern: {
                 value: /^[1-9][0-9]{5}$/,
-                message: "Enter a valid 6-digit pincode",
+                message: 'Enter a valid 6-digit pincode',
               },
             })}
             className="w-full mt-1 border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-primary focus:border-primary outline-none"
             placeholder="Enter pincode"
           />
-          {errors.pincode && (
-            <p className="text-xs text-red-500 mt-1">{errors.pincode.message}</p>
-          )}
+          {errors.pincode && <p className="text-xs text-red-500 mt-1">{errors.pincode.message}</p>}
         </div>
       </div>
 
@@ -151,7 +139,7 @@ export default function AddressForm({
       <div className="flex items-center gap-2 mt-2">
         <input
           type="checkbox"
-          {...register("is_default")}
+          {...register('is_default')}
           className="h-4 w-4 text-primary border-gray-300 rounded focus:ring-primary"
         />
         <label className="text-sm text-gray-700">Make this my default address</label>

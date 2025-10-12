@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import {BeakerIcon,} from "@heroicons/react/24/outline";
-import { HiOutlineClipboardList } from "react-icons/hi";
-import { TbTruckDelivery } from "react-icons/tb";
+import { BeakerIcon } from '@heroicons/react/24/outline';
+import { HiOutlineClipboardList } from 'react-icons/hi';
+import { TbTruckDelivery } from 'react-icons/tb';
 
 interface MedicineInfoCardProps {
   returnable?: string | boolean;
@@ -18,30 +18,25 @@ export default function MedicineInfoCard({
   const info = [
     {
       id: 1,
-      name: "Returnable",
-      value:
-        typeof returnable === "boolean"
-          ? returnable
-            ? "Yes"
-            : "No"
-          : returnable || "N/A",
+      name: 'Returnable',
+      value: typeof returnable === 'boolean' ? (returnable ? 'Yes' : 'No') : returnable || 'N/A',
       icon: TbTruckDelivery,
     },
     {
       id: 2,
-      name: "Prescription Required",
+      name: 'Prescription Required',
       value:
-        typeof prescriptionRequired === "boolean"
+        typeof prescriptionRequired === 'boolean'
           ? prescriptionRequired
-            ? "Yes"
-            : "No"
-          : prescriptionRequired || "N/A",
+            ? 'Yes'
+            : 'No'
+          : prescriptionRequired || 'N/A',
       icon: HiOutlineClipboardList,
     },
     {
       id: 3,
-      name: "Type of Medicine",
-      value: typeOfMedicine || "N/A",
+      name: 'Type of Medicine',
+      value: typeOfMedicine || 'N/A',
       icon: BeakerIcon,
     },
   ];
@@ -70,9 +65,7 @@ export default function MedicineInfoCard({
                 <p className="text-xs md:text-sm font-semibold text-gray-900 leading-tight">
                   {item.name}
                 </p>
-                <p className="text-xs md:text-sm text-gray-600">
-                  {item.value}
-                </p>
+                <p className="text-xs md:text-sm text-gray-600">{item.value}</p>
               </div>
             </div>
           );

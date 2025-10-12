@@ -1,9 +1,9 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { 
+import {
   removeSavedPrescription,
-  setQuickOrderSelectedPrescriptions 
+  setQuickOrderSelectedPrescriptions,
 } from '@/features/prescriptions/prescriptionSlice';
 import Link from 'next/link';
 import { FaTrash } from 'react-icons/fa';
@@ -14,14 +14,16 @@ export default function SelectedPrescription() {
   const router = useRouter();
 
   // Get selected prescription URLs from Redux state
-  const selectedPrescriptionUrls = useAppSelector((state) => state.prescription.quickOrderSelectedPrescription);
-  console.log(selectedPrescriptionUrls)
+  const selectedPrescriptionUrls = useAppSelector(
+    (state) => state.prescription.quickOrderSelectedPrescription
+  );
+  console.log(selectedPrescriptionUrls);
   // Get all prescriptions to find the actual prescription objects
   const allPrescriptions = useAppSelector((state) => state.prescription.saved);
 
   // Filter to get only the selected prescriptions by URL
-  const selectedPrescriptions = allPrescriptions.filter(p => 
-    selectedPrescriptionUrls.includes(p.url) // ✅ Filter by URL instead of ID
+  const selectedPrescriptions = allPrescriptions.filter(
+    (p) => selectedPrescriptionUrls.includes(p.url) // ✅ Filter by URL instead of ID
   );
 
   // Initialize with selected prescription URLs
@@ -34,9 +36,9 @@ export default function SelectedPrescription() {
 
   // Handle deselection (remove from quickOrderSelectedPrescription)
   const handleDeselect = (url: string) => {
-    const updatedSelected = selected.filter(item => item !== url);
+    const updatedSelected = selected.filter((item) => item !== url);
     setSelected(updatedSelected);
-    
+
     // Update Redux state immediately
     dispatch(setQuickOrderSelectedPrescriptions(updatedSelected));
   };
@@ -45,9 +47,9 @@ export default function SelectedPrescription() {
   const handleDelete = (id: string, url: string) => {
     // Remove from saved prescriptions
     dispatch(removeSavedPrescription({ id }));
-    
+
     // Also remove from selected if it's there
-    const updatedSelected = selected.filter(item => item !== url);
+    const updatedSelected = selected.filter((item) => item !== url);
     setSelected(updatedSelected);
     dispatch(setQuickOrderSelectedPrescriptions(updatedSelected));
   };
@@ -56,9 +58,7 @@ export default function SelectedPrescription() {
   if (selectedPrescriptions.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-10 w-full">
-        <p className="text-gray-500 text-sm mb-4">
-          No prescription selected.
-        </p>
+        <p className="text-gray-500 text-sm mb-4">No prescription selected.</p>
         <Link
           href="/select-prescription"
           className="px-4 py-2 bg-primary text-white rounded hover:opacity-80"
@@ -102,11 +102,7 @@ export default function SelectedPrescription() {
 
             {/* Image preview or PDF placeholder */}
             {p.mimeType.includes('image') ? (
-              <img
-                src={p.url}
-                alt={p.fileName}
-                className="w-full h-full object-cover"
-              />
+              <img src={p.url} alt={p.fileName} className="w-full h-full object-cover" />
             ) : (
               <div className="flex flex-col items-center justify-center w-full h-full bg-gray-100 text-xs text-red-500 p-2 text-center">
                 <span>PDF File</span>
@@ -154,9 +150,7 @@ export default function SelectedPrescription() {
       {/* Show message when all prescriptions are deselected */}
       {selected.length === 0 && selectedPrescriptions.length > 0 && (
         <div className="flex flex-col items-center justify-center py-6 w-full">
-          <p className="text-gray-500 text-sm mb-4">
-            All prescriptions have been deselected.
-          </p>
+          <p className="text-gray-500 text-sm mb-4">All prescriptions have been deselected.</p>
           <Link
             href="/select-prescription"
             className="px-4 py-2 bg-primary text-white rounded hover:opacity-80"

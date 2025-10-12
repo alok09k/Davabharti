@@ -10,7 +10,7 @@
 // // import other reducers here
 
 // export const rootReducer = combineReducers({
- 
+
 //   medicines:medicinesReducer,
 //   sections:sectionsReducer,
 //   categories:CategoriesReducer,
@@ -18,34 +18,33 @@
 //   cart: cartReducer,
 //   userProfile: userProfileReducer,
 //     prescription: prescriptionReducer,
- 
-  
+
 //   // add other slices
 // });
 
 // export type RootState = ReturnType<typeof rootReducer>;
-"use client"
-import { combineReducers } from "@reduxjs/toolkit";
-import { persistReducer } from "redux-persist";
-import storage from "redux-persist/lib/storage";
+'use client';
+import { combineReducers } from '@reduxjs/toolkit';
+import { persistReducer } from 'redux-persist';
+import storage from 'redux-persist/lib/storage';
 
-import medicinesReducer from "@/features/medicines/medicinesSlice";
-import sectionsReducer from "@/features/sections/sectionsSlice";
-import categoriesReducer from "@/features/categories/categoriesSlice";
-import authReducer from "@/features/auth/authSlice";
-import cartReducer from "@/features/cart/cartSlice";
-import orderReducer from "@/features/order/orderSlice";
-import userProfileReducer from "@/features/user-profile/userProfileSlice";
-import prescriptionReducer from "@/features/prescriptions/prescriptionSlice";
+import medicinesReducer from '@/features/medicines/medicinesSlice';
+import sectionsReducer from '@/features/sections/sectionsSlice';
+import categoriesReducer from '@/features/categories/categoriesSlice';
+import authReducer from '@/features/auth/authSlice';
+import cartReducer from '@/features/cart/cartSlice';
+import orderReducer from '@/features/order/orderSlice';
+import userProfileReducer from '@/features/user-profile/userProfileSlice';
+import prescriptionReducer from '@/features/prescriptions/prescriptionSlice';
 
 // ✅ Persist configs only for specific slices
 const userProfilePersistConfig = {
-  key: "userProfile",
+  key: 'userProfile',
   storage,
 };
 
 const prescriptionPersistConfig = {
-  key: "prescription",
+  key: 'prescription',
   storage,
 };
 
@@ -55,7 +54,7 @@ export const rootReducer = combineReducers({
   categories: categoriesReducer,
   auth: authReducer,
   cart: cartReducer,
-  order:orderReducer,
+  order: orderReducer,
   userProfile: persistReducer(userProfilePersistConfig, userProfileReducer),
   prescription: persistReducer(prescriptionPersistConfig, prescriptionReducer),
 });

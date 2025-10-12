@@ -1,38 +1,38 @@
-"use client";
+'use client';
 
-import { useRef } from "react";
-import Slider from "react-slick";
-import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
-import Link from "next/link";
+import { useRef } from 'react';
+import Slider from 'react-slick';
+import { IoIosArrowBack, IoIosArrowForward } from 'react-icons/io';
+import Link from 'next/link';
 
 const blogData = [
   {
     id: 1,
-    title: "Clever ways to invest in product to organize your portfolio",
+    title: 'Clever ways to invest in product to organize your portfolio',
     description:
-      "Discover smart investment strategies to streamline and organize your portfolio. Explore innovative approaches to optimize your...",
-    image: "https://pagedone.io/asset/uploads/1696244059.png",
+      'Discover smart investment strategies to streamline and organize your portfolio. Explore innovative approaches to optimize your...',
+    image: 'https://pagedone.io/asset/uploads/1696244059.png',
   },
   {
     id: 2,
-    title: "How to grow your profit through systematic investment with us",
+    title: 'How to grow your profit through systematic investment with us',
     description:
-      "Unlock the power of systematic investment with us and watch your profits soar. Our expert team will guide you on the path to financial..",
-    image: "https://pagedone.io/asset/uploads/1696244074.png",
+      'Unlock the power of systematic investment with us and watch your profits soar. Our expert team will guide you on the path to financial..',
+    image: 'https://pagedone.io/asset/uploads/1696244074.png',
   },
   {
     id: 3,
-    title: "Top 10 trends shaping the future of business strategy",
+    title: 'Top 10 trends shaping the future of business strategy',
     description:
       "Stay ahead of the curve with these powerful insights into the latest business strategy trends you can't afford to ignore...",
-    image: "https://pagedone.io/asset/uploads/1696244059.png",
+    image: 'https://pagedone.io/asset/uploads/1696244059.png',
   },
   {
     id: 4,
-    title: "Master your time: Essential productivity hacks revealed",
+    title: 'Master your time: Essential productivity hacks revealed',
     description:
-      "Boost efficiency with these proven productivity hacks. Learn how to maximize your output and reduce wasted time...",
-    image: "https://pagedone.io/asset/uploads/1696244074.png",
+      'Boost efficiency with these proven productivity hacks. Learn how to maximize your output and reduce wasted time...',
+    image: 'https://pagedone.io/asset/uploads/1696244074.png',
   },
 ];
 
@@ -62,7 +62,6 @@ const BlogSlider = () => {
     <section className="py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex justify-center flex-wrap md:flex-wrap lg:flex-nowrap lg:flex-row lg:justify-between gap-8">
-          
           {/* Left Text Section */}
           <div className="w-full flex flex-col lg:w-2/5 justify-between">
             <div className="block lg:text-left text-center">
@@ -70,9 +69,8 @@ const BlogSlider = () => {
                 Our latest <span className=" text-primary">blogs</span>
               </h2>
               <p className="text-gray-500 mb-10 max-lg:max-w-xl max-lg:mx-auto">
-                Welcome to our blog section, where knowledge meets inspiration.
-                Explore insightful articles, expert tips, and the latest trends
-                in our field.
+                Welcome to our blog section, where knowledge meets inspiration. Explore insightful
+                articles, expert tips, and the latest trends in our field.
               </p>
               <a
                 href="#"

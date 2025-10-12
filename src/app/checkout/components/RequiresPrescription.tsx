@@ -1,23 +1,23 @@
-"use client";
+'use client';
 
-import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useRouter } from 'next/navigation';
+import { useForm } from 'react-hook-form';
 
 export default function RequiresPrescription() {
   const router = useRouter();
 
   const { register, watch } = useForm({
     defaultValues: {
-      prescription: "no",
+      prescription: 'no',
     },
   });
 
   // Watch for radio value change
-  const selected = watch("prescription");
+  const selected = watch('prescription');
 
   // Navigate when "yes" is selected
-  if (selected === "yes") {
-    router.push("/checkout/upload-prescription");
+  if (selected === 'yes') {
+    router.push('/checkout/upload-prescription');
   }
 
   return (
@@ -32,16 +32,13 @@ export default function RequiresPrescription() {
           <input
             type="radio"
             value="no"
-            {...register("prescription")}
+            {...register('prescription')}
             className="mt-1 text-primary focus:ring-primary"
           />
           <div>
-            <p className="font-medium text-gray-800">
-              I don’t have a prescription
-            </p>
+            <p className="font-medium text-gray-800">I don’t have a prescription</p>
             <p className="text-sm text-gray-600 leading-snug">
-              Dava Bharti doctors will consult you without charges for your
-              order.
+              Dava Bharti doctors will consult you without charges for your order.
             </p>
           </div>
         </label>
@@ -51,14 +48,13 @@ export default function RequiresPrescription() {
           <input
             type="radio"
             value="yes"
-            {...register("prescription")}
+            {...register('prescription')}
             className="mt-1 text-primary focus:ring-primary"
           />
           <div>
             <p className="font-medium text-gray-800">I have a prescription</p>
             <p className="text-sm text-gray-600 leading-snug">
-              Our pharmacist will dispense medicines only if the prescription is
-              valid.
+              Our pharmacist will dispense medicines only if the prescription is valid.
             </p>
           </div>
         </label>

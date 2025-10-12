@@ -40,25 +40,23 @@ const cartSlice = createSlice({
         state.successMessage = 'Item added to cart';
       })
       .addCase(updateCart.pending, (state) => {
-      state.loading = true;
-      state.error = undefined;
-    })
-    .addCase(updateCart.fulfilled, (state, action) => {
-      state.loading = false;
-      const updatedCart = action.payload;
-      state.carts = state.carts.map(cart =>
-        cart.id === updatedCart.id ? updatedCart : cart
-      );
-      state.successMessage = 'Cart updated successfully';
-    })
-    .addCase(updateCart.rejected, (state, action) => {
-      state.loading = false;
-      state.error = action.payload ?? 'Failed to update cart';
-    })
+        state.loading = true;
+        state.error = undefined;
+      })
+      .addCase(updateCart.fulfilled, (state, action) => {
+        state.loading = false;
+        const updatedCart = action.payload;
+        state.carts = state.carts.map((cart) => (cart.id === updatedCart.id ? updatedCart : cart));
+        state.successMessage = 'Cart updated successfully';
+      })
+      .addCase(updateCart.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload ?? 'Failed to update cart';
+      })
       .addCase(deleteCartItem.fulfilled, (state, action) => {
-        state.carts = state.carts.map(cart => ({
+        state.carts = state.carts.map((cart) => ({
           ...cart,
-          items: cart.items.filter(item => item.id !== action.payload),
+          items: cart.items.filter((item) => item.id !== action.payload),
         }));
         state.successMessage = 'Item removed from cart';
       });

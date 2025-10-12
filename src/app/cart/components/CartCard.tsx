@@ -1,14 +1,14 @@
-"use client";
+'use client';
 
-import { FiTrash2 } from "react-icons/fi";
-import shelcal from "@/assets/shelcal.webp";
-import Image from "next/image";
-import { useAppDispatch } from "@/store/hooks";
+import { FiTrash2 } from 'react-icons/fi';
+import shelcal from '@/assets/shelcal.webp';
+import Image from 'next/image';
+import { useAppDispatch } from '@/store/hooks';
 import {
   deleteCartItem,
   updateCart, // ✅ You’ll add this thunk below
-} from "@/features/cart/cartThunks";
-import { useState } from "react";
+} from '@/features/cart/cartThunks';
+import { useState } from 'react';
 
 interface CartCardProps {
   item: {
@@ -33,8 +33,8 @@ export default function CartCard({ item }: CartCardProps) {
 
   // ✅ Label fix — your field name is `prescriptionRequired`, not `requiresPrescription`
   const prescriptionLabel = item.medicine.prescriptionRequired
-    ? "Item requires prescription"
-    : "Prescription not required";
+    ? 'Item requires prescription'
+    : 'Prescription not required';
 
   // ✅ Quantity change handler
   const handleQuantityChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -53,9 +53,7 @@ export default function CartCard({ item }: CartCardProps) {
     <div className="border border-gray-200 rounded-md bg-white shadow-sm my-4">
       {/* 💊 Prescription Info */}
       <div className="px-4 py-3 border-b border-gray-100 bg-gray-50 rounded-t-md">
-        <h3 className="text-gray-700 text-xs sm:text-sm font-medium">
-          {prescriptionLabel}
-        </h3>
+        <h3 className="text-gray-700 text-xs sm:text-sm font-medium">{prescriptionLabel}</h3>
       </div>
 
       {/* 🩺 Medicine Content */}
@@ -91,19 +89,13 @@ export default function CartCard({ item }: CartCardProps) {
             </select>
           </div>
 
-          <p className="text-gray-500 text-xs mt-1">
-            {item.medicine.packagingSize}
-          </p>
+          <p className="text-gray-500 text-xs mt-1">{item.medicine.packagingSize}</p>
 
-          <p className="mt-1 font-semibold text-gray-900">
-            ₹{item.priceAtTime.toFixed(2)}
-          </p>
+          <p className="mt-1 font-semibold text-gray-900">₹{item.priceAtTime.toFixed(2)}</p>
 
           {/* Delivery Info + Delete */}
           <div className="mt-3 flex items-center justify-between">
-            <p className="text-xs sm:text-sm text-gray-600">
-              Delivery in 5 days
-            </p>
+            <p className="text-xs sm:text-sm text-gray-600">Delivery in 5 days</p>
 
             <button
               onClick={handleDelete}

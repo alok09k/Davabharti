@@ -6,12 +6,10 @@ import Footer from '@/components/layout/footer/Footer';
 import HydrationMarker from './home/components/HydrationMarker';
 import ReduxProvider from '@/store/ReduxProvider';
 
-
-
 const inter = Inter({
-  variable: "--font-inter", // ✅ Define Inter font variable
-  subsets: ["latin"],
-  display: "swap", // good for performance
+  variable: '--font-inter', // ✅ Define Inter font variable
+  subsets: ['latin'],
+  display: 'swap', // good for performance
 });
 
 export const metadata: Metadata = {
@@ -27,12 +25,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.variable} antialiased`}>
-        
-         <ReduxProvider>
-         <Header />
-        {children}
-        <Footer />
-        <HydrationMarker /> {/* ✅ Marks hydration */}
+        <ReduxProvider>
+          <Header />
+          {children}
+          <Footer />
+          <HydrationMarker /> {/* ✅ Marks hydration */}
         </ReduxProvider>
       </body>
     </html>

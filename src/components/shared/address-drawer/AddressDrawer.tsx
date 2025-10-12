@@ -1,20 +1,20 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { HiPlus } from "react-icons/hi";
-import { IoAddCircleOutline, IoClose } from "react-icons/io5";
-import AddressForm, { AddressFormValues } from "@/app/user/addresses/components/AddressForm";
+import { useState } from 'react';
+import { HiPlus } from 'react-icons/hi';
+import { IoAddCircleOutline, IoClose } from 'react-icons/io5';
+import AddressForm, { AddressFormValues } from '@/app/user/addresses/components/AddressForm';
 
 interface AddressDrawerProps {
   onAdd: (data: AddressFormValues) => void;
   buttonLabel?: string;
-  showGrayButton?:boolean
+  showGrayButton?: boolean;
 }
 
 export default function AddressDrawer({
   onAdd,
-  buttonLabel = "Add New Address",
-  showGrayButton=false
+  buttonLabel = 'Add New Address',
+  showGrayButton = false,
 }: AddressDrawerProps) {
   const [showDrawer, setShowDrawer] = useState(false);
 
@@ -25,37 +25,38 @@ export default function AddressDrawer({
   return (
     <>
       {/* Trigger Button */}
-      {showGrayButton &&  <button
+      {showGrayButton && (
+        <button
           type="button"
-           onClick={() => setShowDrawer(true)}
+          onClick={() => setShowDrawer(true)}
           className="flex min-h-[140px] bg-gray-50 items-center justify-center flex-col border-2 border-dashed border-gray-200 rounded-md p-4 text-sm text-gray-600 hover:border-primary hover:text-primary transition"
           aria-label="Add new address"
         >
           <IoAddCircleOutline className="w-7 h-7 mb-2" />
           <span className="font-medium">Add New Address</span>
         </button>
-      }
-      {
-        !showGrayButton && <button
-        type="button"
-        onClick={() => setShowDrawer(true)}
-        className="flex items-center gap-2 text-blue-600 font-medium text-sm border border-gray-200 rounded-md px-4 py-3 bg-white hover:bg-blue-50 transition cursor-pointer"
-      >
-        <HiPlus className="w-5 h-5" />
-        {buttonLabel}
-      </button>
-      }
+      )}
+      {!showGrayButton && (
+        <button
+          type="button"
+          onClick={() => setShowDrawer(true)}
+          className="flex items-center gap-2 text-blue-600 font-medium text-sm border border-gray-200 rounded-md px-4 py-3 bg-white hover:bg-blue-50 transition cursor-pointer"
+        >
+          <HiPlus className="w-5 h-5" />
+          {buttonLabel}
+        </button>
+      )}
 
       {/* Drawer */}
       <div
         className={`fixed inset-0 z-50 flex justify-end transition-transform duration-300 ${
-          showDrawer ? "translate-x-0" : "translate-x-full"
+          showDrawer ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
         {/* Overlay */}
         <div
           className={`flex-1 bg-black/30 backdrop-blur-sm transition-opacity duration-300 ${
-            showDrawer ? "opacity-100" : "opacity-0 pointer-events-none"
+            showDrawer ? 'opacity-100' : 'opacity-0 pointer-events-none'
           }`}
           onClick={() => setShowDrawer(false)}
         ></div>

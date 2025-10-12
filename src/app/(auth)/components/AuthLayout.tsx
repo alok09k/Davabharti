@@ -89,11 +89,11 @@
 //                 {description}
 //               </p>
 //             </div>
-            
+
 //              {/* OR Divider + Google */}
 //               {type !== 'otp' && (
 //                 <>
-                 
+
 //                   <button
 //                     onClick={onGoogleLogin}
 //                     className="w-full mt-3 md:mt-6 text-sm md:text-base border rounded-md px-4 py-1 md:py-2 flex items-center justify-center gap-2 hover:bg-slate-50"
@@ -115,8 +115,7 @@
 //             <div className="mt-8 md:mt-0 flex flex-col w-full">
 //               {/* children will be input fields or OTP boxes */}
 //               {children}
-              
-              
+
 //               {/* Submit Button */}
 //               <button
 //                 onClick={onSubmit}
@@ -125,7 +124,6 @@
 //                 {type === 'login' ? 'Login' : type === 'signup' ? 'Sign Up' : 'Verify & Continue'}
 //               </button>
 
-           
 //             </div>
 //           </div>
 //         </div>
@@ -272,12 +270,36 @@ import AuthSlideCard from '@/components/shared/card/AuthSlideCard';
 import { FcGoogle } from 'react-icons/fc';
 
 export const bannerItems = [
-  { image: "/auth/Home-Delivery-of-Medicines.png", title: "Free Home delivery", description: "Explore amazing destinations and make unforgettable memories." },
-  { image: "/auth/Helthcare.png", title: "Adventure Awaits", description: "Gear up for thrilling experiences in every corner of the globe." },
-  { image: "/auth/Health-Related-Queries.png", title: "Relax and Unwind", description: "Find peace in beautiful landscapes and serene escapes." },
-  { image: "/auth/imgi_36_ms8c7ad5qcgne2xhdlc3.png", title: "Cultural Journeys", description: "Immerse yourself in rich cultures and vibrant traditions." },
-  { image: "/auth/Know-Your-Medicines.png", title: "Food & Flavor", description: "Savor the tastes of the world with unique culinary adventures." },
-  { image: "/imgi_38_dlqs6iyqezfblkzohx0t.png", title: "Hidden Gems", description: "Discover secret spots off the beaten path that inspire awe." },
+  {
+    image: '/auth/Home-Delivery-of-Medicines.png',
+    title: 'Free Home delivery',
+    description: 'Explore amazing destinations and make unforgettable memories.',
+  },
+  {
+    image: '/auth/Helthcare.png',
+    title: 'Adventure Awaits',
+    description: 'Gear up for thrilling experiences in every corner of the globe.',
+  },
+  {
+    image: '/auth/Health-Related-Queries.png',
+    title: 'Relax and Unwind',
+    description: 'Find peace in beautiful landscapes and serene escapes.',
+  },
+  {
+    image: '/auth/imgi_36_ms8c7ad5qcgne2xhdlc3.png',
+    title: 'Cultural Journeys',
+    description: 'Immerse yourself in rich cultures and vibrant traditions.',
+  },
+  {
+    image: '/auth/Know-Your-Medicines.png',
+    title: 'Food & Flavor',
+    description: 'Savor the tastes of the world with unique culinary adventures.',
+  },
+  {
+    image: '/imgi_38_dlqs6iyqezfblkzohx0t.png',
+    title: 'Hidden Gems',
+    description: 'Discover secret spots off the beaten path that inspire awe.',
+  },
 ];
 
 interface AuthLayoutProps {
@@ -286,17 +308,24 @@ interface AuthLayoutProps {
   onGoogleLogin: () => void;
   children: ReactNode;
   onSwitchAuth?: () => void;
-   loading?: boolean;
+  loading?: boolean;
   loadingText?: string;
 }
 
-const AuthLayout: React.FC<AuthLayoutProps> = ({ type, onSubmit, onGoogleLogin, children, onSwitchAuth,loading,loadingText }) => {
+const AuthLayout: React.FC<AuthLayoutProps> = ({
+  type,
+  onSubmit,
+  onGoogleLogin,
+  children,
+  onSwitchAuth,
+  loading,
+  loadingText,
+}) => {
   const isLogin = type === 'login';
   const title = isLogin ? 'Login' : type === 'signup' ? 'Sign Up' : 'Enter OTP';
-  const description =
-    isLogin
-      ? 'Get access to your orders, lab tests & doctor consultations'
-      : type === 'signup'
+  const description = isLogin
+    ? 'Get access to your orders, lab tests & doctor consultations'
+    : type === 'signup'
       ? 'Please enter your Mobile number to receive One Time Password (OTP)'
       : 'Enter the OTP sent to your mobile number';
 
@@ -305,7 +334,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ type, onSubmit, onGoogleLogin, 
   useEffect(() => {
     if (type !== 'otp') return;
     const interval = setInterval(() => {
-      setTimer(prev => (prev > 0 ? prev - 1 : 0));
+      setTimer((prev) => (prev > 0 ? prev - 1 : 0));
     }, 1000);
     return () => clearInterval(interval);
   }, [type]);
@@ -315,7 +344,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ type, onSubmit, onGoogleLogin, 
       <div className="min-h-[90dvh] flex flex-col md:flex-row px-4 md:px-10 py-6 md:py-8">
         {/* Carousel */}
         <div className="md:w-1/2 min-h-[40dvh] md:min-h-[90dvh] border-b md:border-b-0 md:border-r border-gray-200 flex justify-center items-center">
-         <div className="w-full max-w-[500px] h-full flex justify-center">
+          <div className="w-full max-w-[500px] h-full flex justify-center">
             <Carousel
               items={bannerItems}
               slidesPerViewDesktop={1}
@@ -334,15 +363,19 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ type, onSubmit, onGoogleLogin, 
 
         {/* Form Section */}
         <div className="md:w-1/2 min-h-[40dvh] md:min-h-[90dvh]  flex flex-col md:pt-20 md:pb-6 px-4 md:px-20 items-center mt-6 md:mt-0">
-          <div className={`h-full flex flex-col ${type !== 'otp' && "justify-between"} w-full`}>
+          <div className={`h-full flex flex-col ${type !== 'otp' && 'justify-between'} w-full`}>
             {/* Title & Description */}
             <div className="flex flex-col items-center">
               <h1 className="text-xl md:text-4xl">{title}</h1>
-              <p className="text-gray-500 text-sm md:text-base mt-2 md:mt-4 text-center md:text-start">{description}</p>
+              <p className="text-gray-500 text-sm md:text-base mt-2 md:mt-4 text-center md:text-start">
+                {description}
+              </p>
             </div>
 
             {/* Form / Inputs */}
-            <div className={`flex flex-col w-full mt-8 md:mt-16 ${type === 'otp' ? 'space-y-6 md:space-y-8' : 'space-y-6'}`}>
+            <div
+              className={`flex flex-col w-full mt-8 md:mt-16 ${type === 'otp' ? 'space-y-6 md:space-y-8' : 'space-y-6'}`}
+            >
               {/* Google login button for login/signup */}
               {type !== 'otp' && (
                 <>
@@ -377,59 +410,69 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ type, onSubmit, onGoogleLogin, 
 
               {/* Submit button */}
               {/* Submit button */}
-<button
-  onClick={onSubmit}
-  disabled={loading}
-  className={`w-full bg-primary py-1 md:py-2 text-base md:text-xl lg:text-2xl font-bold rounded-lg text-white flex justify-center items-center gap-2 transition-all ${
-    loading ? 'opacity-70 cursor-not-allowed' : 'hover:bg-primary/90'
-  }`}
->
-  {loading ? (
-    <>
-      <svg
-        className="animate-spin h-5 w-5 text-white"
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-      >
-        <circle
-          className="opacity-25"
-          cx="12"
-          cy="12"
-          r="10"
-          stroke="currentColor"
-          strokeWidth="4"
-        />
-        <path
-          className="opacity-75"
-          fill="currentColor"
-          d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
-        />
-      </svg>
-      <span>{loadingText}</span>
-    </>
-  ) : (
-    <span>
-      {isLogin ? 'Login' : type === 'signup' ? 'Sign Up' : 'Verify & Continue'}
-    </span>
-  )}
-</button>
+              <button
+                onClick={onSubmit}
+                disabled={loading}
+                className={`w-full bg-primary py-1 md:py-2 text-base md:text-xl lg:text-2xl font-bold rounded-lg text-white flex justify-center items-center gap-2 transition-all ${
+                  loading ? 'opacity-70 cursor-not-allowed' : 'hover:bg-primary/90'
+                }`}
+              >
+                {loading ? (
+                  <>
+                    <svg
+                      className="animate-spin h-5 w-5 text-white"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      />
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+                      />
+                    </svg>
+                    <span>{loadingText}</span>
+                  </>
+                ) : (
+                  <span>
+                    {isLogin ? 'Login' : type === 'signup' ? 'Sign Up' : 'Verify & Continue'}
+                  </span>
+                )}
+              </button>
 
               {/* Bottom links for login/signup */}
               {type !== 'otp' && (
                 <div className="flex flex-col justify-center items-center mt-3 md:mt-6 text-center">
                   <div className="flex gap-1 font-bold text-sm md:text-base items-center">
-                    <span className="text-gray-600">{isLogin ? 'New on DavaBharti?' : 'Have an account?'}</span>
+                    <span className="text-gray-600">
+                      {isLogin ? 'New on DavaBharti?' : 'Have an account?'}
+                    </span>
                     <button className="text-primary" onClick={onSwitchAuth}>
                       {isLogin ? 'Sign Up' : 'Login'}
                     </button>
                   </div>
                   <p className="mt-2 md:mt-4 text-[12px] md:text-base text-gray-500">
                     By {isLogin ? 'logging in' : 'signing up'}, you agree to our <br />
-                    <Link href="#" className="underline">Terms and Conditions</Link> & <Link href="#" className="underline">Privacy Policy</Link>
+                    <Link href="#" className="underline">
+                      Terms and Conditions
+                    </Link>{' '}
+                    &{' '}
+                    <Link href="#" className="underline">
+                      Privacy Policy
+                    </Link>
                   </p>
                   {isLogin && (
-                    <button className="mt-2 md:mt-4 text-primary text-sm md:text-base">Need help? Get In Touch</button>
+                    <button className="mt-2 md:mt-4 text-primary text-sm md:text-base">
+                      Need help? Get In Touch
+                    </button>
                   )}
                 </div>
               )}
@@ -442,4 +485,3 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ type, onSubmit, onGoogleLogin, 
 };
 
 export default AuthLayout;
-

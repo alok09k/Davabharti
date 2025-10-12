@@ -1,5 +1,5 @@
-"use client";
-import { useEffect, useState, useRef, useCallback } from "react";
+'use client';
+import { useEffect, useState, useRef, useCallback } from 'react';
 
 interface Medicine {
   productCode: string;
@@ -45,14 +45,14 @@ export function useMedicines(searchTerm?: string) {
         signal: abortControllerRef.current.signal,
       });
 
-      if (!res.ok) throw new Error("Failed to fetch medicines");
+      if (!res.ok) throw new Error('Failed to fetch medicines');
       const json: MedicinesResponse = await res.json();
 
       setMedicines((prev) => [...prev, ...json.data]);
       setHasMore(json.hasMore);
       setOffset((prev) => prev + LIMIT);
     } catch (err: any) {
-      if (err.name !== "AbortError") {
+      if (err.name !== 'AbortError') {
         setError(err.message);
       }
     } finally {

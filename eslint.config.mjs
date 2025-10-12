@@ -19,7 +19,16 @@ export default [
     'plugin:prettier/recommended'
   ),
   {
-    ignores: ['node_modules/**', '.next/**', 'out/**', 'build/**', 'next-env.d.ts'],
+    ignores: [
+      'node_modules',
+      'dist',
+      'build',
+      'public',
+      '.next',
+      'coverage',
+      'vite.config.*',
+      'eslint.config.*',
+    ],
     rules: {
       'prettier/prettier': ['error', { endOfLine: 'auto' }],
       'react/react-in-jsx-scope': 'off', // Next 13+ does not need React import

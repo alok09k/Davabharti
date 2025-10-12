@@ -1,27 +1,27 @@
-"use client";
-import { useForm, Controller } from "react-hook-form";
-import Link from "next/link";
-import { useEffect } from "react";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { fetchCart } from "@/features/cart/cartThunks";
-import { createProductOrder } from "@/features/order/orderThunks";
-import { CartItem } from "@/features/cart/types";
-import PrescriptionSection from "@/components/shared/prescription-section/PrescriptionSection";
-import PreviewCard from "./components/PreviewCard";
-import type { CreateProductOrderPayload } from "@/features/order/types";
+'use client';
+import { useForm, Controller } from 'react-hook-form';
+import Link from 'next/link';
+import { useEffect } from 'react';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { fetchCart } from '@/features/cart/cartThunks';
+import { createProductOrder } from '@/features/order/orderThunks';
+import { CartItem } from '@/features/cart/types';
+import PrescriptionSection from '@/components/shared/prescription-section/PrescriptionSection';
+import PreviewCard from './components/PreviewCard';
+import type { CreateProductOrderPayload } from '@/features/order/types';
 
 interface BillingSummaryForm {
-  paymentOption: "online" | "cod";
+  paymentOption: 'online' | 'cod';
 }
 
 export default function PreviewPage() {
   const dispatch = useAppDispatch();
 
   const { control, handleSubmit, watch } = useForm<BillingSummaryForm>({
-    defaultValues: { paymentOption: "online" },
+    defaultValues: { paymentOption: 'online' },
   });
 
-  const selectedPayment = watch("paymentOption");
+  const selectedPayment = watch('paymentOption');
 
   useEffect(() => {
     dispatch(fetchCart());
@@ -30,14 +30,10 @@ export default function PreviewPage() {
   const { carts } = useAppSelector((state) => state.cart);
   const currentCart = carts?.[0];
 
-  const { selectedAddressForOrder } = useAppSelector(
-    (state) => state.userProfile
-  );
+  const { selectedAddressForOrder } = useAppSelector((state) => state.userProfile);
   const address = selectedAddressForOrder;
 
-  const { orderSelectedPrescription } = useAppSelector(
-    (state) => state.prescription
-  );
+  const { orderSelectedPrescription } = useAppSelector((state) => state.prescription);
 
   const confirmOrderHandler = () => {
     if (!currentCart || !address) return;
@@ -49,13 +45,10 @@ export default function PreviewPage() {
         medicineId: item.medicine.id,
         quantity: item.quantity,
       })),
-      prescription:
-        orderSelectedPrescription?.length > 0
-          ? orderSelectedPrescription
-          : undefined,
+      prescription: orderSelectedPrescription?.length > 0 ? orderSelectedPrescription : undefined,
     };
 
-    console.log("Final order payload:", payload);
+    console.log('Final order payload:', payload);
     dispatch(createProductOrder(payload));
   };
 
@@ -84,9 +77,7 @@ export default function PreviewPage() {
         {/* Billing */}
         <div className="mt-6">
           <form
-            onSubmit={handleSubmit((data) =>
-              console.log("Payment option:", data.paymentOption)
-            )}
+            onSubmit={handleSubmit((data) => console.log('Payment option:', data.paymentOption))}
             className="bg-white px-4 py-6 sm:rounded-lg sm:px-6 lg:grid lg:grid-cols-12 lg:gap-x-8 lg:px-8 lg:py-4"
           >
             {/* 🏠 Address & Payment */}
@@ -95,9 +86,7 @@ export default function PreviewPage() {
               <div>
                 <dt className="font-medium text-gray-900">Delivery address</dt>
                 <dd className="mt-3 text-gray-500 leading-relaxed">
-                  <span className="block font-semibold text-gray-800">
-                    {address?.name}
-                  </span>
+                  <span className="block font-semibold text-gray-800">{address?.name}</span>
                   {address?.address_line_1 && (
                     <span className="block">{address.address_line_1}</span>
                   )}
@@ -116,9 +105,7 @@ export default function PreviewPage() {
 
               {/* Payment Option */}
               <div>
-                <dt className="font-medium text-gray-900 mb-3">
-                  Payment Option
-                </dt>
+                <dt className="font-medium text-gray-900 mb-3">Payment Option</dt>
                 <dd className="flex flex-col gap-2">
                   <Controller
                     name="paymentOption"
@@ -129,25 +116,21 @@ export default function PreviewPage() {
                           <input
                             type="radio"
                             value="online"
-                            checked={field.value === "online"}
-                            onChange={() => field.onChange("online")}
+                            checked={field.value === 'online'}
+                            onChange={() => field.onChange('online')}
                             className="text-primary focus:ring-primary"
                           />
-                          <span className="text-gray-700 text-sm">
-                            Online Payment
-                          </span>
+                          <span className="text-gray-700 text-sm">Online Payment</span>
                         </label>
                         <label className="flex items-center gap-2 cursor-pointer">
                           <input
                             type="radio"
                             value="cod"
-                            checked={field.value === "cod"}
-                            onChange={() => field.onChange("cod")}
+                            checked={field.value === 'cod'}
+                            onChange={() => field.onChange('cod')}
                             className="text-primary focus:ring-primary"
                           />
-                          <span className="text-gray-700 text-sm">
-                            Cash on Delivery (COD)
-                          </span>
+                          <span className="text-gray-700 text-sm">Cash on Delivery (COD)</span>
                         </label>
                       </div>
                     )}
@@ -160,9 +143,7 @@ export default function PreviewPage() {
             <dl className="mt-8 divide-y divide-gray-200 text-sm lg:col-span-5 lg:mt-0">
               <div className="flex items-center justify-between pb-4">
                 <dt className="text-gray-600">Subtotal</dt>
-                <dd className="font-medium text-gray-900">
-                  ₹{currentCart?.sub_total}
-                </dd>
+                <dd className="font-medium text-gray-900">₹{currentCart?.sub_total}</dd>
               </div>
               <div className="flex items-center justify-between py-4">
                 <dt className="text-gray-600">Shipping</dt>
@@ -174,22 +155,18 @@ export default function PreviewPage() {
               </div>
               <div className="flex items-center justify-between pt-4">
                 <dt className="font-semibold text-gray-900">Order Total</dt>
-                <dd className="font-semibold text-indigo-600">
-                  ₹{currentCart?.sub_total}
-                </dd>
+                <dd className="font-semibold text-indigo-600">₹{currentCart?.sub_total}</dd>
               </div>
 
               {/* Confirm Order Button */}
               <div className="pt-6">
-                <Link href="">
-                  <button
-                    type="button"
-                    onClick={confirmOrderHandler}
-                    className="w-full bg-primary text-white text-sm font-medium py-3 rounded-lg cursor-pointer transition-all"
-                  >
-                    Confirm Order
-                  </button>
-                </Link>
+                <button
+                  type="button"
+                  onClick={confirmOrderHandler}
+                  className="w-full bg-primary text-white text-sm font-medium py-3 rounded-lg cursor-pointer transition-all"
+                >
+                  Confirm Order
+                </button>
               </div>
             </dl>
           </form>

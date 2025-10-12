@@ -1,7 +1,7 @@
-"use client";
-import React from "react";
-import Image from "next/image";
-import { FaTag } from "react-icons/fa";
+'use client';
+import React from 'react';
+import Image from 'next/image';
+import { FaTag } from 'react-icons/fa';
 
 interface CouponCardProps {
   code: string;
@@ -13,7 +13,7 @@ interface CouponCardProps {
 export default function CouponCard({
   code,
   description,
-  termsLink = "#",
+  termsLink = '#',
   onApply,
 }: CouponCardProps) {
   return (
@@ -31,9 +31,7 @@ export default function CouponCard({
             <h3 className="text-primary font-semibold text-base sm:text-lg tracking-wide">
               {code}
             </h3>
-            <p className="text-sm text-gray-700 mt-1 leading-snug max-w-md">
-              {description}
-            </p>
+            <p className="text-sm text-gray-700 mt-1 leading-snug max-w-md">{description}</p>
             <a
               href={termsLink}
               className="text-xs text-primary underline mt-2 inline-block hover:text-primary/80 transition"

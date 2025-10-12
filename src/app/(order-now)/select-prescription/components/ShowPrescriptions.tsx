@@ -90,7 +90,6 @@
 //   );
 // }
 
-
 // 'use client';
 // import React, { useEffect, useState } from 'react';
 // import { useAppDispatch, useAppSelector } from '@/store/hooks';
@@ -207,15 +206,13 @@
 //   );
 // }
 
-
-
 // 'use client';
 // import React, { useState } from 'react';
 // import { useAppDispatch, useAppSelector } from '@/store/hooks';
-// import { 
-//   removeSavedPrescription, 
-//   setOrderSelectedPrescriptions, 
-//   setQuickOrderSelectedPrescriptions 
+// import {
+//   removeSavedPrescription,
+//   setOrderSelectedPrescriptions,
+//   setQuickOrderSelectedPrescriptions
 // } from '@/features/prescriptions/prescriptionSlice';
 // import Link from 'next/link';
 // import { FaTrash } from 'react-icons/fa';
@@ -245,16 +242,16 @@
 //   // Continue button - store in quickOrderSelectedPrescription and navigate
 //   const handleContinue = () => {
 //   if (selected.length === 0) return;
-  
+
 //   // Get the selected prescription URLs
 //   const selectedUrls = prescriptions
 //     .filter(p => selected.includes(p.id))
 //     .map(p => p.url); // ✅ Store URLs instead of IDs
-  
+
 //   // Store selected prescription URLs in quickOrderSelectedPrescription Redux state
 //   if(orderType==="quickOrder")dispatch(setQuickOrderSelectedPrescriptions(selectedUrls));
 //   if(orderType==="order")dispatch(setOrderSelectedPrescriptions(selectedUrls))
-  
+
 //   // Navigate to next page
 //   router.push(href);
 // };
@@ -330,10 +327,10 @@
 'use client';
 import React, { useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { 
-  removeSavedPrescription, 
-  setOrderSelectedPrescriptions, 
-  setQuickOrderSelectedPrescriptions 
+import {
+  removeSavedPrescription,
+  setOrderSelectedPrescriptions,
+  setQuickOrderSelectedPrescriptions,
 } from '@/features/prescriptions/prescriptionSlice';
 import { FaTrash, FaFilePrescription } from 'react-icons/fa';
 import { useRouter } from 'next/navigation';
@@ -352,9 +349,7 @@ export default function ShowPrescriptions({
   const [selected, setSelected] = useState<string[]>([]);
 
   const handleSelect = (id: string) => {
-    setSelected((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
-    );
+    setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
   const handleDelete = (id: string) => {
@@ -365,21 +360,16 @@ export default function ShowPrescriptions({
   const handleContinue = () => {
     if (selected.length === 0) return;
 
-    const selectedUrls = prescriptions
-      .filter((p) => selected.includes(p.id))
-      .map((p) => p.url);
+    const selectedUrls = prescriptions.filter((p) => selected.includes(p.id)).map((p) => p.url);
 
-    if (orderType === 'quickOrder')
-      dispatch(setQuickOrderSelectedPrescriptions(selectedUrls));
-    if (orderType === 'order')
-      dispatch(setOrderSelectedPrescriptions(selectedUrls));
+    if (orderType === 'quickOrder') dispatch(setQuickOrderSelectedPrescriptions(selectedUrls));
+    if (orderType === 'order') dispatch(setOrderSelectedPrescriptions(selectedUrls));
 
     router.push(href);
   };
 
   return (
-    <div >
-
+    <div>
       <div className="flex  overflow-y-auto items-center gap-4 py-4">
         {/* 🧩 Empty state when no prescriptions */}
         {prescriptions.length <= 0 && (
@@ -409,11 +399,7 @@ export default function ShowPrescriptions({
             </button>
 
             {p.mimeType.includes('image') ? (
-              <img
-                src={p.url}
-                alt={p.fileName}
-                className="w-full h-full object-cover"
-              />
+              <img src={p.url} alt={p.fileName} className="w-full h-full object-cover" />
             ) : (
               <div className="flex flex-col items-center justify-center w-full h-full bg-gray-100 text-xs text-red-500 p-2 text-center">
                 <span>PDF File</span>
@@ -439,9 +425,7 @@ export default function ShowPrescriptions({
       {/* ⚠️ Message when no selection but files exist */}
       {prescriptions.length > 0 && selected.length === 0 && (
         <div className="flex flex-col items-center justify-center py-6 w-full">
-          <p className="text-gray-500 text-sm mb-4">
-            Select at least one prescription to continue
-          </p>
+          <p className="text-gray-500 text-sm mb-4">Select at least one prescription to continue</p>
         </div>
       )}
     </div>

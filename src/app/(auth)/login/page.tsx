@@ -36,8 +36,6 @@
 //   },
 // ];
 
-
-
 // function Login() {
 //   return <main>
 //     < div className='min-h-[90dvh]  flex flex-col md:flex-row  px-4 md:px-10 py-6 md:py-8'>
@@ -69,7 +67,6 @@
 //           <div className='flex flex-col items-center'>
 //             <h1 className='text-xl md:text-4xl '>Login</h1>
 //             < p className='text-gray-500 text-sm md:text-base mt-3 md:mt-6 text-center md:text-start'>Get access to your orders, lab tests & doctor consultations</p>
-
 
 //           </div>
 
@@ -121,7 +118,6 @@
 
 //       </div>
 
-
 //     </div>
 //   </main>;
 // }
@@ -130,9 +126,9 @@
 
 // pages/auth/login.tsx
 
-"use client"
-import AuthLayout from "../components/AuthLayout";
-import { useAuthFlow } from "../hooks/useAuthFlow";
+'use client';
+import AuthLayout from '../components/AuthLayout';
+import { useAuthFlow } from '../hooks/useAuthFlow';
 export default function LoginPage() {
   const auth = useAuthFlow('LOGIN');
 
@@ -142,15 +138,15 @@ export default function LoginPage() {
       onSubmit={auth.stage === 'phone' ? auth.handleSendOtp : auth.handleVerifyOtp}
       onGoogleLogin={auth.handleGoogle}
       loading={auth.stage === 'phone' ? auth.sending : auth.verifying}
-  loadingText={
-    auth.stage === 'phone'
-      ? auth.sending
-        ? 'Requesting OTP...'
-        : undefined
-      : auth.verifying
-      ? 'Verifying...'
-      : undefined
-  }
+      loadingText={
+        auth.stage === 'phone'
+          ? auth.sending
+            ? 'Requesting OTP...'
+            : undefined
+          : auth.verifying
+            ? 'Verifying...'
+            : undefined
+      }
     >
       {auth.stage === 'phone' && (
         <input

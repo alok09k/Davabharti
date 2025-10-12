@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import React from "react";
-import Image from "next/image";
-import { FiTrash2 } from "react-icons/fi";
+import React from 'react';
+import Image from 'next/image';
+import { FiTrash2 } from 'react-icons/fi';
 
 interface PrescriptionCardProps {
   id: number | string;
@@ -12,9 +12,7 @@ interface PrescriptionCardProps {
 
 export default function PrescriptionCard({ id, image, onDelete }: PrescriptionCardProps) {
   return (
-    <div
-      className="relative group bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition"
-    >
+    <div className="relative group bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition">
       {/* Image */}
       <img
         src={image}

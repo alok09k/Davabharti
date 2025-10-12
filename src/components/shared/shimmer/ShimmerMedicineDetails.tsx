@@ -74,7 +74,9 @@ const ShimmerMedicineDetails = () => {
 
       {/* FAQ */}
       <div className="mt-10">
-        <Shimmer elements={Array(5).fill({ width: 'w-full', height: 'h-10', rounded: 'rounded-md' })} />
+        <Shimmer
+          elements={Array(5).fill({ width: 'w-full', height: 'h-10', rounded: 'rounded-md' })}
+        />
       </div>
     </div>
   );

@@ -31,7 +31,6 @@
 //   return { items: medicines, total, limit, offset };
 // };
 
-
 // export const fetchMedicinesApi = async (
 //   params: FetchMedicinesParams = {}
 // ): Promise<MedicinesListResponse> => {
@@ -47,23 +46,10 @@
 //   };
 // };
 
-
 // export const fetchMedicineByIdApi = async (id: string): Promise<Medicine> => {
 //   const { data } = await api.get(ENDPOINTS.MEDICINES.DETAIL(id));
 //   return data as Medicine;
 // };
-
-
-
-
-
-
-
-
-
-
-
-
 
 import api from '@/lib/axios';
 import type { Medicine, MedicinesListResponse, MedicineDetail } from './types';

@@ -1,9 +1,7 @@
-import React from 'react'
+import React from 'react';
 
 function uploadedPrescriptions() {
-  return (
-    <div>uploadedPrescriptions</div>
-  )
+  return <div>uploadedPrescriptions</div>;
 }
 
-export default uploadedPrescriptions
+export default uploadedPrescriptions;

@@ -3,8 +3,6 @@
 // import { useState, useRef, useEffect } from "react";
 // import { HiDotsVertical } from "react-icons/hi";
 
-
-
 // interface Props {
 //   data: Address;
 //   onEdit?: (address: Address) => void;
@@ -84,13 +82,12 @@
 //   );
 // }
 
-
 // src/components/shared/select-address/AddressCard.tsx
-"use client";
+'use client';
 
-import React, { useCallback, useEffect, useRef } from "react";
-import { Address } from "@/features/user-profile/types";
-import { HiDotsVertical } from "react-icons/hi";
+import React, { useCallback, useEffect, useRef } from 'react';
+import { Address } from '@/features/user-profile/types';
+import { HiDotsVertical } from 'react-icons/hi';
 
 interface Props {
   data: Address;
@@ -115,7 +112,7 @@ function AddressCardInner({ data, selected = false, onSelect, onEdit, onDelete }
   // keyboard select on Enter/Space
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
-      if (e.key === "Enter" || e.key === " ") {
+      if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         onSelect?.();
       }
@@ -130,8 +127,8 @@ function AddressCardInner({ data, selected = false, onSelect, onEdit, onDelete }
         setOpenMenu(false);
       }
     };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
   }, [openMenu]);
 
   return (
@@ -142,16 +139,16 @@ function AddressCardInner({ data, selected = false, onSelect, onEdit, onDelete }
       onKeyDown={handleKeyDown}
       onClick={() => onSelect?.()}
       className={[
-        "relative flex flex-col justify-between rounded-md p-4 border transition cursor-pointer min-h-[140px] bg-white",
-        selected ? "border-primary ring-2 ring-primary/30" : "border-gray-200 hover:shadow",
-      ].join(" ")}
+        'relative flex flex-col justify-between rounded-md p-4 border transition cursor-pointer min-h-[140px] bg-white',
+        selected ? 'border-primary ring-2 ring-primary/30' : 'border-gray-200 hover:shadow',
+      ].join(' ')}
     >
       {/* top-left radio indicator */}
       <span
         className={[
-          "absolute -left-2 -top-2 w-6 h-6 rounded-full border-2 flex items-center justify-center shadow-sm",
-          selected ? "bg-primary border-primary text-white" : "bg-white border-gray-300",
-        ].join(" ")}
+          'absolute -left-2 -top-2 w-6 h-6 rounded-full border-2 flex items-center justify-center shadow-sm',
+          selected ? 'bg-primary border-primary text-white' : 'bg-white border-gray-300',
+        ].join(' ')}
         aria-hidden
       >
         {/* small inner dot when selected */}
@@ -167,8 +164,7 @@ function AddressCardInner({ data, selected = false, onSelect, onEdit, onDelete }
           )}
 
           <div className="text-sm sm:text-base font-semibold text-gray-900">
-            {data.name}{" "}
-            <span className="font-normal text-gray-700 ml-2">{data.phone_number}</span>
+            {data.name} <span className="font-normal text-gray-700 ml-2">{data.phone_number}</span>
           </div>
 
           <div className="text-sm text-gray-700 mt-1 leading-relaxed">{formatLine(data)}</div>

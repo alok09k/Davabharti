@@ -5,7 +5,7 @@
 // import MedicineCard from "@/components/shared/card/MedicineCard";
 // import Shimmer from "@/components/shared/shimmer/Shimmer";
 // import { fetchMedicines } from "@/features/medicines/medicinesThunks";
-// import { useAppDispatch, useAppSelector } from "@/store/hooks"; 
+// import { useAppDispatch, useAppSelector } from "@/store/hooks";
 // import { useSearchParams } from "next/navigation";
 // import { XMarkIcon } from "@heroicons/react/24/outline";
 
@@ -172,21 +172,25 @@
 
 'use client';
 
-import { useEffect, useRef, useCallback, useState } from "react";
-import Filter, { filterSections, AppliedFilters } from "@/components/shared/filter/Filter";
-import MedicineCard from "@/components/shared/card/MedicineCard";
-import Shimmer from "@/components/shared/shimmer/Shimmer";
-import { fetchMedicines } from "@/features/medicines/medicinesThunks";
-import { useAppDispatch, useAppSelector } from "@/store/hooks"; 
-import { XMarkIcon } from "@heroicons/react/24/outline";
+import { useEffect, useRef, useCallback, useState } from 'react';
+import Filter, { filterSections, AppliedFilters } from '@/components/shared/filter/Filter';
+import MedicineCard from '@/components/shared/card/MedicineCard';
+import Shimmer from '@/components/shared/shimmer/Shimmer';
+import { fetchMedicines } from '@/features/medicines/medicinesThunks';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { XMarkIcon } from '@heroicons/react/24/outline';
 
 const LIMIT = 12;
 
 const Medicines = () => {
   const dispatch = useAppDispatch();
-  const { items: medicines, loading, error, total, offset } = useAppSelector(
-    (state) => state.medicines
-  );
+  const {
+    items: medicines,
+    loading,
+    error,
+    total,
+    offset,
+  } = useAppSelector((state) => state.medicines);
 
   const hasMore = offset < total;
   const observerRef = useRef<IntersectionObserver | null>(null);
@@ -215,10 +219,10 @@ const Medicines = () => {
 
   // Fetch medicines when appliedFilters change
   useEffect(() => {
-    const categoryFilter = appliedFilters["category"]?.join(",") || undefined;
-    const brandFilter = appliedFilters["brand"]?.join(",") || undefined;
-    const conditionFilter = appliedFilters["condition"]?.join(",") || undefined;
-    const formFilter = appliedFilters["form"]?.join(",") || undefined;
+    const categoryFilter = appliedFilters['category']?.join(',') || undefined;
+    const brandFilter = appliedFilters['brand']?.join(',') || undefined;
+    const conditionFilter = appliedFilters['condition']?.join(',') || undefined;
+    const formFilter = appliedFilters['form']?.join(',') || undefined;
 
     dispatch(
       fetchMedicines({
@@ -236,10 +240,10 @@ const Medicines = () => {
   const renderChips = () => {
     const chips: { section: string; value: string; label: string }[] = [];
     Object.entries(appliedFilters).forEach(([sectionId, values]) => {
-      const section = filterSections.find(f => f.id === sectionId);
+      const section = filterSections.find((f) => f.id === sectionId);
       if (!section) return;
       values.forEach((val: string) => {
-        const option = section.options.find(o => o.value === val);
+        const option = section.options.find((o) => o.value === val);
         if (option) chips.push({ section: sectionId, value: option.value, label: option.label });
       });
     });
@@ -249,9 +253,9 @@ const Medicines = () => {
   const chips = renderChips();
 
   const removeFilter = (sectionId: string, value: string) => {
-    setAppliedFilters(prev => {
+    setAppliedFilters((prev) => {
       const updated = { ...prev };
-      updated[sectionId] = updated[sectionId]?.filter(v => v !== value) || [];
+      updated[sectionId] = updated[sectionId]?.filter((v) => v !== value) || [];
       if (updated[sectionId].length === 0) delete updated[sectionId];
       return updated;
     });
@@ -263,7 +267,6 @@ const Medicines = () => {
   return (
     <div className="bg-white w-full sm:px-6 md:px-1">
       <div className="mx-auto flex flex-col lg:flex-row lg:gap-x-8">
-
         {/* Sidebar Filter */}
         <aside className="w-full lg:w-56 mb-4 lg:mb-0">
           <Filter
@@ -278,11 +281,10 @@ const Medicines = () => {
 
         {/* Main Content */}
         <main className="flex-1 flex flex-col">
-
           {/* Chips */}
           {chips.length > 0 && (
             <div className="flex gap-2 mb-4 items-center overflow-x-auto whitespace-nowrap scrollbar-hidden md:mt-2">
-              {chips.map(chip => (
+              {chips.map((chip) => (
                 <span
                   key={`${chip.section}-${chip.value}`}
                   className="inline-flex items-center gap-1 bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded-full flex-shrink-0"
@@ -304,55 +306,58 @@ const Medicines = () => {
 
           {/* Product Grid */}
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-  {medicines.map((medicine, idx) => {
-    const isLast = idx === medicines.length - 1;
+            {medicines.map((medicine, idx) => {
+              const isLast = idx === medicines.length - 1;
 
-    // Parse numbers safely
-    const mrp = parseFloat(medicine.mrp ?? "0");
-    const salePrice = parseFloat(medicine.sale_price ?? medicine.mrp ?? "0");
-    const discount = mrp ? Math.round(((mrp - salePrice) / mrp) * 100) : 0;
+              // Parse numbers safely
+              const mrp = parseFloat(medicine.mrp ?? '0');
+              const salePrice = parseFloat(medicine.sale_price ?? medicine.mrp ?? '0');
+              const discount = mrp ? Math.round(((mrp - salePrice) / mrp) * 100) : 0;
 
-    const card = (
-      <MedicineCard
-        key={medicine.id}
-        product={{
-          id: medicine.id,
-          name: medicine.product_name,
-          description: medicine.packaging_size ?? "",
-          price: `₹${salePrice.toFixed(2)}`,
-          mrp: mrp ? `₹${mrp.toFixed(2)}` : undefined,
-          discount: discount > 0 ? `${discount}% OFF` : undefined,
-          rating: 4,
-          reviewCount: 0,
-          imageSrc: "/placeholder.jpg",
-          imageAlt: medicine.product_name,
-          href: "#",
-        }}
-      />
-    );
+              const card = (
+                <MedicineCard
+                  key={medicine.id}
+                  product={{
+                    id: medicine.id,
+                    name: medicine.product_name,
+                    description: medicine.packaging_size ?? '',
+                    price: `₹${salePrice.toFixed(2)}`,
+                    mrp: mrp ? `₹${mrp.toFixed(2)}` : undefined,
+                    discount: discount > 0 ? `${discount}% OFF` : undefined,
+                    rating: 4,
+                    reviewCount: 0,
+                    imageSrc: '/placeholder.jpg',
+                    imageAlt: medicine.product_name,
+                    href: '#',
+                  }}
+                />
+              );
 
-    return isLast ? <div ref={lastMedicineRef} key={medicine.id}>{card}</div> : card;
-  })}
+              return isLast ? (
+                <div ref={lastMedicineRef} key={medicine.id}>
+                  {card}
+                </div>
+              ) : (
+                card
+              );
+            })}
 
-  {loading &&
-    Array.from({ length: 8 }).map((_, i) => (
-      <Shimmer
-        key={i}
-        className="p-2"
-        elements={[
-          { width: "w-full", height: "h-40", rounded: "rounded-lg" },
-          { width: "w-3/4", height: "h-4" },
-          { width: "w-1/2", height: "h-4" },
-        ]}
-      />
-    ))}
-</div>
-
+            {loading &&
+              Array.from({ length: 8 }).map((_, i) => (
+                <Shimmer
+                  key={i}
+                  className="p-2"
+                  elements={[
+                    { width: 'w-full', height: 'h-40', rounded: 'rounded-lg' },
+                    { width: 'w-3/4', height: 'h-4' },
+                    { width: 'w-1/2', height: 'h-4' },
+                  ]}
+                />
+              ))}
+          </div>
 
           {error && (
-            <div className="text-red-500 mt-4 text-center">
-              Failed to load medicines: {error}
-            </div>
+            <div className="text-red-500 mt-4 text-center">Failed to load medicines: {error}</div>
           )}
         </main>
       </div>

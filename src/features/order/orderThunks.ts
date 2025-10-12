@@ -90,6 +90,7 @@ export const createPrescriptionOrder = createAsyncThunk<
   { rejectValue: string }
 >('order/createPrescriptionOrder', async (payload, thunkAPI) => {
   try {
+    console.log(payload);
     return await createPrescriptionOrderApi(payload);
   } catch (err: any) {
     return thunkAPI.rejectWithValue(
@@ -99,31 +100,27 @@ export const createPrescriptionOrder = createAsyncThunk<
 });
 
 // ✅ Fetch all orders
-export const fetchOrders = createAsyncThunk<
-  OrderSummary[],
-  void,
-  { rejectValue: string }
->('order/fetchOrders', async (_, thunkAPI) => {
-  try {
-    return await fetchOrdersApi();
-  } catch (err: any) {
-    return thunkAPI.rejectWithValue(
-      err?.response?.data?.message ?? 'Failed to fetch orders'
-    );
+export const fetchOrders = createAsyncThunk<OrderSummary[], void, { rejectValue: string }>(
+  'order/fetchOrders',
+  async (_, thunkAPI) => {
+    try {
+      return await fetchOrdersApi();
+    } catch (err: any) {
+      return thunkAPI.rejectWithValue(err?.response?.data?.message ?? 'Failed to fetch orders');
+    }
   }
-});
+);
 
 // ✅ Fetch single order detail
-export const fetchOrderDetail = createAsyncThunk<
-  OrderDetail,
-  string,
-  { rejectValue: string }
->('order/fetchOrderDetail', async (id, thunkAPI) => {
-  try {
-    return await fetchOrderDetailApi(id);
-  } catch (err: any) {
-    return thunkAPI.rejectWithValue(
-      err?.response?.data?.message ?? 'Failed to fetch order details'
-    );
+export const fetchOrderDetail = createAsyncThunk<OrderDetail, string, { rejectValue: string }>(
+  'order/fetchOrderDetail',
+  async (id, thunkAPI) => {
+    try {
+      return await fetchOrderDetailApi(id);
+    } catch (err: any) {
+      return thunkAPI.rejectWithValue(
+        err?.response?.data?.message ?? 'Failed to fetch order details'
+      );
+    }
   }
-});
+);

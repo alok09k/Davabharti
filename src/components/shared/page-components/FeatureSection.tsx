@@ -1,28 +1,28 @@
-import Image from "next/image";
-import family from "@/assets/family.svg";
-import location from "@/assets/locationMarker.svg";
-import medicine from "@/assets/medicine.svg";
-import deliverboy from "@/assets/deliveryBoy.svg";
+import Image from 'next/image';
+import family from '@/assets/family.svg';
+import location from '@/assets/locationMarker.svg';
+import medicine from '@/assets/medicine.svg';
+import deliverboy from '@/assets/deliveryBoy.svg';
 
 const statsData = [
   {
-    title: "51 Million+",
-    description: "Registered users as of Aug 18, 2025",
+    title: '51 Million+',
+    description: 'Registered users as of Aug 18, 2025',
     icon: family,
   },
   {
-    title: "71 Million+",
-    description: "Orders on PharmEasy till date",
+    title: '71 Million+',
+    description: 'Orders on PharmEasy till date',
     icon: deliverboy,
   },
   {
-    title: "60000+",
-    description: "Unique items sold last 6 months",
+    title: '60000+',
+    description: 'Unique items sold last 6 months',
     icon: medicine,
   },
   {
-    title: "19000+",
-    description: "Pin codes serviced last 3 months",
+    title: '19000+',
+    description: 'Pin codes serviced last 3 months',
     icon: location,
   },
 ];
@@ -55,7 +55,6 @@ const FeatureSection = () => {
         ))}
       </div>
     </div>
-
   );
 };
 

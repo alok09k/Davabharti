@@ -1,16 +1,14 @@
-"use client";
-import UploadPrescription from "@/components/shared/upload-prescription/UploadPrescription";
-import React from "react";
+'use client';
+import UploadPrescription from '@/components/shared/upload-prescription/UploadPrescription';
+import React from 'react';
 
 const Page = () => {
   return (
     <div className="flex flex-col lg:flex-row items-stretch justify-center gap-4 px-4 py-8 md:px-8 lg:px-16 bg-gray-50">
       {/* Upload section */}
       <section className="w-full lg:w-[40dvw] flex justify-center">
-
-          {/* Upload component */}
-          <UploadPrescription href="/checkout" orderType="order" />
-        
+        {/* Upload component */}
+        <UploadPrescription href="/checkout" orderType="order" />
       </section>
 
       {/* Guide section */}

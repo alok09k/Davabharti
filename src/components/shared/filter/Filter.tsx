@@ -20,7 +20,19 @@ interface FilterProps {
 }
 
 const Checkbox = memo(
-  ({ id, value, label, checked, onChange }: { id: string; value: string; label: string; checked: boolean; onChange: () => void }) => (
+  ({
+    id,
+    value,
+    label,
+    checked,
+    onChange,
+  }: {
+    id: string;
+    value: string;
+    label: string;
+    checked: boolean;
+    onChange: () => void;
+  }) => (
     <div className="flex items-center gap-2">
       <input
         type="checkbox"
@@ -38,9 +50,16 @@ const Checkbox = memo(
 
 export let filterSections: FilterSection[] = [];
 
-const Filter = ({ appliedFilters, setAppliedFilters, tempFilters, setTempFilters, mobileFiltersOpen, setMobileFiltersOpen }: FilterProps) => {
+const Filter = ({
+  appliedFilters,
+  setAppliedFilters,
+  tempFilters,
+  setTempFilters,
+  mobileFiltersOpen,
+  setMobileFiltersOpen,
+}: FilterProps) => {
   const dispatch = useAppDispatch();
-  const { items: categories } = useAppSelector(state => state.categories);
+  const { items: categories } = useAppSelector((state) => state.categories);
 
   useEffect(() => {
     if (categories.length === 0) dispatch(fetchCategories());
@@ -51,7 +70,7 @@ const Filter = ({ appliedFilters, setAppliedFilters, tempFilters, setTempFilters
     {
       id: 'category',
       name: 'Category',
-      options: categories.map(c => ({ value: c.id, label: c.name })),
+      options: categories.map((c) => ({ value: c.id, label: c.name })),
     },
     {
       id: 'condition',
@@ -92,7 +111,7 @@ const Filter = ({ appliedFilters, setAppliedFilters, tempFilters, setTempFilters
     const updated = { ...tempFilters };
     if (!updated[sectionId]) updated[sectionId] = [];
     updated[sectionId] = updated[sectionId].includes(value)
-      ? updated[sectionId].filter(v => v !== value)
+      ? updated[sectionId].filter((v) => v !== value)
       : [...updated[sectionId], value];
     if (updated[sectionId].length === 0) delete updated[sectionId];
     setTempFilters(updated);
@@ -102,7 +121,7 @@ const Filter = ({ appliedFilters, setAppliedFilters, tempFilters, setTempFilters
     const updated = { ...appliedFilters };
     if (!updated[sectionId]) updated[sectionId] = [];
     updated[sectionId] = updated[sectionId].includes(value)
-      ? updated[sectionId].filter(v => v !== value)
+      ? updated[sectionId].filter((v) => v !== value)
       : [...updated[sectionId], value];
     if (updated[sectionId].length === 0) delete updated[sectionId];
     setAppliedFilters(updated);
@@ -116,18 +135,25 @@ const Filter = ({ appliedFilters, setAppliedFilters, tempFilters, setTempFilters
   return (
     <div className="rounded-md p-2">
       {/* Mobile Modal */}
-      <Dialog open={mobileFiltersOpen} onClose={() => setMobileFiltersOpen(false)} className="relative z-40 lg:hidden">
+      <Dialog
+        open={mobileFiltersOpen}
+        onClose={() => setMobileFiltersOpen(false)}
+        className="relative z-40 lg:hidden"
+      >
         <DialogBackdrop className="fixed inset-0 bg-black/25" />
         <div className="fixed inset-0 z-40 flex">
           <DialogPanel className="relative ml-auto max-w-xs w-full bg-white p-4 shadow-xl flex flex-col overflow-y-auto">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-medium text-gray-900">Filters</h2>
-              <button onClick={() => setMobileFiltersOpen(false)} className="p-2 text-gray-400 hover:text-gray-600">
+              <button
+                onClick={() => setMobileFiltersOpen(false)}
+                className="p-2 text-gray-400 hover:text-gray-600"
+              >
                 <XMarkIcon className="h-6 w-6" />
               </button>
             </div>
             <form className="mt-4 space-y-4">
-              {filterSections.map(section => (
+              {filterSections.map((section) => (
                 <div key={section.id}>
                   <h3 className="text-sm font-medium text-gray-700 mb-2">{section.name}</h3>
                   <div className="space-y-2">
@@ -145,7 +171,10 @@ const Filter = ({ appliedFilters, setAppliedFilters, tempFilters, setTempFilters
                 </div>
               ))}
             </form>
-            <button onClick={applyFilters} className="mt-4 w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700">
+            <button
+              onClick={applyFilters}
+              className="mt-4 w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700"
+            >
               Apply Filters
             </button>
           </DialogPanel>
@@ -154,7 +183,7 @@ const Filter = ({ appliedFilters, setAppliedFilters, tempFilters, setTempFilters
 
       {/* Desktop Filters */}
       <div className="hidden lg:block space-y-4">
-        {filterSections.map(section => (
+        {filterSections.map((section) => (
           <div key={section.id}>
             <h3 className="text-sm font-medium text-gray-700 mb-2">{section.name}</h3>
             <div className="space-y-2">
@@ -181,9 +210,20 @@ const Filter = ({ appliedFilters, setAppliedFilters, tempFilters, setTempFilters
           className="inline-flex items-center bg-gray-200 text-gray-600 px-3 py-1 rounded-md"
         >
           Filters
-           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6">
-   <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75" />
- </svg>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            strokeWidth={1.5}
+            stroke="currentColor"
+            className="size-6"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75"
+            />
+          </svg>
         </button>
       </div>
     </div>
@@ -191,7 +231,6 @@ const Filter = ({ appliedFilters, setAppliedFilters, tempFilters, setTempFilters
 };
 
 export default Filter;
-
 
 // 'use client';
 
@@ -392,7 +431,7 @@ export default Filter;
 //           onClick={() => setMobileFiltersOpen(true)}
 //           className="inline-flex items-center bg-gray-200 text-gray-600 px-3 py-1 rounded-md"
 //         >
-//           Filters 
+//           Filters
 //           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6">
 //   <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75" />
 // </svg>
@@ -405,4 +444,3 @@ export default Filter;
 // };
 
 // export default Filter;
-

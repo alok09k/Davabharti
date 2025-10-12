@@ -39,9 +39,6 @@
 //   return  <main>
 //       < div className='min-h-[90dvh]  flex flex-col md:flex-row  px-4 md:px-10 py-6 md:py-8'>
 
-
-
-  
 //         {/* carousel part */}
 //        <div className="md:w-1/2 min-h-[40dvh] md:min-h-[90dvh]  border-b md:border-b-0 md:border-r border-gray-200 flex justify-center items-center">
 //     <div className="w-full max-w-[450px]">  {/* <- slide wrapper */}
@@ -60,23 +57,22 @@
 //       />
 //     </div>
 //   </div>
-  
+
 //         {/* login part */}
 //         <div className='md:w-1/2 min-h-[40dvh] md:min-h-[90dvh] bg-white flex flex-col md:pt-20 md:pb-6 px-4 md:px-20 items-center mt-6 md:mt-0 '>
-  
+
 //           <div className='h-full flex flex-col justify-between'>
-  
+
 //             <div className='flex flex-col items-center'>
 //               <h1 className='text-xl md:text-4xl '>Sign Up</h1>
 //               < p className='text-gray-500 text-sm md:text-base mt-3 md:mt-6 text-center md:text-start'>Please enter your Mobile number to receive One Time Password (OTP)</p>
-  
-  
+
 //             </div>
-  
+
 //             <div className=' mt-8 md:mt-0 '>
 //               <div>
 //                 <button
-  
+
 //                   className="w-full text-sm md:text-base border rounded-md px-4 py-1 md:py-2 flex items-center justify-center gap-2 hover:bg-slate-50"
 //                 >
 //                   <svg className="w-5 h-5" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -105,7 +101,7 @@
 //                 />
 //               </div>
 //               <button className='w-full bg-primary py-1 md:py-2  text-base md:text-xl lg:text-2xl font-bold rounded-lg text-white mt-6 md:mt-16 '>Sign Up</button>
-  
+
 //               <div className=' flex flex-col justify-center items-center mt-3 md:mt-6'>
 //                 <div className='flex font-bold text-sm md:text-base '>
 //                   <h2 className='text-gray-600  ' >Have an account?</h2>
@@ -113,15 +109,14 @@
 //                 </div>
 //                 <p className='mt-3 text-[12px] md:text-base md:mt-6 text-gray-500 text-center'>By signing up, you agree to our <br />
 //                   <Link href={"#"} className='underline'>Terms and Conditions</Link> & <Link href={"#"} className='underline'>Privacy Policy</Link></p>
-        
+
 //               </div>
 //             </div>
-  
+
 //           </div>
-  
+
 //         </div>
-  
-  
+
 //       </div>
 //     </main>;
 // }
@@ -130,9 +125,9 @@
 
 // pages/auth/signup.tsx
 
-"use client"
-import AuthLayout from "../components/AuthLayout";
-import { useAuthFlow } from "../hooks/useAuthFlow";
+'use client';
+import AuthLayout from '../components/AuthLayout';
+import { useAuthFlow } from '../hooks/useAuthFlow';
 export default function SignUpPage() {
   const auth = useAuthFlow('SIGNUP');
 
@@ -149,8 +144,7 @@ export default function SignUpPage() {
           value={auth.phone}
           onChange={(e) => auth.setPhone(e.target.value.replace(/[^\d]/g, '').slice(0, 10))}
           placeholder="Enter your mobile number"
-         className="md:mt-4 w-full border rounded-lg border-gray-300 py-1 text-center text-gray-700 md:text-start text-base md:text-xl focus:outline-none focus:border-primary"
-        
+          className="md:mt-4 w-full border rounded-lg border-gray-300 py-1 text-center text-gray-700 md:text-start text-base md:text-xl focus:outline-none focus:border-primary"
         />
       )}
 

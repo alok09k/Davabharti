@@ -10,25 +10,25 @@
 // export type AppDispatch = typeof store.dispatch;
 // export type RootState = ReturnType<typeof store.getState>;
 
-"use client";
+'use client';
 
-import { configureStore } from "@reduxjs/toolkit";
-import { persistStore, persistReducer } from "redux-persist";
-import storage from "redux-persist/lib/storage";
-import { rootReducer } from "./rootReducer";
+import { configureStore } from '@reduxjs/toolkit';
+import { persistStore, persistReducer } from 'redux-persist';
+import storage from 'redux-persist/lib/storage';
+import { rootReducer } from './rootReducer';
 
 // We persist only `userProfile` and `prescription` inside rootReducer (see next step)
 const persistConfig = {
-  key: "root",
+  key: 'root',
   storage,
-  blacklist: ["medicines", "sections", "categories", "auth", "cart"], // don’t persist these
+  blacklist: ['medicines', 'sections', 'categories', 'auth', 'cart', 'order'], // don’t persist these
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 export const store = configureStore({
   reducer: persistedReducer,
-  devTools: process.env.NODE_ENV !== "production",
+  devTools: process.env.NODE_ENV !== 'production',
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
       serializableCheck: false, // needed for redux-persist

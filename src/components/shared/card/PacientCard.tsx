@@ -162,19 +162,19 @@
 //   );
 // }
 
-"use client";
+'use client';
 
-import React, { useState, useRef, useEffect } from "react";
-import { HiOutlineDotsVertical } from "react-icons/hi";
-import { UserCircleIcon } from "@heroicons/react/24/outline";
+import React, { useState, useRef, useEffect } from 'react';
+import { HiOutlineDotsVertical } from 'react-icons/hi';
+import { UserCircleIcon } from '@heroicons/react/24/outline';
 
 interface Patient {
   id?: string;
   userId?: string;
   name: string;
-  relationship: "FATHER" | "MOTHER" | "SPOUSE" | "CHILD" | "OTHER";
+  relationship: 'FATHER' | 'MOTHER' | 'SPOUSE' | 'CHILD' | 'OTHER';
   dob: string;
-  gender: "MALE" | "FEMALE" | "OTHER";
+  gender: 'MALE' | 'FEMALE' | 'OTHER';
   isDeleted?: boolean;
   age?: number;
 }
@@ -201,7 +201,7 @@ export default function PatientCard({
 
   // 📅 Calculate Age
   const getAge = (dob: string) => {
-    if (!dob) return "";
+    if (!dob) return '';
     const birthDate = new Date(dob);
     const today = new Date();
     let age = today.getFullYear() - birthDate.getFullYear();
@@ -219,24 +219,24 @@ export default function PatientCard({
         setMenuOpen(false);
       }
     };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
   // 🧍 Gender-based color
   const genderColor =
-    patient.gender === "MALE"
-      ? "bg-blue-100 text-blue-600"
-      : patient.gender === "FEMALE"
-      ? "bg-pink-100 text-pink-600"
-      : "bg-gray-100 text-gray-600";
+    patient.gender === 'MALE'
+      ? 'bg-blue-100 text-blue-600'
+      : patient.gender === 'FEMALE'
+        ? 'bg-pink-100 text-pink-600'
+        : 'bg-gray-100 text-gray-600';
 
   // 🧩 Gender-based avatar
   const initials = patient.name
-    .split(" ")
+    .split(' ')
     .map((n) => n[0]?.toUpperCase())
     .slice(0, 2)
-    .join("");
+    .join('');
 
   // Handle card click for selection (only if not clicking menu)
   const handleCardClick = (e: React.MouseEvent) => {
@@ -267,27 +267,27 @@ export default function PatientCard({
     }
     setMenuOpen(false);
   };
-// Add this helper function to PatientCard:
-const formatRelationship = (relationship: string) => {
-  const relationshipMap: { [key: string]: string } = {
-    "SELF": "Self",
-    "SPOUSE": "Spouse", 
-    "CHILD": "Child",
-    "PARENT": "Parent",
-    "SIBLING": "Sibling",
-    "OTHER": "Other",
-    "FATHER": "Father", // Handle old data
-    "MOTHER": "Mother"  // Handle old data
+  // Add this helper function to PatientCard:
+  const formatRelationship = (relationship: string) => {
+    const relationshipMap: { [key: string]: string } = {
+      SELF: 'Self',
+      SPOUSE: 'Spouse',
+      CHILD: 'Child',
+      PARENT: 'Parent',
+      SIBLING: 'Sibling',
+      OTHER: 'Other',
+      FATHER: 'Father', // Handle old data
+      MOTHER: 'Mother', // Handle old data
+    };
+
+    return relationshipMap[relationship] || relationship;
   };
-  
-  return relationshipMap[relationship] || relationship;
-};
   return (
     <div
       className={`relative border rounded-xl p-4 sm:p-5 transition-all bg-white shadow-sm hover:shadow-md cursor-pointer ${
         selected
-          ? "border-primary ring-2 ring-primary/30"
-          : "border-gray-200 hover:border-primary/40"
+          ? 'border-primary ring-2 ring-primary/30'
+          : 'border-gray-200 hover:border-primary/40'
       }`}
       onClick={handleCardClick}
     >
@@ -304,25 +304,21 @@ const formatRelationship = (relationship: string) => {
 
           {/* Patient Details */}
           <div className="text-sm text-gray-700 space-y-1">
-            <p className="font-semibold text-gray-900 text-base capitalize">
-              {patient.name}
-            </p>
+            <p className="font-semibold text-gray-900 text-base capitalize">{patient.name}</p>
             <p>
-  <span className="font-medium text-gray-600">Relationship:</span>{" "}
-  {formatRelationship(patient.relationship)}
-</p>
-
+              <span className="font-medium text-gray-600">Relationship:</span>{' '}
+              {formatRelationship(patient.relationship)}
+            </p>
 
             <p>
-              <span className="font-medium text-gray-600">Gender:</span>{" "}
-              {patient.gender}
+              <span className="font-medium text-gray-600">Gender:</span> {patient.gender}
             </p>
             <p>
-              <span className="font-medium text-gray-600">Date of Birth:</span>{" "}
-              {new Date(patient.dob).toLocaleDateString("en-IN")}
+              <span className="font-medium text-gray-600">Date of Birth:</span>{' '}
+              {new Date(patient.dob).toLocaleDateString('en-IN')}
             </p>
             <p>
-              <span className="font-medium text-gray-600">Age:</span>{" "}
+              <span className="font-medium text-gray-600">Age:</span>{' '}
               {patient.age ?? getAge(patient.dob)} yrs
             </p>
           </div>

@@ -49,7 +49,7 @@ const prescriptionSlice = createSlice({
       state.orderSelectedPrescription = action.payload;
     },
     setQuickOrderSelectedPrescriptions(state, action: PayloadAction<string[]>) {
-      console.log(action.payload)
+      console.log(action.payload);
       state.quickOrderSelectedPrescription = action.payload;
     },
   },

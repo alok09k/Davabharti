@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from 'react';
 import {
   FaRegUser,
   FaUserCircle,
@@ -9,13 +9,13 @@ import {
   FaBell,
   FaQuestionCircle,
   FaSignOutAlt,
-  FaUserAlt
-} from "react-icons/fa";
-import { IoClose } from "react-icons/io5";
-import Link from "next/link";
-import { useAuth } from "@/features/auth/hook/useAuth";
-import { FaHospitalUser } from "react-icons/fa6";
-import { FaClipboardList } from "react-icons/fa6";
+  FaUserAlt,
+} from 'react-icons/fa';
+import { IoClose } from 'react-icons/io5';
+import Link from 'next/link';
+import { useAuth } from '@/features/auth/hook/useAuth';
+import { FaHospitalUser } from 'react-icons/fa6';
+import { FaClipboardList } from 'react-icons/fa6';
 
 export default function AccountSidebar() {
   const [open, setOpen] = useState(false);
@@ -25,16 +25,13 @@ export default function AccountSidebar() {
   // ✅ Close sidebar on outside click
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (
-        sidebarRef.current &&
-        !sidebarRef.current.contains(e.target as Node)
-      ) {
+      if (sidebarRef.current && !sidebarRef.current.contains(e.target as Node)) {
         setOpen(false);
       }
     };
 
-    if (open) document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    if (open) document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [open]);
 
   return (
@@ -60,7 +57,7 @@ export default function AccountSidebar() {
       <div
         ref={sidebarRef}
         className={`fixed top-0 right-0 h-full w-72 sm:w-80 md:w-96 bg-white shadow-2xl z-50 transform transition-transform duration-300 ${
-          open ? "translate-x-0" : "translate-x-full"
+          open ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
         {/* Header */}
@@ -68,12 +65,8 @@ export default function AccountSidebar() {
           <div className="flex items-center gap-3">
             <FaUserCircle className="w-10 h-10 text-gray-700" />
             <div>
-              <p className="font-semibold text-gray-800">
-                {user?.name ?? "John Doe"}
-              </p>
-              <p className="text-sm text-gray-500">
-                {user?.email ?? "john@example.com"}
-              </p>
+              <p className="font-semibold text-gray-800">{user?.name ?? 'John Doe'}</p>
+              <p className="text-sm text-gray-500">{user?.email ?? 'john@example.com'}</p>
             </div>
           </div>
           <button
@@ -144,7 +137,7 @@ export default function AccountSidebar() {
               type="button"
               className="flex items-center justify-center gap-2 w-full py-2 rounded-md text-red-500 font-semibold hover:bg-red-50 transition"
               onClick={() => {
-                alert("Logged out");
+                alert('Logged out');
                 setOpen(false);
               }}
             >

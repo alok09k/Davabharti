@@ -1,22 +1,18 @@
-'use client'
-import React, { useEffect } from "react";
-import CategoryCarousel from "./CategoryCarousel";
-import must_have from '@/assets/skin_care.webp'
-import Image from "next/image";
-import { useDispatch } from "react-redux";
-import { fetchCategories } from "@/features/categories/categoriesThunks";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
-
-
+'use client';
+import React, { useEffect } from 'react';
+import CategoryCarousel from './CategoryCarousel';
+import must_have from '@/assets/skin_care.webp';
+import Image from 'next/image';
+import { useDispatch } from 'react-redux';
+import { fetchCategories } from '@/features/categories/categoriesThunks';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
 
 const CategorySection = () => {
-
   const { items: categories } = useAppSelector((s) => s.categories);
   const dispatch = useAppDispatch();
   useEffect(() => {
     dispatch(fetchCategories());
   }, []);
-
 
   return (
     <div className="py-12 bg-white sm:py-16 lg:py-20">
@@ -41,7 +37,7 @@ const CategorySection = () => {
           ))}
         </div>
         <div>
-            <CategoryCarousel categories={categories}  />
+          <CategoryCarousel categories={categories} />
         </div>
       </div>
     </div>

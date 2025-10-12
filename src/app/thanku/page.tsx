@@ -1,12 +1,12 @@
-"use client";
+'use client';
 
-import { CheckCircleIcon } from "@heroicons/react/24/solid";
-import Link from "next/link";
+import { CheckCircleIcon } from '@heroicons/react/24/solid';
+import Link from 'next/link';
 
 export default function Thanku() {
-  const orderId = "DB12345678";
+  const orderId = 'DB12345678';
   const amount = 823.16;
-  const estimatedDelivery = "Fri, 11 Oct 2025";
+  const estimatedDelivery = 'Fri, 11 Oct 2025';
 
   return (
     <div className=" bg-gray-50 flex flex-col items-center justify-center px-4 py-4">
@@ -22,8 +22,8 @@ export default function Thanku() {
           Order Placed Successfully!
         </h1>
         <p className="text-gray-600 text-sm sm:text-base">
-          Thank you for shopping with <span className="font-semibold text-primary">Davabharti</span>.  
-          Your order has been confirmed and is being processed.
+          Thank you for shopping with <span className="font-semibold text-primary">Davabharti</span>
+          . Your order has been confirmed and is being processed.
         </p>
 
         {/* 🧾 Order Summary */}
@@ -35,7 +35,7 @@ export default function Thanku() {
             <span className="font-medium text-gray-900">Amount Paid:</span> ₹{amount}
           </p>
           <p className="text-sm text-gray-700 mt-2">
-            <span className="font-medium text-gray-900">Estimated Delivery:</span>{" "}
+            <span className="font-medium text-gray-900">Estimated Delivery:</span>{' '}
             {estimatedDelivery}
           </p>
         </div>

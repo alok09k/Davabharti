@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import React from "react";
-import Slider from "react-slick";
-import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
+import React from 'react';
+import Slider from 'react-slick';
+import { FaArrowLeft, FaArrowRight } from 'react-icons/fa';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
 
 interface Feature {
   icon: React.ReactNode;
@@ -47,34 +47,26 @@ const WhyChooseUsCarousel: React.FC<WhyChooseUsCarouselProps> = ({ features }) =
   };
 
   return (
-   <div className="md:hidden px-4 mt-5">
-  <Slider {...settings} className="flex justify-center">
-    {features.map((feature, index) => (
-      <div
-        key={index}
-        className="flex flex-col items-center justify-center text-center px-4"
-      >
-        {/* Icon */}
-        <div
-          className={`w-14 h-14 rounded-full ${feature.color} flex justify-center items-center ml-35`}
-        >
-          {feature.icon}
-        </div>
+    <div className="md:hidden px-4 mt-5">
+      <Slider {...settings} className="flex justify-center">
+        {features.map((feature, index) => (
+          <div key={index} className="flex flex-col items-center justify-center text-center px-4">
+            {/* Icon */}
+            <div
+              className={`w-14 h-14 rounded-full ${feature.color} flex justify-center items-center ml-35`}
+            >
+              {feature.icon}
+            </div>
 
-        {/* Title */}
-        <h3 className="mt-4 text-lg font-bold text-gray-900">
-          {feature.title}
-        </h3>
+            {/* Title */}
+            <h3 className="mt-4 text-lg font-bold text-gray-900">{feature.title}</h3>
 
-        {/* Description */}
-        <p className="mt-2 text-gray-600 text-sm leading-relaxed">
-          {feature.desc}
-        </p>
-      </div>
-    ))}
-  </Slider>
-</div>
-
+            {/* Description */}
+            <p className="mt-2 text-gray-600 text-sm leading-relaxed">{feature.desc}</p>
+          </div>
+        ))}
+      </Slider>
+    </div>
   );
 };
 

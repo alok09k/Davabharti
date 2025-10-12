@@ -65,7 +65,7 @@
 //     // ✅ Next page (infinite scroll) → append
 //     state.items = [...state.items, ...action.payload.items];
 //   }
- 
+
 //   state.total = action.payload.total;
 //   state.limit = action.payload.limit ?? state.limit;
 //   state.offset = (action.payload.offset ?? 0) + action.payload.items.length;
@@ -94,7 +94,6 @@
 
 // export const { clearMedicines, setMedicinesParams, clearError } = medicinesSlice.actions;
 // export default medicinesSlice.reducer;
-
 
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { Medicine, MedicineDetail } from './types';

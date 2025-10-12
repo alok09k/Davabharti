@@ -1,42 +1,34 @@
-"use client";
+'use client';
 
-import React, { useEffect, useState } from "react";
-import PrescriptionCard from "@/components/shared/card/PrescriptionCard";
-import { useAppDispatch } from "@/store/hooks";
-import { fetchPrescriptions } from "@/features/user-profile/userProfileThunks";
+import React, { useEffect, useState } from 'react';
+import PrescriptionCard from '@/components/shared/card/PrescriptionCard';
+import { useAppDispatch } from '@/store/hooks';
+import { fetchPrescriptions } from '@/features/user-profile/userProfileThunks';
 
 export default function PrescriptionsPage() {
   const [prescriptions, setPrescriptions] = useState([
-    { id: 1, image: "https://via.placeholder.com/300x200.png?text=Prescription+1" },
-    { id: 2, image: "https://via.placeholder.com/300x200.png?text=Prescription+2" },
-    { id: 3, image: "https://via.placeholder.com/300x200.png?text=Prescription+3" },
-    { id: 4, image: "https://via.placeholder.com/300x200.png?text=Prescription+4" },
+    { id: 1, image: 'https://via.placeholder.com/300x200.png?text=Prescription+1' },
+    { id: 2, image: 'https://via.placeholder.com/300x200.png?text=Prescription+2' },
+    { id: 3, image: 'https://via.placeholder.com/300x200.png?text=Prescription+3' },
+    { id: 4, image: 'https://via.placeholder.com/300x200.png?text=Prescription+4' },
   ]);
 
   const handleDelete = (id: number) => {
     setPrescriptions((prev) => prev.filter((p) => p.id !== id));
   };
 
-  const dispatch = useAppDispatch()
+  const dispatch = useAppDispatch();
   useEffect(() => {
     dispatch(fetchPrescriptions());
-  }, [])
-  
+  }, []);
 
   return (
     <div className="min-h-screen bg-gray-50 p-4 sm:p-6 md:p-8">
-      <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-6">
-        My Prescriptions
-      </h2>
+      <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-6">My Prescriptions</h2>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
         {prescriptions.map((p) => (
-          <PrescriptionCard
-            key={p.id}
-            id={p.id}
-            image={p.image}
-            onDelete={handleDelete}
-          />
+          <PrescriptionCard key={p.id} id={p.id} image={p.image} onDelete={handleDelete} />
         ))}
       </div>
     </div>

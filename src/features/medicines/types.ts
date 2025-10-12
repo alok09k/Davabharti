@@ -1,4 +1,3 @@
-
 // export interface Medicine {
 //   typeOfMedicine: string;
 //   status: string;

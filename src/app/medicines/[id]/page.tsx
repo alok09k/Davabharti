@@ -1,9 +1,9 @@
-'use client'
-import { Fragment, useState } from 'react'
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
+'use client';
+import { Fragment, useState } from 'react';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { useEffect } from 'react';
 import { useParams } from 'next/navigation';
-import { AiOutlineShoppingCart } from "react-icons/ai";
+import { AiOutlineShoppingCart } from 'react-icons/ai';
 
 import {
   Dialog,
@@ -21,7 +21,7 @@ import {
   TabList,
   TabPanel,
   TabPanels,
-} from '@headlessui/react'
+} from '@headlessui/react';
 import {
   Bars3Icon,
   HeartIcon,
@@ -31,8 +31,8 @@ import {
   ShoppingBagIcon,
   UserIcon,
   XMarkIcon,
-} from '@heroicons/react/24/outline'
-import { StarIcon } from '@heroicons/react/20/solid'
+} from '@heroicons/react/24/outline';
+import { StarIcon } from '@heroicons/react/20/solid';
 import { fetchMedicineById } from '@/features/medicines/medicinesThunks';
 import { ChevronDownIcon } from 'lucide-react';
 import FeatureCard from '../components/FeatureCard';
@@ -41,7 +41,6 @@ import Faq from '../components/Faq';
 import ShimmerMedicineDetails from '@/components/shared/shimmer/ShimmerMedicineDetails';
 import { addToCart } from '@/features/cart/cartThunks';
 import { useForm, Controller } from 'react-hook-form';
-
 
 const product = {
   name: 'Zip Tote Basket',
@@ -122,15 +121,17 @@ const product = {
       ],
     },
   ],
-}
+};
 const relatedProducts = [
   {
     id: 1,
     name: 'Zip Tote Basket',
     color: 'White and black',
     href: '#',
-    imageSrc: 'https://tailwindcss.com/plus-assets/img/ecommerce-images/product-page-03-related-product-01.jpg',
-    imageAlt: 'Front of zip tote bag with white canvas, black canvas straps and handle, and black zipper pulls.',
+    imageSrc:
+      'https://tailwindcss.com/plus-assets/img/ecommerce-images/product-page-03-related-product-01.jpg',
+    imageAlt:
+      'Front of zip tote bag with white canvas, black canvas straps and handle, and black zipper pulls.',
     price: '$140',
   },
   {
@@ -138,8 +139,10 @@ const relatedProducts = [
     name: 'Zip High Wall Tote',
     color: 'White and blue',
     href: '#',
-    imageSrc: 'https://tailwindcss.com/plus-assets/img/ecommerce-images/product-page-03-related-product-02.jpg',
-    imageAlt: 'Front of zip tote bag with white canvas, blue canvas straps and handle, and front zipper pocket.',
+    imageSrc:
+      'https://tailwindcss.com/plus-assets/img/ecommerce-images/product-page-03-related-product-02.jpg',
+    imageAlt:
+      'Front of zip tote bag with white canvas, blue canvas straps and handle, and front zipper pocket.',
     price: '$150',
   },
   {
@@ -147,7 +150,8 @@ const relatedProducts = [
     name: 'Halfsize Tote',
     color: 'Clay',
     href: '#',
-    imageSrc: 'https://tailwindcss.com/plus-assets/img/ecommerce-images/product-page-03-related-product-03.jpg',
+    imageSrc:
+      'https://tailwindcss.com/plus-assets/img/ecommerce-images/product-page-03-related-product-03.jpg',
     imageAlt: 'Front of tote with monochrome natural canvas body, straps, roll top, and handles.',
     price: '$210',
   },
@@ -156,11 +160,12 @@ const relatedProducts = [
     name: 'High Wall Tote',
     color: 'Black and orange',
     href: '#',
-    imageSrc: 'https://tailwindcss.com/plus-assets/img/ecommerce-images/product-page-03-related-product-04.jpg',
+    imageSrc:
+      'https://tailwindcss.com/plus-assets/img/ecommerce-images/product-page-03-related-product-04.jpg',
     imageAlt: 'Front of zip tote bag with black canvas, black handles, and orange drawstring top.',
     price: '$210',
   },
-]
+];
 const footerNavigation = {
   products: [
     { name: 'Bags', href: '#' },
@@ -186,40 +191,36 @@ const footerNavigation = {
     { name: 'FAQ', href: '#' },
     { name: 'Find a store', href: '#' },
   ],
-}
+};
 
 const faqData = [
   {
-    question: "How can I reset my password?",
+    question: 'How can I reset my password?',
     answer:
       "Go to your account settings, click on 'Forgot Password', and follow the instructions sent to your registered email.",
   },
   {
-    question: "How do I update my billing information?",
+    question: 'How do I update my billing information?',
     answer:
       "Navigate to the Billing section under your account, click 'Edit', and update your payment details securely.",
   },
   {
-    question: "How can I contact customer support?",
+    question: 'How can I contact customer support?',
     answer:
-      "You can reach us via our support form or email us at support@example.com for assistance.",
+      'You can reach us via our support form or email us at support@example.com for assistance.',
   },
   {
-    question: "How do I delete my account?",
+    question: 'How do I delete my account?',
     answer:
-      "Go to your Account Settings > Privacy > Delete Account. Follow the confirmation steps to complete the process.",
+      'Go to your Account Settings > Privacy > Delete Account. Follow the confirmation steps to complete the process.',
   },
 ];
-
 
 function classNames(...classes: (string | undefined | null | false)[]): string {
   return classes.filter(Boolean).join(' ');
 }
 
-
 const medicine = () => {
-
-
   const { id } = useParams(); // Extract ID from URL
   const dispatch = useAppDispatch();
   //   useEffect(() => {
@@ -241,13 +242,11 @@ const medicine = () => {
   // if (!medicine) {
   //   return <div className="text-center py-20">No medicine found.</div>;
 
-
   const { control, handleSubmit, watch } = useForm({
     defaultValues: {
       quantity: 1,
     },
   });
-
 
   const [startedFetch, setStartedFetch] = useState<boolean>(false);
 
@@ -258,14 +257,12 @@ const medicine = () => {
     }
   }, [id, dispatch]);
 
-  const { current: medicine, loading, error } = useAppSelector(
-    (state) => state.medicines
-  );
+  const { current: medicine, loading, error } = useAppSelector((state) => state.medicines);
 
   const cartHandler = (data) => {
     const { quantity } = data;
-    console.log("Medicine ID:", medicine?.id);
-    console.log("Selected Quantity:", quantity);
+    console.log('Medicine ID:', medicine?.id);
+    console.log('Selected Quantity:', quantity);
 
     if (!medicine?.id) return;
 
@@ -276,9 +273,6 @@ const medicine = () => {
       })
     );
   };
-
-
-
 
   // Show shimmer if fetching started or loading is true
   if (!medicine && (loading || !startedFetch)) {
@@ -295,7 +289,6 @@ const medicine = () => {
 
   return (
     <div className="bg-white">
-
       <main className="mx-auto max-w-7xl sm:px-6 sm:pt-16 lg:px-8">
         <div className="mx-auto max-w-2xl lg:max-w-none">
           {/* Product */}
@@ -326,7 +319,11 @@ const medicine = () => {
               <TabPanels>
                 {product.images.map((image) => (
                   <TabPanel key={image.id}>
-                    <img alt={image.alt} src={image.src} className="aspect-square w-full object-cover sm:rounded-lg" />
+                    <img
+                      alt={image.alt}
+                      src={image.src}
+                      className="aspect-square w-full object-cover sm:rounded-lg"
+                    />
                   </TabPanel>
                 ))}
               </TabPanels>
@@ -348,7 +345,12 @@ const medicine = () => {
                   {/* Discount */}
                   {medicine?.mrp && medicine?.salePrice && (
                     <p className="text-lg font-medium text-green-600">
-                      {Math.round(((Number(medicine.mrp) - Number(medicine.salePrice)) / Number(medicine.mrp)) * 100)}% OFF
+                      {Math.round(
+                        ((Number(medicine.mrp) - Number(medicine.salePrice)) /
+                          Number(medicine.mrp)) *
+                          100
+                      )}
+                      % OFF
                     </p>
                   )}
                 </div>
@@ -356,7 +358,6 @@ const medicine = () => {
                 {/* Tax info */}
                 <p className="mt-1 text-sm text-gray-500">Includes all taxes</p>
               </div>
-
 
               {/* Reviews */}
               <div className="mt-3">
@@ -369,7 +370,7 @@ const medicine = () => {
                         aria-hidden="true"
                         className={classNames(
                           product.rating > rating ? 'text-primary' : 'text-gray-300',
-                          'size-5 shrink-0',
+                          'size-5 shrink-0'
                         )}
                       />
                     ))}
@@ -449,17 +450,14 @@ const medicine = () => {
               {medicine?.howToUse && (
                 <FeatureCard heading="How to Use" content={medicine.howToUse} />
               )}
-
-
             </div>
           </div>
-
         </div>
       </main>
       {/* faq */}
       <Faq faqs={faqData} />
     </div>
-  )
-}
+  );
+};
 
-export default medicine
+export default medicine;

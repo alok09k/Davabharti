@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
-import { useEffect } from "react";
-import CartCard from "./components/CartCard";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { fetchCart } from "@/features/cart/cartThunks";
-import { CartItem } from "@/features/cart/types";
-import Link from "next/link";
+import { useEffect } from 'react';
+import CartCard from './components/CartCard';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { fetchCart } from '@/features/cart/cartThunks';
+import { CartItem } from '@/features/cart/types';
+import Link from 'next/link';
 
 export default function Cart() {
   const dispatch = useAppDispatch();
@@ -33,9 +33,7 @@ export default function Cart() {
   return (
     <div className="bg-white">
       <main className="mx-auto max-w-2xl px-4 pt-16 pb-24 sm:px-6 lg:max-w-7xl lg:px-8">
-        <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-          Cart
-        </h1>
+        <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Cart</h1>
 
         <form className="mt-5 lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-12 xl:gap-x-16">
           {/* 🧾 Cart Items */}
@@ -46,11 +44,7 @@ export default function Cart() {
 
             <div className="divide-y divide-gray-200">
               {currentCart.items.map((item: CartItem) => (
-                <CartCard
-                  key={item.id}
-                  item={item}
-                  subTotal={currentCart.sub_total}
-                />
+                <CartCard key={item.id} item={item} subTotal={currentCart.sub_total} />
               ))}
             </div>
           </section>
@@ -67,9 +61,7 @@ export default function Cart() {
             <dl className="mt-6 space-y-4">
               <div className="flex items-center justify-between">
                 <dt className="text-sm text-gray-600">Subtotal</dt>
-                <dd className="text-sm font-medium text-gray-900">
-                  ₹{currentCart.sub_total}
-                </dd>
+                <dd className="text-sm font-medium text-gray-900">₹{currentCart.sub_total}</dd>
               </div>
 
               <div className="flex items-center justify-between border-t border-gray-200 pt-4">

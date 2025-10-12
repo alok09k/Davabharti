@@ -30,30 +30,27 @@ export default function ProductCarouselClient({ products }: ProductCarouselClien
   }, []);
 
   return (
-  <>
-   
-    <Carousel<Product>
-      items={products}
-      loading={false}
-      slidesPerViewDesktop={7}
-      slidesPerViewTablet={2}
-      slidesPerViewMobile={1.4}
-      spaceBetween={6}
-      renderItem={(product, idx) => (
-        <div
-          ref={(el) => {
-            cardRefs.current[idx] = el;
-          }}
-          // Only set height after measurement
-          style={maxHeight ? { minHeight: maxHeight } : undefined}
-          
-        >
-          <ProductCard product={product} onClick={(p) => console.log('Clicked product:', p)} />
-        </div>
-      )}
-      renderLoader={() => <ShimmerProductCard />}
-    />
-  
-  </>
+    <>
+      <Carousel<Product>
+        items={products}
+        loading={false}
+        slidesPerViewDesktop={7}
+        slidesPerViewTablet={2}
+        slidesPerViewMobile={1.4}
+        spaceBetween={6}
+        renderItem={(product, idx) => (
+          <div
+            ref={(el) => {
+              cardRefs.current[idx] = el;
+            }}
+            // Only set height after measurement
+            style={maxHeight ? { minHeight: maxHeight } : undefined}
+          >
+            <ProductCard product={product} onClick={(p) => console.log('Clicked product:', p)} />
+          </div>
+        )}
+        renderLoader={() => <ShimmerProductCard />}
+      />
+    </>
   );
 }

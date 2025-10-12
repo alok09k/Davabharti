@@ -8,30 +8,27 @@ import logo from '@/assets/logo.png';
 import { FiSearch } from 'react-icons/fi';
 import { IoIosArrowDown, IoIosClose } from 'react-icons/io';
 import Link from 'next/link';
-import { BsBoxSeam } from "react-icons/bs";
+import { BsBoxSeam } from 'react-icons/bs';
 import { useAuth } from '@/features/auth/hook/useAuth';
-import { getToken, setToken } from "@/features/auth/utils/tokenManager";
+import { getToken, setToken } from '@/features/auth/utils/tokenManager';
 import AccountDropdown from './components/AccountDropdown';
-import { usePathname } from "next/navigation";
-
+import { usePathname } from 'next/navigation';
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const { user, restore, loading } = useAuth();
   const pathname = usePathname();
-  const isHomePage = pathname === "/";
-
+  const isHomePage = pathname === '/';
 
   useEffect(() => {
     const token = getToken();
-    console.log("token", token);
+    console.log('token', token);
     if (token) {
       setToken(token);
       restore();
     }
   }, []);
-
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -80,38 +77,39 @@ function Header() {
   const serviceMenuItems = [
     {
       name: 'Medicines',
-      href: "/medicines"
+      href: '/medicines',
     },
     {
       name: 'Diagnostics',
-      href: "#"
+      href: '#',
     },
     {
       name: 'Doctors',
-      href: "#"
+      href: '#',
     },
     {
       name: 'Health Insight ',
-      href: "#"
+      href: '#',
     },
     {
       name: 'Become a Partner',
-      href: "#"
+      href: '#',
     },
   ];
 
   return (
     <header>
       {/* Top Navbar - Always visible */}
-      {isHomePage &&
+      {isHomePage && (
         <div className="w-full bg-primary text-white">
           <div className="max-w-8xl mx-auto items-center justify-center px-3 sm:px-6 py-2 gap-2 sm:gap-0">
             <h3 className="text-center text-xs md:text-lg">
-              Exclusive Online Offer: Get Upto 10% Off + Extra 15% Savings on Medicines & Healthcare Products
+              Exclusive Online Offer: Get Upto 10% Off + Extra 15% Savings on Medicines & Healthcare
+              Products
             </h3>
           </div>
-        </div>}
-
+        </div>
+      )}
 
       {/* Mobile Header - Always visible search bar */}
       <div className="w-full bg-white border-b border-gray-200  md:hidden">
@@ -144,8 +142,9 @@ function Header() {
           </button>
 
           {/* Logo */}
-          <Link href="/" ><Image src={logo} alt="Logo" className="h-8 w-auto cursor-pointer" /></Link>
-
+          <Link href="/">
+            <Image src={logo} alt="Logo" className="h-8 w-auto cursor-pointer" />
+          </Link>
 
           {/* Login and Cart */}
           <div className="flex items-center gap-4">
@@ -199,7 +198,7 @@ function Header() {
             </div>
 
             {/* Categories Section with Dropdowns */}
-            <div >
+            <div>
               <h3 className="font-semibold text-gray-900 mb-3">Categories</h3>
               <ul className="space-y-2">
                 {categories.map((category, index) => (
@@ -238,7 +237,6 @@ function Header() {
         {/* Service Navbar */}
         <div className="w-full bg-white border-b border-gray-200">
           <div className="flex flex-wrap items-center justify-center gap-10 mx-auto max-w-screen-xl px-4 py-3">
-
             {/* Left Section - Service Menu Items */}
             <div className="items-center justify-center font-medium w-full md:flex md:w-auto ">
               <ul className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 font-medium">
@@ -246,10 +244,11 @@ function Header() {
                   <li
                     key={index}
                     className={`block text-sm sm:text-base px-2 sm:px-3 cursor-pointer rounded-sm transition-colors 
-              ${item.name === "Become a Partner"
-                        ? "text-primary font-semibold"
-                        : "text-gray-900 hover:text-primary"
-                      }`}
+              ${
+                item.name === 'Become a Partner'
+                  ? 'text-primary font-semibold'
+                  : 'text-gray-900 hover:text-primary'
+              }`}
                   >
                     <Link href={item.href}>{item.name}</Link>
                   </li>
@@ -269,17 +268,18 @@ function Header() {
           </div>
         </div>
 
-
-
         {/* MainNavbar*/}
         <div className="w-full border-b border-gray-200 bg-white text-black">
           <div className="max-w-8xl mx-auto flex items-center justify-between gap-5 px-4 sm:px-6 lg:px-20 py-3 relative">
-
             {/* Left Section */}
             <div className="flex items-center gap-4">
-              <Link href="/" >
-                <Image src={logo} alt="Logo" className="h-16 sm:h-14 w-auto cursor-pointer" onClick={() => clickHandler()} />
-
+              <Link href="/">
+                <Image
+                  src={logo}
+                  alt="Logo"
+                  className="h-16 sm:h-14 w-auto cursor-pointer"
+                  onClick={() => clickHandler()}
+                />
               </Link>
               <div className="hidden sm:block w-px h-8 bg-gray-300" />
               <div className="hidden sm:flex items-center gap-2 bg-gray-200 px-3 py-2 rounded-md w-48 sm:w-64 ">
@@ -330,13 +330,11 @@ function Header() {
                 <span className="hidden sm:inline">Cart</span>
               </Link>
             </div>
-
           </div>
         </div>
 
-
         {/* Desktop Categories Navbar */}
-        {isHomePage &&
+        {isHomePage && (
           <div className="hidden md:block bg-white border-b shadow-sm  ">
             <div className=" mx-auto px-4">
               <div className="flex items-center justify-center space-x-6 ">
@@ -362,8 +360,8 @@ function Header() {
                 ))}
               </div>
             </div>
-          </div>}
-
+          </div>
+        )}
       </div>
     </header>
   );

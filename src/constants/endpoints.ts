@@ -11,22 +11,22 @@ export const ENDPOINTS = Object.freeze({
     LIST: '/section',
   },
   CUSTOMER: {
-  PROFILE: '/customer/me',
+    PROFILE: '/customer/me',
 
-  //  Address
-  ADDRESS: '/customer/address',
-  ADDRESS_DETAIL: (id: string) => `/customer/address/${id}`,
+    //  Address
+    ADDRESS: '/customer/address',
+    ADDRESS_DETAIL: (id: string) => `/customer/address/${id}`,
 
-  //  Family Members
-  FAMILY_MEMBERS: '/customer/member',
-  FAMILY_MEMBER_DETAIL: (id: string) => `/customer/member/${id}`,
+    //  Family Members
+    FAMILY_MEMBERS: '/customer/member',
+    FAMILY_MEMBER_DETAIL: (id: string) => `/customer/member/${id}`,
 
-  // Saved  Prescriptions
-  PRESCRIPTIONS: '/customer/prescriptions',
-},
+    // Saved  Prescriptions
+    PRESCRIPTIONS: '/customer/prescriptions',
+  },
 
- //upload prescription
- CLOUDINARY: {
+  //upload prescription
+  CLOUDINARY: {
     SIGNATURE: '/cloudinary/signature',
   },
 
@@ -35,10 +35,10 @@ export const ENDPOINTS = Object.freeze({
     ITEM: (id: string) => `/cart/${id}`,
   },
   ORDER: {
-  BASE: '/order/customer',
-  DETAIL: (id: string) => `/order/${id}`,
-  CREATE_PRODUCT: '/order/customer/product',
-  CREATE_PRESCRIPTION: '/order/customer/prescription',
-},
+    BASE: '/order/customer',
+    DETAIL: (id: string) => `/order/${id}`,
+    CREATE_PRODUCT: '/order/customer/product',
+    CREATE_PRESCRIPTION: '/order/customer/prescription',
+  },
   //add endpoints for future features
 });

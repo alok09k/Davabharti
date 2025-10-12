@@ -1,15 +1,15 @@
-"use client";
-import React, { useEffect, useMemo, useState } from "react";
-import dynamic from "next/dynamic";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import Image from "next/image";
-import { Category } from "@/types/category";
-import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
-import { useRouter } from "next/navigation";
-import must_have from "@/assets/skin_care.webp";
+'use client';
+import React, { useEffect, useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
+import Image from 'next/image';
+import { Category } from '@/types/category';
+import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
+import { useRouter } from 'next/navigation';
+import must_have from '@/assets/skin_care.webp';
 
-const Slider = dynamic(() => import("react-slick"), { ssr: false });
+const Slider = dynamic(() => import('react-slick'), { ssr: false });
 
 interface CategoryCarouselProps {
   categories: Category[];
@@ -49,10 +49,10 @@ export default function CategoryCarousel({ categories }: CategoryCarouselProps) 
       setSlidesToShow(w < 640 ? 2 : w < 1024 ? 3 : w < 1280 ? 4 : 7);
     };
     calc();
-    window.addEventListener("resize", calc);
+    window.addEventListener('resize', calc);
     // nudge react-slick when DevTools changes device
-    setTimeout(() => window.dispatchEvent(new Event("resize")), 0);
-    return () => window.removeEventListener("resize", calc);
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 0);
+    return () => window.removeEventListener('resize', calc);
   }, []);
 
   const settings = useMemo(

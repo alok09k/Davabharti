@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { Disclosure } from "@headlessui/react";
-import { ChevronDownIcon } from "@heroicons/react/20/solid";
+import { Disclosure } from '@headlessui/react';
+import { ChevronDownIcon } from '@heroicons/react/20/solid';
 
 interface FeatureCardProps {
   heading: string;
@@ -23,7 +23,7 @@ export default function FeatureCard({
               {heading}
               <ChevronDownIcon
                 className={`h-5 w-5 text-gray-500 transition-transform duration-200 ${
-                  open ? "rotate-180" : ""
+                  open ? 'rotate-180' : ''
                 }`}
               />
             </Disclosure.Button>

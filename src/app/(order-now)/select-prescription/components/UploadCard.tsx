@@ -25,7 +25,6 @@
 //   e.target.value = ''; // reset input
 // };
 
-
 //   return (
 //     <div onClick={handleClick} className="cursor-pointer">
 //       <Card label={uploading ? 'Uploading...' : 'Upload'}>
@@ -51,7 +50,10 @@ import Card from './Card';
 import { ImFolderUpload } from 'react-icons/im';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { uploadPrescription } from '@/features/prescriptions/prescriptionThunks';
-import { selectIsUploading, selectUploadError } from '@/features/prescriptions/prescriptionSelectors';
+import {
+  selectIsUploading,
+  selectUploadError,
+} from '@/features/prescriptions/prescriptionSelectors';
 
 export default function UploadCard() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);

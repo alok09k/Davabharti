@@ -12,8 +12,8 @@ const AboutUs = () => {
             About <span className="text-primary">Us</span>
           </h2>
           <p className="mt-3 text-gray-600 max-w-2xl mx-auto">
-            Welcome to <span className="font-semibold text-primary">Dava Bharti</span>, your
-            trusted online pharmacy and healthcare partner in India.
+            Welcome to <span className="font-semibold text-primary">Dava Bharti</span>, your trusted
+            online pharmacy and healthcare partner in India.
           </p>
         </div>
 

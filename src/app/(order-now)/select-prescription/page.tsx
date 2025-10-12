@@ -1,10 +1,9 @@
-
-import React from 'react'
-import UploadPrescription from '@/components/shared/upload-prescription/UploadPrescription'
+import React from 'react';
+import UploadPrescription from '@/components/shared/upload-prescription/UploadPrescription';
 
 function page() {
   return (
-    <main className='md:min-h-[80dvh] flex flex-col md:flex-row items-center justify-center gap-6 px-6 py-6'>
+    <main className="md:min-h-[80dvh] flex flex-col md:flex-row items-center justify-center gap-6 px-6 py-6">
       {/* <section className='w-full md:w-[30dvw] md:min-h-[70dvh] border border-gray-300 shadow px-8 py-6 '>
            <div>
             <h1 className='font-bold text-xl'>Upload Prescription</h1>
@@ -28,14 +27,13 @@ function page() {
 
            </div> */}
       {/* </section>  */}
-      <UploadPrescription href='/order-by-prescription' orderType='quickOrder' />
+      <UploadPrescription href="/order-by-prescription" orderType="quickOrder" />
 
       <article className="w-full md:w-[40dvw] min-h-[88dvh] rounded border border-gray-300 shadow overflow-hidden flex flex-col md:px-6 py-6">
         {/* Heading row */}
         <header className="flex items-center justify-between px-4 py-3">
           <h3 className="text-lg font-semibold">Guide for a valid prescription</h3>
         </header>
-
 
         {/* Content area: image + bullets */}
         <div className="flex flex-col md:flex-row flex-1 px-4 py-3 gap-4">
@@ -50,27 +48,27 @@ function page() {
             />
           </div>
 
-
           {/* Right: bullet points */}
           <div className="w-1/2 h-full overflow-auto">
             <ul className="list-disc list-inside space-y-2 text-sm leading-relaxed">
-              <li><strong>Validate Prescription Guide</strong></li>
+              <li>
+                <strong>Validate Prescription Guide</strong>
+              </li>
               <li>Don’t crop out any part of the image</li>
               <li>Avoid blurred image</li>
               <li>Include details of doctor and patient + clinic visit date</li>
               <li>Medicines will be dispensed as per prescription</li>
               <li>Supported files type: jpeg, jpg, png, pdf</li>
               <li>Maximum allowed file size: 5MB</li>
-
             </ul>
           </div>
-
         </div>
-        <p className="mb-2 ml-4 text-xs font-medium">*Government regulations require a valid prescription</p>
+        <p className="mb-2 ml-4 text-xs font-medium">
+          *Government regulations require a valid prescription
+        </p>
       </article>
-
     </main>
-  )
+  );
 }
 
-export default page
+export default page;

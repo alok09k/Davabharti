@@ -95,18 +95,17 @@ import type {
 } from './types';
 
 // ✅ Fetch user profile
-export const fetchUserProfile = createAsyncThunk<
-  UserProfile,
-  void,
-  { rejectValue: string }
->('userProfile/fetchUserProfile', async (_, thunkAPI) => {
-  try {
-    return await fetchUserProfileApi();
-  } catch (err: any) {
-    const message = err?.response?.data?.message ?? 'Failed to fetch user profile';
-    return thunkAPI.rejectWithValue(message);
+export const fetchUserProfile = createAsyncThunk<UserProfile, void, { rejectValue: string }>(
+  'userProfile/fetchUserProfile',
+  async (_, thunkAPI) => {
+    try {
+      return await fetchUserProfileApi();
+    } catch (err: any) {
+      const message = err?.response?.data?.message ?? 'Failed to fetch user profile';
+      return thunkAPI.rejectWithValue(message);
+    }
   }
-});
+);
 
 // ✅ Update user profile
 export const updateUserProfile = createAsyncThunk<
@@ -150,17 +149,16 @@ export const updateAddress = createAsyncThunk<
 });
 
 // ✅ Family Members
-export const fetchFamilyMembers = createAsyncThunk<
-  FamilyMember[],
-  void,
-  { rejectValue: string }
->('userProfile/fetchFamilyMembers', async (_, thunkAPI) => {
-  try {
-    return await fetchFamilyMembersApi();
-  } catch (err: any) {
-    return thunkAPI.rejectWithValue('Failed to fetch family members');
+export const fetchFamilyMembers = createAsyncThunk<FamilyMember[], void, { rejectValue: string }>(
+  'userProfile/fetchFamilyMembers',
+  async (_, thunkAPI) => {
+    try {
+      return await fetchFamilyMembersApi();
+    } catch (err: any) {
+      return thunkAPI.rejectWithValue('Failed to fetch family members');
+    }
   }
-});
+);
 
 export const createFamilyMember = createAsyncThunk<
   FamilyMember,
@@ -186,27 +184,25 @@ export const updateFamilyMember = createAsyncThunk<
   }
 });
 
-export const deleteFamilyMember = createAsyncThunk<
-  string,
-  string,
-  { rejectValue: string }
->('userProfile/deleteFamilyMember', async (id, thunkAPI) => {
-  try {
-    return await deleteFamilyMemberApi(id);
-  } catch (err: any) {
-    return thunkAPI.rejectWithValue('Failed to delete family member');
+export const deleteFamilyMember = createAsyncThunk<string, string, { rejectValue: string }>(
+  'userProfile/deleteFamilyMember',
+  async (id, thunkAPI) => {
+    try {
+      return await deleteFamilyMemberApi(id);
+    } catch (err: any) {
+      return thunkAPI.rejectWithValue('Failed to delete family member');
+    }
   }
-});
+);
 
 // ✅ Prescriptions
-export const fetchPrescriptions = createAsyncThunk<
-  Prescription[],
-  void,
-  { rejectValue: string }
->('userProfile/fetchPrescriptions', async (_, thunkAPI) => {
-  try {
-    return await fetchPrescriptionsApi();
-  } catch (err: any) {
-    return thunkAPI.rejectWithValue('Failed to fetch prescriptions');
+export const fetchPrescriptions = createAsyncThunk<Prescription[], void, { rejectValue: string }>(
+  'userProfile/fetchPrescriptions',
+  async (_, thunkAPI) => {
+    try {
+      return await fetchPrescriptionsApi();
+    } catch (err: any) {
+      return thunkAPI.rejectWithValue('Failed to fetch prescriptions');
+    }
   }
-});
+);

@@ -1,31 +1,30 @@
-"use client";
-import { useEffect, useState } from "react";
-import { useAppSelector } from "@/store/hooks";
-import SelectAddress from "@/components/shared/select-address/SelectAddress";
-import { HiChevronRight } from "react-icons/hi";
-import { FaPercentage } from "react-icons/fa";
-import CouponsAndOffers from "./components/CouponsAndOffers"; // ✅ import modal
-import Link from "next/link";
-import { useAppDispatch } from "@/store/hooks";
-import { fetchCart } from "@/features/cart/cartThunks";
-import RequiresPrescription from "./components/RequiresPrescription";
-import SelectPatient from "@/components/shared/select-pacient/SelectPacient";
-import PrescriptionSection from "@/components/shared/prescription-section/PrescriptionSection";
+'use client';
+import { useEffect, useState } from 'react';
+import { useAppSelector } from '@/store/hooks';
+import SelectAddress from '@/components/shared/select-address/SelectAddress';
+import { HiChevronRight } from 'react-icons/hi';
+import { FaPercentage } from 'react-icons/fa';
+import CouponsAndOffers from './components/CouponsAndOffers'; // ✅ import modal
+import Link from 'next/link';
+import { useAppDispatch } from '@/store/hooks';
+import { fetchCart } from '@/features/cart/cartThunks';
+import RequiresPrescription from './components/RequiresPrescription';
+import SelectPatient from '@/components/shared/select-pacient/SelectPacient';
+import PrescriptionSection from '@/components/shared/prescription-section/PrescriptionSection';
 
 export default function Checkout() {
-
   const [showCoupon, setShowCoupon] = useState(false); // ✅ fixed typo
   const { user } = useAppSelector((state) => state.userProfile);
   const address = user?.addresses?.[0];
   const dispatch = useAppDispatch();
   useEffect(() => {
     dispatch(fetchCart());
-  }, [])
+  }, []);
 
   const { carts } = useAppSelector((state) => state.cart);
   const currentCart = carts[0];
 
-  const saved  = useAppSelector((state) => state.prescription.orderSelectedPrescription);
+  const saved = useAppSelector((state) => state.prescription.orderSelectedPrescription);
 
   return (
     <>
@@ -40,15 +39,8 @@ export default function Checkout() {
           {/* 🧾 Left Section (Prescription + Address) */}
           <div className="lg:col-span-2 space-y-6 sm:space-y-8">
             {/* Prescription Section */}
-            {
-              currentCart?.items?.some((item) => item?.medicine?.prescriptionRequired) &&
-              (saved.length > 0 ? (
-                <PrescriptionSection />
-
-              ) : (
-                <RequiresPrescription />
-              ))
-            }
+            {currentCart?.items?.some((item) => item?.medicine?.prescriptionRequired) &&
+              (saved.length > 0 ? <PrescriptionSection /> : <RequiresPrescription />)}
 
             <div>
               <SelectPatient />
@@ -80,9 +72,7 @@ export default function Checkout() {
 
             {/* Shopping Summary */}
             <section className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6 md:p-7">
-              <h2 className="text-lg font-semibold text-gray-800 mb-3">
-                Shopping Cart
-              </h2>
+              <h2 className="text-lg font-semibold text-gray-800 mb-3">Shopping Cart</h2>
 
               <dl className="space-y-3 text-sm sm:text-base">
                 <div className="flex justify-between">
@@ -105,7 +95,7 @@ export default function Checkout() {
                 Add Rs 156.88 worth of eligible items to get FREE Delivery
               </div>
 
-              <Link href='/preview'>
+              <Link href="/preview">
                 <button className="mt-5 w-full bg-primary text-white font-semibold py-2.5 sm:py-3 rounded-md hover:bg-primary/90 transition cursor-pointer">
                   Preview Order
                 </button>

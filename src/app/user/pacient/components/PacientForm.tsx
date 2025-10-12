@@ -106,14 +106,13 @@
 //   );
 // }
 
+'use client';
 
-"use client";
-
-import { useForm } from "react-hook-form";
-import { useAppDispatch } from "@/store/hooks";
-import { createFamilyMember, updateFamilyMember } from "@/features/user-profile/userProfileThunks";
-import { useEffect } from "react";
-import { frontendToBackendRelationship } from "@/utility/relationshipMapper";
+import { useForm } from 'react-hook-form';
+import { useAppDispatch } from '@/store/hooks';
+import { createFamilyMember, updateFamilyMember } from '@/features/user-profile/userProfileThunks';
+import { useEffect } from 'react';
+import { frontendToBackendRelationship } from '@/utility/relationshipMapper';
 
 // Use frontend relationship values in the form
 export interface PatientFormValues {
@@ -154,10 +153,10 @@ export default function PatientForm({
       });
     } else {
       reset({
-        name: "",
-        relationship: "OTHER",
-        dob: "",
-        gender: "OTHER",
+        name: '',
+        relationship: 'OTHER',
+        dob: '',
+        gender: 'OTHER',
       });
     }
   }, [initialData, reset]);
@@ -167,18 +166,20 @@ export default function PatientForm({
       // Transform relationship for backend API
       const backendPayload = {
         ...data,
-        relationship: frontendToBackendRelationship(data.relationship) as any
+        relationship: frontendToBackendRelationship(data.relationship) as any,
       };
 
       if (isEditing && initialData) {
-        await dispatch(updateFamilyMember({
-          id: initialData.id,
-          payload: backendPayload
-        })).unwrap();
+        await dispatch(
+          updateFamilyMember({
+            id: initialData.id,
+            payload: backendPayload,
+          })
+        ).unwrap();
       } else {
         await dispatch(createFamilyMember(backendPayload)).unwrap();
       }
-      
+
       if (onSubmit) {
         onSubmit(data);
       }
@@ -193,20 +194,18 @@ export default function PatientForm({
       <div>
         <label className="text-sm text-gray-700">Full Name *</label>
         <input
-          {...register("name", { required: "Full name is required" })}
+          {...register('name', { required: 'Full name is required' })}
           className="w-full mt-1 border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-primary focus:border-primary outline-none"
           placeholder="Enter full name"
         />
-        {errors.name && (
-          <p className="text-xs text-red-500 mt-1">{errors.name.message}</p>
-        )}
+        {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name.message}</p>}
       </div>
 
       {/* 🔗 Relationship */}
       <div>
         <label className="text-sm text-gray-700">Relationship *</label>
         <select
-          {...register("relationship", { required: "Relationship is required" })}
+          {...register('relationship', { required: 'Relationship is required' })}
           className="w-full mt-1 border border-gray-300 rounded-md px-3 py-2 text-sm bg-white focus:ring-primary focus:border-primary outline-none"
         >
           <option value="">Select relationship</option>
@@ -217,9 +216,7 @@ export default function PatientForm({
           <option value="OTHER">Other</option>
         </select>
         {errors.relationship && (
-          <p className="text-xs text-red-500 mt-1">
-            {errors.relationship.message}
-          </p>
+          <p className="text-xs text-red-500 mt-1">{errors.relationship.message}</p>
         )}
       </div>
 
@@ -228,19 +225,17 @@ export default function PatientForm({
         <label className="text-sm text-gray-700">Date of Birth *</label>
         <input
           type="date"
-          {...register("dob", { required: "Date of birth is required" })}
+          {...register('dob', { required: 'Date of birth is required' })}
           className="w-full mt-1 border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-primary focus:border-primary outline-none"
         />
-        {errors.dob && (
-          <p className="text-xs text-red-500 mt-1">{errors.dob.message}</p>
-        )}
+        {errors.dob && <p className="text-xs text-red-500 mt-1">{errors.dob.message}</p>}
       </div>
 
       {/* 🚻 Gender */}
       <div>
         <label className="text-sm text-gray-700">Gender *</label>
         <select
-          {...register("gender", { required: "Gender is required" })}
+          {...register('gender', { required: 'Gender is required' })}
           className="w-full mt-1 border border-gray-300 rounded-md px-3 py-2 text-sm bg-white focus:ring-primary focus:border-primary outline-none"
         >
           <option value="">Select gender</option>
@@ -248,9 +243,7 @@ export default function PatientForm({
           <option value="FEMALE">Female</option>
           <option value="OTHER">Other</option>
         </select>
-        {errors.gender && (
-          <p className="text-xs text-red-500 mt-1">{errors.gender.message}</p>
-        )}
+        {errors.gender && <p className="text-xs text-red-500 mt-1">{errors.gender.message}</p>}
       </div>
 
       {/* 💾 Submit Button */}
@@ -259,7 +252,7 @@ export default function PatientForm({
         disabled={isSubmitting}
         className="w-full mt-4 bg-primary text-white font-medium text-sm py-2.5 rounded-md hover:bg-primary/90 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        {isSubmitting ? "Saving..." : (isEditing ? "Update Patient" : "Save Patient")}
+        {isSubmitting ? 'Saving...' : isEditing ? 'Update Patient' : 'Save Patient'}
       </button>
     </form>
   );

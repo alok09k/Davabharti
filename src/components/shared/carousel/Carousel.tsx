@@ -55,7 +55,7 @@
 //   };
 
 //   return (
-   
+
 // <div className="relative w-full">
 //   <Swiper
 //     modules={[Navigation]}
@@ -115,8 +115,6 @@
 //   </button>
 // </div>
 
-
-
 //   );
 // }
 'use client';
@@ -139,12 +137,12 @@ interface CarouselProps<T> {
   spaceBetween?: number;
   renderItem: (item: T, index: number) => ReactNode;
   renderLoader?: (index: number) => ReactNode;
-  autoplay?: boolean;          // auto scroll
-  autoplayDelay?: number;      // delay between auto scrolls
-  loop?: boolean;              // infinite loop
-  showPagination?: boolean;    // pagination dots
+  autoplay?: boolean; // auto scroll
+  autoplayDelay?: number; // delay between auto scrolls
+  loop?: boolean; // infinite loop
+  showPagination?: boolean; // pagination dots
   showArrows?: boolean;
-  centeredSlides?: boolean        // left/right arrows
+  centeredSlides?: boolean; // left/right arrows
 }
 
 export default function Carousel<T>({
@@ -161,7 +159,7 @@ export default function Carousel<T>({
   loop = false,
   showPagination = false,
   showArrows = true,
-  centeredSlides= false // <-- NEW
+  centeredSlides = false, // <-- NEW
 }: CarouselProps<T>) {
   const prevRef = useRef<HTMLButtonElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
@@ -190,7 +188,11 @@ export default function Carousel<T>({
   return (
     <div className="relative w-full">
       <Swiper
-        modules={[Navigation, ...(autoplay ? [Autoplay] : []), ...(showPagination ? [Pagination] : [])]}
+        modules={[
+          Navigation,
+          ...(autoplay ? [Autoplay] : []),
+          ...(showPagination ? [Pagination] : []),
+        ]}
         spaceBetween={spaceBetween}
         slidesPerView={slidesPerViewDesktop}
         onSwiper={setSwiperInstance}
@@ -215,7 +217,11 @@ export default function Carousel<T>({
         {loading
           ? Array.from({ length: slidesPerViewDesktop }).map((_, index) => (
               <SwiperSlide key={index}>
-                {renderLoader ? renderLoader(index) : <div className="p-4 bg-gray-200 rounded-md">Loading...</div>}
+                {renderLoader ? (
+                  renderLoader(index)
+                ) : (
+                  <div className="p-4 bg-gray-200 rounded-md">Loading...</div>
+                )}
               </SwiperSlide>
             ))
           : items.map((item, idx) => <SwiperSlide key={idx}>{renderItem(item, idx)}</SwiperSlide>)}
@@ -245,36 +251,35 @@ export default function Carousel<T>({
       )}
 
       {/* Pagination Dots Styling */}
-     {showPagination && (
-  <style jsx global>{`
-    .swiper-pagination {
-      position: absolute !important;
-      bottom: 12px !important;
-      left: 50% !important;
-      transform: translateX(-50%);
-      display: flex !important;
-      justify-content: center;
-      gap: 8px;
-      z-index: 20;
-    }
+      {showPagination && (
+        <style jsx global>{`
+          .swiper-pagination {
+            position: absolute !important;
+            bottom: 12px !important;
+            left: 50% !important;
+            transform: translateX(-50%);
+            display: flex !important;
+            justify-content: center;
+            gap: 8px;
+            z-index: 20;
+          }
 
-    .swiper-pagination-bullet {
-      width: 10px;
-      height: 10px;
-      background-color: #9ca3af;
-      opacity: 1;
-      transition: all 0.3s ease;
-      border-radius: 9999px; /* fully round */
-    }
+          .swiper-pagination-bullet {
+            width: 10px;
+            height: 10px;
+            background-color: #9ca3af;
+            opacity: 1;
+            transition: all 0.3s ease;
+            border-radius: 9999px; /* fully round */
+          }
 
-    .swiper-pagination-bullet-active {
-      width: 40px;
-      height: 10px;
-      background-color: #1f2937;
-    }
-  `}</style>
-)}
-
+          .swiper-pagination-bullet-active {
+            width: 40px;
+            height: 10px;
+            background-color: #1f2937;
+          }
+        `}</style>
+      )}
     </div>
   );
 }

@@ -44,10 +44,7 @@ import type {
 export const createProductOrderApi = async (
   payload: CreateProductOrderPayload
 ): Promise<string> => {
-  const { data } = await api.post<CreateOrderResponse>(
-    ENDPOINTS.ORDER.CREATE_PRODUCT,
-    payload
-  );
+  const { data } = await api.post<CreateOrderResponse>(ENDPOINTS.ORDER.CREATE_PRODUCT, payload);
   return data.message;
 };
 

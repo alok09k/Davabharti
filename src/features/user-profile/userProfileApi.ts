@@ -76,21 +76,13 @@ export const fetchUserProfileApi = async (): Promise<UserProfile> => {
 export const updateUserProfileApi = async (
   payload: UpdateUserProfilePayload
 ): Promise<UserProfile> => {
-  const { data } = await api.patch<UserProfileResponse>(
-    ENDPOINTS.CUSTOMER.PROFILE,
-    payload
-  );
+  const { data } = await api.patch<UserProfileResponse>(ENDPOINTS.CUSTOMER.PROFILE, payload);
   return data.data.user;
 };
 
 // ✅ Address APIs
-export const createAddressApi = async (
-  payload: CreateAddressPayload
-): Promise<Address> => {
-  const { data } = await api.post<AddressResponse>(
-    ENDPOINTS.CUSTOMER.ADDRESS,
-    payload
-  );
+export const createAddressApi = async (payload: CreateAddressPayload): Promise<Address> => {
+  const { data } = await api.post<AddressResponse>(ENDPOINTS.CUSTOMER.ADDRESS, payload);
   return data.data.address;
 };
 
@@ -98,28 +90,20 @@ export const updateAddressApi = async (
   id: string,
   payload: CreateAddressPayload
 ): Promise<Address> => {
-  const { data } = await api.patch<AddressResponse>(
-    ENDPOINTS.CUSTOMER.ADDRESS_DETAIL(id),
-    payload
-  );
+  const { data } = await api.patch<AddressResponse>(ENDPOINTS.CUSTOMER.ADDRESS_DETAIL(id), payload);
   return data.data.address;
 };
 
 // ✅ Family Members APIs
 export const fetchFamilyMembersApi = async (): Promise<FamilyMember[]> => {
-  const { data } = await api.get<FamilyMembersResponse>(
-    ENDPOINTS.CUSTOMER.FAMILY_MEMBERS
-  );
+  const { data } = await api.get<FamilyMembersResponse>(ENDPOINTS.CUSTOMER.FAMILY_MEMBERS);
   return data.data.members;
 };
 
 export const createFamilyMemberApi = async (
   payload: CreateFamilyMemberPayload
 ): Promise<FamilyMember> => {
-  const { data } = await api.post<FamilyMemberResponse>(
-    ENDPOINTS.CUSTOMER.FAMILY_MEMBERS,
-    payload
-  );
+  const { data } = await api.post<FamilyMemberResponse>(ENDPOINTS.CUSTOMER.FAMILY_MEMBERS, payload);
   return data.data.member;
 };
 
@@ -141,8 +125,6 @@ export const deleteFamilyMemberApi = async (id: string): Promise<string> => {
 
 // ✅ Prescriptions API
 export const fetchPrescriptionsApi = async (): Promise<Prescription[]> => {
-  const { data } = await api.get<PrescriptionsResponse>(
-    ENDPOINTS.CUSTOMER.PRESCRIPTIONS
-  );
+  const { data } = await api.get<PrescriptionsResponse>(ENDPOINTS.CUSTOMER.PRESCRIPTIONS);
   return data.data;
 };

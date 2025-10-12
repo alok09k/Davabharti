@@ -1,5 +1,5 @@
-"use client";
-import { useState } from "react";
+'use client';
+import { useState } from 'react';
 
 interface FAQ {
   question: string;
@@ -11,7 +11,7 @@ interface FAQSectionProps {
   faqs: FAQ[];
 }
 
-export default function Faq({ title = "Frequently Asked Questions", faqs }: FAQSectionProps) {
+export default function Faq({ title = 'Frequently Asked Questions', faqs }: FAQSectionProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const toggleAccordion = (index: number) => {
@@ -50,7 +50,12 @@ export default function Faq({ title = "Frequently Asked Questions", faqs }: FAQS
                     viewBox="0 0 24 24"
                     stroke="currentColor"
                   >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M6 12h12" />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1.6}
+                      d="M6 12h12"
+                    />
                   </svg>
                 ) : (
                   <svg
@@ -72,12 +77,10 @@ export default function Faq({ title = "Frequently Asked Questions", faqs }: FAQS
               {/* Accordion Content */}
               <div
                 className={`overflow-hidden transition-all duration-100 ease-in-out ${
-                  activeIndex === index ? "max-h-60 mt-2" : "max-h-0"
+                  activeIndex === index ? 'max-h-60 mt-2' : 'max-h-0'
                 }`}
               >
-                <p className="text-base text-gray-700 font-normal leading-6 pr-2">
-                  {faq.answer}
-                </p>
+                <p className="text-base text-gray-700 font-normal leading-6 pr-2">{faq.answer}</p>
               </div>
             </div>
           ))}

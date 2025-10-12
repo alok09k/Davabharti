@@ -24,8 +24,7 @@ const AuthGuard: React.FC<AuthGuardProps> = ({ children }) => {
     }
 
     if (!user) {
-      dispatch(fetchUserProfile())
-        .finally(() => setCheckingAuth(false));
+      dispatch(fetchUserProfile()).finally(() => setCheckingAuth(false));
     } else {
       setCheckingAuth(false);
     }

@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { Trash2 } from "lucide-react";
-import { IoClose } from "react-icons/io5";
-import { useAppSelector, useAppDispatch } from "@/store/hooks";
-import { setOrderSelectedPrescriptions } from "@/features/prescriptions/prescriptionSlice"; // ✅ we'll use this to remove one
+import { useState } from 'react';
+import { Trash2 } from 'lucide-react';
+import { IoClose } from 'react-icons/io5';
+import { useAppSelector, useAppDispatch } from '@/store/hooks';
+import { setOrderSelectedPrescriptions } from '@/features/prescriptions/prescriptionSlice'; // ✅ we'll use this to remove one
 
 export default function PrescriptionSection() {
   const saved = useAppSelector((state) => state.prescription.orderSelectedPrescription); // string[]
@@ -20,9 +20,7 @@ export default function PrescriptionSection() {
   if (!saved?.length)
     return (
       <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-4 mb-6">
-        <h3 className="text-gray-800 text-base sm:text-lg font-semibold mb-3">
-          Prescription
-        </h3>
+        <h3 className="text-gray-800 text-base sm:text-lg font-semibold mb-3">Prescription</h3>
         <p className="text-sm text-gray-600">No prescriptions uploaded yet.</p>
       </div>
     );

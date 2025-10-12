@@ -1,9 +1,9 @@
-"use client";
-import { useForm } from "react-hook-form";
-import { useEffect } from "react";
-import { FaUserLarge } from "react-icons/fa6";
-import { fetchUserProfile, updateUserProfile } from "@/features/user-profile/userProfileThunks";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
+'use client';
+import { useForm } from 'react-hook-form';
+import { useEffect } from 'react';
+import { FaUserLarge } from 'react-icons/fa6';
+import { fetchUserProfile, updateUserProfile } from '@/features/user-profile/userProfileThunks';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
 
 interface ProfileFormData {
   name: string;
@@ -18,17 +18,17 @@ export default function UserAccountSettings() {
 
   const { register, handleSubmit, reset } = useForm<ProfileFormData>({
     defaultValues: {
-      name: "",
-      dob: "",
-      email: "",
-      phone_number: "",
-      gender: "",
+      name: '',
+      dob: '',
+      email: '',
+      phone_number: '',
+      gender: '',
     },
   });
 
   useEffect(() => {
     dispatch(fetchUserProfile());
-  }, [])
+  }, []);
 
   const { user } = useAppSelector((state) => state.userProfile);
 
@@ -36,11 +36,11 @@ export default function UserAccountSettings() {
   useEffect(() => {
     if (user) {
       reset({
-        name: user.name || "",
-        dob: user.dob ? user.dob.split("T")[0] : "", // format for date input
-        email: user.email || "",
-        phone_number: user.phone_number || "",
-        gender: user.gender || "",
+        name: user.name || '',
+        dob: user.dob ? user.dob.split('T')[0] : '', // format for date input
+        email: user.email || '',
+        phone_number: user.phone_number || '',
+        gender: user.gender || '',
       });
     }
   }, [user, reset]);
@@ -48,8 +48,6 @@ export default function UserAccountSettings() {
   const onSubmit = (data: ProfileFormData) => {
     dispatch(updateUserProfile(data));
   };
-
-
 
   return (
     <div className="flex items-center justify-center bg-gray-50 px-4 py-10">
@@ -60,9 +58,7 @@ export default function UserAccountSettings() {
         {/* Left Section */}
         <div className="flex flex-col items-center md:items-start md:w-1/3">
           <FaUserLarge className="w-32 h-32 text-gray-400 border-4 border-white rounded-full shadow-md" />
-          <h3 className="mt-4 text-lg font-semibold text-gray-900">
-            Account Settings
-          </h3>
+          <h3 className="mt-4 text-lg font-semibold text-gray-900">Account Settings</h3>
           <p className="text-sm text-gray-500">Manage your personal details</p>
         </div>
 
@@ -73,7 +69,7 @@ export default function UserAccountSettings() {
             <div>
               <label className="text-sm font-medium text-gray-700">Name *</label>
               <input
-                {...register("name")}
+                {...register('name')}
                 className="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg text-sm"
                 placeholder="Enter your name"
               />
@@ -82,7 +78,7 @@ export default function UserAccountSettings() {
             <div>
               <label className="text-sm font-medium text-gray-700">Date of Birth *</label>
               <input
-                {...register("dob")}
+                {...register('dob')}
                 type="date"
                 className="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg text-sm"
               />
@@ -94,7 +90,7 @@ export default function UserAccountSettings() {
             <div>
               <label className="text-sm font-medium text-gray-700">Email *</label>
               <input
-                {...register("email")}
+                {...register('email')}
                 type="email"
                 className="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg text-sm"
                 placeholder="you@example.com"
@@ -104,7 +100,7 @@ export default function UserAccountSettings() {
             <div>
               <label className="text-sm font-medium text-gray-700">Phone *</label>
               <input
-                {...register("phone_number")}
+                {...register('phone_number')}
                 type="tel"
                 className="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg text-sm"
                 placeholder="Enter your phone number"
@@ -117,7 +113,7 @@ export default function UserAccountSettings() {
             <div>
               <label className="text-sm font-medium text-gray-700">Gender *</label>
               <select
-                {...register("gender")}
+                {...register('gender')}
                 className="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg text-sm bg-white"
               >
                 <option value="">Select Gender</option>

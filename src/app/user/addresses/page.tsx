@@ -107,13 +107,13 @@
 //     </div>
 //   );
 // }
-"use client"
-import { useEffect, useState } from "react";
-import AddressCard from "./components/AddressCard";
-import AddressDrawer from "@/components/shared/address-drawer/AddressDrawer";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { fetchUserProfile } from "@/features/user-profile/userProfileThunks";
-import { Address } from "@/features/user-profile/types";
+'use client';
+import { useEffect, useState } from 'react';
+import AddressCard from './components/AddressCard';
+import AddressDrawer from '@/components/shared/address-drawer/AddressDrawer';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { fetchUserProfile } from '@/features/user-profile/userProfileThunks';
+import { Address } from '@/features/user-profile/types';
 
 export default function Addresses() {
   const dispatch = useAppDispatch();
@@ -138,9 +138,7 @@ export default function Addresses() {
   return (
     <div className="bg-gray-50 p-4 sm:p-6">
       <div className="max-w-5xl mx-auto space-y-4">
-        <h2 className="text-lg sm:text-xl font-semibold text-gray-900">
-          Manage Addresses
-        </h2>
+        <h2 className="text-lg sm:text-xl font-semibold text-gray-900">Manage Addresses</h2>
 
         <AddressDrawer onAdd={handleAddAddress} buttonLabel="Add a New Address" />
 
