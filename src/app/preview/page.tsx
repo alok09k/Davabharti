@@ -30,7 +30,7 @@ export default function PreviewPage() {
   const { carts } = useAppSelector((state) => state.cart);
   const currentCart = carts?.[0];
 
-  const { selectedAddressForOrder } = useAppSelector((state) => state.userProfile);
+  const { selectedAddressForOrder, selectedFamilyMemberForOrder } = useAppSelector((state) => state.userProfile);
   const address = selectedAddressForOrder;
 
   const { orderSelectedPrescription } = useAppSelector((state) => state.prescription);
@@ -45,6 +45,7 @@ export default function PreviewPage() {
         medicineId: item.medicine.id,
         quantity: item.quantity,
       })),
+      familyMemberIds: selectedFamilyMemberForOrder,
       prescription: orderSelectedPrescription?.length > 0 ? orderSelectedPrescription : undefined,
     };
 
