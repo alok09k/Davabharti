@@ -16,11 +16,14 @@ import Link from 'next/link';
 import { useAuth } from '@/features/auth/hook/useAuth';
 import { FaHospitalUser } from 'react-icons/fa6';
 import { FaClipboardList } from 'react-icons/fa6';
+import { clearToken } from '@/features/auth/utils/tokenManager';
+import { useRouter } from 'next/navigation';
 
 export default function AccountSidebar() {
   const [open, setOpen] = useState(false);
   const sidebarRef = useRef<HTMLDivElement>(null);
   const { user } = useAuth();
+  const router = useRouter()
 
   // ✅ Close sidebar on outside click
   useEffect(() => {
@@ -33,7 +36,12 @@ export default function AccountSidebar() {
     if (open) document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [open]);
-
+const logOutHandler = ()=>{
+  console.log("log out clicked")
+  clearToken()
+  setOpen(false)
+  router.push("/")
+}
   return (
     <>
       {/* 🧍 Trigger Button */}
@@ -129,10 +137,7 @@ export default function AccountSidebar() {
             <button
               type="button"
               className="flex items-center justify-center gap-2 w-full py-2 rounded-md text-red-500 font-semibold hover:bg-red-50 transition"
-              onClick={() => {
-                alert('Logged out');
-                setOpen(false);
-              }}
+              onClick={logOutHandler}
             >
               <FaSignOutAlt className="text-lg" /> Log Out
             </button>

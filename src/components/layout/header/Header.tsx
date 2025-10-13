@@ -8,27 +8,26 @@ import logo from '@/assets/logo.png';
 import { FiSearch } from 'react-icons/fi';
 import { IoIosArrowDown, IoIosClose } from 'react-icons/io';
 import Link from 'next/link';
-import { BsBoxSeam } from 'react-icons/bs';
 import { useAuth } from '@/features/auth/hook/useAuth';
-import { getToken, setToken } from '@/features/auth/utils/tokenManager';
 import AccountDropdown from './components/AccountDropdown';
-import { usePathname } from 'next/navigation';
+import TopNavbar from './components/TopNavbar';
+import BottomNavBarDesktop from './components/BottomNavBarDesktop';
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
-  const { user, restore, loading } = useAuth();
-  const pathname = usePathname();
-  const isHomePage = pathname === '/';
+  const { user } = useAuth();
+ 
+ 
 
-  useEffect(() => {
-    const token = getToken();
-    console.log('token', token);
-    if (token) {
-      setToken(token);
-      restore();
-    }
-  }, []);
+  // useEffect(() => {
+  //   const token = getToken();
+  //   console.log('token', token);
+  //   if (token) {
+  //     setToken(token);
+  //     restore();
+  //   }
+  // }, []);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -98,22 +97,14 @@ function Header() {
   ];
 
   return (
-    <header>
+   <>
       {/* Top Navbar - Always visible */}
-      {isHomePage && (
-        <div className="w-full bg-primary text-white">
-          <div className="max-w-8xl mx-auto items-center justify-center px-3 sm:px-6 py-2 gap-2 sm:gap-0">
-            <h3 className="text-center text-xs md:text-lg">
-              Exclusive Online Offer: Get Upto 10% Off + Extra 15% Savings on Medicines & Healthcare
-              Products
-            </h3>
-          </div>
-        </div>
-      )}
-
+      <TopNavbar/>
+      
       {/* Mobile Header - Always visible search bar */}
-      <div className="w-full bg-white border-b border-gray-200  md:hidden">
-        <div className="flex items-center justify-between p-4">
+      <div className="w-full bg-white border-b border-gray-200  md:hidden sticky top-0 z-30">
+        <header>
+            <div className="flex items-center justify-between p-4">
           {/* Hamburger Menu Button */}
           <button
             onClick={toggleMenu}
@@ -155,7 +146,7 @@ function Header() {
               <IoCartOutline className="text-xl" />
             </a>
           </div>
-        </div>
+      </div>
 
         {/* Mobile Search Bar - Always visible on mobile */}
         <div className="px-4 pb-4">
@@ -168,6 +159,7 @@ function Header() {
             />
           </div>
         </div>
+        </header>
       </div>
 
       {/* Mobile Menu - Slides in from side */}
@@ -233,8 +225,11 @@ function Header() {
       )}
 
       {/* Desktop Layout - Hidden on mobile */}
-      <div className="hidden md:block">
-        {/* Service Navbar */}
+
+      <div className='hidden md:block sticky top-0 z-30'>
+          
+        <header>
+             {/* Service Navbar */}
         <div className="w-full bg-white border-b border-gray-200">
           <div className="flex flex-wrap items-center justify-center gap-10 mx-auto max-w-screen-xl px-4 py-3">
             {/* Left Section - Service Menu Items */}
@@ -278,7 +273,6 @@ function Header() {
                   src={logo}
                   alt="Logo"
                   className="h-16 sm:h-14 w-auto cursor-pointer"
-                  onClick={() => clickHandler()}
                 />
               </Link>
               <div className="hidden sm:block w-px h-8 bg-gray-300" />
@@ -333,37 +327,27 @@ function Header() {
           </div>
         </div>
 
-        {/* Desktop Categories Navbar */}
-        {isHomePage && (
-          <div className="hidden md:block bg-white border-b shadow-sm  ">
-            <div className=" mx-auto px-4">
-              <div className="flex items-center justify-center space-x-6 ">
-                {categories.map((category, index) => (
-                  <div key={index} className="relative group py-4 flex-shrink-0">
-                    {/* Category Name */}
-                    <div className="flex items-center text-gray-800 font-medium text-md gap-1 whitespace-nowrap cursor-pointer hover:text-blue-600">
-                      {category.name} <IoIosArrowDown className="h-3 w-3" />
-                    </div>
+        </header>
 
-                    {/* Dropdown Content BELOW category */}
-                    <div className="absolute left-0 top-full hidden group-hover:block bg-white shadow-lg rounded-md w-56 py-2 z-50 border border-gray-200">
-                      {category.items.map((item, itemIndex) => (
-                        <div
-                          key={itemIndex}
-                          className="block px-4 py-2 text-gray-700 hover:bg-gray-100 cursor-pointer"
-                        >
-                          {item}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
       </div>
-    </header>
+
+        {/* Desktop Categories Navbar */}
+       <BottomNavBarDesktop catagories={categories} />
+   
+    </>
+     
+    //  <>
+    //   <div className='h-6 w-full bg-primary'></div>
+    //   <header className='sticky top-0 z-30'>
+    //   <div className='h-10 w-full bg-red-500 '></div>
+    //   <div className='h-12 w-full bg-green-600 '></div>
+    //    </header>
+    //   <div className='h-8 w-full bg-primary'></div>
+    //  </>
+ 
+
+
+
   );
 }
 
