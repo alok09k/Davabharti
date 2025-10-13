@@ -1,155 +1,134 @@
 'use client';
-import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
-import { EllipsisVerticalIcon } from '@heroicons/react/24/outline';
-import { CheckCircleIcon } from '@heroicons/react/20/solid';
+
 import { useRouter } from 'next/navigation';
+import { Package, IndianRupee, CalendarDays, FileText } from 'lucide-react';
+import { format } from 'date-fns';
 
-interface Product {
-  id: number;
-  name: string;
-  description: string;
-  href: string;
-  price: string;
-  imageSrc: string;
-  imageAlt: string;
-}
-
-export interface Order {
-  number: string;
-  href: string;
-  invoiceHref: string;
-  createdDate: string;
-  createdDatetime: string;
-  deliveredDate: string;
-  deliveredDatetime: string;
-  total: string;
-  products: Product[];
+interface Order {
+  id: string;
+  orderNo: string;
+  orderDate: string;
+  orderStatus: string;
+  deliveryStatus: 'PENDING' | 'IN_PROGRESS' | 'DELIVERED' | 'RETURNED' | string;
+  totalAmount: string;
+  rxApprovalStatus: string;
+  finalAmount: string;
 }
 
 export default function OrderCard({ order }: { order: Order }) {
   const router = useRouter();
-  const clickHandler = (id) => {
-    router.push(`/user/orders/${id}`);
+
+  const handleView = () => {
+    router.push(`/user/orders/${order.id}`);
+  };
+
+  // ✅ Delivery Status Badge Colors
+  const statusClass = (status: string) => {
+    switch (status.toUpperCase()) {
+      case 'DELIVERED':
+        return 'bg-green-100 text-green-700 border border-green-200';
+      case 'RETURNED':
+        return 'bg-purple-100 text-purple-700 border border-purple-200';
+      case 'IN_PROGRESS':
+        return 'bg-blue-100 text-blue-700 border border-blue-200';
+      case 'PENDING':
+        return 'bg-yellow-100 text-yellow-700 border border-yellow-200';
+      default:
+        return 'bg-gray-100 text-gray-700 border border-gray-200';
+    }
   };
 
   return (
-    <div className="border-t border-b border-gray-200 bg-white shadow-xs sm:rounded-lg sm:border">
-      {/* Order Header */}
-      <div className="flex items-center border-b border-gray-200 p-4 sm:grid sm:grid-cols-4 sm:gap-x-6 sm:p-6">
-        <dl className="grid flex-1 grid-cols-2 gap-x-6 text-sm sm:col-span-3 sm:grid-cols-3 lg:col-span-2">
-          <div>
-            <dt className="font-medium text-gray-900">Order number</dt>
-            <dd className="mt-1 text-gray-500">{order.number}</dd>
-          </div>
-          <div className="hidden sm:block">
-            <dt className="font-medium text-gray-900">Date placed</dt>
-            <dd className="mt-1 text-gray-500">
-              <time dateTime={order.createdDatetime}>{order.createdDate}</time>
-            </dd>
-          </div>
-          <div>
-            <dt className="font-medium text-gray-900">Total amount</dt>
-            <dd className="mt-1 font-medium text-gray-900">{order.total}</dd>
-          </div>
-        </dl>
-
-        {/* Mobile Menu */}
-        <div className="flex justify-end lg:hidden">
-          <Menu as="div" className="relative">
-            <MenuButton className="relative flex items-center text-gray-400 hover:text-gray-500">
-              <span className="absolute -inset-2" />
-              <EllipsisVerticalIcon aria-hidden="true" className="size-6" />
-            </MenuButton>
-
-            <MenuItems
-              transition
-              className="absolute right-0 z-10 mt-2 w-40 origin-bottom-right rounded-md bg-white shadow-lg ring-1 ring-black/5 transition data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in"
-            >
-              <div className="py-1">
-                <MenuItem>
-                  <a
-                    href={order.href}
-                    className="block px-4 py-2 text-sm text-gray-700 data-focus:bg-gray-100 data-focus:text-gray-900"
-                  >
-                    View
-                  </a>
-                </MenuItem>
-                <MenuItem>
-                  <a
-                    href={order.invoiceHref}
-                    className="block px-4 py-2 text-sm text-gray-700 data-focus:bg-gray-100 data-focus:text-gray-900"
-                  >
-                    Invoice
-                  </a>
-                </MenuItem>
-              </div>
-            </MenuItems>
-          </Menu>
+    <div
+      onClick={handleView}
+      className="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition-all p-5 cursor-pointer"
+    >
+      {/* Header */}
+      <div className="flex justify-between items-center mb-4">
+        <div className="flex items-center gap-2">
+          <Package className="w-5 h-5 text-primary" />
+          <p className="font-semibold text-gray-900">
+            Order #{order.orderNo}
+          </p>
         </div>
-
-        {/* Desktop Buttons */}
-        <div className="hidden lg:col-span-2 lg:flex lg:items-center lg:justify-end lg:space-x-4">
-          <a
-            href={order.href}
-            className="flex items-center justify-center rounded-md border border-gray-300 bg-white px-2.5 py-2 text-sm font-medium text-gray-700 shadow-xs hover:bg-gray-50"
-          >
-            View Order
-          </a>
-          <a
-            href={order.invoiceHref}
-            className="flex items-center justify-center rounded-md border border-gray-300 bg-white px-2.5 py-2 text-sm font-medium text-gray-700 shadow-xs hover:bg-gray-50"
-          >
-            View Invoice
-          </a>
-        </div>
+        <span
+          className={`text-xs font-medium px-3 py-1 rounded-full ${statusClass(
+            order.deliveryStatus
+          )}`}
+        >
+          {order.deliveryStatus
+            .replace(/_/g, ' ')
+            .replace(/\b\w/g, (char) => char.toUpperCase())}
+        </span>
       </div>
 
-      {/* Products */}
-      <ul role="list" className="divide-y divide-gray-200">
-        {order.products.map((product) => (
-          <li key={product.id} className="p-4 sm:p-6">
-            <div className="flex items-center sm:items-start">
-              <div className="size-20 shrink-0 overflow-hidden rounded-lg bg-gray-200 sm:size-40">
-                <img
-                  alt={product.imageAlt}
-                  src={product.imageSrc}
-                  className="size-full object-cover cursor-pointer"
-                  onClick={() => clickHandler(product.id)}
-                />
-              </div>
-              <div className="ml-6 flex-1 text-sm">
-                <div className="font-medium text-gray-900 sm:flex sm:justify-between">
-                  <h5>{product.name}</h5>
-                  <p className="mt-2 sm:mt-0">{product.price}</p>
-                </div>
-                <p className="hidden text-gray-500 sm:mt-2 sm:block">{product.description}</p>
-              </div>
-            </div>
+      {/* Info Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+        {/* Date */}
+        <div className="flex items-center gap-2">
+          <CalendarDays className="w-4 h-4 text-gray-500" />
+          <div>
+            <p className="text-gray-500">Placed On</p>
+            <p className="font-medium text-gray-800">
+              {format(new Date(order.orderDate), 'dd MMM yyyy, hh:mm a')}
+            </p>
+          </div>
+        </div>
 
-            <div className="mt-6 sm:flex sm:justify-between">
-              <div className="flex items-center">
-                <CheckCircleIcon aria-hidden="true" className="size-5 text-green-500" />
-                <p className="ml-2 text-sm font-medium text-gray-500">
-                  Delivered on <time dateTime={order.deliveredDatetime}>{order.deliveredDate}</time>
-                </p>
-              </div>
+        {/* Rx Approval */}
+        <div className="flex items-center gap-2">
+          <FileText className="w-4 h-4 text-gray-500" />
+          <div>
+            <p className="text-gray-500">Rx Approval</p>
+            <p
+              className={`font-medium text-sm ${order.rxApprovalStatus === 'APPROVED'
+                  ? 'text-green-600'
+                  : order.rxApprovalStatus === 'REJECTED'
+                    ? 'text-red-600'
+                    : 'text-orange-600'
+                }`}
+            >
+              {order.rxApprovalStatus}
+            </p>
+          </div>
+        </div>
 
-              <div className="mt-6 flex items-center divide-x divide-gray-200 border-t border-gray-200 pt-4 text-sm font-medium sm:mt-0 sm:ml-4 sm:border-none sm:pt-0">
-                <div className="flex flex-1 justify-center pr-4">
-                  <a href={product.href} className="whitespace-nowrap text-primary">
-                    View product
-                  </a>
-                </div>
-                <div className="flex flex-1 justify-center pl-4">
-                  <a href="#" className="whitespace-nowrap text-primary ">
-                    Buy again
-                  </a>
-                </div>
-              </div>
-            </div>
-          </li>
-        ))}
-      </ul>
+        {/* Amount */}
+        <div className="flex items-center gap-2">
+          <IndianRupee className="w-4 h-4 text-gray-500" />
+          <div>
+            <p className="text-gray-500">Final Amount</p>
+            <p className="font-semibold text-gray-900">
+              ₹{Number(order.finalAmount).toFixed(2)}
+            </p>
+          </div>
+        </div>
+
+        {/* Order Status */}
+        <div className="flex items-start gap-2 max-w-full">
+          <span className="text-gray-500 text-sm shrink-0">Order Status:</span>
+          <span
+            className="font-medium text-gray-800 break-words whitespace-normal text-sm max-w-[200px] sm:max-w-[300px] md:max-w-[400px]"
+            title={order.orderStatus} // shows full text on hover
+          >
+            {order.orderStatus.replace(/_/g, ' ')} {/* optional: make it readable */}
+          </span>
+        </div>
+
+      </div>
+
+      {/* Footer */}
+      <div className="flex justify-end mt-5">
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            handleView();
+          }}
+          className="text-primary text-sm font-medium hover:underline flex items-center gap-1 transition"
+        >
+          View Details →
+        </button>
+      </div>
     </div>
   );
 }

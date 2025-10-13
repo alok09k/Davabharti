@@ -122,13 +122,6 @@ export default function AccountSidebar() {
               <FaClipboardList className="text-gray-500" /> Prescription
             </Link>
 
-            <Link
-              href="/user/help"
-              className="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:bg-gray-100 transition"
-              onClick={() => setOpen(false)}
-            >
-              <FaQuestionCircle className="text-gray-500" /> Need Help?
-            </Link>
           </div>
 
           {/* Logout */}

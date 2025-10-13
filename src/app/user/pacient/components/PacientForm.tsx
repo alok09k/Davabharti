@@ -177,7 +177,7 @@ export default function PatientForm({
           })
         ).unwrap();
       } else {
-        await dispatch(createFamilyMember(backendPayload)).unwrap();
+        // await dispatch(createFamilyMember(backendPayload)).unwrap();
       }
 
       if (onSubmit) {

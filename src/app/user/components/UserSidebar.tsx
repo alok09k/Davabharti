@@ -28,7 +28,6 @@ export default function UserSidebar() {
     { icon: <FaUserGroup />, label: 'Patient', href: '/user/pacient' },
     { icon: <FaMapMarkerAlt />, label: 'Address Book', href: '/user/addresses' },
     { icon: <FaClipboardList />, label: 'Prescription', href: '/user/prescription' },
-    { icon: <FaQuestionCircle />, label: 'Need Help', href: '/user/help' },
   ];
 
   return (
