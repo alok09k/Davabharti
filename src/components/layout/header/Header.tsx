@@ -80,19 +80,19 @@ function Header() {
     },
     {
       name: 'Diagnostics',
-      href: '#',
+      href: '/comming-soon',
     },
     {
       name: 'Doctors',
-      href: '#',
+      href: '/comming-soon',
     },
     {
       name: 'Health Insight ',
-      href: '#',
+      href: '/comming-soon',
     },
     {
       name: 'Become a Partner',
-      href: '#',
+      href: '/comming-soon',
     },
   ];
 

@@ -94,6 +94,8 @@
 
 // export const { clearMedicines, setMedicinesParams, clearError } = medicinesSlice.actions;
 // export default medicinesSlice.reducer;
+ 
+                                                                            //before sorting
 
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { Medicine, MedicineDetail } from './types';
@@ -189,3 +191,69 @@ const medicinesSlice = createSlice({
 
 export const { clearMedicines, setMedicinesParams, clearError } = medicinesSlice.actions;
 export default medicinesSlice.reducer;
+                                                                          // --------------------------after sorting-------------------------------
+                                                                          // src/features/medicines/medicinesSlice.ts
+// import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+// import { fetchMedicinesApi, type FetchMedicinesParams } from './medicinesApi';
+// import type { Medicine } from './types';
+
+// interface MedicinesState {
+//   items: Medicine[];
+//   total: number;
+//   loading: boolean;
+//   error: string | null;
+//   sortBy: string;
+//   sortOrder: 'asc' | 'desc';
+// }
+
+// const initialState: MedicinesState = {
+//   items: [],
+//   total: 0,
+//   loading: false,
+//   error: null,
+//   sortBy: 'name', // default
+//   sortOrder: 'asc',
+// };
+
+// // ✅ Thunk
+// export const fetchMedicines = createAsyncThunk(
+//   'medicines/fetch',
+//   async (params: FetchMedicinesParams, { rejectWithValue }) => {
+//     try {
+//       const response = await fetchMedicinesApi(params);
+//       return response;
+//     } catch (error: any) {
+//       return rejectWithValue(error?.message || 'Failed to fetch medicines');
+//     }
+//   }
+// );
+
+// const medicinesSlice = createSlice({
+//   name: 'medicines',
+//   initialState,
+//   reducers: {
+//     setSort(state, action) {
+//       state.sortBy = action.payload.sortBy;
+//       state.sortOrder = action.payload.sortOrder;
+//     },
+//   },
+//   extraReducers: (builder) => {
+//     builder
+//       .addCase(fetchMedicines.pending, (state) => {
+//         state.loading = true;
+//         state.error = null;
+//       })
+//       .addCase(fetchMedicines.fulfilled, (state, action) => {
+//         state.loading = false;
+//         state.items = action.payload.items;
+//         state.total = action.payload.total;
+//       })
+//       .addCase(fetchMedicines.rejected, (state, action) => {
+//         state.loading = false;
+//         state.error = action.payload as string;
+//       });
+//   },
+// });
+
+// export const { setSort } = medicinesSlice.actions;
+// export default medicinesSlice.reducer;

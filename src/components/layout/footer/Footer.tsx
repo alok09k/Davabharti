@@ -37,9 +37,9 @@ const Footer = () => {
                 </a>
               </li>
               <li className="mb-6">
-                <a href="javascript:;" className="text-gray-600 hover:text-gray-900">
+                <Link href="/about-us" className="text-gray-600 hover:text-gray-900">
                   About
-                </a>
+                </Link>
               </li>
               <li className="mb-6">
                 <a href="javascript:;" className="text-gray-600 hover:text-gray-900">

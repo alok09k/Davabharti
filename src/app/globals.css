@@ -103,3 +103,32 @@ body.hydrated .hydrated-show {
   -webkit-clip-path: polygon(36% 0, 59% 48%, 34% 100%, 0% 100%, 27% 48%, 0% 0%); /* Safari support */
 }
 
+/* Text gradient animation */
+@keyframes textMove {
+  0%, 100% {
+    background-size: 200% 200%;
+    background-position: left center;
+  }
+  50% {
+    background-size: 200% 200%;
+    background-position: right center;
+  }
+}
+
+.animate-text {
+  animation: textMove 4s ease infinite;
+}
+
+/* Floating dots animation */
+@keyframes floatingDot {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.animate-floating-dot {
+  animation: floatingDot 3s ease-in-out infinite;
+}

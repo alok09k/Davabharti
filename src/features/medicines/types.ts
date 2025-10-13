@@ -117,4 +117,6 @@ export interface MedicinesListResponse {
   brand?: string;
   form?: string;
   condition?: string;
+  sortBy?: string;  
+  sortOrder?: 'asc' | 'desc'; 
 }

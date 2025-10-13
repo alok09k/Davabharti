@@ -64,13 +64,37 @@ export interface FetchMedicinesParams {
   brand?: string;
   form?: string;
   condition?: string;
+   sortBy?: string;   
+  sortOrder?: 'asc' | 'desc';
 }
 
 // ✅ Fetch list of medicines
+// export const fetchMedicinesApi = async (
+//   params: FetchMedicinesParams = {}
+// ): Promise<MedicinesListResponse> => {
+//   const { data } = await api.get(ENDPOINTS.MEDICINES.LIST, { params });
+
+//   const medicines = data?.data?.medicines ?? [];
+//   const total = data?.data?.total_count ?? medicines.length;
+
+//   return {
+//     items: medicines,
+//     total,
+//     limit: params.limit ?? 10,
+//     offset: params.offset ?? 0,
+//   };
+// };
+//added sorting
 export const fetchMedicinesApi = async (
   params: FetchMedicinesParams = {}
 ): Promise<MedicinesListResponse> => {
-  const { data } = await api.get(ENDPOINTS.MEDICINES.LIST, { params });
+  const { data } = await api.get(ENDPOINTS.MEDICINES.LIST, {
+    params: {
+      ...params,
+      sort_by: params.sortBy,     
+      sort_order: params.sortOrder,
+    },
+  });
 
   const medicines = data?.data?.medicines ?? [];
   const total = data?.data?.total_count ?? medicines.length;
@@ -82,6 +106,7 @@ export const fetchMedicinesApi = async (
     offset: params.offset ?? 0,
   };
 };
+
 
 // ✅ Fetch single medicine by ID (detailed response)
 export const fetchMedicineByIdApi = async (id: string): Promise<MedicineDetail> => {

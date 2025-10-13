@@ -2,7 +2,7 @@
 import { Fragment, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { useEffect } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { AiOutlineShoppingCart } from 'react-icons/ai';
 
 import {
@@ -41,6 +41,7 @@ import Faq from '../components/Faq';
 import ShimmerMedicineDetails from '@/components/shared/shimmer/ShimmerMedicineDetails';
 import { addToCart } from '@/features/cart/cartThunks';
 import { useForm, Controller } from 'react-hook-form';
+import { getToken } from '@/features/auth/utils/tokenManager';
 
 const product = {
   name: 'Zip Tote Basket',
@@ -223,6 +224,7 @@ function classNames(...classes: (string | undefined | null | false)[]): string {
 const medicine = () => {
   const { id } = useParams(); // Extract ID from URL
   const dispatch = useAppDispatch();
+  const router = useRouter();
   //   useEffect(() => {
   //     if (id) {
   //         dispatch(fetchMedicineById(id as string)); // Fetch medicine by ID
@@ -259,20 +261,28 @@ const medicine = () => {
 
   const { current: medicine, loading, error } = useAppSelector((state) => state.medicines);
 
-  const cartHandler = (data) => {
-    const { quantity } = data;
-    console.log('Medicine ID:', medicine?.id);
-    console.log('Selected Quantity:', quantity);
+ const cartHandler = (data) => {
+  const { quantity } = data;
 
-    if (!medicine?.id) return;
+  if (!medicine?.id) return;
 
-    dispatch(
-      addToCart({
-        medicineId: medicine.id,
-        quantity,
-      })
-    );
-  };
+  const token = getToken(); // check if user is logged in
+  
+
+  if (!token) {
+    alert('You must be logged in to add items to the cart.');
+    router.push('/login'); // redirect to login page
+    return;
+  }
+
+  // User is logged in → add to cart
+  dispatch(
+    addToCart({
+      medicineId: medicine.id,
+      quantity,
+    })
+  );
+};
 
   // Show shimmer if fetching started or loading is true
   if (!medicine && (loading || !startedFetch)) {
