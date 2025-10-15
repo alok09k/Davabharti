@@ -4,60 +4,57 @@ import { useEffect, useState } from 'react';
 import PatientCard from '@/components/shared/card/PacientCard';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchFamilyMembers } from '@/features/user-profile/userProfileThunks';
+import { setSelectedFamilyMemberForOrder } from '@/features/user-profile/userProfileSlice';
 
 interface Patient {
   id: string;
   name: string;
   age: number;
-  gender: 'Male' | 'Female' | 'Other';
-  contact: string;
-  address: string;
+  gender: 'MALE' | 'FEMALE' | 'OTHER';
+  contact?: string;
+  address?: string;
+  relationship: 'SELF' | 'SPOUSE' | 'CHILD' | 'PARENT' | 'SIBLING' | 'OTHER';
+  dob: string;
 }
 
 export default function SelectPatient() {
-  const [selectedPatient, setSelectedPatient] = useState<string | null>(null);
-
-  // 🧍 Dummy patients (later replace with real data from user profile)
-  const patients: Patient[] = [
-    {
-      id: '1',
-      name: 'Amit Kumar',
-      age: 45,
-      gender: 'Male',
-      contact: '+91 9876543210',
-      address: 'Patna, Bihar',
-    },
-    {
-      id: '2',
-      name: 'Rekha Devi',
-      age: 38,
-      gender: 'Female',
-      contact: '+91 9123456789',
-      address: 'Gaya, Bihar',
-    },
-    {
-      id: '3',
-      name: 'Rohan Kumar',
-      age: 18,
-      gender: 'Male',
-      contact: '+91 8080808080',
-      address: 'Muzaffarpur, Bihar',
-    },
-  ];
-
   const dispatch = useAppDispatch();
+  const { familyMembers, selectedFamilyMemberForOrder } = useAppSelector(
+    (state) => state.userProfile
+  );
+
+  const [selectedPatients, setSelectedPatients] = useState<string[]>([]);
+
   useEffect(() => {
     dispatch(fetchFamilyMembers());
-  }, []);
+  }, [dispatch]);
 
-  const { familyMembers } = useAppSelector((state) => state.userProfile);
+  // ✅ Sync Redux → local state (on mount / rehydrate)
+  useEffect(() => {
+    if (selectedFamilyMemberForOrder?.length) {
+      setSelectedPatients(selectedFamilyMemberForOrder);
+    }
+  }, [selectedFamilyMemberForOrder]);
+
+  // ✅ Handle selection toggle properly
+  const handleSelect = (id: string) => {
+    setSelectedPatients((prev) => {
+      const newSelection = prev.includes(id)
+        ? prev.filter((pid) => pid !== id)
+        : [...prev, id];
+
+      // Dispatch updated selection after local state computed
+      dispatch(setSelectedFamilyMemberForOrder(newSelection));
+      return newSelection;
+    });
+  };
 
   return (
     <section className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6 md:p-7">
-      {/* Title */}
-      <h2 className="text-lg sm:text-xl font-semibold text-gray-800 mb-4">Select Patient</h2>
+      <h2 className="text-lg sm:text-xl font-semibold text-gray-800 mb-4">
+        Select Patients
+      </h2>
 
-      {/* Add New Button (inline content width, not full width) */}
       <button
         type="button"
         className="flex items-center gap-2 text-sm my-6 font-medium text-blue-600 border border-blue-200 bg-blue-50 px-4 py-2 rounded-md hover:bg-blue-100 transition cursor-pointer"
@@ -65,24 +62,25 @@ export default function SelectPatient() {
         + Add New Patient
       </button>
 
-      {/* Patient Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {familyMembers.map((patient) => (
           <PatientCard
             key={patient.id}
             patient={patient}
-            selected={selectedPatient === patient.id}
-            onSelect={(id) => setSelectedPatient(id)}
-            showRadio={true}
+            selected={selectedPatients.includes(patient.id!)}
+            onSelect={() => handleSelect(patient.id!)}
+            showRadio={false}
           />
         ))}
       </div>
 
-      {/* Selected Patient Summary */}
-      {selectedPatient && (
+      {selectedPatients.length > 0 && (
         <div className="mt-5 bg-primary/5 border border-primary text-primary text-sm rounded-md px-4 py-3">
-          ✅ <span className="font-medium text-primary">Selected Patient:</span>{' '}
-          {patients.find((p) => p.id === selectedPatient)?.name}
+          ✅ <span className="font-medium text-primary">Selected Patients:</span>{' '}
+          {selectedPatients
+            .map((id) => familyMembers.find((p) => p.id === id)?.name)
+            .filter(Boolean)
+            .join(', ')}
         </div>
       )}
     </section>
