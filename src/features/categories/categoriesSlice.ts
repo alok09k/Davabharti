@@ -1,5 +1,6 @@
 // categoriesSlice.ts
 import { createSlice } from '@reduxjs/toolkit';
+import { toast } from 'sonner';
 import { fetchCategories } from './categoriesThunks';
 import { Categories } from './type';
 
@@ -31,6 +32,7 @@ const categoriesSlice = createSlice({
       .addCase(fetchCategories.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
+        toast.error('Failed to fetch categories');
       });
   },
 });

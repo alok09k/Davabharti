@@ -1,5 +1,6 @@
 // features/prescription/prescriptionSlice.ts
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { toast } from 'sonner';
 import type { Prescription } from './types';
 import { uploadPrescription } from './prescriptionThunks';
 
@@ -41,6 +42,7 @@ const prescriptionSlice = createSlice({
     },
     removeSavedPrescription(state, action: PayloadAction<{ id: string }>) {
       state.saved = state.saved.filter((s) => s.id !== action.payload.id);
+      toast.success('Prescription removed successfully');
     },
     setSelectedPrescriptions(state, action: PayloadAction<string[]>) {
       state.selected = action.payload;
@@ -49,13 +51,12 @@ const prescriptionSlice = createSlice({
       state.orderSelectedPrescription = action.payload;
     },
     setQuickOrderSelectedPrescriptions(state, action: PayloadAction<string[]>) {
-      console.log(action.payload);
       state.quickOrderSelectedPrescription = action.payload;
     },
   },
   extraReducers: (builder) => {
     builder
-      // ✅ Upload
+      // ✅ Upload Prescription
       .addCase(uploadPrescription.pending, (state) => {
         state.uploading = true;
         state.uploadError = null;
@@ -63,10 +64,12 @@ const prescriptionSlice = createSlice({
       .addCase(uploadPrescription.fulfilled, (state, action) => {
         state.uploading = false;
         state.saved.unshift(action.payload);
+        toast.success('Prescription uploaded successfully');
       })
       .addCase(uploadPrescription.rejected, (state, action) => {
         state.uploading = false;
         state.uploadError = action.payload ?? 'Upload failed';
+        toast.error('Failed to upload prescription');
       });
   },
 });

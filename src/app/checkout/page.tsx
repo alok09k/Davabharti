@@ -11,6 +11,7 @@ import { fetchCart } from '@/features/cart/cartThunks';
 import RequiresPrescription from './components/RequiresPrescription';
 import SelectPatient from '@/components/shared/select-pacient/SelectPacient';
 import PrescriptionSection from '@/components/shared/prescription-section/PrescriptionSection';
+import Loader from '@/components/ui/loader';
 
 export default function Checkout() {
   const [showCoupon, setShowCoupon] = useState(false); // ✅ fixed typo
@@ -21,10 +22,17 @@ export default function Checkout() {
     dispatch(fetchCart());
   }, []);
 
-  const { carts } = useAppSelector((state) => state.cart);
+  const { carts,loading } = useAppSelector((state) => state.cart);
   const currentCart = carts[0];
 
   const saved = useAppSelector((state) => state.prescription.orderSelectedPrescription);
+
+  if (loading)
+  return (
+    <div className="flex items-center justify-center w-full h-[60vh]">
+      <Loader />
+    </div>
+  );
 
   return (
     <>
@@ -77,7 +85,7 @@ export default function Checkout() {
               <dl className="space-y-3 text-sm sm:text-base">
                 <div className="flex justify-between">
                   <dt>Total</dt>
-                  <dd>₹{currentCart?.sub_total}</dd>
+                  <dd>₹{Number(currentCart?.sub_total).toFixed(2)}</dd>
                 </div>
 
                 <div className="flex justify-between border-t border-gray-200 pt-2">

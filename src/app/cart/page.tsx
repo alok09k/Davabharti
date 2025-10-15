@@ -6,6 +6,7 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchCart } from '@/features/cart/cartThunks';
 import { CartItem } from '@/features/cart/types';
 import Link from 'next/link';
+import Loader from '@/components/ui/loader';
 
 export default function Cart() {
   const dispatch = useAppDispatch();
@@ -16,7 +17,7 @@ export default function Cart() {
   }, [dispatch]);
 
   if (loading) {
-    return <div className="text-center py-10">Loading cart...</div>;
+    return <div className="text-center py-10"> <Loader /> </div>;
   }
 
   if (error) {
@@ -61,7 +62,7 @@ export default function Cart() {
             <dl className="mt-6 space-y-4">
               <div className="flex items-center justify-between">
                 <dt className="text-sm text-gray-600">Subtotal</dt>
-                <dd className="text-sm font-medium text-gray-900">₹{currentCart.sub_total}</dd>
+                <dd className="text-sm font-medium text-gray-900">₹{Number(currentCart.sub_total).toFixed(2)}</dd>
               </div>
 
               <div className="flex items-center justify-between border-t border-gray-200 pt-4">

@@ -36,7 +36,7 @@ export default function AddressForm({
   };
 
   return (
-    <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-4">
+    <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-4 text-start">
       {/* 🧾 Name & Phone */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>

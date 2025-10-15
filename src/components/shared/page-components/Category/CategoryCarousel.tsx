@@ -3,11 +3,9 @@ import React, { useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
-import Image from 'next/image';
 import { Category } from '@/types/category';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import { useRouter } from 'next/navigation';
-import must_have from '@/assets/skin_care.webp';
 
 const Slider = dynamic(() => import('react-slick'), { ssr: false });
 
@@ -85,8 +83,8 @@ export default function CategoryCarousel({ categories }: CategoryCarouselProps) 
           <div key={category.id} className="px-2">
             <div className="flex flex-col items-center text-center">
               <div className="w-full border border-gray-200 rounded-lg bg-white hover:shadow-md transition">
-                <Image
-                  src={must_have}
+                <img
+                  src={category.imageUrl}
                   alt={category.name}
                   width={220}
                   height={160}

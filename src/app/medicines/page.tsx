@@ -191,6 +191,7 @@ const Medicines = () => {
     total,
     offset,
   } = useAppSelector((state) => state.medicines);
+  
 
   const hasMore = offset < total;
   const observerRef = useRef<IntersectionObserver | null>(null);
@@ -326,7 +327,7 @@ const Medicines = () => {
                     discount: discount > 0 ? `${discount}% OFF` : undefined,
                     rating: 4,
                     reviewCount: 0,
-                    imageSrc: '/placeholder.jpg',
+                   imageSrc: medicine.images?.[0] ?? '/placeholder.jpg',
                     imageAlt: medicine.product_name,
                     href: '#',
                   }}

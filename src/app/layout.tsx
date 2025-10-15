@@ -1,15 +1,16 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono, Inter } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/layout/header/Header';
 import Footer from '@/components/layout/footer/Footer';
 import HydrationMarker from './home/components/HydrationMarker';
 import ReduxProvider from '@/store/ReduxProvider';
+import { Toaster } from '@/components/ui/sonner'; // 👈 Import Sonner Toaster
 
 const inter = Inter({
-  variable: '--font-inter', // ✅ Define Inter font variable
+  variable: '--font-inter',
   subsets: ['latin'],
-  display: 'swap', // good for performance
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
@@ -29,7 +30,8 @@ export default function RootLayout({
           <Header />
           {children}
           <Footer />
-          <HydrationMarker /> {/* ✅ Marks hydration */}
+          <HydrationMarker />
+          <Toaster position="top-right" theme="light" /> {/* ✅ Global toaster */}
         </ReduxProvider>
       </body>
     </html>
