@@ -2,17 +2,18 @@
 
 import { Disclosure } from '@headlessui/react';
 import { ChevronDownIcon } from '@heroicons/react/20/solid';
+import parse from 'html-react-parser';
 
 interface FeatureCardProps {
   heading: string;
-  content: string | string[]; // string for text, string[] for bullet points
-  defaultOpen?: boolean; // optional prop to control initial open state
+  content: string | string[]; // string for HTML/text, string[] for bullet points
+  defaultOpen?: boolean;
 }
 
 export default function FeatureCard({
   heading,
   content,
-  defaultOpen = false, // open by default
+  defaultOpen = false,
 }: FeatureCardProps) {
   return (
     <section className="mt-8 w-full max-w-3xl mx-auto border-t border-gray-200 pt-6">
@@ -28,7 +29,7 @@ export default function FeatureCard({
               />
             </Disclosure.Button>
 
-            <Disclosure.Panel className="mt-4 text-gray-700 text-sm">
+            <Disclosure.Panel className="mt-4 text-gray-700 text-sm prose prose-sm max-w-none">
               {Array.isArray(content) ? (
                 <ul className="list-disc pl-5 space-y-1 marker:text-gray-300">
                   {content.map((item, index) => (
@@ -36,7 +37,8 @@ export default function FeatureCard({
                   ))}
                 </ul>
               ) : (
-                <p>{content}</p>
+                // ✅ This is the correct way
+                <>{parse(content)}</>
               )}
             </Disclosure.Panel>
           </>

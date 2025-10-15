@@ -57,7 +57,7 @@ export const mapMedicineToProduct = (m: SectionMedicine): Product => ({
   price: m.sale_price ?? m.mrp ?? 0,
   discount: m.mrp && m.sale_price ? Math.round(((m.mrp - m.sale_price) / m.mrp) * 100) : undefined,
   description: m.packaging_size ?? 'Health product', // always string
-  images: PLACEHOLDER_IMAGE,
+  images: m.images?.[0],
 });
 
 // Maps an array of medicines

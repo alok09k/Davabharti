@@ -39,7 +39,7 @@ export interface AddToCartResponse {
 
 export interface UpdateCartPayload {
   id: string;
-  quantity: string;
+  quantity: number;
 }
 
 export interface UpdateCartResponse {

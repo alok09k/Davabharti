@@ -82,6 +82,7 @@
 // export const { clearOrderState, clearSelectedOrder } = orderSlice.actions;
 // export default orderSlice.reducer;
 import { createSlice } from '@reduxjs/toolkit';
+import { toast } from 'sonner';
 import {
   createProductOrder,
   createPrescriptionOrder,
@@ -127,10 +128,12 @@ const orderSlice = createSlice({
       .addCase(createProductOrder.fulfilled, (state, action) => {
         state.loading = false;
         state.successMessage = action.payload;
+        toast.success('Order placed successfully');
       })
       .addCase(createProductOrder.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
+        toast.error('Failed to place order');
       })
 
       // ✅ Create prescription order
@@ -142,10 +145,12 @@ const orderSlice = createSlice({
       .addCase(createPrescriptionOrder.fulfilled, (state, action) => {
         state.loading = false;
         state.successMessage = action.payload;
+        toast.success('Prescription order placed successfully');
       })
       .addCase(createPrescriptionOrder.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
+        toast.error('Failed to place prescription order');
       })
 
       // ✅ Fetch orders list

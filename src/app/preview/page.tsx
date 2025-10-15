@@ -9,6 +9,7 @@ import { CartItem } from '@/features/cart/types';
 import PrescriptionSection from '@/components/shared/prescription-section/PrescriptionSection';
 import PreviewCard from './components/PreviewCard';
 import type { CreateProductOrderPayload } from '@/features/order/types';
+import Loader from '@/components/ui/loader';
 
 interface BillingSummaryForm {
   paymentOption: 'online' | 'cod';
@@ -27,7 +28,7 @@ export default function PreviewPage() {
     dispatch(fetchCart());
   }, [dispatch]);
 
-  const { carts } = useAppSelector((state) => state.cart);
+  const { carts,loading } = useAppSelector((state) => state.cart);
   const currentCart = carts?.[0];
 
   const { selectedAddressForOrder, selectedFamilyMemberForOrder } = useAppSelector((state) => state.userProfile);
@@ -53,9 +54,18 @@ export default function PreviewPage() {
     dispatch(createProductOrder(payload));
   };
 
+    if (loading)
+    return (
+      <div className="flex items-center justify-center w-full h-[60vh]">
+        <Loader />
+      </div>
+    );
+
   if (!carts || carts.length === 0) {
     return <div className="text-center py-10">Your cart is empty.</div>;
   }
+
+  
 
   return (
     <div className="bg-gray-50">
@@ -144,7 +154,7 @@ export default function PreviewPage() {
             <dl className="mt-8 divide-y divide-gray-200 text-sm lg:col-span-5 lg:mt-0">
               <div className="flex items-center justify-between pb-4">
                 <dt className="text-gray-600">Subtotal</dt>
-                <dd className="font-medium text-gray-900">₹{currentCart?.sub_total}</dd>
+                <dd className="font-medium text-gray-900">₹{Number(currentCart?.sub_total).toFixed(2)}</dd>
               </div>
               <div className="flex items-center justify-between py-4">
                 <dt className="text-gray-600">Shipping</dt>
@@ -156,7 +166,7 @@ export default function PreviewPage() {
               </div>
               <div className="flex items-center justify-between pt-4">
                 <dt className="font-semibold text-gray-900">Order Total</dt>
-                <dd className="font-semibold text-indigo-600">₹{currentCart?.sub_total}</dd>
+                <dd className="font-semibold text-primary">₹{Number(currentCart?.sub_total).toFixed(2)}</dd>
               </div>
 
               {/* Confirm Order Button */}

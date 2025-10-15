@@ -6,6 +6,7 @@ export interface SectionMedicine {
   packaging_size?: string | null;
   mrp?: number;
   sale_price?: number;
+  images?: [];
 }
 
 export interface Section {
