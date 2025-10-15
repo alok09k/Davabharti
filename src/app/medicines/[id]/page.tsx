@@ -347,10 +347,10 @@ const medicine = () => {
                 <h2 className="sr-only">Product information</h2>
                 <div className="flex items-baseline space-x-3">
                   {/* Sale Price */}
-                  <p className="text-2xl font-bold text-gray-600">Rs {medicine?.salePrice}</p>
+                  <p className="text-2xl font-bold text-gray-600">Rs {Number(medicine?.salePrice).toFixed(2)}</p>
 
                   {/* Original MRP */}
-                  <p className="text-xl text-gray-500 line-through">Rs {medicine?.mrp}</p>
+                  <p className="text-xl text-gray-500 line-through">Rs {Number(medicine?.mrp).toFixed(2)}</p>
 
                   {/* Discount */}
                   {medicine?.mrp && medicine?.salePrice && (

@@ -22,6 +22,7 @@ export interface OtpVerifyBody {
 export interface OtpVerifyResponse {
   data: {
     access_token: string;
+    is_profile_complete: boolean
   };
   status: string;
   message?: string;

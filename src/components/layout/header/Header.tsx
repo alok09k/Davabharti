@@ -12,6 +12,7 @@ import { useAuth } from '@/features/auth/hook/useAuth';
 import AccountDropdown from './components/AccountDropdown';
 import TopNavbar from './components/TopNavbar';
 import BottomNavBarDesktop from './components/BottomNavBarDesktop';
+import SearchBar from './components/SearchBar';
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -150,14 +151,9 @@ function Header() {
 
         {/* Mobile Search Bar - Always visible on mobile */}
         <div className="px-4 pb-4">
-          <div className="flex items-center gap-2 bg-gray-100 px-3 py-2 rounded-md">
-            <FiSearch className="text-gray-600" />
-            <input
-              type="text"
-              className="flex-1 outline-none bg-transparent text-sm placeholder-gray-500"
-              placeholder="Search for Medicine"
-            />
-          </div>
+         
+            <SearchBar/>
+          
         </div>
         </header>
       </div>
@@ -289,14 +285,9 @@ function Header() {
 
             {/* Search bar */}
             <div className="flex flex-1 items-center">
-              <div className="flex flex-1 items-center gap-2 bg-gray-200 px-3 py-2 rounded-md">
-                <FiSearch className="text-gray-600 text-xl" />
-                <input
-                  type="text"
-                  className="flex-1 outline-none bg-transparent text-sm placeholder-gray-500 py-1"
-                  placeholder="Search for Medicine"
-                />
-              </div>
+             
+                <SearchBar/>
+              
               <button className="bg-primary p-3 rounded-md ml-2 cursor-pointer">
                 <FiSearch className="text-white text-xl" />
               </button>

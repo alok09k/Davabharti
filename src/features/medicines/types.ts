@@ -58,6 +58,7 @@ export interface Medicine {
   product_name: string; // backend name
   packaging_size?: string;
   mrp?: string;
+  images?:string[]
   sale_price?: string;
   categories?: string[];
   subcategories?: string[];

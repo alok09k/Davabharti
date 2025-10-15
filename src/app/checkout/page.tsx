@@ -87,7 +87,7 @@ export default function Checkout() {
 
                 <div className="flex justify-between border-t border-gray-200 pt-2 text-base font-semibold">
                   <dt>Total Amount</dt>
-                  <dd>₹{currentCart?.sub_total}</dd>
+                  <dd>₹{Number(currentCart?.sub_total).toFixed(2)}</dd>
                 </div>
               </dl>
 

@@ -107,6 +107,139 @@
 //   };
 // }
 // hooks/useAuthFlow.ts
+
+//-------------------before bug fix-----------------------------------
+// 'use client';
+// import { useState, useEffect } from 'react';
+// import { useAuth } from '@/features/auth/hook/useAuth';
+// import { setToken } from '@/features/auth/utils/tokenManager';
+// import { useRouter } from 'next/navigation';
+// import { fetchUserProfile } from '@/features/user-profile/userProfileThunks';
+// import { useAppDispatch } from '@/store/hooks';
+
+// export type AuthStage = 'phone' | 'otp';
+
+// export function useAuthFlow(mode: 'LOGIN' | 'SIGNUP') {
+//   const router = useRouter();
+//   const dispatch = useAppDispatch();
+//   const { requestOtp, verifyOtpCode, restore, isAuthenticated } = useAuth();
+
+//   const [phone, setPhone] = useState('');
+//   const [otp, setOtp] = useState(Array(6).fill(''));
+//   const [stage, setStage] = useState<AuthStage>('phone');
+//   const [sending, setSending] = useState(false);
+//   const [verifying, setVerifying] = useState(false);
+//   const [secondsLeft, setSecondsLeft] = useState(0);
+//   const [error, setError] = useState<string | null>(null);
+//   const [success, setSuccess] = useState<string | null>(null);
+
+//   const otpValue = otp.join('');
+
+//   // Redirect if authenticated
+//   useEffect(() => {
+//     if (isAuthenticated) router.push('/');
+//   }, [isAuthenticated, router]);
+
+//   // Resend timer
+//   useEffect(() => {
+//     if (secondsLeft <= 0) return;
+//     const id = setInterval(() => setSecondsLeft((s) => s - 1), 1000);
+//     return () => clearInterval(id);
+//   }, [secondsLeft]);
+
+//   const validPhone = (p: string) => /^\d{10}$/.test(p.trim());
+
+//   const handleSendOtp = async () => {
+//     setError(null);
+//     setSuccess(null);
+//     if (!validPhone(phone)) return setError('Enter a valid 10-digit phone number');
+
+//     try {
+//       setSending(true);
+//       await requestOtp(phone.trim(), mode).unwrap?.();
+//       setSuccess('OTP sent. Enter the OTP below.');
+//       setStage('otp');
+//       setSecondsLeft(30);
+//     } catch (err: any) {
+//       setError(err?.message ?? 'Failed to send OTP');
+//     } finally {
+//       setSending(false);
+//     }
+//   };
+
+//   const handleVerifyOtp = async () => {
+//     setError(null);
+//     setSuccess(null);
+
+//     if (!validPhone(phone)) return setError('Enter a valid 10-digit phone number');
+//     if (!/^\d{6}$/.test(otpValue)) return setError('Enter complete OTP');
+
+//     try {
+//       setVerifying(true);
+//       const resp = await verifyOtpCode(phone.trim(), otpValue).unwrap?.();
+//       const token = resp?.token;
+
+//       if (token) {
+//         setToken(token); // ✅ Store token globally (localStorage + axios headers)
+//         await restore(); // Rehydrate auth state
+//         await dispatch(fetchUserProfile()); // ✅ Fetch and store user profile
+//         setSuccess(`${mode === 'SIGNUP' ? 'Sign up' : 'Login'} successful — redirecting...`);
+//         router.push('/'); // Redirect to home or dashboard
+//       } else {
+//         setError('No token received from server');
+//       }
+//     } catch (err: any) {
+//       setError(err?.message ?? 'OTP verification failed');
+//     } finally {
+//       setVerifying(false);
+//     }
+//   };
+
+//   const handleResend = () => {
+//     if (secondsLeft > 0) return;
+//     handleSendOtp();
+//   };
+
+//   const handleOtpChange = (index: number, value: string) => {
+//     if (!/^\d?$/.test(value)) return;
+//     const newOtp = [...otp];
+//     newOtp[index] = value;
+//     setOtp(newOtp);
+//     if (value && index < otp.length - 1) {
+//       document.getElementById(`otp-${index + 1}`)?.focus();
+//     }
+//   };
+
+//   const handleGoogle = () => {
+//     const frontendRedirect = `${window.location.origin}/auth/google/callback`;
+//     const base = process.env.NEXT_PUBLIC_API_BASE_URL ?? '';
+//     window.location.href = `${base}/api/v1/auth/google?redirect_uri=${encodeURIComponent(frontendRedirect)}`;
+//   };
+
+//   return {
+//     phone,
+//     setPhone,
+//     otp,
+//     setOtp,
+//     stage,
+//     setStage,
+//     sending,
+//     verifying,
+//     secondsLeft,
+//     error,
+//     success,
+//     otpValue,
+//     handleSendOtp,
+//     handleVerifyOtp,
+//     handleResend,
+//     handleOtpChange,
+//     handleGoogle,
+//   };
+// }
+
+
+
+//-------------------------------after bug fixed----------------------------
 'use client';
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/features/auth/hook/useAuth';
@@ -114,6 +247,7 @@ import { setToken } from '@/features/auth/utils/tokenManager';
 import { useRouter } from 'next/navigation';
 import { fetchUserProfile } from '@/features/user-profile/userProfileThunks';
 import { useAppDispatch } from '@/store/hooks';
+import type { OtpRequestResponse } from '@/features/auth/types';
 
 export type AuthStage = 'phone' | 'otp';
 
@@ -133,12 +267,12 @@ export function useAuthFlow(mode: 'LOGIN' | 'SIGNUP') {
 
   const otpValue = otp.join('');
 
-  // Redirect if authenticated
+  // ✅ Auto-redirect if already logged in
   useEffect(() => {
     if (isAuthenticated) router.push('/');
   }, [isAuthenticated, router]);
 
-  // Resend timer
+  // ✅ Countdown timer
   useEffect(() => {
     if (secondsLeft <= 0) return;
     const id = setInterval(() => setSecondsLeft((s) => s - 1), 1000);
@@ -147,47 +281,65 @@ export function useAuthFlow(mode: 'LOGIN' | 'SIGNUP') {
 
   const validPhone = (p: string) => /^\d{10}$/.test(p.trim());
 
+  // ✅ Send OTP
   const handleSendOtp = async () => {
     setError(null);
     setSuccess(null);
+
     if (!validPhone(phone)) return setError('Enter a valid 10-digit phone number');
 
     try {
       setSending(true);
-      await requestOtp(phone.trim(), mode).unwrap?.();
-      setSuccess('OTP sent. Enter the OTP below.');
+      const resp = (await requestOtp(phone.trim(), mode).unwrap?.()) as OtpRequestResponse;
+      setSuccess(resp?.message ?? 'OTP sent successfully.');
       setStage('otp');
-      setSecondsLeft(30);
+      setSecondsLeft(resp?.data?.user?.ttl_seconds ?? 60);
     } catch (err: any) {
-      setError(err?.message ?? 'Failed to send OTP');
+      const backendError =
+        err?.data?.message || err?.message || err?.error || 'Failed to send OTP';
+      setError(backendError);
     } finally {
       setSending(false);
     }
   };
 
+  // ✅ Verify OTP
   const handleVerifyOtp = async () => {
     setError(null);
     setSuccess(null);
 
     if (!validPhone(phone)) return setError('Enter a valid 10-digit phone number');
-    if (!/^\d{6}$/.test(otpValue)) return setError('Enter complete OTP');
+    if (!/^\d{6}$/.test(otpValue)) return setError('Enter complete 6-digit OTP');
 
     try {
       setVerifying(true);
-      const resp = await verifyOtpCode(phone.trim(), otpValue).unwrap?.();
-      const token = resp?.token;
 
-      if (token) {
-        setToken(token); // ✅ Store token globally (localStorage + axios headers)
-        await restore(); // Rehydrate auth state
-        await dispatch(fetchUserProfile()); // ✅ Fetch and store user profile
-        setSuccess(`${mode === 'SIGNUP' ? 'Sign up' : 'Login'} successful — redirecting...`);
-        router.push('/'); // Redirect to home or dashboard
+      const resp = (await verifyOtpCode(phone.trim(), otpValue).unwrap?.()) as {
+        token: string;
+        user?: any;
+        message?: string;
+        is_profile_complete?: boolean;
+      };
+
+      if (!resp.token) throw new Error('No access token received from server.');
+
+      setToken(resp.token);
+      await restore();
+      await dispatch(fetchUserProfile());
+
+      const message = resp.message ?? 'OTP verified successfully.';
+      setSuccess(message);
+
+      // ✅ Redirect based on profile completion
+      if (resp.is_profile_complete === false) {
+        router.push('/user');
       } else {
-        setError('No token received from server');
+        router.push('/');
       }
     } catch (err: any) {
-      setError(err?.message ?? 'OTP verification failed');
+      const backendError =
+        err?.data?.message || err?.message || err?.error || 'OTP verification failed';
+      setError(backendError);
     } finally {
       setVerifying(false);
     }
@@ -211,10 +363,13 @@ export function useAuthFlow(mode: 'LOGIN' | 'SIGNUP') {
   const handleGoogle = () => {
     const frontendRedirect = `${window.location.origin}/auth/google/callback`;
     const base = process.env.NEXT_PUBLIC_API_BASE_URL ?? '';
-    window.location.href = `${base}/api/v1/auth/google?redirect_uri=${encodeURIComponent(frontendRedirect)}`;
+    window.location.href = `${base}/api/v1/auth/google?redirect_uri=${encodeURIComponent(
+      frontendRedirect
+    )}`;
   };
 
   return {
+    // states
     phone,
     setPhone,
     otp,
@@ -227,6 +382,8 @@ export function useAuthFlow(mode: 'LOGIN' | 'SIGNUP') {
     error,
     success,
     otpValue,
+
+    // handlers
     handleSendOtp,
     handleVerifyOtp,
     handleResend,
