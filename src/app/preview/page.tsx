@@ -10,6 +10,8 @@ import PrescriptionSection from '@/components/shared/prescription-section/Prescr
 import PreviewCard from './components/PreviewCard';
 import type { CreateProductOrderPayload } from '@/features/order/types';
 import Loader from '@/components/ui/loader';
+import { GoArrowLeft } from "react-icons/go";
+
 
 interface BillingSummaryForm {
   paymentOption: 'online' | 'cod';
@@ -28,7 +30,7 @@ export default function PreviewPage() {
     dispatch(fetchCart());
   }, [dispatch]);
 
-  const { carts,loading } = useAppSelector((state) => state.cart);
+  const { carts, loading } = useAppSelector((state) => state.cart);
   const currentCart = carts?.[0];
 
   const { selectedAddressForOrder, selectedFamilyMemberForOrder } = useAppSelector((state) => state.userProfile);
@@ -54,7 +56,7 @@ export default function PreviewPage() {
     dispatch(createProductOrder(payload));
   };
 
-    if (loading)
+  if (loading)
     return (
       <div className="flex items-center justify-center w-full h-[60vh]">
         <Loader />
@@ -65,11 +67,25 @@ export default function PreviewPage() {
     return <div className="text-center py-10">Your cart is empty.</div>;
   }
 
-  
+
 
   return (
     <div className="bg-gray-50">
       <div className="mx-auto max-w-2xl sm:px-6 sm:py-5 lg:max-w-6xl lg:px-8">
+
+
+        <div className="flex items-center">
+          <Link href="/checkout">
+            <button
+              type="button"
+              className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-md shadow-sm text-gray-700 hover:bg-gray-50 transition-all duration-200 cursor-pointer"
+            >
+              <GoArrowLeft className="text-lg" />
+              <span className="font-medium">Back</span>
+            </button>
+          </Link>
+        </div>
+
         {/* Products */}
         <div className="mt-6">
           <h2 className="sr-only">Products purchased</h2>

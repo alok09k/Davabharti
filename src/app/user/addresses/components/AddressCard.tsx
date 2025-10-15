@@ -88,6 +88,8 @@
 import React, { useCallback, useEffect, useRef } from 'react';
 import { Address } from '@/features/user-profile/types';
 import { HiDotsVertical } from 'react-icons/hi';
+import { useAppDispatch } from '@/store/hooks';
+import { deleteAddress } from '@/features/user-profile/userProfileThunks';
 
 interface Props {
   data: Address;
@@ -131,6 +133,11 @@ function AddressCardInner({ data, selected = false, onSelect, onEdit, onDelete }
     return () => document.removeEventListener('mousedown', handler);
   }, [openMenu]);
 
+  const dispatch = useAppDispatch();
+  const deleteHandler = (id: string) =>
+  {
+    dispatch(deleteAddress(id))
+  }
   return (
     <div
       role="radio"
@@ -197,11 +204,7 @@ function AddressCardInner({ data, selected = false, onSelect, onEdit, onDelete }
                 Edit
               </button>
               <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setOpenMenu(false);
-                  onDelete?.();
-                }}
+                onClick={() => deleteHandler(data.id)}
                 className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer"
               >
                 Delete

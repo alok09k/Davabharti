@@ -12,6 +12,7 @@ interface Item {
     productCode: string;
     prescriptionRequired: boolean;
     packagingSize: string;
+    images: string[];
   };
 }
 
@@ -26,8 +27,8 @@ export default function PreviewCard({ item }: MedicineCardProps) {
     <div className="flex items-start justify-between border border-gray-200 rounded-md p-4 shadow-sm bg-white hover:shadow-md transition">
       {/* 🩺 Medicine Image */}
       <div className="w-16 h-16 sm:w-20 sm:h-20 shrink-0">
-        <Image
-          src={shelcal} // TODO: replace with dynamic image when available
+        <img
+          src={item.medicine.images[0]} // TODO: replace with dynamic image when available
           alt={item.medicine.productName}
           width={80}
           height={80}

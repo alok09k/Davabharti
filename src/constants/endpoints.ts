@@ -32,7 +32,7 @@ export const ENDPOINTS = Object.freeze({
 
   CART: {
     BASE: '/cart',
-    ITEM: (id: string) => `/cart/${id}`,
+    ITEM: (id: string) => `/cart/item/${id}`,
   },
   ORDER: {
     BASE: '/order/customer',

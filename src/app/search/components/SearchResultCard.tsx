@@ -49,7 +49,7 @@ const SearchResultCard: FC<{ medicine: Medicine }> = ({ medicine }) => {
           </h2>
 
           <p className="text-gray-700 font-semibold text-sm">
-            ₹{medicine.sale_price.toFixed(2)}
+            ₹{Number(medicine.sale_price).toFixed(2)}
           </p>
         </div>
       </Link>
