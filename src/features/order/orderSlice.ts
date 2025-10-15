@@ -127,13 +127,16 @@ const orderSlice = createSlice({
       })
       .addCase(createProductOrder.fulfilled, (state, action) => {
         state.loading = false;
-        state.successMessage = action.payload;
-        toast.success('Order placed successfully');
+        state.successMessage = action.payload?.message || 'Order placed successfully';
+        toast.success(state.successMessage);
       })
       .addCase(createProductOrder.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.payload;
-        toast.error('Failed to place order');
+        const errorMessage =
+          (action.payload as string) ||
+          (action.error?.message ?? 'Failed to place order');
+        state.error = errorMessage;
+        toast.error(errorMessage);
       })
 
       // ✅ Create prescription order
@@ -142,45 +145,45 @@ const orderSlice = createSlice({
         state.error = undefined;
         state.successMessage = undefined;
       })
-      .addCase(createPrescriptionOrder.fulfilled, (state, action) => {
-        state.loading = false;
-        state.successMessage = action.payload;
-        toast.success('Prescription order placed successfully');
-      })
-      .addCase(createPrescriptionOrder.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-        toast.error('Failed to place prescription order');
-      })
+    .addCase(createPrescriptionOrder.fulfilled, (state, action) => {
+      state.loading = false;
+      state.successMessage = action.payload;
+      toast.success('Prescription order placed successfully');
+    })
+    .addCase(createPrescriptionOrder.rejected, (state, action) => {
+      state.loading = false;
+      state.error = action.payload;
+      toast.error('Failed to place prescription order');
+    })
 
-      // ✅ Fetch orders list
-      .addCase(fetchOrders.pending, (state) => {
-        state.loading = true;
-        state.error = undefined;
-      })
-      .addCase(fetchOrders.fulfilled, (state, action) => {
-        state.loading = false;
-        state.orders = action.payload;
-      })
-      .addCase(fetchOrders.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-      })
+    // ✅ Fetch orders list
+    .addCase(fetchOrders.pending, (state) => {
+      state.loading = true;
+      state.error = undefined;
+    })
+    .addCase(fetchOrders.fulfilled, (state, action) => {
+      state.loading = false;
+      state.orders = action.payload;
+    })
+    .addCase(fetchOrders.rejected, (state, action) => {
+      state.loading = false;
+      state.error = action.payload;
+    })
 
-      // ✅ Fetch order detail
-      .addCase(fetchOrderDetail.pending, (state) => {
-        state.loading = true;
-        state.error = undefined;
-      })
-      .addCase(fetchOrderDetail.fulfilled, (state, action) => {
-        state.loading = false;
-        state.selectedOrder = action.payload;
-      })
-      .addCase(fetchOrderDetail.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-      });
-  },
+    // ✅ Fetch order detail
+    .addCase(fetchOrderDetail.pending, (state) => {
+      state.loading = true;
+      state.error = undefined;
+    })
+    .addCase(fetchOrderDetail.fulfilled, (state, action) => {
+      state.loading = false;
+      state.selectedOrder = action.payload;
+    })
+    .addCase(fetchOrderDetail.rejected, (state, action) => {
+      state.loading = false;
+      state.error = action.payload;
+    });
+},
 });
 
 export const { clearOrderState, clearSelectedOrder } = orderSlice.actions;

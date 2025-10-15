@@ -98,7 +98,7 @@ export default function UserAccountSettings() {
             </div>
 
             <div>
-              <label className="text-sm font-medium text-gray-700">Phone *</label>
+              <label className="text-sm font-medium text-gray-700">Mobile Number *</label>
               <input
                 {...register('phone_number')}
                 type="tel"

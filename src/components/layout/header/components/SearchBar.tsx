@@ -42,8 +42,10 @@ export default function SearchBar() {
     return () => document.removeEventListener('click', handleClickOutside);
   }, []);
 
+
+
   return (
-    <div ref={containerRef} className="relative w-full max-w-xl">
+    <div ref={containerRef} className="relative w-full max-w-xl cursor-pointer">
       <div className="flex items-center gap-2 bg-gray-200 px-3 py-2 rounded-md">
         <FiSearch className="text-gray-600 text-xl" />
         <input
@@ -73,7 +75,7 @@ export default function SearchBar() {
 
           {items.map((med) => (
             <Link
-              href={`/search?term=${encodeURIComponent(med.product_name)}`}
+              href={`/medicines/${med.id}`}
               key={med.id}
               className="flex justify-between items-center px-4 py-2 hover:bg-gray-50 focus:bg-gray-100"
               role="option"
@@ -86,22 +88,22 @@ export default function SearchBar() {
                 <span className="text-xs text-gray-500">₹{Number(med.sale_price).toFixed(2)}</span>
               </div>
               <div className='hidden md:flex'>
-                 <img
-                src={ med.images}
-                alt={med.product_name}
-                width={48}
-                height={48}
-                className="rounded-md object-contain bg-gray-100"
-              />
+                <img
+                  src={med.images[0]}
+                  alt={med.product_name}
+                  width={48}
+                  height={48}
+                  className="rounded-md object-contain bg-gray-100"
+                />
               </div>
               <div className='md:hidden'>
-                 <img
-                src={med.images}
-                alt={med.product_name}
-                width={30}
-                height={30}
-                className="rounded-md object-contain bg-gray-100"
-              />
+                <img
+                  src={med.images[0]}
+                  alt={med.product_name}
+                  width={30}
+                  height={30}
+                  className="rounded-md object-contain bg-gray-100"
+                />
               </div>
             </Link>
           ))}
