@@ -83,11 +83,11 @@ export default function SearchBar() {
                 <span className="font-medium text-gray-900 text-sm">
                   {med.product_name}
                 </span>
-                <span className="text-xs text-gray-500">₹{med.sale_price}</span>
+                <span className="text-xs text-gray-500">₹{Number(med.sale_price).toFixed(2)}</span>
               </div>
               <div className='hidden md:flex'>
-                 <Image
-                src={ '/medicines/placeholder.jpg'}
+                 <img
+                src={ med.images}
                 alt={med.product_name}
                 width={48}
                 height={48}
@@ -95,8 +95,8 @@ export default function SearchBar() {
               />
               </div>
               <div className='md:hidden'>
-                 <Image
-                src={ '/medicines/placeholder.jpg'}
+                 <img
+                src={med.images}
                 alt={med.product_name}
                 width={30}
                 height={30}

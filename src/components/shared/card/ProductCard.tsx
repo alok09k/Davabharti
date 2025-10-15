@@ -1,5 +1,7 @@
+'use client'
 import React from 'react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 
 export interface Product {
   id: string;
@@ -20,10 +22,17 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onClick }) => {
     ? (product.price - (product.price * product.discount) / 100).toFixed(2)
     : null;
 
+
+
+    const router = useRouter();
+    const handleClick = (id: string) => {
+    router.push(`/medicines/${id}`);
+  };
+
   return (
     <article
       className=" px-4 py-1 md:py-2 bg-white rounded-lg hover:border-r hover:border-l border-gray-100 transition cursor-pointer flex flex-col mt-1 md:mt2"
-      onClick={() => onClick?.(product)}
+      onClick={() => handleClick(product.id)}
       aria-label={`Product card for ${product.name}`}
     >
       {/* Fixed-size Image */}
