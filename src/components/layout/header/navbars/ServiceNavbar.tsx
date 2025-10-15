@@ -1,4 +1,5 @@
-import React from 'react'
+import Link from 'next/link';
+import React from 'react';
 
 const ServiceNavbar = () => {
   return (
@@ -13,8 +14,19 @@ const ServiceNavbar = () => {
           aria-expanded="false"
         >
           <span className="sr-only">Open main menu</span>
-          <svg className="w-5 h-5" fill="none" viewBox="0 0 17 14" xmlns="http://www.w3.org/2000/svg">
-            <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M1 1h15M1 7h15M1 13h15" />
+          <svg
+            className="w-5 h-5"
+            fill="none"
+            viewBox="0 0 17 14"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              d="M1 1h15M1 7h15M1 13h15"
+            />
           </svg>
         </button>
 
@@ -22,10 +34,7 @@ const ServiceNavbar = () => {
         <div className="items-center justify-center font-medium hidden w-full md:flex md:w-auto md:order-1">
           <ul className="flex items-center gap-8 font-medium">
             <li className="block py-2 px-3 cursor-pointer text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0">
-              Medicine
-            </li>
-            <li className="block py-2 px-3 cursor-pointer text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0">
-              Healthcare
+              <Link href={'/medicines'}> Medicine </Link>
             </li>
             <li className="block py-2 px-3 cursor-pointer text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0">
               Healthcare
@@ -46,7 +55,7 @@ const ServiceNavbar = () => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default ServiceNavbar
+export default ServiceNavbar;

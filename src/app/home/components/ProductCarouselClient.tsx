@@ -1,7 +1,8 @@
-import { useRef, useEffect, useState } from "react";
-import Carousel from "@/components/shared/carousel/Carousel";
-import ShimmerProductCard from "@/components/shared/shimmer/ShimmerProductCard";
-import ProductCard, { Product } from "@/components/shared/card/ProductCard";
+import { useRef, useEffect, useState } from 'react';
+import Carousel from '@/components/shared/carousel/Carousel';
+import ShimmerProductCard from '@/components/shared/shimmer/ShimmerProductCard';
+import ProductCard, { Product } from '@/components/shared/card/ProductCard';
+import Link from 'next/link';
 
 interface ProductCarouselClientProps {
   products: Product[];
@@ -24,31 +25,32 @@ export default function ProductCarouselClient({ products }: ProductCarouselClien
 
   // Update heights on window resize
   useEffect(() => {
-    window.addEventListener("resize", updateHeights);
-    return () => window.removeEventListener("resize", updateHeights);
+    window.addEventListener('resize', updateHeights);
+    return () => window.removeEventListener('resize', updateHeights);
   }, []);
 
   return (
-    <Carousel<Product>
-      items={products}
-      loading={false}
-      slidesPerViewDesktop={4}
-      slidesPerViewTablet={2}
-      slidesPerViewMobile={1}
-      spaceBetween={20}
-      renderItem={(product, idx) => (
-        <div
-          ref={(el) => { cardRefs.current[idx] = el; }}
-          // Only set height after measurement
-          style={maxHeight ? { height: maxHeight } : undefined}
-        >
-          <ProductCard 
-            product={product} 
-            onClick={(p) => console.log("Clicked product:", p)} 
-          />
-        </div>
-      )}
-      renderLoader={() => <ShimmerProductCard />}
-    />
+    <>
+      <Carousel<Product>
+        items={products}
+        loading={false}
+        slidesPerViewDesktop={7}
+        slidesPerViewTablet={2}
+        slidesPerViewMobile={1.4}
+        spaceBetween={6}
+        renderItem={(product, idx) => (
+          <div
+            ref={(el) => {
+              cardRefs.current[idx] = el;
+            }}
+            // Only set height after measurement
+            style={maxHeight ? { minHeight: maxHeight } : undefined}
+          >
+            <ProductCard product={product} onClick={(p) => console.log('Clicked product:', p)} />
+          </div>
+        )}
+        renderLoader={() => <ShimmerProductCard />}
+      />
+    </>
   );
 }

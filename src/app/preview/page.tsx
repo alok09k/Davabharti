@@ -1,0 +1,188 @@
+'use client';
+import { useForm, Controller } from 'react-hook-form';
+import Link from 'next/link';
+import { useEffect } from 'react';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { fetchCart } from '@/features/cart/cartThunks';
+import { createProductOrder } from '@/features/order/orderThunks';
+import { CartItem } from '@/features/cart/types';
+import PrescriptionSection from '@/components/shared/prescription-section/PrescriptionSection';
+import PreviewCard from './components/PreviewCard';
+import type { CreateProductOrderPayload } from '@/features/order/types';
+import Loader from '@/components/ui/loader';
+
+interface BillingSummaryForm {
+  paymentOption: 'online' | 'cod';
+}
+
+export default function PreviewPage() {
+  const dispatch = useAppDispatch();
+
+  const { control, handleSubmit, watch } = useForm<BillingSummaryForm>({
+    defaultValues: { paymentOption: 'online' },
+  });
+
+  const selectedPayment = watch('paymentOption');
+
+  useEffect(() => {
+    dispatch(fetchCart());
+  }, [dispatch]);
+
+  const { carts,loading } = useAppSelector((state) => state.cart);
+  const currentCart = carts?.[0];
+
+  const { selectedAddressForOrder, selectedFamilyMemberForOrder } = useAppSelector((state) => state.userProfile);
+  const address = selectedAddressForOrder;
+
+  const { orderSelectedPrescription } = useAppSelector((state) => state.prescription);
+
+  const confirmOrderHandler = () => {
+    if (!currentCart || !address) return;
+    const { id, is_default, ...sanitizedAddress } = address;
+
+    const payload: CreateProductOrderPayload = {
+      deliveryAddress: sanitizedAddress,
+      items: currentCart.items.map((item) => ({
+        medicineId: item.medicine.id,
+        quantity: item.quantity,
+      })),
+      familyMemberIds: selectedFamilyMemberForOrder,
+      prescription: orderSelectedPrescription?.length > 0 ? orderSelectedPrescription : undefined,
+    };
+
+    console.log('Final order payload:', payload);
+    dispatch(createProductOrder(payload));
+  };
+
+    if (loading)
+    return (
+      <div className="flex items-center justify-center w-full h-[60vh]">
+        <Loader />
+      </div>
+    );
+
+  if (!carts || carts.length === 0) {
+    return <div className="text-center py-10">Your cart is empty.</div>;
+  }
+
+  
+
+  return (
+    <div className="bg-gray-50">
+      <div className="mx-auto max-w-2xl sm:px-6 sm:py-5 lg:max-w-6xl lg:px-8">
+        {/* Products */}
+        <div className="mt-6">
+          <h2 className="sr-only">Products purchased</h2>
+          <div className="space-y-4">
+            {currentCart.items.map((item: CartItem) => (
+              <PreviewCard key={item.id} item={item} />
+            ))}
+          </div>
+        </div>
+
+        {/* Prescription section */}
+        <div className="my-5">
+          <PrescriptionSection />
+        </div>
+
+        {/* Billing */}
+        <div className="mt-6">
+          <form
+            onSubmit={handleSubmit((data) => console.log('Payment option:', data.paymentOption))}
+            className="bg-white px-4 py-6 sm:rounded-lg sm:px-6 lg:grid lg:grid-cols-12 lg:gap-x-8 lg:px-8 lg:py-4"
+          >
+            {/* 🏠 Address & Payment */}
+            <dl className="grid grid-cols-2 gap-6 text-sm md:gap-x-8 lg:col-span-7">
+              {/* Delivery Address */}
+              <div>
+                <dt className="font-medium text-gray-900">Delivery address</dt>
+                <dd className="mt-3 text-gray-500 leading-relaxed">
+                  <span className="block font-semibold text-gray-800">{address?.name}</span>
+                  {address?.address_line_1 && (
+                    <span className="block">{address.address_line_1}</span>
+                  )}
+                  {address?.address_line_2 && (
+                    <span className="block">{address.address_line_2}</span>
+                  )}
+                  <span className="block">
+                    {address?.city_district} - {address?.pincode}
+                  </span>
+                  <span className="block">{address?.state}</span>
+                  <span className="block text-gray-600 text-xs mt-1">
+                    +91 {address?.phone_number}
+                  </span>
+                </dd>
+              </div>
+
+              {/* Payment Option */}
+              <div>
+                <dt className="font-medium text-gray-900 mb-3">Payment Option</dt>
+                <dd className="flex flex-col gap-2">
+                  <Controller
+                    name="paymentOption"
+                    control={control}
+                    render={({ field }) => (
+                      <div className="space-y-2">
+                        <label className="flex items-center gap-2 cursor-pointer">
+                          <input
+                            type="radio"
+                            value="online"
+                            checked={field.value === 'online'}
+                            onChange={() => field.onChange('online')}
+                            className="text-primary focus:ring-primary"
+                          />
+                          <span className="text-gray-700 text-sm">Online Payment</span>
+                        </label>
+                        <label className="flex items-center gap-2 cursor-pointer">
+                          <input
+                            type="radio"
+                            value="cod"
+                            checked={field.value === 'cod'}
+                            onChange={() => field.onChange('cod')}
+                            className="text-primary focus:ring-primary"
+                          />
+                          <span className="text-gray-700 text-sm">Cash on Delivery (COD)</span>
+                        </label>
+                      </div>
+                    )}
+                  />
+                </dd>
+              </div>
+            </dl>
+
+            {/* 💰 Billing Summary */}
+            <dl className="mt-8 divide-y divide-gray-200 text-sm lg:col-span-5 lg:mt-0">
+              <div className="flex items-center justify-between pb-4">
+                <dt className="text-gray-600">Subtotal</dt>
+                <dd className="font-medium text-gray-900">₹{Number(currentCart?.sub_total).toFixed(2)}</dd>
+              </div>
+              <div className="flex items-center justify-between py-4">
+                <dt className="text-gray-600">Shipping</dt>
+                <dd className="font-medium text-gray-900">₹0.00</dd>
+              </div>
+              <div className="flex items-center justify-between py-4">
+                <dt className="text-gray-600">Tax</dt>
+                <dd className="font-medium text-gray-900">₹0.00</dd>
+              </div>
+              <div className="flex items-center justify-between pt-4">
+                <dt className="font-semibold text-gray-900">Order Total</dt>
+                <dd className="font-semibold text-primary">₹{Number(currentCart?.sub_total).toFixed(2)}</dd>
+              </div>
+
+              {/* Confirm Order Button */}
+              <div className="pt-6">
+                <button
+                  type="button"
+                  onClick={confirmOrderHandler}
+                  className="w-full bg-primary text-white text-sm font-medium py-3 rounded-lg cursor-pointer transition-all"
+                >
+                  Confirm Order
+                </button>
+              </div>
+            </dl>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+}

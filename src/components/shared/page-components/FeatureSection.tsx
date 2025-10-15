@@ -1,72 +1,58 @@
-import { TbTruckDelivery, TbShoppingCart } from "react-icons/tb";
-import { ImCreditCard } from "react-icons/im";
-import { BiSupport } from "react-icons/bi";
-import { LuClipboardPenLine } from "react-icons/lu";
+import Image from 'next/image';
+import family from '@/assets/family.svg';
+import location from '@/assets/locationMarker.svg';
+import medicine from '@/assets/medicine.svg';
+import deliverboy from '@/assets/deliveryBoy.svg';
 
-const features = [
+const statsData = [
   {
-    id: 1,
-    icon: TbTruckDelivery,
-    title: "Free Delivery",
-    description: "For all orders over $120",
+    title: '51 Million+',
+    description: 'Registered users as of Aug 18, 2025',
+    icon: family,
   },
   {
-    id: 2,
-    icon: ImCreditCard,
-    title: "Safe Payment",
-    description: "100% secure payment",
+    title: '71 Million+',
+    description: 'Orders on PharmEasy till date',
+    icon: deliverboy,
   },
   {
-    id: 3,
-    icon: TbShoppingCart,
-    title: "Shop With Confidence",
-    description: "If goods have problems",
+    title: '60000+',
+    description: 'Unique items sold last 6 months',
+    icon: medicine,
   },
   {
-    id: 4,
-    icon: BiSupport,
-    title: "24/7 Help Center",
-    description: "Dedicated 24/7 support",
-  },
-  {
-    id: 5,
-    icon: LuClipboardPenLine,
-    title: "Friendly Services",
-    description: "30 day satisfaction guarantee",
+    title: '19000+',
+    description: 'Pin codes serviced last 3 months',
+    icon: location,
   },
 ];
 
 const FeatureSection = () => {
   return (
-    <div className="w-full">
-      {/* Features Section */}
-      <div className="hidden md:grid grid-cols-1 sm:grid-cols-4 md:grid-cols-5 gap-6 px-4 sm:px-6 md:px-20 py-6 sm:py-8 max-w-8xl mx-auto">
-        {features.map(({ id, icon: Icon, title, description }) => (
+    <div className="w-full mt-2 px-3 sm:px-4 lg:px-15">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-12 py-6">
+        {statsData.map((stat, idx) => (
           <div
-            key={id}
-            className="flex items-center gap-4 bg-white rounded-lg    p-4 cursor-pointer group h-full"
+            key={idx}
+            className="flex flex-col md:flex-row items-center justify-center gap-2 bg-white rounded-lg shadow-none p-3 sm:p-4"
           >
-            <div className="rounded-full bg-blue-100 flex items-center justify-center p-3">
-              <Icon className="text-3xl text-gray-700 " />
-            </div>
             <div>
-              <h4 className="font-semibold text-base ">{title}</h4>
-              <p className="text-sm text-gray-500 ">{description}</p>
+              <Image
+                src={stat.icon}
+                alt="item icon"
+                className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 mb-2 sm:mb-3 object-contain"
+              />
+            </div>
+            <div className="text-center md:text-left">
+              <div className="text-base sm:text-lg md:text-xl font-semibold text-gray-900">
+                {stat.title}
+              </div>
+              <div className="mt-1 text-gray-600 text-xs sm:text-sm md:text-base leading-snug">
+                {stat.description}
+              </div>
             </div>
           </div>
         ))}
-      </div>
-
-      {/* Banner Section */}
-      <div className="max-w-8xl mx-auto px-4 sm:px-6 md:px-20 mt-6 sm:mt-3 md:mt-5">
-        <div className="bg-[#a4c2ee] rounded-xl shadow-lg px-4 py-6 sm:px-6 sm:py-8 md:px-8 md:py-10 lg:px-12 lg:py-5 text-center">
-          <h2 className="text-white font-semibold text-lg sm:text-xl md:text-2xl lg:text-3xl leading-snug sm:leading-relaxed mb-3 sm:mb-4 lg:mb-6">
-            Dava Bharti – India's Most Trusted Online Pharmacy for Quality Medicine Delivery
-          </h2>
-          <p className="text-white text-sm sm:text-base md:text-lg lg:text-lg font-normal leading-relaxed mx-auto opacity-90">
-            Experience Trusted and Reliable Medicine Delivery with India's Leading Online Pharmacy – Order Now from Dava Bharti.
-          </p>
-        </div>
       </div>
     </div>
   );

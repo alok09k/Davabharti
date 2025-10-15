@@ -1,0 +1,47 @@
+import { useCallback } from 'react';
+import { sendOtp, verifyOtp, fetchMe } from '../authThunks';
+import { logout as logoutAction, setUser } from '../authSlice';
+import { selectAuthUser, selectIsAuthenticated, selectAuthLoading } from '../authSelectors';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
+
+export const useAuth = () => {
+  const dispatch = useAppDispatch();
+  const user = useAppSelector(selectAuthUser);
+  const isAuthenticated = useAppSelector(selectIsAuthenticated);
+  const loading = useAppSelector(selectAuthLoading);
+
+  const requestOtp = useCallback(
+    (phone: string, purpose: 'SIGNUP' | 'LOGIN' | 'RESET') => {
+      return dispatch(sendOtp({ phone_number: phone, purpose }));
+    },
+    [dispatch]
+  );
+
+  const verifyOtpCode = useCallback(
+    (phone: string, otp: string) => {
+      return dispatch(verifyOtp({ phone_number: phone, otp_code: otp }));
+    },
+    [dispatch]
+  );
+
+  const restore = useCallback(() => {
+    return dispatch(fetchMe());
+  }, [dispatch]);
+
+  const logout = useCallback(() => {
+    dispatch(logoutAction());
+  }, [dispatch]);
+
+  const setUserFromServer = useCallback((u: any) => dispatch(setUser(u)), [dispatch]);
+
+  return {
+    user,
+    loading,
+    isAuthenticated,
+    requestOtp,
+    verifyOtpCode,
+    restore,
+    logout,
+    setUserFromServer,
+  };
+};
