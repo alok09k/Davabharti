@@ -13,22 +13,20 @@ import AccountDropdown from './components/AccountDropdown';
 import TopNavbar from './components/TopNavbar';
 import BottomNavBarDesktop from './components/BottomNavBarDesktop';
 import SearchBar from './components/SearchBar';
+import { setToken,getToken } from '@/features/auth/utils/tokenManager';
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
-  const { user } = useAuth();
- 
- 
-
-  // useEffect(() => {
-  //   const token = getToken();
-  //   console.log('token', token);
-  //   if (token) {
-  //     setToken(token);
-  //     restore();
-  //   }
-  // }, []);
+  const { user, restore } = useAuth();
+  
+  useEffect(() => {
+    const token = getToken();
+    if (token && !user) {
+      setToken(token);
+      restore();
+    }
+  }, [user, restore]);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);

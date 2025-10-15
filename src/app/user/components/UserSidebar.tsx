@@ -17,10 +17,14 @@ import {
 import { HiChevronRight } from 'react-icons/hi';
 import { FaClipboardList } from 'react-icons/fa6';
 import { FaUserGroup } from 'react-icons/fa6';
+import { useAuth } from '@/features/auth/hook/useAuth';
+import { useRouter } from 'next/navigation';
 
 export default function UserSidebar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const { user, logout } = useAuth();
+  const router = useRouter()
 
   const menuItems = [
     { icon: <FaUserCog />, label: 'Manage Profiles', href: '/user' },
@@ -29,6 +33,12 @@ export default function UserSidebar() {
     { icon: <FaMapMarkerAlt />, label: 'Address Book', href: '/user/addresses' },
     { icon: <FaClipboardList />, label: 'Prescription', href: '/user/prescription' },
   ];
+
+  const logOutHandler = () => {
+    console.log("log out clicked")
+    logout()
+    router.push("/")
+  }
 
   return (
     <>
@@ -76,11 +86,10 @@ export default function UserSidebar() {
                 key={item.href}
                 href={item.href}
                 className={`flex items-center justify-between px-4 py-3 rounded-lg border bg-white shadow-sm hover:shadow-md transition duration-200 group
-                ${
-                  active
+                ${active
                     ? 'border-blue-600 text-primary'
                     : 'border-gray-200 text-gray-700 hover:text-blue-700'
-                }`}
+                  }`}
                 onClick={() => setIsOpen(false)} // close menu on small screens
               >
                 <div className="flex items-center gap-3 group-hover:text-blue-700">
@@ -90,9 +99,8 @@ export default function UserSidebar() {
                   <span className="font-medium text-sm sm:text-base">{item.label}</span>
                 </div>
                 <HiChevronRight
-                  className={`${
-                    active ? 'text-blue-700' : 'text-blue-500'
-                  } group-hover:text-blue-700`}
+                  className={`${active ? 'text-blue-700' : 'text-blue-500'
+                    } group-hover:text-blue-700`}
                 />
               </Link>
             );
@@ -102,7 +110,7 @@ export default function UserSidebar() {
           <button
             type="button"
             className="w-full flex items-center justify-between px-4 py-3 rounded-lg border border-gray-200 bg-white shadow-sm hover:shadow-md transition duration-200 text-red-600"
-            onClick={() => alert('Logged out')}
+            onClick={logOutHandler}
           >
             <div className="flex items-center gap-3">
               <FaSignOutAlt className="text-lg" />

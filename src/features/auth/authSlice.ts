@@ -18,8 +18,20 @@ const authSlice = createSlice({
       state.token = null;
       state.loading = false;
       state.error = null;
+
+  
       setToken(null);
+
+     
+      try {
+        localStorage.removeItem('persist:userProfile');
+        localStorage.removeItem('persist:root'); // if you persist entire store
+        localStorage.removeItem('app_access_token'); // your token key
+      } catch (err) {
+        console.warn('Error clearing persisted storage', err);
+      }
     },
+
     setUser: (state, action: PayloadAction<User>) => {
       state.user = action.payload;
     },
