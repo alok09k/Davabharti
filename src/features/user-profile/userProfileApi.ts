@@ -100,6 +100,11 @@ export const fetchFamilyMembersApi = async (): Promise<FamilyMember[]> => {
   return data.data.members;
 };
 
+export const deleteAddressApi = async (id: string): Promise<void> => {
+  await api.delete(`/customer/address${id}`);
+};
+
+
 export const createFamilyMemberApi = async (
   payload: CreateFamilyMemberPayload
 ): Promise<FamilyMember> => {

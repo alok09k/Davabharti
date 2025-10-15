@@ -13,13 +13,15 @@ import AccountDropdown from './components/AccountDropdown';
 import TopNavbar from './components/TopNavbar';
 import BottomNavBarDesktop from './components/BottomNavBarDesktop';
 import SearchBar from './components/SearchBar';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { fetchCart } from '@/features/cart/cartThunks';
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const { user } = useAuth();
- 
- 
+
+
 
   // useEffect(() => {
   //   const token = getToken();
@@ -97,64 +99,74 @@ function Header() {
     },
   ];
 
+  const dispatch = useAppDispatch();
+  const { carts } = useAppSelector((state) => state.cart);
+
+  useEffect(() => {
+    dispatch(fetchCart());
+  }, [dispatch]);
+
+  const currentCart = carts[0];
+
+
   return (
-   <>
+    <>
       {/* Top Navbar - Always visible */}
-      <TopNavbar/>
-      
+      <TopNavbar />
+
       {/* Mobile Header - Always visible search bar */}
       <div className="w-full bg-white border-b border-gray-200  md:hidden sticky top-0 z-30">
         <header>
-            <div className="flex items-center justify-between p-4">
-          {/* Hamburger Menu Button */}
-          <button
-            onClick={toggleMenu}
-            type="button"
-            className="p-2 text-gray-500 rounded-lg hover:bg-gray-100 focus:outline-none"
-            aria-label="Open menu"
-          >
-            {isMenuOpen ? (
-              <IoIosClose className="w-6 h-6" />
-            ) : (
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                viewBox="0 0 17 14"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M1 1h15M1 7h15M1 13h15"
-                />
-              </svg>
-            )}
-          </button>
+          <div className="flex items-center justify-between p-4">
+            {/* Hamburger Menu Button */}
+            <button
+              onClick={toggleMenu}
+              type="button"
+              className="p-2 text-gray-500 rounded-lg hover:bg-gray-100 focus:outline-none"
+              aria-label="Open menu"
+            >
+              {isMenuOpen ? (
+                <IoIosClose className="w-6 h-6" />
+              ) : (
+                <svg
+                  className="w-6 h-6"
+                  fill="none"
+                  viewBox="0 0 17 14"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M1 1h15M1 7h15M1 13h15"
+                  />
+                </svg>
+              )}
+            </button>
 
-          {/* Logo */}
-          <Link href="/">
-            <Image src={logo} alt="Logo" className="h-8 w-auto cursor-pointer" />
-          </Link>
-
-          {/* Login and Cart */}
-          <div className="flex items-center gap-4">
-            <Link href="#" className="flex items-center gap-1 hover:text-blue-600">
-              {user ? <AccountDropdown /> : <FaRegUser className="text-xl text-gray-700" />}
+            {/* Logo */}
+            <Link href="/">
+              <Image src={logo} alt="Logo" className="h-8 w-auto cursor-pointer" />
             </Link>
-            <a href="#" className="flex items-center gap-1 hover:text-blue-600">
-              <IoCartOutline className="text-xl" />
-            </a>
-          </div>
-      </div>
 
-        {/* Mobile Search Bar - Always visible on mobile */}
-        <div className="px-4 pb-4">
-         
-            <SearchBar/>
-          
-        </div>
+            {/* Login and Cart */}
+            <div className="flex items-center gap-4">
+              <Link href="#" className="flex items-center gap-1 hover:text-blue-600">
+                {user ? <AccountDropdown /> : <FaRegUser className="text-xl text-gray-700" />}
+              </Link>
+              <a href="#" className="flex items-center gap-1 hover:text-blue-600">
+                <IoCartOutline className="text-xl" />
+              </a>
+            </div>
+          </div>
+
+          {/* Mobile Search Bar - Always visible on mobile */}
+          <div className="px-4 pb-4">
+
+            <SearchBar />
+
+          </div>
         </header>
       </div>
 
@@ -223,110 +235,125 @@ function Header() {
       {/* Desktop Layout - Hidden on mobile */}
 
       <div className='hidden md:block sticky top-0 z-30'>
-          
+
         <header>
-             {/* Service Navbar */}
-        <div className="w-full bg-white border-b border-gray-200">
-          <div className="flex flex-wrap items-center justify-center gap-10 mx-auto max-w-screen-xl px-4 py-3">
-            {/* Left Section - Service Menu Items */}
-            <div className="items-center justify-center font-medium w-full md:flex md:w-auto ">
-              <ul className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 font-medium">
-                {serviceMenuItems.map((item, index) => (
-                  <li
-                    key={index}
-                    className={`block text-sm sm:text-base px-2 sm:px-3 cursor-pointer rounded-sm transition-colors 
-              ${
-                item.name === 'Become a Partner'
-                  ? 'text-primary font-semibold'
-                  : 'text-gray-900 hover:text-primary'
-              }`}
-                  >
-                    <Link href={item.href}>{item.name}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {/* Service Navbar */}
+          <div className="w-full bg-white border-b border-gray-200">
+            <div className="flex flex-wrap items-center justify-center gap-10 mx-auto max-w-screen-xl px-4 py-3">
+              {/* Left Section - Service Menu Items */}
+              <div className="items-center justify-center font-medium w-full md:flex md:w-auto ">
+                <ul className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 font-medium">
+                  {serviceMenuItems.map((item, index) => (
+                    <li
+                      key={index}
+                      className={`block text-sm sm:text-base px-2 sm:px-3 cursor-pointer rounded-sm transition-colors 
+              ${item.name === 'Become a Partner'
+                          ? 'text-primary font-semibold'
+                          : 'text-gray-900 hover:text-primary'
+                        }`}
+                    >
+                      <Link href={item.href}>{item.name}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-            {/* Right Section - Quick Order Button */}
-            <div className="hidden md:flex">
-              <Link
-                href="/select-prescription"
-                className="inline-flex items-center gap-2 bg-primary text-white text-sm sm:text-base font-medium px-4 sm:px-3 py-2 rounded-md shadow-sm hover:shadow-md hover:opacity-95 transition"
-              >
-                ⚡ Quick Order
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* MainNavbar*/}
-        <div className="w-full border-b border-gray-200 bg-white text-black">
-          <div className="max-w-8xl mx-auto flex items-center justify-between gap-5 px-4 sm:px-6 lg:px-20 py-3 relative">
-            {/* Left Section */}
-            <div className="flex items-center gap-4">
-              <Link href="/">
-                <Image
-                  src={logo}
-                  alt="Logo"
-                  className="h-16 sm:h-14 w-auto cursor-pointer"
-                />
-              </Link>
-              <div className="hidden sm:block w-px h-8 bg-gray-300" />
-              <div className="hidden sm:flex items-center gap-2 bg-gray-200 px-3 py-2 rounded-md w-48 sm:w-64 ">
-                <IoLocation className="text-gray-600 cursor-pointer text-xl" />
-                <input
-                  type="text"
-                  className="flex-1 outline-none bg-transparent text-sm placeholder-gray-500 py-1"
-                  placeholder="Enter location"
-                />
-                <MdOutlineMyLocation className="text-gray-600 cursor-pointer text-xl" />
+              {/* Right Section - Quick Order Button */}
+              <div className="hidden md:flex">
+                <Link
+                  href="/select-prescription"
+                  className="inline-flex items-center gap-2 bg-primary text-white text-sm sm:text-base font-medium px-4 sm:px-3 py-2 rounded-md shadow-sm hover:shadow-md hover:opacity-95 transition"
+                >
+                  ⚡ Quick Order
+                </Link>
               </div>
             </div>
+          </div>
 
-            {/* Search bar */}
-            <div className="flex flex-1 items-center">
-             
-                <SearchBar/>
-              
-              <button className="bg-primary p-3 rounded-md ml-2 cursor-pointer">
-                <FiSearch className="text-white text-xl" />
-              </button>
-            </div>
-
-            {/* Right Section */}
-            <div className="flex items-center gap-6 text-sm sm:text-base">
-              {/* 👤 User Section */}
-              {user ? (
-                // ✅ Show custom component (placeholder for now)
-                <div className="flex items-center gap-2 cursor-pointer">
-                  <AccountDropdown />
-                </div>
-              ) : (
-                // 🚪 Show Login link if no user
-                <Link href="/login" className="flex items-center gap-1 hover:text-blue-600">
-                  <FaRegUser className="text-xl sm:text-2xl text-gray-700" />
-                  <span className="hidden sm:inline">Login</span>
+          {/* MainNavbar*/}
+          <div className="w-full border-b border-gray-200 bg-white text-black">
+            <div className="max-w-8xl mx-auto flex items-center justify-between gap-5 px-4 sm:px-6 lg:px-20 py-3 relative">
+              {/* Left Section */}
+              <div className="flex items-center gap-4">
+                <Link href="/">
+                  <Image
+                    src={logo}
+                    alt="Logo"
+                    className="h-16 sm:h-14 w-auto cursor-pointer"
+                  />
                 </Link>
-              )}
+                <div className="hidden sm:block w-px h-8 bg-gray-300" />
+                <div className="hidden sm:flex items-center gap-2 bg-gray-200 px-3 py-2 rounded-md w-48 sm:w-64 ">
+                  <IoLocation className="text-gray-600 cursor-pointer text-xl" />
+                  <input
+                    type="text"
+                    className="flex-1 outline-none bg-transparent text-sm placeholder-gray-500 py-1"
+                    placeholder="Enter location"
+                  />
+                  <MdOutlineMyLocation className="text-gray-600 cursor-pointer text-xl" />
+                </div>
+              </div>
 
-              {/* 🛒 Cart Section */}
-              <Link href="/cart" className="flex items-center gap-1 hover:text-blue-600">
-                <IoCartOutline className="text-xl sm:text-3xl" />
-                <span className="hidden sm:inline">Cart</span>
-              </Link>
+              {/* Search bar */}
+              <div className="flex flex-1 items-center">
+
+                <SearchBar />
+
+                <button className="bg-primary p-3 rounded-md ml-2 cursor-pointer">
+                  <FiSearch className="text-white text-xl" />
+                </button>
+              </div>
+
+              {/* Right Section */}
+              <div className="flex items-center gap-6 text-sm sm:text-base">
+                {/* 👤 User Section */}
+                {user ? (
+                  // ✅ Show custom component (placeholder for now)
+                  <div className="flex items-center gap-2 cursor-pointer">
+                    <AccountDropdown />
+                  </div>
+                ) : (
+                  // 🚪 Show Login link if no user
+                  <Link href="/login" className="flex items-center gap-1 hover:text-blue-600">
+                    <FaRegUser className="text-xl sm:text-2xl text-gray-700" />
+                    <span className="hidden sm:inline">Login</span>
+                  </Link>
+                )}
+
+                {/* 🛒 Cart Section */}
+                <Link href="/cart" className="flex items-center gap-1 hover:text-blue-600 relative">
+                  <div className="relative">
+                    {/* Cart Icon */}
+                    <IoCartOutline className="text-xl sm:text-3xl" />
+
+                    {/* Rounded Full Badge */}
+                    {
+                      currentCart?.total_items ? (<span className="absolute -top-1 -right-2 sm:-top-1.5 sm:-right-2.5 bg-primary text-white text-[10px] sm:text-xs font-semibold w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center rounded-full">
+                        {currentCart?.total_items}
+                      </span>) : (<></>)
+                    }
+
+                  </div>
+
+                  {/* Label */}
+                  <span className="hidden sm:inline">Cart</span>
+                </Link>
+
+
+
+              </div>
             </div>
           </div>
-        </div>
 
         </header>
 
       </div>
 
-        {/* Desktop Categories Navbar */}
-       <BottomNavBarDesktop catagories={categories} />
-   
+      {/* Desktop Categories Navbar */}
+      <BottomNavBarDesktop catagories={categories} />
+
     </>
-     
+
     //  <>
     //   <div className='h-6 w-full bg-primary'></div>
     //   <header className='sticky top-0 z-30'>
@@ -335,7 +362,7 @@ function Header() {
     //    </header>
     //   <div className='h-8 w-full bg-primary'></div>
     //  </>
- 
+
 
 
 

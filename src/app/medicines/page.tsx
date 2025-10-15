@@ -179,6 +179,8 @@ import Shimmer from '@/components/shared/shimmer/Shimmer';
 import { fetchMedicines } from '@/features/medicines/medicinesThunks';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { XMarkIcon } from '@heroicons/react/24/outline';
+import { Package } from 'lucide-react';
+import { AiOutlineProduct } from "react-icons/ai";
 
 const LIMIT = 12;
 
@@ -191,7 +193,7 @@ const Medicines = () => {
     total,
     offset,
   } = useAppSelector((state) => state.medicines);
-  
+
 
   const hasMore = offset < total;
   const observerRef = useRef<IntersectionObserver | null>(null);
@@ -264,6 +266,19 @@ const Medicines = () => {
 
   const clearAll = () => setAppliedFilters({});
 
+  if (total === 0)
+    return (
+      <div className="flex justify-center items-center p-10 lg:ml-20 lg:mt-10 ">
+        <div className="text-center">
+          <div className="w-16 h-16 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
+            <AiOutlineProduct className="w-8 h-8 text-gray-400" />
+          </div>
+          <h3 className="text-lg font-semibold text-gray-900 mb-2">No Product found</h3>
+          <p className="text-gray-600">We couldn't find the product you're looking for.</p>
+        </div>
+      </div>
+    );
+
   // ----------------- JSX -----------------
   return (
     <div className="bg-white w-full sm:px-6 md:px-1">
@@ -327,7 +342,7 @@ const Medicines = () => {
                     discount: discount > 0 ? `${discount}% OFF` : undefined,
                     rating: 4,
                     reviewCount: 0,
-                   imageSrc: medicine.images?.[0] ?? '/placeholder.jpg',
+                    imageSrc: medicine.images?.[0] ?? '/placeholder.jpg',
                     imageAlt: medicine.product_name,
                     href: '#',
                   }}

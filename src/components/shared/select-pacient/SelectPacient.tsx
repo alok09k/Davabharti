@@ -48,6 +48,7 @@ export default function SelectPatient() {
       return newSelection;
     });
   };
+  
 
   return (
     <section className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6 md:p-7">
@@ -77,7 +78,7 @@ export default function SelectPatient() {
       {selectedPatients.length > 0 && (
         <div className="mt-5 bg-primary/5 border border-primary text-primary text-sm rounded-md px-4 py-3">
           ✅ <span className="font-medium text-primary">Selected Patients:</span>{' '}
-          {selectedPatients
+          {selectedPatients?
             .map((id) => familyMembers.find((p) => p.id === id)?.name)
             .filter(Boolean)
             .join(', ')}

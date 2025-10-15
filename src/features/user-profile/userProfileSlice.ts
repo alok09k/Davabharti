@@ -227,6 +227,7 @@ import {
   updateFamilyMember,
   deleteFamilyMember,
   fetchPrescriptions,
+  deleteAddress
 } from './userProfileThunks';
 import type { UserProfile, Address, FamilyMember, Prescription } from './types';
 
@@ -235,7 +236,7 @@ interface UserProfileState {
   familyMembers: FamilyMember[];
   prescriptions: Prescription[];
   selectedAddressForOrder: Address | null;
-  selectedFamilyMemberForOrder: string[];
+  selectedFamilyMemberForOrder: [];
   loading: boolean;
   error?: string;
   successMessage?: string;
@@ -259,7 +260,6 @@ const userProfileSlice = createSlice({
       state.familyMembers = [];
       state.prescriptions = [];
       state.selectedAddressForOrder = null;
-      state.selectedFamilyMemberForOrder = [];
       state.error = undefined;
       state.successMessage = undefined;
     },
@@ -279,7 +279,7 @@ const userProfileSlice = createSlice({
       state.selectedAddressForOrder = null;
     },
     clearSelectedFamilyMemberForOrder: (state) => {
-      state.selectedFamilyMemberForOrder = [];
+      state.selectedFamilyMemberForOrder = null;
     },
   },
   extraReducers: (builder) => {
@@ -312,8 +312,12 @@ const userProfileSlice = createSlice({
       })
       .addCase(updateUserProfile.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.payload ?? 'Failed to update profile';
-        toast.error('Failed to update profile');
+
+        // ✅ Smart error extraction
+        const payload = action.payload as any;
+        const backendMessage = payload
+        state.error = backendMessage;
+        toast.error(backendMessage);
       })
 
       // ✅ Create Address
@@ -349,57 +353,71 @@ const userProfileSlice = createSlice({
         toast.error('Failed to update address');
       })
 
-      // ✅ Create Family Member
-      .addCase(createFamilyMember.fulfilled, (state, action) => {
+      .addCase(deleteAddress.fulfilled, (state, action) => {
+        if (state.user?.addresses) {
+          state.user.addresses = state.user.addresses.filter(
+            (address) => address.id !== action.payload
+          );
+        }
+        toast.success('Address deleted successfully');
+      })
+      .addCase(deleteAddress.rejected, (state, action) => {
+        state.error = action.payload ?? 'Failed to delete address';
+        toast.error(state.error);
+      })
+
+
+    // ✅ Create Family Member
+    .addCase(createFamilyMember.fulfilled, (state, action) => {
         state.loading = false;
         state.familyMembers.push(action.payload);
         state.successMessage = 'Family member added successfully';
         toast.success('Family member added successfully');
       })
-      .addCase(createFamilyMember.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload ?? 'Failed to create family member';
-        toast.error('Failed to add family member');
-      })
+    .addCase(createFamilyMember.rejected, (state, action) => {
+      state.loading = false;
+      state.error = action.payload ?? 'Failed to create family member';
+      toast.error('Failed to add family member');
+    })
 
-      // ✅ Update Family Member
-      .addCase(updateFamilyMember.fulfilled, (state, action) => {
-        state.loading = false;
-        const idx = state.familyMembers.findIndex((m) => m.id === action.payload.id);
-        if (idx !== -1) state.familyMembers[idx] = action.payload;
-        state.successMessage = 'Family member updated successfully';
-        toast.success('Family member updated successfully');
-      })
-      .addCase(updateFamilyMember.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload ?? 'Failed to update family member';
-        toast.error('Failed to update family member');
-      })
+    // ✅ Update Family Member
+    .addCase(updateFamilyMember.fulfilled, (state, action) => {
+      state.loading = false;
+      const idx = state.familyMembers.findIndex((m) => m.id === action.payload.id);
+      if (idx !== -1) state.familyMembers[idx] = action.payload;
+      state.successMessage = 'Family member updated successfully';
+      toast.success('Family member updated successfully');
+    })
+    .addCase(updateFamilyMember.rejected, (state, action) => {
+      state.loading = false;
+      state.error = action.payload ?? 'Failed to update family member';
+      toast.error('Failed to update family member');
+    })
 
-      // ✅ Delete Family Member
-      .addCase(deleteFamilyMember.fulfilled, (state, action) => {
-        state.loading = false;
-        state.familyMembers = state.familyMembers.filter((m) => m.id !== action.meta.arg);
-        state.successMessage = 'Family member deleted successfully';
-        toast.success('Family member deleted successfully');
-      })
-      .addCase(deleteFamilyMember.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload ?? 'Failed to delete family member';
-        toast.error('Failed to delete family member');
-      })
+    // ✅ Delete Family Member
+    .addCase(deleteFamilyMember.fulfilled, (state, action) => {
+      state.loading = false;
+      state.familyMembers = state.familyMembers.filter((m) => m.id !== action.meta.arg);
+      state.successMessage = 'Family member deleted successfully';
+      toast.success('Family member deleted successfully');
+    })
+    .addCase(deleteFamilyMember.rejected, (state, action) => {
+      state.loading = false;
+      state.error = action.payload ?? 'Failed to delete family member';
+      toast.error('Failed to delete family member');
+    })
 
-      // ✅ Fetch Prescriptions
-      .addCase(fetchPrescriptions.fulfilled, (state, action) => {
-        state.loading = false;
-        state.prescriptions = action.payload;
-      })
-      .addCase(fetchPrescriptions.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload ?? 'Failed to fetch prescriptions';
-        toast.error('Failed to fetch prescriptions');
-      });
-  },
+    // ✅ Fetch Prescriptions
+    .addCase(fetchPrescriptions.fulfilled, (state, action) => {
+      state.loading = false;
+      state.prescriptions = action.payload;
+    })
+    .addCase(fetchPrescriptions.rejected, (state, action) => {
+      state.loading = false;
+      state.error = action.payload ?? 'Failed to fetch prescriptions';
+      toast.error('Failed to fetch prescriptions');
+    });
+},
 });
 
 export const {
