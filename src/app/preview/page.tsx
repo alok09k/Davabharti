@@ -11,6 +11,9 @@ import PreviewCard from './components/PreviewCard';
 import type { CreateProductOrderPayload } from '@/features/order/types';
 import Loader from '@/components/ui/loader';
 import { GoArrowLeft } from "react-icons/go";
+import { useRouter } from 'next/navigation';
+
+
 
 
 interface BillingSummaryForm {
@@ -19,7 +22,7 @@ interface BillingSummaryForm {
 
 export default function PreviewPage() {
   const dispatch = useAppDispatch();
-
+  const router = useRouter()
   const { control, handleSubmit, watch } = useForm<BillingSummaryForm>({
     defaultValues: { paymentOption: 'online' },
   });
@@ -38,7 +41,7 @@ export default function PreviewPage() {
 
   const { orderSelectedPrescription } = useAppSelector((state) => state.prescription);
 
-  const confirmOrderHandler = () => {
+  const confirmOrderHandler = async () => {
     if (!currentCart || !address) return;
     const { id, is_default, ...sanitizedAddress } = address;
 
@@ -53,8 +56,10 @@ export default function PreviewPage() {
     };
 
     console.log('Final order payload:', payload);
-    dispatch(createProductOrder(payload));
+    const res = await dispatch(createProductOrder(payload)).unwrap();
+    router.push('/user/orders');
   };
+
 
   if (loading)
     return (

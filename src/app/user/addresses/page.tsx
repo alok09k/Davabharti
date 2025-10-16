@@ -121,6 +121,7 @@ export default function Addresses() {
   const { user, loading } = useAppSelector((state) => state.userProfile);
 
   const [addresses, setAddresses] = useState<Address[]>([]);
+ 
 
   useEffect(() => {
     dispatch(fetchUserProfile());

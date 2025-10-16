@@ -20,7 +20,6 @@ import { setToken,getToken } from '@/features/auth/utils/tokenManager';
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
-  const { user } = useAuth();
 
 
 
@@ -109,14 +108,6 @@ function Header() {
     },
   ];
 
-  const dispatch = useAppDispatch();
-  const { carts } = useAppSelector((state) => state.cart);
-
-  useEffect(() => {
-    dispatch(fetchCart());
-  }, [dispatch]);
-
-  const currentCart = carts[0];
 
 
   return (
@@ -337,11 +328,11 @@ function Header() {
                     <IoCartOutline className="text-xl sm:text-3xl" />
 
                     {/* Rounded Full Badge */}
-                    {
+                    {/* {
                       currentCart?.total_items ? (<span className="absolute -top-1 -right-2 sm:-top-1.5 sm:-right-2.5 bg-primary text-white text-[10px] sm:text-xs font-semibold w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center rounded-full">
                         {currentCart?.total_items}
                       </span>) : (<></>)
-                    }
+                    } */}
 
                   </div>
 

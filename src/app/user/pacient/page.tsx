@@ -120,6 +120,8 @@ export default function PatientsPage() {
   const { familyMembers, selectedFamilyMemberForOrder, loading } = useAppSelector(
     (state) => state.userProfile
   );
+  console.log('hello', familyMembers)
+  
 
   const handleAddPatient = () => {
     console.log('Add patient clicked');
@@ -191,12 +193,7 @@ export default function PatientsPage() {
     setIsEditing(false);
   };
 
-  console.log('Current state:', {
-    showDrawer,
-    editingPatient,
-    isEditing,
-    familyMembersCount: familyMembers.length,
-  });
+
 
   if (loading)
     return (
