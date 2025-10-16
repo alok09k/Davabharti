@@ -16,7 +16,7 @@ import type { SectionsApiResponse } from '@/features/sections/types';
 import CategorySection from '@/components/shared/page-components/Category/CategorySection';
 
 export const metadata = {
-  title: 'MedShop — Buy Medicines & Health Products Online',
+  title: 'Davbharti',
   description:
     'Order medicines, healthcare products, and book consultations. Fast delivery and verified sellers.',
 };
