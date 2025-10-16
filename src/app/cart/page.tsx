@@ -16,13 +16,14 @@ export default function Cart() {
     dispatch(fetchCart());
   }, [dispatch]);
 
+  if (error) {
+    return <div className="text-center text-red-600 py-10">{error}</div>;
+  }
+
   if (loading) {
     return <div className="text-center py-10"> <Loader /> </div>;
   }
 
-  if (error) {
-    return <div className="text-center text-red-600 py-10">{error}</div>;
-  }
 
   if (!carts || carts.length === 0) {
     return <div className="text-center py-10">Your cart is empty.</div>;

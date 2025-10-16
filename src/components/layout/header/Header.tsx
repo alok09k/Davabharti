@@ -15,24 +15,13 @@ import BottomNavBarDesktop from './components/BottomNavBarDesktop';
 import SearchBar from './components/SearchBar';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchCart } from '@/features/cart/cartThunks';
-import { setToken,getToken } from '@/features/auth/utils/tokenManager';
+import { setToken, getToken } from '@/features/auth/utils/tokenManager';
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
-
-
-
-  // useEffect(() => {
-  //   const token = getToken();
-  //   console.log('token', token);
-  //   if (token) {
-  //     setToken(token);
-  //     restore();
-  //   }
-  // }, []);
   const { user, restore } = useAuth();
-  
+
   useEffect(() => {
     const token = getToken();
     if (token && !user) {
@@ -153,12 +142,12 @@ function Header() {
 
             {/* Login and Cart */}
             <div className="flex items-center gap-4">
-              <Link href="#" className="flex items-center gap-1 hover:text-blue-600">
+              <div className="flex items-center gap-1 hover:text-blue-600">
                 {user ? <AccountDropdown /> : <FaRegUser className="text-xl text-gray-700" />}
-              </Link>
-              <a href="#" className="flex items-center gap-1 hover:text-blue-600">
+              </div>
+              <Link href="#" className="flex items-center gap-1 hover:text-blue-600">
                 <IoCartOutline className="text-xl" />
-              </a>
+              </Link>
             </div>
           </div>
 

@@ -34,7 +34,7 @@ const CategorySection = () => {
                   src={must_have}
                   alt={category.name}
                   fill
-                  priority={true} // 👈 boolean, not string or false
+                  priority // 👈 boolean, not string or false
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover p-4"
                 />
