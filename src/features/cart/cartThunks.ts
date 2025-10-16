@@ -13,7 +13,7 @@ export const fetchCart = createAsyncThunk<Cart[], void, { rejectValue: string }>
   }
 );
 
-export const addToCart = createAsyncThunk<string, AddToCartPayload, { rejectValue: string }>(
+export const addToCart = createAsyncThunk<Cart, AddToCartPayload, { rejectValue: Cart }>(
   'cart/addToCart',
   async (payload, thunkAPI) => {
     try {

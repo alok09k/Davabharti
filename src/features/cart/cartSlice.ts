@@ -40,6 +40,12 @@ const cartSlice = createSlice({
         Toast('Failed to fetch cart');
       })
       .addCase(addToCart.fulfilled, (state, action) => {
+        state.carts = state.carts.map(cart => {
+          if (String(cart.id) === String(action.payload.id)) {
+            return action.payload
+          }
+          return cart
+        })
         state.successMessage = 'Item added to cart';
         Toast('Item added to cart');
       })

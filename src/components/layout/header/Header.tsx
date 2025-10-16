@@ -18,10 +18,15 @@ import { fetchCart } from '@/features/cart/cartThunks';
 import { setToken, getToken } from '@/features/auth/utils/tokenManager';
 import LocationBox from './components/LocationBox';
 
+import { useSelector } from 'react-redux';
+import { AppDispatch, RootState } from '@/store';
+import { useDispatch } from 'react-redux';
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
+  const { carts, } = useSelector((state: RootState) => state.cart)
+  const dispatch = useDispatch<AppDispatch>()
   const { user, restore } = useAuth();
 
   useEffect(() => {
@@ -29,6 +34,7 @@ function Header() {
     if (token && !user) {
       setToken(token);
       restore();
+      dispatch(fetchCart())
     }
   }, [user, restore]);
 
@@ -276,8 +282,8 @@ function Header() {
                 </Link>
                 <div className="hidden sm:block w-px h-8 bg-gray-300" />
                 <div className="hidden sm:flex">
-  <LocationBox />
-</div>
+                  <LocationBox />
+                </div>
 
               </div>
 
@@ -314,11 +320,13 @@ function Header() {
                     <IoCartOutline className="text-xl sm:text-3xl" />
 
                     {/* Rounded Full Badge */}
-                    {/* {
-                      currentCart?.total_items ? (<span className="absolute -top-1 -right-2 sm:-top-1.5 sm:-right-2.5 bg-primary text-white text-[10px] sm:text-xs font-semibold w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center rounded-full">
-                        {currentCart?.total_items}
+
+                    {
+                      carts.map(cart => cart.items.length).reduce((a, b) => a + b, 0) > 0 ? (<span className="absolute -top-1 -right-2 sm:-top-1.5 sm:-right-2.5 bg-primary text-white text-[10px] sm:text-xs font-semibold w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center rounded-full">
+                        {carts.map(cart => cart.items.length).reduce((a, b) => a + b, 0)}
                       </span>) : (<></>)
-                    } */}
+                    }
+
 
                   </div>
 
