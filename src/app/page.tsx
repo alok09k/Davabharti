@@ -215,11 +215,12 @@ export default async function Home() {
   return (
     <main>
       <HeroSection />
+      <CategorySection />
       <FeatureSection />
       <Membership />
       <FeatureCards />
       <ConsultationCards />
-      <CategorySection />
+      
 
       {/* ✅ Render sorted, filtered dynamic sections */}
       {sections.map((section) => (

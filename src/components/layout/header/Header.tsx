@@ -16,6 +16,8 @@ import SearchBar from './components/SearchBar';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchCart } from '@/features/cart/cartThunks';
 import { setToken, getToken } from '@/features/auth/utils/tokenManager';
+import LocationBox from './components/LocationBox';
+
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -273,15 +275,10 @@ function Header() {
                   />
                 </Link>
                 <div className="hidden sm:block w-px h-8 bg-gray-300" />
-                <div className="hidden sm:flex items-center gap-2 bg-gray-200 px-3 py-2 rounded-md w-48 sm:w-64 ">
-                  <IoLocation className="text-gray-600 cursor-pointer text-xl" />
-                  <input
-                    type="text"
-                    className="flex-1 outline-none bg-transparent text-sm placeholder-gray-500 py-1"
-                    placeholder="Enter location"
-                  />
-                  <MdOutlineMyLocation className="text-gray-600 cursor-pointer text-xl" />
-                </div>
+                <div className="hidden sm:flex">
+  <LocationBox />
+</div>
+
               </div>
 
               {/* Search bar */}
