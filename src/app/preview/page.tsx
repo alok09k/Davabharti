@@ -79,7 +79,7 @@ export default function PreviewPage() {
       <div className="mx-auto max-w-2xl sm:px-6 sm:py-5 lg:max-w-6xl lg:px-8">
 
 
-        <div className="flex items-center">
+        <div className="flex items-center pt-5">
           <Link href="/checkout">
             <button
               type="button"

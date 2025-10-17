@@ -22,7 +22,7 @@ interface CartCardProps {
       productCode: string;
       prescriptionRequired: boolean;
       packagingSize: string;
-      images:string[]
+      images: string[]
     };
   };
 }
@@ -41,21 +41,29 @@ export default function CartCard({ item }: CartCardProps) {
   // ✅ Quantity change handler
   const handleQuantityChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const newQty = parseInt(e.target.value);
-    setQuantity(newQty);
-    console.log('id', item.id);
+    e.preventDefault();
     console.log('quantity', newQty);
     dispatch(updateCart({
       id: item.id,
       payload: { quantity: newQty }
-    }));
+    }))
+      .unwrap()
+      .then(() => {
+        // ✅ Action fulfilled
+        window.location.reload();
+      })
 
   };
 
   // ✅ Delete handler
   const handleDelete = (e: React.MouseEvent) => {
-    e.preventDefault();
-    dispatch(deleteCartItem(item.id));
+    dispatch(deleteCartItem(item.id)).unwrap().then(() => { window.location.reload();});
   };
+
+    const imageSrc =
+    item.medicine.images && item.medicine.images.length > 0
+      ? item.medicine.images[0]
+      : 'placeholder';
 
   return (
     <div className="border border-gray-200 rounded-md bg-white shadow-sm my-4">
@@ -69,9 +77,9 @@ export default function CartCard({ item }: CartCardProps) {
         {/* Medicine Image */}
         <div className="w-24 h-20 sm:w-35 sm:h-28 shrink-0">
           <img
-            src={item.medicine.images[0]}
+            src={imageSrc}
             alt={item?.medicine?.productName}
-            className="w-full h-full p-2 object-cover rounded-md cursor-pointer"
+            className="w-full h-full p-2 object-contain rounded-md cursor-pointer"
           />
         </div>
 

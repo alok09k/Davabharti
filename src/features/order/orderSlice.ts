@@ -90,6 +90,7 @@ import {
   fetchOrderDetail,
 } from './orderThunks';
 import type { OrderSummary, OrderDetail } from './types';
+import { Toast } from '@/components/ui/toast';
 
 
 interface OrderState {
@@ -129,7 +130,7 @@ const orderSlice = createSlice({
       .addCase(createProductOrder.fulfilled, (state, action) => {
         state.loading = false;
         state.successMessage = action.payload?.message || 'Order placed successfully';
-        toast.success(state.successMessage);
+        Toast(state.successMessage);
       })
       .addCase(createProductOrder.rejected, (state, action) => {
         state.loading = false;
@@ -137,7 +138,7 @@ const orderSlice = createSlice({
           (action.payload as string) ||
           (action.error?.message ?? 'Failed to place order');
         state.error = errorMessage;
-        toast.error(errorMessage);
+        Toast(errorMessage);
       })
 
       // ✅ Create prescription order
@@ -149,12 +150,12 @@ const orderSlice = createSlice({
     .addCase(createPrescriptionOrder.fulfilled, (state, action) => {
       state.loading = false;
       state.successMessage = action.payload;
-      toast.success('Prescription order placed successfully');
+      Toast('Prescription order placed successfully');
     })
     .addCase(createPrescriptionOrder.rejected, (state, action) => {
       state.loading = false;
       state.error = action.payload;
-      toast.error('Failed to place prescription order');
+      Toast('Failed to place prescription order');
     })
 
     // ✅ Fetch orders list

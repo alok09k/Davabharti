@@ -1,6 +1,6 @@
 'use client';
 import Image from 'next/image';
-import shelcal from '@/assets/shelcal.webp';
+import placeholder from '@/assets/shelcal.webp'; // ✅ Fallback placeholder image
 
 interface Item {
   id: string;
@@ -22,17 +22,21 @@ interface MedicineCardProps {
 
 export default function PreviewCard({ item }: MedicineCardProps) {
   const total = item.priceAtTime * item.quantity;
+  const imageSrc =
+    item.medicine.images && item.medicine.images.length > 0
+      ? item.medicine.images[0]
+      : placeholder.src; // ✅ fallback to local image if no URL
 
   return (
     <div className="flex items-start justify-between border border-gray-200 rounded-md p-4 shadow-sm bg-white hover:shadow-md transition">
       {/* 🩺 Medicine Image */}
-      <div className="w-16 h-16 sm:w-20 sm:h-20 shrink-0">
-        <img
-          src={item.medicine.images[0]} // TODO: replace with dynamic image when available
+      <div className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 relative">
+        <Image
+          src={imageSrc}
           alt={item.medicine.productName}
-          width={80}
-          height={80}
-          className="rounded-md object-cover"
+          fill
+          className="rounded-md object-contain"
+          sizes="80px"
         />
       </div>
 
@@ -47,11 +51,17 @@ export default function PreviewCard({ item }: MedicineCardProps) {
           </span>
         </div>
 
-        <p className="text-gray-500 text-xs mt-1">{item.medicine.packagingSize}</p>
+        <p className="text-gray-500 text-xs mt-1">
+          {item.medicine.packagingSize}
+        </p>
 
         <div className="flex justify-between items-center mt-2">
-          <p className="text-gray-600 text-sm">Price: ₹{item.priceAtTime.toFixed(2)}</p>
-          <p className="font-semibold text-primary text-sm">₹{total.toFixed(2)}</p>
+          <p className="text-gray-600 text-sm">
+            Price: ₹{item.priceAtTime.toFixed(2)}
+          </p>
+          <p className="font-semibold text-primary text-sm">
+            ₹{total.toFixed(2)}
+          </p>
         </div>
       </div>
     </div>

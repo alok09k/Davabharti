@@ -3,8 +3,9 @@
 import { useEffect, useState } from 'react';
 import PatientCard from '@/components/shared/card/PacientCard';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { fetchFamilyMembers } from '@/features/user-profile/userProfileThunks';
+import { deleteFamilyMember, fetchFamilyMembers } from '@/features/user-profile/userProfileThunks';
 import { setSelectedFamilyMemberForOrder } from '@/features/user-profile/userProfileSlice';
+import { setShowPatientForm } from '@/features/user-profile/userProfileSlice';
 
 interface Patient {
   id: string;
@@ -16,8 +17,11 @@ interface Patient {
   relationship: 'SELF' | 'SPOUSE' | 'CHILD' | 'PARENT' | 'SIBLING' | 'OTHER';
   dob: string;
 }
+interface SelectPatientProps {
+  onEditPatient?: (patient: any) => void;
+}
 
-export default function SelectPatient() {
+export default function SelectPatient({ onEditPatient }: SelectPatientProps) {
   const dispatch = useAppDispatch();
   const { familyMembers, selectedFamilyMemberForOrder } = useAppSelector(
     (state) => state.userProfile
@@ -48,7 +52,31 @@ export default function SelectPatient() {
       return newSelection;
     });
   };
-  
+
+
+  const [editingPatient, setEditingPatient] = useState<any>(null);
+  const [isEditing, setIsEditing] = useState(false);
+
+  const handleEditPatient = (id: string) => {
+    const patientToEdit = familyMembers.find((p) => p.id === id);
+    if (patientToEdit) {
+      if (onEditPatient) {
+        onEditPatient(patientToEdit); // ✅ Pass full patient to parent
+      } else {
+        // fallback if used standalone (like in profile)
+        setEditingPatient(patientToEdit);
+        setIsEditing(true);
+        dispatch(setShowPatientForm(true));
+      }
+    }
+  };
+
+  const handleDeletePatient = async (id: string) => {
+    if (confirm('Are you sure you want to delete this patient?')) {
+      await dispatch(deleteFamilyMember(id)).unwrap();
+    }
+  };
+
 
   return (
     <section className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6 md:p-7">
@@ -57,6 +85,7 @@ export default function SelectPatient() {
       </h2>
 
       <button
+        onClick={() => dispatch(setShowPatientForm(true))}
         type="button"
         className="flex items-center gap-2 text-sm my-6 font-medium text-blue-600 border border-blue-200 bg-blue-50 px-4 py-2 rounded-md hover:bg-blue-100 transition cursor-pointer"
       >
@@ -71,6 +100,8 @@ export default function SelectPatient() {
             selected={selectedPatients.includes(patient.id!)}
             onSelect={() => handleSelect(patient.id!)}
             showRadio={false}
+            onEdit={handleEditPatient}
+            onDelete={handleDeletePatient}
           />
         ))}
       </div>

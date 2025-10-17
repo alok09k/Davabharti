@@ -176,7 +176,7 @@ const medicine = () => {
                     >
                       <span className="sr-only">{image.name}</span>
                       <span className="absolute inset-0 overflow-hidden rounded-md">
-                        <img alt="" src={image.url} className="size-full object-cover" />
+                        <img alt="" src={image.url} className="size-full object-contain" />
                       </span>
                       <span
                         aria-hidden="true"
@@ -193,7 +193,7 @@ const medicine = () => {
                     <img
                       alt={image.alt}
                       src={image.url}
-                      className="aspect-square w-full object-cover sm:rounded-lg"
+                      className="aspect-square w-full object-contain sm:rounded-lg"
                     />
                   </TabPanel>
                 ))}

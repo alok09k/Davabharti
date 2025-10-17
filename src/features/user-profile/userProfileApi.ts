@@ -101,7 +101,7 @@ export const fetchFamilyMembersApi = async (): Promise<FamilyMember[]> => {
 };
 
 export const deleteAddressApi = async (id: string): Promise<void> => {
-  await api.delete(`/customer/address${id}`);
+  await api.delete(`/customer/address/${id}`);
 };
 
 
