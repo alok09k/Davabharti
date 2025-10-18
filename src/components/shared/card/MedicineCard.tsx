@@ -3,6 +3,8 @@
 import { AiOutlineShoppingCart } from 'react-icons/ai';
 import { IoStar } from 'react-icons/io5';
 import { useRouter } from 'next/navigation';
+import { addToCart } from '@/features/cart/cartThunks';
+import { useAppDispatch } from '@/store/hooks';
 
 interface MedicineCardProps {
   product: {
@@ -29,14 +31,22 @@ const MedicineCard: React.FC<MedicineCardProps> = ({ product }) => {
       ? product.imageSrc
       : '/placeholder.jpg';
 
+
+  const dispatch = useAppDispatch();
   const handleClick = (id: string) => {
     router.push(`/medicines/${id}`);
   };
 
+  const clickHanlder = (id: string) => {
+    dispatch(addToCart({
+      medicineId: id,
+      quantity: 1,
+    }))
+  }
+
   return (
     <div
       className="group relative border-r border-b border-gray-200 p-2 sm:p-4 md:p-6 cursor-pointer"
-      onClick={() => handleClick(product.id)}
     >
       {/* Image + Cart */}
       <div className="relative">
@@ -44,12 +54,13 @@ const MedicineCard: React.FC<MedicineCardProps> = ({ product }) => {
           alt={product.imageAlt}
           src={imageUrl}
           className="aspect-square rounded-lg bg-gray-100 object-cover w-full h-auto group-hover:opacity-80 transition-opacity duration-200"
+          onClick={() => handleClick(product.id)}
         />
-        <AiOutlineShoppingCart className="absolute top-2 sm:top-3 right-2 sm:right-3 text-xl sm:text-2xl md:text-3xl p-1.5 bg-white rounded-full shadow cursor-pointer hover:bg-gray-100" />
+        <AiOutlineShoppingCart className="absolute top-2 sm:top-3 right-2 sm:right-3 text-xl sm:text-2xl md:text-3xl p-1.5 bg-white rounded-full shadow cursor-pointer hover:bg-gray-100" onClick={() => clickHanlder(product.id)} />
       </div>
 
       {/* Content */}
-      <div className="pt-2 sm:pt-4 pb-2 sm:pb-4 text-left">
+      <div className="pt-2 sm:pt-4 pb-2 sm:pb-4 text-left " onClick={() => handleClick(product.id)}>
         <h3 className="text-sm sm:text-md md:text-base font-medium text-gray-700 line-clamp-2 tracking-wide">
           {product.name}
         </h3>
@@ -58,13 +69,13 @@ const MedicineCard: React.FC<MedicineCardProps> = ({ product }) => {
         </p>
 
         {/* Rating */}
-        <div className="mt-1 sm:mt-2 flex gap-2 items-center">
+        {/* <div className="mt-1 sm:mt-2 flex gap-2 items-center">
           <div className="flex bg-green-600 items-center rounded px-2 py-0.5 space-x-1 justify-center">
             <p className="text-sm font-medium text-white pt-0.5">{product.rating}</p>
             <IoStar className="text-white text-sm" />
           </div>
           <p className="text-gray-500 text-xs sm:text-sm">{product.reviewCount} ratings</p>
-        </div>
+        </div> */}
 
         {/* Price */}
         <div className="mt-2 sm:mt-3 flex justify-between">

@@ -1,22 +1,38 @@
 "use client";
-import React from "react";
+
+import React, { useState } from "react";
 import { usePathname } from "next/navigation";
+import { X } from "lucide-react"; // icon for close button
 
-function TopNavbar() {
+export default function TopNavbar() {
   const pathname = usePathname();
+  const [visible, setVisible] = useState(true);
 
-  // Show only on the homepage "/"
-  if (pathname !== "/") return null;
+  // Show only on homepage
+  if (pathname !== "/" || !visible) return null;
 
   return (
-    <div className="w-full bg-primary text-white">
-      <div className="max-w-8xl mx-auto items-center justify-center px-3 sm:px-6 py-2 gap-2 sm:gap-0">
-        <h3 className="text-center text-xs md:text-lg">
-          Exclusive Online Offer: Get Upto 10% Off + Extra 15% Savings on Medicines & Healthcare Products
-        </h3>
+    <div className="relative w-full bg-primary text-white overflow-hidden">
+      <div className=" mx-auto  py-2 flex items-center justify-center">
+        {/* Scrolling Text */}
+        <div className="relative w-full overflow-hidden">
+          <div className="animate-marquee whitespace-nowrap text-center">
+            <span className="mx-3 text-sm sm:text-base font-medium">
+              🎉 Exclusive Online Offer: Get Upto 10% Off + Extra 15% Savings on
+              Medicines & Healthcare Products 🎁
+            </span>
+          </div>
+        </div>
+
+        {/* Close Button */}
+        <button
+          onClick={() => setVisible(false)}
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-white/80 hover:text-white transition cursor-pointer"
+          aria-label="Close offer banner"
+        >
+          <X className="w-5 h-5" />
+        </button>
       </div>
     </div>
   );
 }
-
-export default TopNavbar;

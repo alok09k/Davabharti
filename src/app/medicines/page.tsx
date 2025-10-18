@@ -266,18 +266,7 @@ const Medicines = () => {
 
   const clearAll = () => setAppliedFilters({});
 
-  if (total === 0)
-    return (
-      <div className="flex justify-center items-center p-10 lg:ml-20 lg:mt-10 ">
-        <div className="text-center">
-          <div className="w-16 h-16 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
-            <AiOutlineProduct className="w-8 h-8 text-gray-400" />
-          </div>
-          <h3 className="text-lg font-semibold text-gray-900 mb-2">No Product found</h3>
-          <p className="text-gray-600">We couldn't find the product you're looking for.</p>
-        </div>
-      </div>
-    );
+
 
   // ----------------- JSX -----------------
   return (

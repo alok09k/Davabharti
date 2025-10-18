@@ -151,7 +151,15 @@ function Header() {
             {/* Login and Cart */}
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-1 hover:text-blue-600">
-                {user ? <AccountDropdown /> : <FaRegUser className="text-xl text-gray-700" />}
+                {user ? (
+                  <AccountDropdown />
+                ) : (
+                  <div className="flex items-center gap-2">
+                    <FaRegUser className="text-xl text-gray-700" />
+                    <span className="text-sm text-gray-700">Login</span>
+                  </div>
+                )}
+
               </div>
               <Link href="#" className="flex items-center gap-1 hover:text-blue-600">
                 <IoCartOutline className="text-xl" />
@@ -302,8 +310,9 @@ function Header() {
                 {/* 👤 User Section */}
                 {user ? (
                   // ✅ Show custom component (placeholder for now)
-                  <div className="flex items-center gap-2 cursor-pointer">
+                  <div className="flex items-center gap-1 cursor-pointer">
                     <AccountDropdown />
+                    <span className="text-sm text-gray-700">{user.name}</span>
                   </div>
                 ) : (
                   // 🚪 Show Login link if no user
