@@ -3,16 +3,16 @@ import React, { useEffect } from 'react';
 import CategoryCarousel from './CategoryCarousel';
 import must_have from '@/assets/skin_care.webp';
 import Image from 'next/image';
-import { useDispatch } from 'react-redux';
-import { fetchCategories } from '@/features/categories/categoriesThunks';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { fetchCategories } from '@/features/categories/categoriesThunks';
 
 const CategorySection = () => {
-  const { items: categories } = useAppSelector((s) => s.categories);
   const dispatch = useAppDispatch();
+  const { items: categories } = useAppSelector((s) => s.categories);
+
   useEffect(() => {
     dispatch(fetchCategories());
-  }, []);
+  }, [dispatch]);
 
   return (
     <div className="py-12 bg-white sm:py-16 lg:py-20">
@@ -21,21 +21,30 @@ const CategorySection = () => {
           Shop by <span className="text-primary">Categories</span>
         </h2>
 
+        {/* ✅ Static grid for SEO */}
         <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5 sr-only">
           {categories.map((category) => (
             <div
               key={category.id}
-              className="flex flex-col items-center text-center p-4  transition"
+              className="flex flex-col items-center text-center p-4 transition"
             >
-              <Image
-                src={must_have}
-                alt={category.name}
-                className="px-5 py-10 object-cover mb-3  border-1 border-gray-200"
-              />
+              {/* ✅ Correct Next.js Image usage */}
+              <div className="relative w-32 h-32 mb-3 border border-gray-200 rounded-md overflow-hidden">
+                <Image
+                  src={must_have}
+                  alt={category.name}
+                  fill
+                  priority // 👈 boolean, not string or false
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover p-4"
+                />
+              </div>
               <p className="text-gray-800 font-medium">{category.name}</p>
             </div>
           ))}
         </div>
+
+        {/* ✅ Carousel view */}
         <div>
           <CategoryCarousel categories={categories} />
         </div>

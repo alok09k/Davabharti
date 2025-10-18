@@ -9,6 +9,7 @@ import {
   updateCart, // ✅ You’ll add this thunk below
 } from '@/features/cart/cartThunks';
 import { useState } from 'react';
+import medicine from '@/app/medicines/[id]/page';
 
 interface CartCardProps {
   item: {
@@ -21,6 +22,7 @@ interface CartCardProps {
       productCode: string;
       prescriptionRequired: boolean;
       packagingSize: string;
+      images: string[]
     };
   };
 }
@@ -39,15 +41,29 @@ export default function CartCard({ item }: CartCardProps) {
   // ✅ Quantity change handler
   const handleQuantityChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const newQty = parseInt(e.target.value);
-    setQuantity(newQty);
-    dispatch(updateCart({ id: item.id, quantity: newQty }));
+    e.preventDefault();
+    console.log('quantity', newQty);
+    dispatch(updateCart({
+      id: item.id,
+      payload: { quantity: newQty }
+    }))
+      .unwrap()
+      .then(() => {
+        // ✅ Action fulfilled
+        window.location.reload();
+      })
+
   };
 
   // ✅ Delete handler
   const handleDelete = (e: React.MouseEvent) => {
-    e.preventDefault();
-    dispatch(deleteCartItem(item.id));
+    dispatch(deleteCartItem(item.id)).unwrap().then(() => { window.location.reload();});
   };
+
+    const imageSrc =
+    item.medicine.images && item.medicine.images.length > 0
+      ? item.medicine.images[0]
+      : 'placeholder';
 
   return (
     <div className="border border-gray-200 rounded-md bg-white shadow-sm my-4">
@@ -60,10 +76,10 @@ export default function CartCard({ item }: CartCardProps) {
       <div className="flex items-start justify-between px-5 py-4 sm:py-5">
         {/* Medicine Image */}
         <div className="w-24 h-20 sm:w-35 sm:h-28 shrink-0">
-          <Image
-            src={shelcal}
+          <img
+            src={imageSrc}
             alt={item?.medicine?.productName}
-            className="w-full h-full p-2 object-cover rounded-md cursor-pointer"
+            className="w-full h-full p-2 object-contain rounded-md cursor-pointer"
           />
         </div>
 

@@ -363,6 +363,7 @@ export function useAuthFlow(mode: 'LOGIN' | 'SIGNUP') {
   const handleGoogle = () => {
     const frontendRedirect = `${window.location.origin}/auth/google/callback`;
     const base = process.env.NEXT_PUBLIC_API_BASE_URL ?? '';
+    console.log(base)
     window.location.href = `${base}/api/v1/auth/google?redirect_uri=${encodeURIComponent(
       frontendRedirect
     )}`;

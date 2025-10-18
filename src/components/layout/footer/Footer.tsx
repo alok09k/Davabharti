@@ -107,27 +107,27 @@ const Footer = () => {
           </div>
 
           <div className="lg:mx-auto text-center">
-            <h4 className="text-lg text-gray-900 font-medium mb-7">Blogs</h4>
+            <h4 className="text-lg text-gray-900 font-medium mb-7"> Policy Info</h4>
             <ul className="text-sm transition-all duration-500">
               <li className="mb-6">
-                <a href="javascript:;" className="text-gray-600 hover:text-gray-900">
-                  News
-                </a>
+                <Link href="/about-us" className="text-gray-600 hover:text-gray-900">
+                  About Us
+                </Link>
               </li>
               <li className="mb-6">
-                <a href="javascript:;" className="text-gray-600 hover:text-gray-900">
-                  Tips & Tricks
-                </a>
+                <Link href="privacy-policy" className="text-gray-600 hover:text-gray-900">
+                  Privacy Policy
+                </Link>
               </li>
               <li className="mb-6">
-                <a href="javascript:;" className="text-gray-600 hover:text-gray-900">
-                  New Updates
-                </a>
+                <Link href="/terms-condition" className="text-gray-600 hover:text-gray-900">
+                  Terms & Conditions
+                </Link>
               </li>
               <li>
-                <a href="javascript:;" className="text-gray-600 hover:text-gray-900">
-                  Events
-                </a>
+                <Link href="/return-policy" className="text-gray-600 hover:text-gray-900">
+                  Return Policy
+                </Link>
               </li>
             </ul>
           </div>

@@ -83,6 +83,7 @@ import {
   updateFamilyMemberApi,
   deleteFamilyMemberApi,
   fetchPrescriptionsApi,
+  deleteAddressApi,
 } from './userProfileApi';
 import type {
   UserProfile,
@@ -147,6 +148,25 @@ export const updateAddress = createAsyncThunk<
     return thunkAPI.rejectWithValue(message);
   }
 });
+ 
+export const deleteAddress = createAsyncThunk<
+  string, 
+  string,
+  { rejectValue: string } 
+>(
+  'userProfile/deleteAddress',
+  async (id, thunkAPI) => {
+    try {
+      await deleteAddressApi(id);
+      return id; // Return ID so slice can remove it from state
+    } catch (err: any) {
+      return thunkAPI.rejectWithValue(err?.response?.data?.message ?? 'Failed to delete address');
+    }
+  }
+);
+
+
+
 
 // ✅ Family Members
 export const fetchFamilyMembers = createAsyncThunk<FamilyMember[], void, { rejectValue: string }>(

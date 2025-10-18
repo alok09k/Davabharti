@@ -167,6 +167,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { HiOutlineDotsVertical } from 'react-icons/hi';
 import { UserCircleIcon } from '@heroicons/react/24/outline';
+import { useAppDispatch } from '@/store/hooks';
+import { setShowPatientForm } from '@/features/user-profile/userProfileSlice';
 
 interface Patient {
   id?: string;
@@ -198,6 +200,7 @@ export default function PatientCard({
 }: PatientCardProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const dispatch = useAppDispatch()
 
   // 📅 Calculate Age
   const getAge = (dob: string) => {
@@ -284,11 +287,10 @@ export default function PatientCard({
   };
   return (
     <div
-      className={`relative border rounded-xl p-4 sm:p-5 transition-all bg-white shadow-sm hover:shadow-md cursor-pointer ${
-        selected
+      className={`relative border rounded-xl p-4 sm:p-5 transition-all bg-white shadow-sm hover:shadow-md cursor-pointer ${selected
           ? 'border-primary ring-2 ring-primary/30'
           : 'border-gray-200 hover:border-primary/40'
-      }`}
+        }`}
       onClick={handleCardClick}
     >
       {/* Main Section */}
@@ -304,7 +306,10 @@ export default function PatientCard({
 
           {/* Patient Details */}
           <div className="text-sm text-gray-700 space-y-1">
-            <p className="font-semibold text-gray-900 text-base capitalize">{patient.name}</p>
+            <p className="font-semibold text-gray-900 text-base capitalize truncate sm:whitespace-normal sm:break-words max-w-[200px]">
+              {patient.name}
+            </p>
+
             <p>
               <span className="font-medium text-gray-600">Relationship:</span>{' '}
               {formatRelationship(patient.relationship)}
@@ -326,7 +331,7 @@ export default function PatientCard({
       </div>
 
       {/* ⋮ Menu Button + Dropdown */}
-      <div className="absolute top-3 right-3 menu-container" ref={menuRef}>
+      <div className="absolute top-3 right-1 menu-container" ref={menuRef}>
         <button
           onClick={(e) => {
             e.stopPropagation(); // Prevent card click

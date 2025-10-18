@@ -3,6 +3,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { toast } from 'sonner';
 import type { Prescription } from './types';
 import { uploadPrescription } from './prescriptionThunks';
+import { Toast } from '@/components/ui/toast';
 
 type State = {
   uploading: boolean;
@@ -42,7 +43,7 @@ const prescriptionSlice = createSlice({
     },
     removeSavedPrescription(state, action: PayloadAction<{ id: string }>) {
       state.saved = state.saved.filter((s) => s.id !== action.payload.id);
-      toast.success('Prescription removed successfully');
+      Toast('Prescription removed successfully');
     },
     setSelectedPrescriptions(state, action: PayloadAction<string[]>) {
       state.selected = action.payload;
@@ -64,12 +65,12 @@ const prescriptionSlice = createSlice({
       .addCase(uploadPrescription.fulfilled, (state, action) => {
         state.uploading = false;
         state.saved.unshift(action.payload);
-        toast.success('Prescription uploaded successfully');
+        Toast('Prescription uploaded successfully');
       })
       .addCase(uploadPrescription.rejected, (state, action) => {
         state.uploading = false;
         state.uploadError = action.payload ?? 'Upload failed';
-        toast.error('Failed to upload prescription');
+        Toast('Failed to upload prescription');
       });
   },
 });

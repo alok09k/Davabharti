@@ -2,6 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 import { toast } from 'sonner';
 import { fetchCart, addToCart, deleteCartItem, updateCart } from './cartThunks';
 import type { Cart } from './types';
+import { Toast } from '@/components/ui/toast';
 
 interface CartState {
   carts: Cart[];
@@ -36,11 +37,11 @@ const cartSlice = createSlice({
       .addCase(fetchCart.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
-        toast.error('Failed to fetch cart');
+        Toast('Failed to fetch cart');
       })
       .addCase(addToCart.fulfilled, (state, action) => {
         state.successMessage = 'Item added to cart';
-        toast.success('Item added to cart');
+        Toast('Item added to cart');
       })
       .addCase(updateCart.pending, (state) => {
         state.loading = true;
@@ -53,12 +54,12 @@ const cartSlice = createSlice({
           cart.id === updatedCart.id ? updatedCart : cart
         );
         state.successMessage = 'Cart updated successfully';
-        toast.success('Cart updated successfully');
+        Toast('Cart updated successfully');
       })
       .addCase(updateCart.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload ?? 'Failed to update cart';
-        toast.error('Failed to update cart');
+        Toast('Failed to update cart');
       })
       .addCase(deleteCartItem.fulfilled, (state, action) => {
         state.carts = state.carts.map((cart) => ({
@@ -66,7 +67,7 @@ const cartSlice = createSlice({
           items: cart.items.filter((item) => item.id !== action.payload),
         }));
         state.successMessage = 'Item removed from cart';
-        toast.success('Item removed from cart');
+        Toast('Item removed from cart');
       });
   },
 });

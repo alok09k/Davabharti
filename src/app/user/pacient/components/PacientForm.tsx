@@ -113,6 +113,7 @@ import { useAppDispatch } from '@/store/hooks';
 import { createFamilyMember, updateFamilyMember } from '@/features/user-profile/userProfileThunks';
 import { useEffect } from 'react';
 import { frontendToBackendRelationship } from '@/utility/relationshipMapper';
+import { setShowPatientForm } from '@/features/user-profile/userProfileSlice';
 
 // Use frontend relationship values in the form
 export interface PatientFormValues {
@@ -169,19 +170,20 @@ export default function PatientForm({
         relationship: frontendToBackendRelationship(data.relationship) as any,
       };
 
-      if (isEditing && initialData) {
-        await dispatch(
-          updateFamilyMember({
-            id: initialData.id,
-            payload: backendPayload,
-          })
-        ).unwrap();
-      } else {
-        // await dispatch(createFamilyMember(backendPayload)).unwrap();
-      }
+      // if (isEditing && initialData) {
+      //   await dispatch(
+      //     updateFamilyMember({
+      //       id: initialData.id,
+      //       payload: backendPayload,
+      //     })
+      //   ).unwrap();
+      // } else {
+      //   // await dispatch(createFamilyMember(backendPayload)).unwrap();
+      // }
 
       if (onSubmit) {
         onSubmit(data);
+        reset();
       }
     } catch (error) {
       console.error('Form submission error:', error);

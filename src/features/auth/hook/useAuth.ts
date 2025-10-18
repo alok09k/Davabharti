@@ -43,5 +43,6 @@ export const useAuth = () => {
     restore,
     logout,
     setUserFromServer,
+   
   };
 };
