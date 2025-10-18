@@ -31,7 +31,7 @@ export interface CartResponse {
 }
 
 export interface AddToCartResponse {
-  data: { cart: { id: string } };
+  data: { cart: Cart };
   status: string;
   message: string;
   errors: any;
