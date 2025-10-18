@@ -7,6 +7,8 @@ import { fetchCart } from '@/features/cart/cartThunks';
 import { CartItem } from '@/features/cart/types';
 import Link from 'next/link';
 import Loader from '@/components/ui/loader';
+import emptyCart from '@/assets/emptyCart.png'
+import Image from 'next/image';
 
 export default function Cart() {
   const dispatch = useAppDispatch();
@@ -26,7 +28,13 @@ export default function Cart() {
 
 
   if (!carts || carts.length === 0) {
-    return <div className="text-center py-10">Your cart is empty.</div>;
+    return <div className="w-full flex flex-col items-center justify-center py-10">
+      <Image src={emptyCart} alt="Empty Cart" className="w-40 h-40 object-contain mb-4" />
+      <p className="text-black font-semibold text-md">
+        Your Medicine/Healthcare cart is empty!
+      </p>
+    </div>
+      ;
   }
 
   // Usually API returns one active cart, but handle multiple safely

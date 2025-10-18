@@ -43,7 +43,8 @@ import { addToCart } from '@/features/cart/cartThunks';
 import { useForm, Controller } from 'react-hook-form';
 import { getToken } from '@/features/auth/utils/tokenManager';
 import Loader from '@/components/ui/loader';
-
+import rx from '@/assets/rx-tag.svg'
+import Image from 'next/image';
 
 
 
@@ -187,7 +188,7 @@ const medicine = () => {
                 </TabList>
               </div>
 
-              <TabPanels>
+              <TabPanels className="border border-gray-200">
                 {medicine.images.map((image) => (
                   <TabPanel key={image.id}>
                     <img
@@ -202,9 +203,19 @@ const medicine = () => {
 
             {/* Product info */}
             <div className="mt-10 px-4 sm:mt-16 sm:px-0 lg:mt-0">
-              <h1 className="text-2xl  tracking-tight text-gray-700">{medicine?.productName}</h1>
+              <p className="my-2 text-primary text-md font-bold ">{medicine?.productCompany}</p>
+              <h1 className="text-2xl  tracking-tight text-gray-700 font-bold">{medicine?.productName}</h1>
+              {
+                medicine?.prescriptionRequired &&
+                (<div className="inline-flex items-center gap-2 my-1">
+                  <div className="flex items-center justify-center ">
+                    <Image src={rx} alt="Rx" className="w-4 h-4" />
+                  </div>
+                  <span className="text-gray-700 font-semibold text-sm bg-gray-100 px-2 rounded-lg">Supplements</span>
+                </div>)
+              }
 
-              <div className="mt-3">
+              <div className="mt-1">
                 <h2 className="sr-only">Product information</h2>
                 <div className="flex items-baseline space-x-3">
                   {/* Sale Price */}
@@ -225,9 +236,9 @@ const medicine = () => {
                     </p>
                   )}
                 </div>
-
-                {/* Tax info */}
                 <p className="mt-1 text-sm text-gray-500">Includes all taxes</p>
+                <p className="mt-1 text-sm text-gray-500">{medicine?.productComposition}</p>
+
               </div>
 
               {/* Reviews */}
