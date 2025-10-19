@@ -6,6 +6,8 @@ import Footer from '@/components/layout/footer/Footer';
 import HydrationMarker from './home/components/HydrationMarker';
 import ReduxProvider from '@/store/ReduxProvider';
 import { Toaster } from '@/components/ui/sonner'; // 👈 Import Sonner Toaster
+import { ModalProvider } from '@/context/ModalContext';
+import AuthModal from './(auth)/components/AuthModal';
 
 const inter = Inter({
   variable: '--font-inter',
@@ -27,11 +29,15 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${inter.variable} antialiased`}>
         <ReduxProvider>
+          <ModalProvider>
           <Header />
+           <AuthModal />
           {children}
           <Footer />
+
           <HydrationMarker />
           <Toaster position="top-right" theme="light" /> {/* ✅ Global toaster */}
+          </ModalProvider>
         </ReduxProvider>
       </body>
     </html>

@@ -45,6 +45,36 @@ export const sendOtp = createAsyncThunk<any, OtpRequestBody, { rejectValue: stri
 // });
 
 //-------------------after bug fixed-------------------
+//-----------------before bug not able to login msg-"failed to load profile"--------------
+// export const verifyOtp = createAsyncThunk<
+//   { token: string; user?: User; message?: string; is_profile_complete?: boolean },
+//   OtpVerifyBody,
+//   { rejectValue: string }
+// >('auth/verifyOtp', async (body, thunkAPI) => {
+//   try {
+//     const resp: OtpVerifyResponse = await verifyOtpApi(body);
+//     const token = resp?.data?.access_token;
+//     const is_profile_complete = resp?.data?.is_profile_complete;
+
+//     if (!token) throw new Error('No access token returned');
+
+//     setToken(token);
+
+//     try {
+//       const me = await getMeApi();
+//       return { token, user: me.data.user, message: resp.message, is_profile_complete };
+//     } catch {
+//       return { token, message: resp.message, is_profile_complete };
+//     }
+//   } catch (err: any) {
+//     const message = err?.response?.data?.message ?? err?.message ?? 'OTP verification failed';
+//     return thunkAPI.rejectWithValue(message);
+//   }
+// });
+
+
+//-----------------after bug not able to login msg-"failed to load profile"--------------
+
 export const verifyOtp = createAsyncThunk<
   { token: string; user?: User; message?: string; is_profile_complete?: boolean },
   OtpVerifyBody,
@@ -59,19 +89,25 @@ export const verifyOtp = createAsyncThunk<
 
     setToken(token);
 
-    try {
-      const me = await getMeApi();
-      return { token, user: me.data.user, message: resp.message, is_profile_complete };
-    } catch {
-      return { token, message: resp.message, is_profile_complete };
+    // Only fetch user profile if it's marked as complete in the response
+    if (is_profile_complete) {
+      try {
+        const me = await getMeApi();
+        return { token, user: me.data.user, message: resp.message, is_profile_complete };
+      } catch (profileError) {
+        console.warn('Profile fetch failed but continuing with auth:', profileError);
+        // Don't throw error here - user might need to complete profile
+        return { token, message: resp.message, is_profile_complete: false };
+      }
+    } else {
+      // Profile not complete, don't attempt to fetch
+      return { token, message: resp.message, is_profile_complete: false };
     }
   } catch (err: any) {
     const message = err?.response?.data?.message ?? err?.message ?? 'OTP verification failed';
     return thunkAPI.rejectWithValue(message);
   }
 });
-
-
 export const fetchMe = createAsyncThunk<User, void, { rejectValue: string }>(
   'auth/fetchMe',
   async (_, thunkAPI) => {

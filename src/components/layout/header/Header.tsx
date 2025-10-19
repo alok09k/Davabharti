@@ -21,13 +21,17 @@ import LocationBox from './components/LocationBox';
 import { useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@/store';
 import { useDispatch } from 'react-redux';
+import { useAuthModal } from '@/hooks/useAuthModal';
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const { carts, } = useSelector((state: RootState) => state.cart)
   const dispatch = useDispatch<AppDispatch>()
+  
+  
   const { user, restore } = useAuth();
+  const { openLogin, openSignup } = useAuthModal();
 
   useEffect(() => {
     const token = getToken();
@@ -191,10 +195,12 @@ const serviceMenuItems = [
                 {user ? (
                   <AccountDropdown />
                 ) : (
-                  <div className="flex items-center gap-2">
+                  <button onClick={() => openLogin()}><div className="flex items-center gap-2">
+                     
                     <FaRegUser className="text-xl text-gray-700" />
                     <span className="text-sm text-gray-700">Login</span>
-                  </div>
+                  </div></button>
+                  
                 )}
 
               </div>
@@ -389,10 +395,11 @@ const serviceMenuItems = [
                   </div>
                 ) : (
                   // 🚪 Show Login link if no user
-                  <Link href="/login" className="flex items-center gap-1 hover:text-blue-600">
-                    <FaRegUser className="text-xl sm:text-2xl text-gray-700" />
-                    <span className="hidden sm:inline">Login</span>
-                  </Link>
+                  <button onClick={() => openLogin()}><div className="flex items-center gap-2">
+                     
+                    <FaRegUser className="text-xl text-gray-700" />
+                    <span className="text-sm text-gray-700">Login</span>
+                  </div></button>
                 )}
 
                 {/* 🛒 Cart Section */}

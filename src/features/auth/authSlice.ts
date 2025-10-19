@@ -71,16 +71,17 @@ const authSlice = createSlice({
       state.error = null;
     });
     builder.addCase(fetchMe.fulfilled, (state, action) => {
-      state.loading = false;
-      state.user = action.payload;
-    });
-    builder.addCase(fetchMe.rejected, (state, action) => {
-      state.loading = false;
-      state.error = action.payload ?? 'Failed to fetch user';
-      // if fetchMe fails with 401 etc, clear token
-      state.token = null;
-      setToken(null);
-    });
+  state.loading = false;
+  state.user = action.payload;
+});
+
+builder.addCase(fetchMe.rejected, (state, action) => {
+  state.loading = false;
+  state.error = action.payload ?? 'Failed to fetch user';
+  // DON'T clear token here - user might be authenticated but profile incomplete
+  // state.token = null;
+  // setToken(null);
+});
   },
 });
 

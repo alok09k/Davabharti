@@ -308,6 +308,7 @@ const userProfileSlice = createSlice({
       })
       .addCase(fetchUserProfile.rejected, (state, action) => {
         state.loading = false;
+        console.log(action.payload)
         state.error = action.payload ?? 'Failed to load profile';
         Toast('Failed to load profile');
       })
