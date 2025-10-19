@@ -45,7 +45,13 @@ import { getToken } from '@/features/auth/utils/tokenManager';
 import Loader from '@/components/ui/loader';
 import rx from '@/assets/rx-tag.svg'
 import Image from 'next/image';
+
 import ImageZoom from '@/components/shared/zoom-image/ImageZoom';
+
+import RequestMedicineModal from '@/components/shared/requestmedicinemodal/RequestMedicineModal'
+import { setShowReqMedicineModal } from '@/features/user-profile/userProfileSlice';
+
+
 
 
 
@@ -140,6 +146,8 @@ const medicine = () => {
     );
   };
 
+  const showReqMedicineModal = useAppSelector((state) => state.userProfile.showReqMedicineModal);
+
 
   if (loading) {
     return <div className="text-center py-10"> <Loader /> </div>;
@@ -159,6 +167,8 @@ const medicine = () => {
   if (startedFetch && !medicine) {
     return <div className="text-center py-20">No medicine found.</div>;
   }
+
+
 
   return (
     <div className="bg-white">
@@ -278,44 +288,64 @@ const medicine = () => {
                 {medicine?.usesIndications}
               </div>
 
-              <form
-                onSubmit={handleSubmit(cartHandler)}
-                className="mt-6 flex items-center w-full gap-3 flex-wrap sm:flex-nowrap"
-              >
-                <div className="flex items-center h-10 w-24 relative">
-                  <Controller
-                    name="quantity"
-                    control={control}
-                    render={({ field }) => (
-                      <select
-                        {...field}
-                        aria-label="Select quantity"
-                        className="w-full appearance-none rounded-md bg-white py-2 pr-8 pl-3 text-base text-gray-900 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm"
-                      >
-                        {[...Array(8)].map((_, i) => (
-                          <option key={i + 1} value={i + 1}>
-                            {i + 1}
-                          </option>
-                        ))}
-                      </select>
-                    )}
-                  />
-                  <ChevronDownIcon
-                    aria-hidden="true"
-                    className="pointer-events-none absolute right-2 size-5 text-gray-500 sm:size-4"
-                  />
-                </div>
+              {
+                medicine?.inStock ? <form
+                  onSubmit={handleSubmit(cartHandler)}
+                  className="mt-6 flex items-center w-full gap-3 flex-wrap sm:flex-nowrap"
+                >
+                  <div className="flex items-center h-10 w-24 relative">
+                    <Controller
+                      name="quantity"
+                      control={control}
+                      render={({ field }) => (
+                        <select
+                          {...field}
+                          aria-label="Select quantity"
+                          className="w-full appearance-none rounded-md bg-white py-2 pr-8 pl-3 text-base text-gray-900 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm"
+                        >
+                          {[...Array(8)].map((_, i) => (
+                            <option key={i + 1} value={i + 1}>
+                              {i + 1}
+                            </option>
+                          ))}
+                        </select>
+                      )}
+                    />
+                    <ChevronDownIcon
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-2 size-5 text-gray-500 sm:size-4"
+                    />
+                  </div>
 
-                <div className="flex-1">
-                  <button
-                    type="submit"
-                    className="flex items-center gap-3 cursor-pointer justify-evenly rounded-md bg-primary px-4 py-2 text-base font-medium text-white"
-                  >
-                    <AiOutlineShoppingCart />
-                    Add to Cart
-                  </button>
+                  <div className="flex-1">
+                    <button
+                      type="submit"
+                      className="flex items-center gap-3 cursor-pointer justify-evenly rounded-md bg-primary px-4 py-2 text-base font-medium text-white"
+                    >
+                      <AiOutlineShoppingCart />
+                      Add to Cart
+                    </button>
+                  </div>
+                </form> : <div className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <p className="text-sm font-semibold text-amber-900">Out of stock</p>
+                      <p className="mt-1 text-sm text-amber-800">
+                        This item is currently unavailable. You can request it and we’ll notify you when it’s available.
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => dispatch(setShowReqMedicineModal(true))}
+                      className="shrink-0 rounded-lg bg-primary px-3.5 py-2 text-sm font-medium text-white  focus:outline-none focus:ring focus:ring-blue-300 cursor-pointer"
+                    >
+                      Request medicine
+                    </button>
+                  </div>
                 </div>
-              </form>
+              }
+
 
               <MedicineInfoCard
                 returnable={medicine?.isReturnable}
@@ -343,6 +373,10 @@ const medicine = () => {
       </main>
       {/* faq */}
       <Faq faqs={faqData} />
+      {
+        showReqMedicineModal && <RequestMedicineModal name={medicine?.productName} />
+      }
+
     </div>
   );
 };

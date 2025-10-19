@@ -62,6 +62,7 @@ export interface Medicine {
   sale_price?: string;
   categories?: string[];
   subcategories?: string[];
+  in_stock: string;
 }
 
 // ✅ Detailed type for /medicine/:id
@@ -106,6 +107,7 @@ export interface MedicineDetail {
   categories: Category[];
   subCategories: SubCategory[];
   images: string[];
+  inStock: string;
 }
 
 // ✅ Response wrapper for list endpoint

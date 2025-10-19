@@ -724,8 +724,9 @@ import Link from 'next/link';
 import Carousel from '@/components/shared/carousel/Carousel';
 import AuthSlideCard from '@/components/shared/card/AuthSlideCard';
 import { FcGoogle } from 'react-icons/fc';
-import { X } from 'lucide-react';
+import { House, X } from 'lucide-react';
 import { useModal } from '@/context/ModalContext';
+import { useRouter } from 'next/navigation';
 
 interface AuthLayoutProps {
   type: 'login' | 'signup' | 'otp';
@@ -788,6 +789,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
   onResend,
 }) => {
   const { closeAuthModal } = useModal();
+  const router=useRouter()
   const isLogin = type === 'login';
   const title = isLogin ? 'Login' : type === 'signup' ? 'Sign Up' : 'Enter OTP';
   const description = isLogin
@@ -795,10 +797,20 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
     : type === 'signup'
     ? 'Please enter your Mobile number to receive One Time Password (OTP)'
     : 'Enter the OTP sent to your mobile number';
-
+ function handleBackToHome (){
+  router.push("/")
+  closeAuthModal()
+ }
   return (
     <div className="relative w-full h-full flex items-center justify-center">
       {/* Close button for modal */}
+      <button
+       onClick={handleBackToHome}
+        className="absolute top-2 left-2 md:top-4 md:left-4 z-20 p-1 md:p-2 rounded-full bg-gray-100 md:bg-white md:hover:gray-300 hover:bg-gray-200 transition-colors"
+      >
+      
+        <House className="w-4 h-4 md:w-5 md:h-5" />
+      </button>
       <button
         onClick={closeAuthModal}
         className="absolute top-2 right-2 md:top-4 md:right-4 z-20 p-1 md:p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"

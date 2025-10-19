@@ -447,7 +447,7 @@
 
 //------------------------for modal--------------------
 
-// features/auth/hooks/useAuthFlow.ts (FINAL CORRECTED VERSION)
+
 'use client';
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/features/auth/hook/useAuth';
@@ -474,11 +474,6 @@ export function useAuthFlow(mode: 'LOGIN' | 'SIGNUP') {
   const [success, setSuccess] = useState<string | null>(null);
 
   const otpValue = otp.join('');
-
-  // ✅ Auto-redirect if already logged in
-  useEffect(() => {
-    if (isAuthenticated) router.push('/');
-  }, [isAuthenticated, router]);
 
   // ✅ Countdown timer
   useEffect(() => {
@@ -511,13 +506,24 @@ export function useAuthFlow(mode: 'LOGIN' | 'SIGNUP') {
     }
   };
 
-  // ✅ Verify OTP
-  const handleVerifyOtp = async () => {
+  // ✅ Verify OTP - REMOVED automatic redirects
+  const handleVerifyOtp = async (): Promise<{ 
+    success: boolean; 
+    requiresProfileCompletion?: boolean;
+    message?: string;
+  }> => {
     setError(null);
     setSuccess(null);
 
-    if (!validPhone(phone)) return setError('Enter a valid 10-digit phone number');
-    if (!/^\d{6}$/.test(otpValue)) return setError('Enter complete 6-digit OTP');
+    if (!validPhone(phone)) {
+      setError('Enter a valid 10-digit phone number');
+      return { success: false };
+    }
+    
+    if (!/^\d{6}$/.test(otpValue)) {
+      setError('Enter complete 6-digit OTP');
+      return { success: false };
+    }
 
     try {
       setVerifying(true);
@@ -533,7 +539,7 @@ export function useAuthFlow(mode: 'LOGIN' | 'SIGNUP') {
 
       setToken(resp.token);
       
-      // Only fetch profile if it's complete, otherwise redirect to profile completion
+      // Only fetch profile if it's complete
       if (resp.is_profile_complete) {
         try {
           await restore(); // This calls fetchMe
@@ -547,12 +553,12 @@ export function useAuthFlow(mode: 'LOGIN' | 'SIGNUP') {
       const message = resp.message ?? 'OTP verified successfully.';
       setSuccess(message);
 
-      // ✅ Redirect based on profile completion
-      if (resp.is_profile_complete === false) {
-        router.push('/user'); // Redirect to profile completion
-      } else {
-        router.push('/');
-      }
+      // Return result instead of redirecting
+      return { 
+        success: true, 
+        requiresProfileCompletion: resp.is_profile_complete === false,
+        message 
+      };
     } catch (err: any) {
       const backendError =
         err?.data?.message || err?.message || err?.error || 'OTP verification failed';
@@ -560,6 +566,7 @@ export function useAuthFlow(mode: 'LOGIN' | 'SIGNUP') {
       
       // If verification failed, clear token
       setToken(null);
+      return { success: false, message: backendError };
     } finally {
       setVerifying(false);
     }
@@ -600,11 +607,11 @@ export function useAuthFlow(mode: 'LOGIN' | 'SIGNUP') {
     verifying,
     secondsLeft,
     error,
-    setError, // ✅ ADDED THIS
+    setError,
     success,
-    setSuccess, // ✅ ADDED THIS
+    setSuccess,
     otpValue,
-    isAuthenticated, // ✅ ADDED THIS
+    isAuthenticated,
 
     // handlers
     handleSendOtp,

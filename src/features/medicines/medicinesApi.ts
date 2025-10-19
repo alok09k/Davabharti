@@ -64,8 +64,8 @@ export interface FetchMedicinesParams {
   brand?: string;
   form?: string;
   condition?: string;
-   sortBy?: string;   
-  sortOrder?: 'asc' | 'desc';
+   column?: string; // Add this for sorting column
+  order_by?: 'ASC' | 'DESC'; // Add this for sorting order
 }
 
 // ✅ Fetch list of medicines
@@ -91,8 +91,8 @@ export const fetchMedicinesApi = async (
   const { data } = await api.get(ENDPOINTS.MEDICINES.LIST, {
     params: {
       ...params,
-      sort_by: params.sortBy,     
-      sort_order: params.sortOrder,
+       column: params.column,
+      order_by: params.order_by,
     },
   });
 

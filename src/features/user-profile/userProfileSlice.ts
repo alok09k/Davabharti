@@ -239,6 +239,8 @@ interface UserProfileState {
   selectedAddressForOrder: Address | null;
   selectedFamilyMemberForOrder: string[];
   showPatientForm: boolean;
+  showReqMedicineModal: boolean;
+  showSidebarOpen: boolean;
   loading: boolean;
   error?: string;
   successMessage?: string;
@@ -251,6 +253,8 @@ const initialState: UserProfileState = {
   selectedAddressForOrder: null,
   selectedFamilyMemberForOrder: [],
   showPatientForm: false,
+  showReqMedicineModal: false,
+  showSidebarOpen: false,
   loading: false,
 };
 
@@ -283,6 +287,12 @@ const userProfileSlice = createSlice({
     },
     togglePatientForm: (state) => {
       state.showPatientForm = !state.showPatientForm; // 👈 quick toggle
+    },
+    setShowReqMedicineModal: (state, action) => {
+      state.showReqMedicineModal = action.payload; // 👈 boolean true/false
+    },
+    setShowSidebarOpen: (state, action) => {
+      state.showSidebarOpen = action.payload; // 👈 boolean true/false
     },
     clearSelectedAddressForOrder: (state) => {
       state.selectedAddressForOrder = null;
@@ -451,6 +461,8 @@ export const {
   clearSelectedAddressForOrder,
   clearSelectedFamilyMemberForOrder,
   setShowPatientForm,
+  setShowReqMedicineModal,
+  setShowSidebarOpen,
   togglePatientForm,
 } = userProfileSlice.actions;
 
