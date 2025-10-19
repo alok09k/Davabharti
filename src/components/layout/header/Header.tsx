@@ -9,7 +9,7 @@ import { FiSearch } from 'react-icons/fi';
 import { IoIosArrowDown, IoIosClose } from 'react-icons/io';
 import Link from 'next/link';
 import { useAuth } from '@/features/auth/hook/useAuth';
-import AccountDropdown from './components/AccountDropdown';
+import AccountSidebar from './components/AccountSidebar';
 import TopNavbar from './components/TopNavbar';
 import BottomNavBarDesktop from './components/BottomNavBarDesktop';
 import SearchBar from './components/SearchBar';
@@ -17,10 +17,10 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchCart } from '@/features/cart/cartThunks';
 import { setToken, getToken } from '@/features/auth/utils/tokenManager';
 import LocationBox from './components/LocationBox';
-
 import { useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@/store';
 import { useDispatch } from 'react-redux';
+import { setShowSidebarOpen } from '@/features/user-profile/userProfileSlice';
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -28,6 +28,8 @@ function Header() {
   const { carts, } = useSelector((state: RootState) => state.cart)
   const dispatch = useDispatch<AppDispatch>()
   const { user, restore } = useAuth();
+  const showSidebarOpen = useAppSelector((state) => state.userProfile.showSidebarOpen)
+
 
   useEffect(() => {
     const token = getToken();
@@ -108,6 +110,7 @@ function Header() {
 
 
   return (
+
     <>
       {/* Top Navbar - Always visible */}
       <TopNavbar />
@@ -150,18 +153,23 @@ function Header() {
 
             {/* Login and Cart */}
             <div className="flex items-center gap-4">
-              <div className="flex items-center gap-1 hover:text-blue-600">
+              <div className="flex items-center gap-3">
                 {user ? (
-                  <AccountDropdown />
-                ) : (
-                  <div className="flex items-center gap-2">
-                    <FaRegUser className="text-xl text-gray-700" />
-                    <span className="text-sm text-gray-700">Login</span>
+                  <div
+                    className="flex items-center gap-2 cursor-pointer"
+                    onClick={() => dispatch(setShowSidebarOpen(true))} // ✅ works on entire area
+                  >
+                     <AccountSidebar />
                   </div>
+                ) : (
+                  <Link href="/login" className="flex items-center gap-2">
+                    <FaRegUser />
+                    <span>Login</span>
+                  </Link>
                 )}
 
               </div>
-              <Link href="#" className="flex items-center gap-1 hover:text-blue-600">
+              <Link href="/cart" className="flex items-center gap-1 hover:text-blue-600">
                 <IoCartOutline className="text-xl" />
               </Link>
             </div>
@@ -310,9 +318,12 @@ function Header() {
                 {/* 👤 User Section */}
                 {user ? (
                   // ✅ Show custom component (placeholder for now)
-                  <div className="flex items-center gap-1 cursor-pointer">
-                    <AccountDropdown />
-                    <span className="text-sm text-gray-700">{user.name}</span>
+                  <div
+                    className="flex items-center gap-2 cursor-pointer"
+                    onClick={() => dispatch(setShowSidebarOpen(true))} // ✅ works on entire area
+                  >
+                     <AccountSidebar />
+                  
                   </div>
                 ) : (
                   // 🚪 Show Login link if no user

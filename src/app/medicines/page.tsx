@@ -333,6 +333,7 @@ const Medicines = () => {
                     reviewCount: 0,
                     imageSrc: medicine.images?.[0] ?? '/placeholder.jpg',
                     imageAlt: medicine.product_name,
+                    in_stock: medicine.in_stock,
                     href: '#',
                   }}
                 />

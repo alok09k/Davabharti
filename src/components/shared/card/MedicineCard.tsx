@@ -5,6 +5,8 @@ import { IoStar } from 'react-icons/io5';
 import { useRouter } from 'next/navigation';
 import { addToCart } from '@/features/cart/cartThunks';
 import { useAppDispatch } from '@/store/hooks';
+import medicine from '@/app/medicines/[id]/page';
+import { BsCartX } from "react-icons/bs";
 
 interface MedicineCardProps {
   product: {
@@ -19,12 +21,14 @@ interface MedicineCardProps {
     imageSrc?: string; // ✅ optional, can come from API
     imageAlt: string;
     href: string;
+    in_stock: string;
   };
 }
 
+
+
 const MedicineCard: React.FC<MedicineCardProps> = ({ product }) => {
   const router = useRouter();
-
   // ✅ If no image from backend, fallback to placeholder
   const imageUrl =
     product.imageSrc && product.imageSrc.trim() !== ''
@@ -56,7 +60,21 @@ const MedicineCard: React.FC<MedicineCardProps> = ({ product }) => {
           className="aspect-square rounded-lg bg-gray-100 object-cover w-full h-auto group-hover:opacity-80 transition-opacity duration-200"
           onClick={() => handleClick(product.id)}
         />
-        <AiOutlineShoppingCart className="absolute top-2 sm:top-3 right-2 sm:right-3 text-xl sm:text-2xl md:text-3xl p-1.5 bg-white rounded-full shadow cursor-pointer hover:bg-gray-100" onClick={() => clickHanlder(product.id)} />
+
+        {
+          product.in_stock ? (
+            <AiOutlineShoppingCart
+              className="absolute top-2 sm:top-3 right-2 sm:right-3 text-xl sm:text-2xl md:text-3xl p-1.5 bg-white rounded-full shadow cursor-pointer hover:bg-gray-100"
+              onClick={() => clickHanlder(product.id)}
+            />
+          ) : (
+             <AiOutlineShoppingCart
+              className="absolute top-2 sm:top-3 right-2 sm:right-3 text-xl sm:text-2xl md:text-3xl p-1.5 bg-red-300 rounded-full shadow cursor-pointer hover:bg-gray-100"
+            />
+          )
+        }
+
+
       </div>
 
       {/* Content */}
