@@ -1,0 +1,297 @@
+// "use client";
+
+// import React, { useRef, useState } from "react";
+// import Image from "next/image";
+
+// type PreviewPosition = "right" | "above" | "inside";
+
+// interface ImageZoomProps {
+//   src: string;
+//   alt?: string;
+//   width?: number;
+//   height?: number;
+//   zoomScale?: number;
+//   previewSize?: number;
+//   previewPosition?: PreviewPosition;
+// }
+
+// const clamp = (v: number, a = 0, b = 100) => Math.max(a, Math.min(b, v));
+
+// export default function ImageZoom({
+//   src,
+//   alt = "",
+//   width = 600,
+//   height = 600,
+//   zoomScale = 2,
+//   previewSize = 320,
+//   previewPosition = "right",
+// }: ImageZoomProps) {
+//   const containerRef = useRef<HTMLDivElement | null>(null);
+//   const [isHover, setIsHover] = useState(false);
+//   const [pos, setPos] = useState({ x: 50, y: 50 });
+
+//   const handleMouseMove = (e: React.MouseEvent) => {
+//     const el = containerRef.current;
+//     if (!el) return;
+//     const rect = el.getBoundingClientRect();
+//     const cx = e.clientX - rect.left;
+//     const cy = e.clientY - rect.top;
+//     const px = clamp((cx / rect.width) * 100, 0, 100);
+//     const py = clamp((cy / rect.height) * 100, 0, 100);
+//     setPos({ x: px, y: py });
+//   };
+
+//   const getPreviewStyle = (): React.CSSProperties => {
+//     if (previewPosition === "inside") {
+//       return {
+//         position: "absolute",
+//         inset: 0,
+//         backgroundImage: `url(${src})`,
+//         backgroundRepeat: "no-repeat",
+//         backgroundPosition: `${pos.x}% ${pos.y}%`,
+//         backgroundSize: `${zoomScale * 100}%`,
+//         borderRadius: 8,
+//       };
+//     }
+
+//     // On mobile: above
+//     const isMobile = window.innerWidth < 1024;
+//     if (isMobile || previewPosition === "above") {
+//       return {
+//         position: "absolute",
+//         bottom: "100%",
+//         left: 0,
+//         width: "100%",
+//         height: `${previewSize}px`,
+//         backgroundImage: `url(${src})`,
+//         backgroundRepeat: "no-repeat",
+//         backgroundPosition: `${pos.x}% ${pos.y}%`,
+//         backgroundSize: `${zoomScale * 100}%`,
+//         boxShadow: "0 8px 24px rgba(0,0,0,0.12)",
+//         borderRadius: 8,
+//         marginBottom: 12,
+//         zIndex: 50,
+//       };
+//     }
+
+//     // Default: right
+//     return {
+//       position: "absolute",
+//       top: 0,
+//       left: `calc(100% + 12px)`,
+//       width: `${previewSize}px`,
+//       height: `${previewSize}px`,
+//       backgroundImage: `url(${src})`,
+//       backgroundRepeat: "no-repeat",
+//       backgroundPosition: `${pos.x}% ${pos.y}%`,
+//       backgroundSize: `${zoomScale * 100}%`,
+//       boxShadow: "0 8px 24px rgba(0,0,0,0.12)",
+//       borderRadius: 8,
+//       zIndex: 50,
+//     };
+//   };
+
+//   return (
+//     <div
+//       ref={containerRef}
+//       onMouseEnter={() => setIsHover(true)}
+//       onMouseLeave={() => setIsHover(false)}
+//       onMouseMove={handleMouseMove}
+//       className="relative w-full max-w-full"
+//       style={{
+//         width: "100%",
+//         height: "auto",
+//         overflow: "visible",
+//       }}
+//     >
+//       {/* Main image wrapper */}
+//       <div
+//         className="relative w-full"
+//         style={{
+//           aspectRatio: `${width} / ${height}`,
+//         }}
+//       >
+//         <Image
+//           src={src}
+//           alt={alt}
+//           fill
+//           style={{ objectFit: "contain" }} // ensures it fits container
+//           sizes="(min-width:1024px) 50vw, 100vw"
+//           priority
+//         />
+
+//         {/* Optional lens indicator */}
+//         {isHover && (
+//           <div
+//             className="pointer-events-none hidden lg:block"
+//             style={{
+//               position: "absolute",
+//               width: 80,
+//               height: 80,
+//               borderRadius: 8,
+//               border: "2px solid rgba(59,130,246,0.35)",
+//               backgroundColor: "rgba(59,130,246,0.06)",
+//               transform: "translate(-50%,-50%)",
+//               left: `${pos.x}%`,
+//               top: `${pos.y}%`,
+//             }}
+//           />
+//         )}
+
+//         {/* Zoom preview */}
+//         {isHover && (
+//           <div className="block" style={getPreviewStyle()} />
+//         )}
+//       </div>
+//     </div>
+//   );
+// }
+
+
+"use client";
+
+import React, { useRef, useState, useEffect } from "react";
+import Image from "next/image";
+
+type PreviewPosition = "right" | "above" | "inside";
+
+interface ImageZoomProps {
+  src: string;
+  alt?: string;
+  width?: number;
+  height?: number;
+  zoomScale?: number;
+  previewSize?: number;
+  previewPosition?: PreviewPosition;
+}
+
+const clamp = (v: number, a = 0, b = 100) => Math.max(a, Math.min(b, v));
+
+export default function ImageZoom({
+  src,
+  alt = "",
+  width = 600,
+  height = 600,
+  zoomScale = 2,
+  previewSize = 320,
+  previewPosition = "right",
+}: ImageZoomProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [isHover, setIsHover] = useState(false);
+  const [pos, setPos] = useState({ x: 50, y: 50 });
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 1024);
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    const el = containerRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const cx = e.clientX - rect.left;
+    const cy = e.clientY - rect.top;
+    const px = clamp((cx / rect.width) * 100, 0, 100);
+    const py = clamp((cy / rect.height) * 100, 0, 100);
+    setPos({ x: px, y: py });
+  };
+
+  const getPreviewStyle = (): React.CSSProperties => {
+    if (previewPosition === "inside") {
+      return {
+        position: "absolute",
+        inset: 0,
+        backgroundImage: `url(${src})`,
+        backgroundRepeat: "no-repeat",
+        backgroundPosition: `${pos.x}% ${pos.y}%`,
+        backgroundSize: `${zoomScale * 100}%`,
+        borderRadius: 8,
+      };
+    }
+
+    // Mobile: top-right inside container, smaller
+    if (isMobile) {
+      const size = previewSize / 2; // smaller than desktop
+      return {
+        position: "absolute",
+        top: 8,
+        right: 8,
+        width: `${size}px`,
+        height: `${size}px`,
+        backgroundImage: `url(${src})`,
+        backgroundRepeat: "no-repeat",
+        backgroundPosition: `${pos.x}% ${pos.y}%`,
+        backgroundSize: `${zoomScale * 100}%`,
+        boxShadow: "0 4px 12px rgba(0,0,0,0.12)",
+        borderRadius: 8,
+        zIndex: 20,
+      };
+    }
+
+    // Desktop: right side
+    return {
+      position: "absolute",
+      top: 0,
+      left: `calc(100% + 12px)`,
+      width: `${previewSize}px`,
+      height: `${previewSize}px`,
+      backgroundImage: `url(${src})`,
+      backgroundRepeat: "no-repeat",
+      backgroundPosition: `${pos.x}% ${pos.y}%`,
+      backgroundSize: `${zoomScale * 100}%`,
+      boxShadow: "0 8px 24px rgba(0,0,0,0.12)",
+      borderRadius: 8,
+      zIndex: 20,
+    };
+  };
+
+  return (
+    <div
+      ref={containerRef}
+      onMouseEnter={() => setIsHover(true)}
+      onMouseLeave={() => setIsHover(false)}
+      onMouseMove={handleMouseMove}
+      className="relative w-full max-w-full"
+      style={{ width: "100%", height: "auto", overflow: "visible" }}
+    >
+      {/* Main image wrapper */}
+      <div
+        className="relative w-full"
+        style={{ aspectRatio: `${width} / ${height}` }}
+      >
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          style={{ objectFit: "contain" }}
+          sizes="(min-width:1024px) 50vw, 100vw"
+          priority
+        />
+
+        {/* Optional lens indicator */}
+        {isHover && !isMobile && (
+          <div
+            className="pointer-events-none"
+            style={{
+              position: "absolute",
+              width: 80,
+              height: 80,
+              borderRadius: 8,
+              border: "2px solid rgba(59,130,246,0.35)",
+              backgroundColor: "rgba(59,130,246,0.06)",
+              transform: "translate(-50%,-50%)",
+              left: `${pos.x}%`,
+              top: `${pos.y}%`,
+            }}
+          />
+        )}
+
+        {/* Zoom preview */}
+        {isHover && <div style={getPreviewStyle()} />}
+      </div>
+    </div>
+  );
+}

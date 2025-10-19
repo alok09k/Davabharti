@@ -34,7 +34,7 @@ export default function ProductCarouselClient({ products }: ProductCarouselClien
       <Carousel<Product>
         items={products}
         loading={false}
-        slidesPerViewDesktop={7}
+        slidesPerViewDesktop={6}
         slidesPerViewTablet={2}
         slidesPerViewMobile={1.4}
         spaceBetween={6}

@@ -47,42 +47,79 @@ function Header() {
   };
 
   // Category data with dropdown items
-  const categories = [
-    {
-      name: 'Health Resource Center',
-      items: ['All Diseases', 'All Medicines', 'Medicines by Therapeutic Class'],
-    },
-    {
-      name: 'Hair Care',
-      items: ['Shampoos', 'Hair Oils', 'Hair Serums', 'Dandruff Treatments'],
-    },
-    {
-      name: 'Fitness & Health',
-      items: ['Protein Supplements', 'Fitness Equipment', 'Health Monitors'],
-    },
-    {
-      name: 'Sexual Wellness',
-      items: ['Contraceptives', 'Supplements', 'Personal Care'],
-    },
-    {
-      name: 'Vitamins & Nutrition',
-      items: ['Multivitamins', 'Vitamin C', 'Vitamin D', 'Mineral Supplements'],
-    },
-    {
-      name: 'Supports & Braces',
-      items: ['Knee Supports', 'Back Braces', 'Wrist Supports'],
-    },
-    {
-      name: 'Immunity Boosters',
-      items: ['Ayurvedic Immunity', 'Vitamin C Supplements', 'Herbal Tonics'],
-    },
-    {
-      name: 'Homeopathy',
-      items: ['Common Remedies', 'Specialty Medicines', 'Consultation'],
-    },
-  ];
+const categories = [
+  {
+    name: 'Health Resource Center',
+    items: [
+      { id: 1, name: 'All Diseases', href: '/comming-soon' },
+      { id: 2, name: 'All Medicines', href: '/medicines' },
+      { id: 3, name: 'Medicines by Therapeutic Class', href: '/medicines' },
+    ],
+  },
+  {
+  name: 'Hair Care',
+  items: [
+    { id: 4, name: 'Shampoos', href: '/comming-soon' },
+    { id: 5, name: 'Hair Oils', href: '/comming-soon' },
+    { id: 6, name: 'Hair Serums', href: '/comming-soon' },
+    { id: 7, name: 'Dandruff Treatments', href: '/comming-soon' },
+  ],
+},
+{
+  name: 'Fitness & Health',
+  items: [
+    { id: 8, name: 'Protein Supplements', href: '/comming-soon' },
+    { id: 9, name: 'Fitness Equipment', href: '/comming-soon' },
+    { id: 10, name: 'Health Monitors', href: '/comming-soon' },
+  ],
+},
+{
+  name: 'Sexual Wellness',
+  items: [
+    { id: 11, name: 'Contraceptives', href: '/comming-soon' },
+    { id: 12, name: 'Supplements', href: '/comming-soon' },
+    { id: 13, name: 'Personal Care', href: '/comming-soon' },
+  ],
+},
+{
+  name: 'Vitamins & Nutrition',
+  items: [
+    { id: 14, name: 'Multivitamins', href: '/comming-soon' },
+    { id: 15, name: 'Vitamin C', href: '/comming-soon' },
+    { id: 16, name: 'Vitamin D', href: '/comming-soon' },
+    { id: 17, name: 'Mineral Supplements', href: '/comming-soon' },
+  ],
+},
+{
+  name: 'Supports & Braces',
+  items: [
+    { id: 18, name: 'Knee Supports', href: '/comming-soon' },
+    { id: 19, name: 'Back Braces', href: '/comming-soon' },
+    { id: 20, name: 'Wrist Supports', href: '/comming-soon' },
+  ],
+},
+{
+  name: 'Immunity Boosters',
+  items: [
+    { id: 21, name: 'Ayurvedic Immunity', href: '/comming-soon' },
+    { id: 22, name: 'Vitamin C Supplements', href: '/comming-soon' },
+    { id: 23, name: 'Herbal Tonics', href: '/comming-soon' },
+  ],
+},
+{
+  name: 'Homeopathy',
+  items: [
+    { id: 24, name: 'Common Remedies', href: '/comming-soon' },
+    { id: 25, name: 'Specialty Medicines', href: '/comming-soon' },
+    { id: 26, name: 'Consultation', href: '/comming-soon' },
+  ],
+},
 
-  const serviceMenuItems = [
+];
+
+
+
+const serviceMenuItems = [
     {
       name: 'Medicines',
       href: '/medicines',
@@ -204,7 +241,7 @@ function Header() {
             </div>
 
             {/* Categories Section with Dropdowns */}
-            <div>
+            {/* <div>
               <h3 className="font-semibold text-gray-900 mb-3">Categories</h3>
               <ul className="space-y-2">
                 {categories.map((category, index) => (
@@ -233,7 +270,43 @@ function Header() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </div> */}
+            <div>
+  <h3 className="font-semibold text-gray-900 mb-3">Categories</h3>
+  <ul className="space-y-2">
+    {categories.map((category, index) => (
+      <li key={category.name} className="text-gray-700 border-b border-gray-100">
+        <button
+          onClick={() => toggleDropdown(index)}
+          className="w-full py-2 px-3 flex justify-between items-center hover:bg-gray-50"
+        >
+          {category.name}
+          <IoIosArrowDown
+            className={`h-4 w-4 text-gray-400 transition-transform ${
+              activeDropdown === index ? 'rotate-180' : ''
+            }`}
+          />
+        </button>
+
+        {activeDropdown === index && (
+          <ul className="ml-4 bg-gray-50 rounded-md mt-1">
+            {category.items.map((item) => (
+              <li
+                key={item.id}
+                className="py-2 px-3 text-gray-600 border-b border-gray-100 last:border-b-0"
+              >
+                <a href={item.href} className="block hover:text-gray-900">
+                  {item.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ul>
+</div>
+
           </div>
         </div>
       )}
