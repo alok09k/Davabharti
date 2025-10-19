@@ -19,10 +19,11 @@ import { FaClipboardList } from 'react-icons/fa6';
 import { clearToken } from '@/features/auth/utils/tokenManager';
 import { useRouter } from 'next/navigation';
 
+
 export default function AccountSidebar() {
   const [open, setOpen] = useState(false);
   const sidebarRef = useRef<HTMLDivElement>(null);
-  const { user } = useAuth();
+  const { user,logout } = useAuth();
   const router = useRouter()
 
   // ✅ Close sidebar on outside click
@@ -36,12 +37,12 @@ export default function AccountSidebar() {
     if (open) document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [open]);
-const logOutHandler = ()=>{
-  console.log("log out clicked")
-  clearToken()
-  setOpen(false)
-  router.push("/")
-}
+  const logOutHandler = () => {
+    console.log("log out clicked")
+    logout()
+    setOpen(false)
+    router.push("/")
+  }
   return (
     <>
       {/* 🧍 Trigger Button */}
@@ -64,9 +65,8 @@ const logOutHandler = ()=>{
       {/* 📱 Sidebar Drawer */}
       <div
         ref={sidebarRef}
-        className={`fixed top-0 right-0 h-full w-72 sm:w-80 md:w-96 bg-white shadow-2xl z-50 transform transition-transform duration-300 ${
-          open ? 'translate-x-0' : 'translate-x-full'
-        }`}
+        className={`fixed top-0 right-0 h-full w-72 sm:w-80 md:w-96 bg-white shadow-2xl z-50 transform transition-transform duration-300 ${open ? 'translate-x-0' : 'translate-x-full'
+          }`}
       >
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200">

@@ -98,12 +98,13 @@ export default function UserAccountSettings() {
             </div>
 
             <div>
-              <label className="text-sm font-medium text-gray-700">Phone *</label>
+              <label className="text-sm font-medium text-gray-700">Mobile Number *</label>
               <input
                 {...register('phone_number')}
                 type="tel"
                 className="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg text-sm"
                 placeholder="Enter your phone number"
+                disabled
               />
             </div>
           </div>

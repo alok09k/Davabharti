@@ -10,9 +10,9 @@ import type {
 } from './types';
 
 // ✅ Add to cart
-export const addToCartApi = async (payload: AddToCartPayload): Promise<string> => {
+export const addToCartApi = async (payload: AddToCartPayload): Promise<Cart> => {
   const { data } = await api.post<AddToCartResponse>(ENDPOINTS.CART.BASE, payload);
-  return data.data.cart.id;
+  return data.data.cart;
 };
 
 // ✅ Get cart

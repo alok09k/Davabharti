@@ -11,7 +11,7 @@ function Page() {
         {/* Header */}
         <div className="flex justify-between items-center px-8 py-4 border-b border-gray-200">
           <h1 className="font-bold text-lg md:text-xl text-gray-600">Selected Prescription</h1>
-          <Link href="#" className="text-primary font-bold">
+          <Link href="/select-prescription" className="text-primary font-bold">
             Add New
           </Link>
         </div>

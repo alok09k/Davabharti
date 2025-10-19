@@ -12,6 +12,10 @@ import RequiresPrescription from './components/RequiresPrescription';
 import SelectPatient from '@/components/shared/select-pacient/SelectPacient';
 import PrescriptionSection from '@/components/shared/prescription-section/PrescriptionSection';
 import Loader from '@/components/ui/loader';
+import { GoArrowLeft } from 'react-icons/go';
+import PatientDrawer from '@/components/shared/patient-drawer/PatientDrawer';
+import { setShowPatientForm } from '@/features/user-profile/userProfileSlice';
+import { createFamilyMember, deleteFamilyMember, updateFamilyMember } from '@/features/user-profile/userProfileThunks';
 
 export default function Checkout() {
   const [showCoupon, setShowCoupon] = useState(false); // ✅ fixed typo
@@ -22,25 +26,57 @@ export default function Checkout() {
     dispatch(fetchCart());
   }, []);
 
-  const { carts,loading } = useAppSelector((state) => state.cart);
+  const { carts, loading } = useAppSelector((state) => state.cart);
   const currentCart = carts[0];
 
   const saved = useAppSelector((state) => state.prescription.orderSelectedPrescription);
+  const [editingPatient, setEditingPatient] = useState<any>(null);
+  const [isEditing, setIsEditing] = useState(false);
+
+
+
+
+  const handleFormSubmit = async (data: any) => {
+    try {
+      if (isEditing && editingPatient) {
+        await dispatch(updateFamilyMember({ id: editingPatient.id, payload: data })).unwrap();
+      } else {
+        await dispatch(createFamilyMember(data)).unwrap();
+      }
+      dispatch(setShowPatientForm(false));
+      setEditingPatient(null);
+      setIsEditing(false);
+    } catch (error) {
+      console.error('Failed to save patient:', error);
+    }
+  };
 
   if (loading)
-  return (
-    <div className="flex items-center justify-center w-full h-[60vh]">
-      <Loader />
-    </div>
-  );
+    return (
+      <div className="flex items-center justify-center w-full h-[60vh]">
+        <Loader />
+      </div>
+    );
 
   return (
     <>
       <div className="bg-gray-50 min-h-screen px-3 sm:px-5 md:px-8 lg:px-12 py-6 sm:py-8">
         {/* ✅ Page Title */}
-        <h1 className="text-center text-2xl sm:text-3xl font-bold text-gray-800 mb-6 sm:mb-10">
+        <h1 className="text-center text-2xl sm:text-3xl font-bold text-gray-800 ">
           Checkout
         </h1>
+
+        <div className="flex items-center mb-5">
+          <Link href="/cart">
+            <button
+              type="button"
+              className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-md shadow-sm text-gray-700 hover:bg-gray-50 transition-all duration-200 cursor-pointer"
+            >
+              <GoArrowLeft className="text-lg" />
+              <span className="font-medium">Back</span>
+            </button>
+          </Link>
+        </div>
 
         {/* ✅ Grid Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 xl:gap-8">
@@ -51,7 +87,13 @@ export default function Checkout() {
               (saved.length > 0 ? <PrescriptionSection /> : <RequiresPrescription />)}
 
             <div>
-              <SelectPatient />
+              <SelectPatient
+                onEditPatient={(patient) => {
+                  setEditingPatient(patient);
+                  setIsEditing(true);
+                  dispatch(setShowPatientForm(true));
+                }}
+              />
             </div>
             {/* Address Section */}
             <section className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6 md:p-7">
@@ -115,6 +157,12 @@ export default function Checkout() {
 
       {/* ✅ Coupon Modal */}
       {showCoupon && <CouponsAndOffers onClose={() => setShowCoupon(false)} />}
+
+      <PatientDrawer
+        onSubmit={handleFormSubmit}
+        initialData={editingPatient}
+        isEditing={isEditing}
+      />
     </>
   );
 }

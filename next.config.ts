@@ -1,22 +1,23 @@
-// import type { NextConfig } from 'next';
+import type { NextConfig } from "next";
 
-// const nextConfig: NextConfig = {
-//   images: {
-//     domains: ['pagedone.io'], // add your image host here
-//   },
-//   /* config options here */
-// };
-
-// export default nextConfig;
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+const nextConfig: NextConfig = {
   eslint: {
-    // 🚫 Don’t run ESLint during builds (for now)
     ignoreDuringBuilds: true,
   },
   typescript: {
-    // 🚫 Don’t fail build on TS errors (for now)
     ignoreBuildErrors: true,
+  },
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "www.emedbucket.com",
+      },
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com",
+      },
+    ],
   },
 };
 

@@ -43,7 +43,9 @@ import { addToCart } from '@/features/cart/cartThunks';
 import { useForm, Controller } from 'react-hook-form';
 import { getToken } from '@/features/auth/utils/tokenManager';
 import Loader from '@/components/ui/loader';
-
+import rx from '@/assets/rx-tag.svg'
+import Image from 'next/image';
+import ImageZoom from '@/components/shared/zoom-image/ImageZoom';
 
 
 
@@ -114,12 +116,12 @@ const medicine = () => {
   }, [id, dispatch]);
 
   const { current: medicine, loading, error } = useAppSelector((state) => state.medicines);
-
+  
   const cartHandler = (data) => {
     const quantity = Number(data.quantity);
 
     if (!medicine?.id) return;
-
+  
     const token = getToken(); // check if user is logged in
 
 
@@ -163,20 +165,20 @@ const medicine = () => {
       <main className="mx-auto max-w-7xl sm:px-6 sm:pt-16 lg:px-8">
         <div className="mx-auto max-w-2xl lg:max-w-none">
           {/* Product */}
-          <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-8">
+          <div className="lg:grid lg:grid-cols-[2fr_3fr] lg:items-start lg:gap-x-8">
             {/* Image gallery */}
-            <TabGroup className="flex flex-col-reverse">
+            <TabGroup className="flex flex-col-reverse ">
               {/* Image selector */}
               <div className="mx-auto mt-6 hidden w-full max-w-2xl sm:block lg:max-w-none">
                 <TabList className="grid grid-cols-4 gap-6">
-                  {medicine.images.map((image) => (
+                  {medicine && medicine.images.map((image) => (
                     <Tab
-                      key={image.id}
+                      key={medicine.id}
                       className="group relative flex h-24 cursor-pointer items-center justify-center rounded-md bg-white text-sm font-medium text-gray-900 uppercase hover:bg-gray-50 focus:ring-3 focus:ring-blue-600/50 focus:ring-offset-4 focus:outline-hidden"
                     >
                       <span className="sr-only">{image.name}</span>
                       <span className="absolute inset-0 overflow-hidden rounded-md">
-                        <img alt="" src={image.url} className="size-full object-cover" />
+                        <img alt="" src={image.url} className="size-full object-contain" />
                       </span>
                       <span
                         aria-hidden="true"
@@ -187,14 +189,18 @@ const medicine = () => {
                 </TabList>
               </div>
 
-              <TabPanels>
-                {medicine.images.map((image) => (
+              <TabPanels className="border border-gray-200">
+                {medicine && medicine.images.map((image) => (
                   <TabPanel key={image.id}>
-                    <img
-                      alt={image.alt}
-                      src={image.url}
-                      className="aspect-square w-full object-cover sm:rounded-lg"
-                    />
+                    <ImageZoom
+        src={image.url}
+        alt={image.alt || medicine.productName}
+        width={300}
+        height={400}
+        zoomScale={2.2}
+        previewSize={250}      // smaller on mobile
+        previewPosition="right" // automatically switches above on mobile
+      />
                   </TabPanel>
                 ))}
               </TabPanels>
@@ -202,9 +208,19 @@ const medicine = () => {
 
             {/* Product info */}
             <div className="mt-10 px-4 sm:mt-16 sm:px-0 lg:mt-0">
-              <h1 className="text-2xl  tracking-tight text-gray-700">{medicine?.productName}</h1>
+              <p className="my-2 text-primary text-md font-bold ">{medicine?.productCompany}</p>
+              <h1 className="text-2xl  tracking-tight text-gray-700 font-bold">{medicine?.productName}</h1>
+              {
+                medicine?.prescriptionRequired &&
+                (<div className="inline-flex items-center gap-2 my-1">
+                  <div className="flex items-center justify-center ">
+                    <Image src={rx} alt="Rx" className="w-4 h-4" />
+                  </div>
+                  <span className="text-gray-700 font-semibold text-sm bg-gray-100 px-2 rounded-lg">Supplements</span>
+                </div>)
+              }
 
-              <div className="mt-3">
+              <div className="mt-1">
                 <h2 className="sr-only">Product information</h2>
                 <div className="flex items-baseline space-x-3">
                   {/* Sale Price */}
@@ -225,9 +241,9 @@ const medicine = () => {
                     </p>
                   )}
                 </div>
-
-                {/* Tax info */}
                 <p className="mt-1 text-sm text-gray-500">Includes all taxes</p>
+                <p className="mt-1 text-sm text-gray-500">{medicine?.productComposition}</p>
+
               </div>
 
               {/* Reviews */}
