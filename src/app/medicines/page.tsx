@@ -500,7 +500,7 @@ const Medicines = () => {
     dispatch(
       fetchMedicines({
         limit: LIMIT,
-        offset: nextPage , 
+        offset: nextPage,
         ...getFilterParams(),
       })
     );
@@ -562,10 +562,11 @@ const Medicines = () => {
 
   // ----------------- JSX -----------------
   return (
-    <div className="bg-white w-full sm:px-6 md:px-1 relative max-w-7xl mx-auto">
-      <div className="mx-auto flex flex-col lg:flex-row lg:gap-x-8 px-4 sm:px-6 lg:px-8">
-        {/* Sidebar Filter */}
-        <aside className="w-full lg:w-56 mb-4 lg:mb-0">
+    <div className="bg-white w-full px-4 sm:px-6 md:px-1 max-w-7xl mx-auto">
+      <div className="flex flex-col lg:flex-row lg:gap-x-8 relative">
+
+        {/* Sidebar */}
+        <aside className="w-full lg:w-64 lg:sticky lg:top-36 h-fit">
           <Filter
             appliedFilters={appliedFilters}
             setAppliedFilters={setAppliedFilters}
@@ -590,7 +591,7 @@ const Medicines = () => {
                       className="inline-flex items-center gap-1 bg-gray-100 text-gray-800 text-xs px-3 py-1.5 rounded-full flex-shrink-0 border border-gray-200"
                     >
                       {chip.label}
-                      <button 
+                      <button
                         onClick={() => removeFilter(chip.section, chip.value)}
                         className="hover:bg-gray-200 rounded-full p-0.5 transition-colors"
                       >
@@ -607,7 +608,7 @@ const Medicines = () => {
                 </button>
               </div>
             ) : (
-              <div className="flex-1" /> 
+              <div className="flex-1" />
             )}
 
             {/* Sorting Dropdown - Right side */}
@@ -620,8 +621,8 @@ const Medicines = () => {
                 {loading && (
                   <div className="h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-blue-600" />
                 )}
-                <SortingDropdown 
-                  selectedSort={selectedSort} 
+                <SortingDropdown
+                  selectedSort={selectedSort}
                   onSortChange={handleSortChange}
                 />
               </div>
