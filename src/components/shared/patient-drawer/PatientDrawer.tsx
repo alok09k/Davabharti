@@ -19,11 +19,7 @@ export default function PatientDrawer({
   title,
 }: PatientFormDrawerProps) {
   const dispatch = useAppDispatch();
-  const showPatientForm = useAppSelector(
-    (state) => state.userProfile.showPatientForm
-  );
-
-
+  const showPatientForm = useAppSelector((state) => state.userProfile.showPatientForm);
 
   const handleCloseDrawer = () => {
     dispatch(setShowPatientForm(false));
@@ -60,11 +56,7 @@ export default function PatientDrawer({
 
         {/* Form */}
         <div className="flex-1 overflow-y-auto p-5">
-          <PatientForm
-            onSubmit={onSubmit}
-            initialData={initialData}
-            isEditing={isEditing}
-          />
+          <PatientForm onSubmit={onSubmit} initialData={initialData} isEditing={isEditing} />
         </div>
       </div>
     </div>

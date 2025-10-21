@@ -22,7 +22,7 @@ interface CartCardProps {
       productCode: string;
       prescriptionRequired: boolean;
       packagingSize: string;
-      images: string[]
+      images: string[];
     };
   };
 }
@@ -42,25 +42,29 @@ export default function CartCard({ item }: CartCardProps) {
   const handleQuantityChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const newQty = parseInt(e.target.value);
     e.preventDefault();
-    console.log('quantity', newQty);
-    dispatch(updateCart({
-      id: item.id,
-      payload: { quantity: newQty }
-    }))
+    dispatch(
+      updateCart({
+        id: item.id,
+        payload: { quantity: newQty },
+      })
+    )
       .unwrap()
       .then(() => {
         // ✅ Action fulfilled
         window.location.reload();
-      })
-
+      });
   };
 
   // ✅ Delete handler
   const handleDelete = (e: React.MouseEvent) => {
-    dispatch(deleteCartItem(item.id)).unwrap().then(() => { window.location.reload();});
+    dispatch(deleteCartItem(item.id))
+      .unwrap()
+      .then(() => {
+        window.location.reload();
+      });
   };
 
-    const imageSrc =
+  const imageSrc =
     item.medicine.images && item.medicine.images.length > 0
       ? item.medicine.images[0]
       : 'placeholder';

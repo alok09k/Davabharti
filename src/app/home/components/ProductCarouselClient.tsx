@@ -46,7 +46,7 @@ export default function ProductCarouselClient({ products }: ProductCarouselClien
             // Only set height after measurement
             style={maxHeight ? { minHeight: maxHeight } : undefined}
           >
-            <ProductCard product={product} onClick={(p) => console.log('Clicked product:', p)} />
+            <ProductCard product={product} onClick={(p) => } />
           </div>
         )}
         renderLoader={() => <ShimmerProductCard />}

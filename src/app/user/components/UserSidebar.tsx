@@ -24,7 +24,7 @@ export default function UserSidebar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const { user, logout } = useAuth();
-  const router = useRouter()
+  const router = useRouter();
 
   const menuItems = [
     { icon: <FaUserCog />, label: 'Manage Profiles', href: '/user' },
@@ -35,10 +35,9 @@ export default function UserSidebar() {
   ];
 
   const logOutHandler = () => {
-    console.log("log out clicked")
-    logout()
-    router.push("/")
-  }
+    logout();
+    router.push('/');
+  };
 
   return (
     <>
@@ -86,10 +85,11 @@ export default function UserSidebar() {
                 key={item.href}
                 href={item.href}
                 className={`flex items-center justify-between px-4 py-3 rounded-lg border bg-white shadow-sm hover:shadow-md transition duration-200 group
-                ${active
+                ${
+                  active
                     ? 'border-blue-600 text-primary'
                     : 'border-gray-200 text-gray-700 hover:text-blue-700'
-                  }`}
+                }`}
                 onClick={() => setIsOpen(false)} // close menu on small screens
               >
                 <div className="flex items-center gap-3 group-hover:text-blue-700">
@@ -99,8 +99,9 @@ export default function UserSidebar() {
                   <span className="font-medium text-sm sm:text-base">{item.label}</span>
                 </div>
                 <HiChevronRight
-                  className={`${active ? 'text-blue-700' : 'text-blue-500'
-                    } group-hover:text-blue-700`}
+                  className={`${
+                    active ? 'text-blue-700' : 'text-blue-500'
+                  } group-hover:text-blue-700`}
                 />
               </Link>
             );

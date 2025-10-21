@@ -51,17 +51,11 @@ export default function PreviewCard({ item }: MedicineCardProps) {
           </span>
         </div>
 
-        <p className="text-gray-500 text-xs mt-1">
-          {item.medicine.packagingSize}
-        </p>
+        <p className="text-gray-500 text-xs mt-1">{item.medicine.packagingSize}</p>
 
         <div className="flex justify-between items-center mt-2">
-          <p className="text-gray-600 text-sm">
-            Price: ₹{item.priceAtTime.toFixed(2)}
-          </p>
-          <p className="font-semibold text-primary text-sm">
-            ₹{total.toFixed(2)}
-          </p>
+          <p className="text-gray-600 text-sm">Price: ₹{item.priceAtTime.toFixed(2)}</p>
+          <p className="font-semibold text-primary text-sm">₹{total.toFixed(2)}</p>
         </div>
       </div>
     </div>

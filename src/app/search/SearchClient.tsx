@@ -77,10 +77,10 @@
 //   );
 // }
 
-"use client";
+'use client';
 
-import { useState, useEffect } from "react";
-import SearchResultCard from "./components/SearchResultCard";
+import { useState, useEffect } from 'react';
+import SearchResultCard from './components/SearchResultCard';
 
 export default function SearchClient({
   initialData,
@@ -114,7 +114,6 @@ export default function SearchClient({
         setPage((prev) => prev + 1);
       }
     } catch (err) {
-      console.error(err);
       setHasMore(false);
     } finally {
       setLoading(false);
@@ -124,8 +123,7 @@ export default function SearchClient({
   return (
     <main className="max-w-7xl mx-auto p-4">
       <h1 className="text-sm text-gray-600 mb-4">
-        Showing {results.length.toLocaleString()} of{" "}
-        {totalCount.toLocaleString()} results for{" "}
+        Showing {results.length.toLocaleString()} of {totalCount.toLocaleString()} results for{' '}
         <span className="font-semibold text-gray-800">{term}</span>
       </h1>
 
@@ -142,7 +140,7 @@ export default function SearchClient({
             disabled={loading}
             className="px-4 py-2 text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white rounded-md"
           >
-            {loading ? "Loading..." : "Load More"}
+            {loading ? 'Loading...' : 'Load More'}
           </button>
         </div>
       )}

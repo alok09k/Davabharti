@@ -39,15 +39,26 @@ const OrderDetailPage = () => {
     return (
       <div className="flex items-center justify-center lg:ml-100 lg:mt-50">
         <div role="status">
-          <svg aria-hidden="true" className="w-8 h-8 text-gray-200 animate-spin dark:text-gray-600 fill-blue-600" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor" />
-            <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="currentFill" />
+          <svg
+            aria-hidden="true"
+            className="w-8 h-8 text-gray-200 animate-spin dark:text-gray-600 fill-blue-600"
+            viewBox="0 0 100 101"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z"
+              fill="currentColor"
+            />
+            <path
+              d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z"
+              fill="currentFill"
+            />
           </svg>
-          <span >Loading...</span>
+          <span>Loading...</span>
         </div>
       </div>
     );
-
 
   if (!selectedOrder)
     return (
@@ -64,11 +75,8 @@ const OrderDetailPage = () => {
 
   const order = selectedOrder?.order ?? selectedOrder;
 
-
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50/30 px-4 py-8">
-
       <div className="flex items-center mb-5">
         <Link href="/user/orders">
           <button
@@ -96,7 +104,9 @@ const OrderDetailPage = () => {
                 </p>
               </div>
             </div>
-            <div className={`px-5 py-2 rounded-md text-blue-600 bg-blue-100 font-semibold text-sm shadow-lg`}>
+            <div
+              className={`px-5 py-2 rounded-md text-blue-600 bg-blue-100 font-semibold text-sm shadow-lg`}
+            >
               {order.deliveryStatus.replace('_', ' ')}
             </div>
           </div>
@@ -153,7 +163,6 @@ const OrderDetailPage = () => {
 
             {/* Order Status Timeline */}
 
-
             {/* Medicines List */}
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
               <div className="flex items-center space-x-3 mb-6">
@@ -165,7 +174,10 @@ const OrderDetailPage = () => {
 
               <div className="space-y-4">
                 {order.lineItems.map((item, index) => (
-                  <div key={index} className="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors duration-200">
+                  <div
+                    key={index}
+                    className="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors duration-200"
+                  >
                     <div className="flex items-center space-x-4">
                       <div className="w-12 h-12 bg-white rounded-lg border border-gray-200 flex items-center justify-center">
                         <Pill className="w-6 h-6 text-gray-400" />
@@ -226,7 +238,6 @@ const OrderDetailPage = () => {
                 <h3 className="text-lg font-semibold text-gray-900 ">Order Summary</h3>
               </div>
 
-
               <div className="space-y-4">
                 <div className="flex justify-between items-center py-2 border-b border-gray-100">
                   <span className="text-gray-600">Items Total</span>
@@ -235,7 +246,9 @@ const OrderDetailPage = () => {
 
                 <div className="flex justify-between items-center py-2 border-b border-gray-100">
                   <span className="text-gray-600">Discount</span>
-                  <span className="font-medium text-primary">-₹{Number(order.discountAmount).toFixed(2)}</span>
+                  <span className="font-medium text-primary">
+                    -₹{Number(order.discountAmount).toFixed(2)}
+                  </span>
                 </div>
 
                 <div className="flex justify-between items-center py-2">
@@ -298,20 +311,23 @@ const OrderDetailPage = () => {
                   </span>
                 </div>
 
-
                 <div className="flex items-center justify-between py-2 my-4">
                   <div className="flex items-center space-x-3">
                     <FileText className="w-5 h-5 text-gray-400" />
                     <span className="text-gray-600">Rx Status</span>
                   </div>
-                  <span className={`font-medium ${order.rxApprovalStatus === 'APPROVED' ? 'text-green-600' :
-                    order.rxApprovalStatus === 'REJECTED' ? 'text-red-600' :
-                      'text-orange-600'
-                    }`}>
+                  <span
+                    className={`font-medium ${
+                      order.rxApprovalStatus === 'APPROVED'
+                        ? 'text-green-600'
+                        : order.rxApprovalStatus === 'REJECTED'
+                          ? 'text-red-600'
+                          : 'text-orange-600'
+                    }`}
+                  >
                     {order.rxApprovalStatus}
                   </span>
                 </div>
-
               </div>
             </div>
 
@@ -325,7 +341,6 @@ const OrderDetailPage = () => {
               </div>
 
               <div className="space-y-4 ">
-
                 <div className="flex items-center justify-between py-2 my-4">
                   <div className="flex items-center space-x-3">
                     <CreditCard className="w-5 h-5 text-gray-400" />
@@ -338,7 +353,9 @@ const OrderDetailPage = () => {
                     <CreditCard className="w-5 h-5 text-gray-400" />
                     <span className="text-gray-600">Payment Ref</span>
                   </div>
-                  <span className="font-medium text-gray-900">{order.payment.paymentRef ? order.payment.paymentRef : "N/A"}</span>
+                  <span className="font-medium text-gray-900">
+                    {order.payment.paymentRef ? order.payment.paymentRef : 'N/A'}
+                  </span>
                 </div>
 
                 <div className="flex items-center justify-between py-2 my-4">
@@ -346,12 +363,12 @@ const OrderDetailPage = () => {
                     <CreditCard className="w-5 h-5 text-gray-400" />
                     <span className="text-gray-600">Payment Date</span>
                   </div>
-                  <span className="font-medium text-gray-900">{order.payment.paymentDate ? order.payment.paymentDate : "N/A"}</span>
+                  <span className="font-medium text-gray-900">
+                    {order.payment.paymentDate ? order.payment.paymentDate : 'N/A'}
+                  </span>
                 </div>
               </div>
             </div>
-
-
           </div>
         </div>
       </div>

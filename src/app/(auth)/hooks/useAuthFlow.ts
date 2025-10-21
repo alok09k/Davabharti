@@ -237,8 +237,6 @@
 //   };
 // }
 
-
-
 //-------------------------------after bug fixed----------------------------
 // 'use client';
 // import { useState, useEffect } from 'react';
@@ -365,14 +363,14 @@
 //     if (!resp.token) throw new Error('No access token received from server.');
 
 //     setToken(resp.token);
-    
+
 //     // Only fetch profile if it's complete, otherwise redirect to profile completion
 //     if (resp.is_profile_complete) {
 //       try {
 //         await restore(); // This calls fetchMe
 //         await dispatch(fetchUserProfile()).unwrap();
 //       } catch (profileError) {
-//         console.warn('Profile fetch failed, but user is authenticated');
+//         ;
 //         // Continue anyway - user can complete profile later
 //       }
 //     }
@@ -390,7 +388,7 @@
 //     const backendError =
 //       err?.data?.message || err?.message || err?.error || 'OTP verification failed';
 //     setError(backendError);
-    
+
 //     // If verification failed, clear token
 //     setToken(null);
 //   } finally {
@@ -415,7 +413,7 @@
 //   const handleGoogle = () => {
 //     const frontendRedirect = `${window.location.origin}/auth/google/callback`;
 //     const base = process.env.NEXT_PUBLIC_API_BASE_URL ?? '';
-//     console.log(base)
+//
 //     window.location.href = `${base}/api/v1/auth/google?redirect_uri=${encodeURIComponent(
 //       frontendRedirect
 //     )}`;
@@ -446,7 +444,6 @@
 // }
 
 //------------------------for modal--------------------
-
 
 'use client';
 import { useState, useEffect } from 'react';
@@ -498,8 +495,7 @@ export function useAuthFlow(mode: 'LOGIN' | 'SIGNUP') {
       setStage('otp');
       setSecondsLeft(resp?.data?.user?.ttl_seconds ?? 60);
     } catch (err: any) {
-      const backendError =
-        err?.data?.message || err?.message || err?.error || 'Failed to send OTP';
+      const backendError = err?.data?.message || err?.message || err?.error || 'Failed to send OTP';
       setError(backendError);
     } finally {
       setSending(false);
@@ -507,8 +503,8 @@ export function useAuthFlow(mode: 'LOGIN' | 'SIGNUP') {
   };
 
   // ✅ Verify OTP - REMOVED automatic redirects
-  const handleVerifyOtp = async (): Promise<{ 
-    success: boolean; 
+  const handleVerifyOtp = async (): Promise<{
+    success: boolean;
     requiresProfileCompletion?: boolean;
     message?: string;
   }> => {
@@ -519,7 +515,7 @@ export function useAuthFlow(mode: 'LOGIN' | 'SIGNUP') {
       setError('Enter a valid 10-digit phone number');
       return { success: false };
     }
-    
+
     if (!/^\d{6}$/.test(otpValue)) {
       setError('Enter complete 6-digit OTP');
       return { success: false };
@@ -538,14 +534,13 @@ export function useAuthFlow(mode: 'LOGIN' | 'SIGNUP') {
       if (!resp.token) throw new Error('No access token received from server.');
 
       setToken(resp.token);
-      
+
       // Only fetch profile if it's complete
       if (resp.is_profile_complete) {
         try {
           await restore(); // This calls fetchMe
           await dispatch(fetchUserProfile()).unwrap();
         } catch (profileError) {
-          console.warn('Profile fetch failed, but user is authenticated');
           // Continue anyway - user can complete profile later
         }
       }
@@ -554,16 +549,16 @@ export function useAuthFlow(mode: 'LOGIN' | 'SIGNUP') {
       setSuccess(message);
 
       // Return result instead of redirecting
-      return { 
-        success: true, 
+      return {
+        success: true,
         requiresProfileCompletion: resp.is_profile_complete === false,
-        message 
+        message,
       };
     } catch (err: any) {
       const backendError =
         err?.data?.message || err?.message || err?.error || 'OTP verification failed';
       setError(backendError);
-      
+
       // If verification failed, clear token
       setToken(null);
       return { success: false, message: backendError };

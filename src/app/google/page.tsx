@@ -41,7 +41,6 @@ export default function GoogleCallback() {
         // router.replace('/user');
         router.replace('/');
       } catch (err) {
-        console.error(err);
         toast.error('Something went wrong while finalizing login');
         router.replace('/login');
       }

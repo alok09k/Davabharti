@@ -66,15 +66,11 @@ export default function SearchBar() {
           className="absolute top-full mt-2 w-full bg-white shadow-xl rounded-lg border border-gray-100 z-50 max-h-96 overflow-y-auto"
         >
           {/* Loading */}
-          {loading && (
-            <p className="text-center py-3 text-gray-500 text-sm">Searching...</p>
-          )}
+          {loading && <p className="text-center py-3 text-gray-500 text-sm">Searching...</p>}
 
           {/* Empty state */}
           {!loading && items.length === 0 && query && (
-            <p className="text-center py-3 text-gray-500 text-sm">
-              No results found
-            </p>
+            <p className="text-center py-3 text-gray-500 text-sm">No results found</p>
           )}
 
           {/* Results */}
@@ -82,9 +78,7 @@ export default function SearchBar() {
             const discount =
               med.mrp && med.sale_price
                 ? Math.round(
-                    ((parseFloat(med.mrp) - parseFloat(med.sale_price)) /
-                      parseFloat(med.mrp)) *
-                      100
+                    ((parseFloat(med.mrp) - parseFloat(med.sale_price)) / parseFloat(med.mrp)) * 100
                   )
                 : 0;
 
@@ -110,8 +104,7 @@ export default function SearchBar() {
                       sizes="48px"
                       className="object-contain p-1"
                       onError={(e) =>
-                        ((e.target as HTMLImageElement).src =
-                          '/medicines/placeholder.jpg')
+                        ((e.target as HTMLImageElement).src = '/medicines/placeholder.jpg')
                       }
                     />
                   </div>
@@ -120,9 +113,7 @@ export default function SearchBar() {
                     <span className="font-medium text-gray-900 text-sm line-clamp-1">
                       {med.product_name}
                     </span>
-                    <span className="text-xs text-gray-500">
-                      {med.packaging_size}
-                    </span>
+                    <span className="text-xs text-gray-500">{med.packaging_size}</span>
                     <div className="flex items-center gap-2 mt-0.5">
                       <span className="text-sm font-semibold text-gray-800">
                         ₹{parseFloat(med.sale_price).toFixed(2)}
@@ -145,9 +136,7 @@ export default function SearchBar() {
                 <div className="hidden sm:flex flex-col items-end text-xs">
                   <span
                     className={`${
-                      med.in_stock
-                        ? 'text-green-600 font-medium'
-                        : 'text-red-500 font-medium'
+                      med.in_stock ? 'text-green-600 font-medium' : 'text-red-500 font-medium'
                     }`}
                   >
                     {med.in_stock ? 'In Stock' : 'Out of Stock'}

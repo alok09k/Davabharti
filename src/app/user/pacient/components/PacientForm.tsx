@@ -185,9 +185,7 @@ export default function PatientForm({
         onSubmit(data);
         reset();
       }
-    } catch (error) {
-      console.error('Form submission error:', error);
-    }
+    } catch (error) {}
   };
 
   return (

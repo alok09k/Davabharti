@@ -19,8 +19,6 @@ export const useAuth = () => {
     [dispatch]
   );
 
-
-
   const verifyOtpCode = useCallback(
     (phone: string, otp: string) => {
       return dispatch(verifyOtp({ phone_number: phone, otp_code: otp }));
@@ -47,6 +45,5 @@ export const useAuth = () => {
     restore,
     logout,
     setUserFromServer,
-   
   };
 };

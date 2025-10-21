@@ -227,7 +227,7 @@ import {
   updateFamilyMember,
   deleteFamilyMember,
   fetchPrescriptions,
-  deleteAddress
+  deleteAddress,
 } from './userProfileThunks';
 import type { UserProfile, Address, FamilyMember, Prescription } from './types';
 import { Toast } from '@/components/ui/toast';
@@ -297,7 +297,7 @@ const userProfileSlice = createSlice({
       state.showSidebarOpen = action.payload; // 👈 boolean true/false
     },
     setSaveMobile: (state, action) => {
-      state.saveMobile = action.payload; 
+      state.saveMobile = action.payload;
     },
     clearSelectedAddressForOrder: (state) => {
       state.selectedAddressForOrder = null;
@@ -323,7 +323,7 @@ const userProfileSlice = createSlice({
       })
       .addCase(fetchUserProfile.rejected, (state, action) => {
         state.loading = false;
-        console.log(action.payload)
+
         state.error = action.payload ?? 'Failed to load profile';
         Toast('Failed to load profile');
       })
@@ -339,7 +339,6 @@ const userProfileSlice = createSlice({
         state.error = action.payload ?? 'Failed to fetch family members';
       })
 
-
       // ✅ Update User Profile
       .addCase(updateUserProfile.fulfilled, (state, action) => {
         state.loading = false;
@@ -352,7 +351,7 @@ const userProfileSlice = createSlice({
 
         // ✅ Smart error extraction
         const payload = action.payload as any;
-        const backendMessage = payload
+        const backendMessage = payload;
         state.error = backendMessage;
         Toast(backendMessage);
       })
@@ -395,14 +394,21 @@ const userProfileSlice = createSlice({
           state.user.addresses = state.user.addresses.filter(
             (address) => address.id !== action.payload
           );
+
+          // If the deleted address was the selected one, select another address or clear
+          if (action.payload === state.selectedAddressForOrder?.id) {
+            const remainingAddresses = state.user.addresses;
+            if (remainingAddresses.length > 0) {
+              // Select the first available address
+              state.selectedAddressForOrder = remainingAddresses[0];
+            } else {
+              // No addresses left, clear selection
+              state.selectedAddressForOrder = null;
+            }
+          }
         }
         Toast('Address deleted successfully');
       })
-      .addCase(deleteAddress.rejected, (state, action) => {
-        state.error = action.payload ?? 'Failed to delete address';
-        Toast(state.error);
-      })
-
 
       // ✅ Create Family Member
       .addCase(createFamilyMember.fulfilled, (state, action) => {
@@ -469,7 +475,7 @@ export const {
   setShowReqMedicineModal,
   setShowSidebarOpen,
   togglePatientForm,
-  setSaveMobile
+  setSaveMobile,
 } = userProfileSlice.actions;
 
 export default userProfileSlice.reducer;

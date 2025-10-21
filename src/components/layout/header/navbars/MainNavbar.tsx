@@ -14,7 +14,6 @@ const MainNavbar = () => {
 
   // 📍 Get user location using browser geolocation API
   const handleDetectLocation = async () => {
-    console.log("handle detect location called")
     if (!navigator.geolocation) {
       alert('Geolocation is not supported by your browser.');
       return;
@@ -42,14 +41,12 @@ const MainNavbar = () => {
 
           setLocation(city);
         } catch (error) {
-          console.error('Reverse geocoding failed:', error);
           setLocation('Location not found');
         } finally {
           setLoadingLocation(false);
         }
       },
       (error) => {
-        console.error('Geolocation error:', error);
         setLocation('Permission denied');
         setLoadingLocation(false);
       }
@@ -73,11 +70,7 @@ const MainNavbar = () => {
 
             <input
               type="text"
-              value={
-                loadingLocation
-                  ? 'Detecting...'
-                  : location || 'Enter location'
-              }
+              value={loadingLocation ? 'Detecting...' : location || 'Enter location'}
               readOnly
               onClick={handleDetectLocation}
               className={`flex-1 min-w-[120px] outline-none bg-transparent text-sm placeholder-gray-500 cursor-pointer ${
@@ -86,9 +79,7 @@ const MainNavbar = () => {
             />
 
             <MdOutlineMyLocation
-              className={`text-gray-600 cursor-pointer ${
-                loadingLocation ? 'animate-spin' : ''
-              }`}
+              className={`text-gray-600 cursor-pointer ${loadingLocation ? 'animate-spin' : ''}`}
               onClick={handleDetectLocation}
               title="Detect my location"
             />

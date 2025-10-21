@@ -43,16 +43,13 @@ export default function SelectPatient({ onEditPatient }: SelectPatientProps) {
   // ✅ Handle selection toggle properly
   const handleSelect = (id: string) => {
     setSelectedPatients((prev) => {
-      const newSelection = prev.includes(id)
-        ? prev.filter((pid) => pid !== id)
-        : [...prev, id];
+      const newSelection = prev.includes(id) ? prev.filter((pid) => pid !== id) : [...prev, id];
 
       // Dispatch updated selection after local state computed
       dispatch(setSelectedFamilyMemberForOrder(newSelection));
       return newSelection;
     });
   };
-
 
   const [editingPatient, setEditingPatient] = useState<any>(null);
   const [isEditing, setIsEditing] = useState(false);
@@ -77,12 +74,9 @@ export default function SelectPatient({ onEditPatient }: SelectPatientProps) {
     }
   };
 
-
   return (
     <section className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6 md:p-7">
-      <h2 className="text-lg sm:text-xl font-semibold text-gray-800 mb-4">
-        Select Patients
-      </h2>
+      <h2 className="text-lg sm:text-xl font-semibold text-gray-800 mb-4">Select Patients</h2>
 
       <button
         onClick={() => dispatch(setShowPatientForm(true))}

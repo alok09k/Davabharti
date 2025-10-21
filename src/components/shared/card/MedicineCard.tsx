@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { addToCart } from '@/features/cart/cartThunks';
 import { useAppDispatch } from '@/store/hooks';
 import medicine from '@/app/medicines/[id]/page';
-import { BsCartX } from "react-icons/bs";
+import { BsCartX } from 'react-icons/bs';
 
 interface MedicineCardProps {
   product: {
@@ -25,16 +25,11 @@ interface MedicineCardProps {
   };
 }
 
-
-
 const MedicineCard: React.FC<MedicineCardProps> = ({ product }) => {
   const router = useRouter();
   // ✅ If no image from backend, fallback to placeholder
   const imageUrl =
-    product.imageSrc && product.imageSrc.trim() !== ''
-      ? product.imageSrc
-      : '/placeholder.jpg';
-
+    product.imageSrc && product.imageSrc.trim() !== '' ? product.imageSrc : '/placeholder.jpg';
 
   const dispatch = useAppDispatch();
   const handleClick = (id: string) => {
@@ -42,16 +37,16 @@ const MedicineCard: React.FC<MedicineCardProps> = ({ product }) => {
   };
 
   const clickHanlder = (id: string) => {
-    dispatch(addToCart({
-      medicineId: id,
-      quantity: 1,
-    }))
-  }
+    dispatch(
+      addToCart({
+        medicineId: id,
+        quantity: 1,
+      })
+    );
+  };
 
   return (
-    <div
-      className="group relative border-r border-b border-gray-200 p-2 sm:p-4 md:p-6 cursor-pointer"
-    >
+    <div className="group relative border-r border-b border-gray-200 p-2 sm:p-4 md:p-6 cursor-pointer">
       {/* Image + Cart */}
       <div className="relative">
         <img
@@ -61,20 +56,14 @@ const MedicineCard: React.FC<MedicineCardProps> = ({ product }) => {
           onClick={() => handleClick(product.id)}
         />
 
-        {
-          product.in_stock ? (
-            <AiOutlineShoppingCart
-              className="absolute top-2 sm:top-3 right-2 sm:right-3 text-xl sm:text-2xl md:text-3xl p-1.5 bg-white rounded-full shadow cursor-pointer hover:bg-gray-100"
-              onClick={() => clickHanlder(product.id)}
-            />
-          ) : (
-             <AiOutlineShoppingCart
-              className="absolute top-2 sm:top-3 right-2 sm:right-3 text-xl sm:text-2xl md:text-3xl p-1.5 bg-red-300 rounded-full shadow cursor-pointer hover:bg-gray-100"
-            />
-          )
-        }
-
-
+        {product.in_stock ? (
+          <AiOutlineShoppingCart
+            className="absolute top-2 sm:top-3 right-2 sm:right-3 text-xl sm:text-2xl md:text-3xl p-1.5 bg-white rounded-full shadow cursor-pointer hover:bg-gray-100"
+            onClick={() => clickHanlder(product.id)}
+          />
+        ) : (
+          <AiOutlineShoppingCart className="absolute top-2 sm:top-3 right-2 sm:right-3 text-xl sm:text-2xl md:text-3xl p-1.5 bg-red-300 rounded-full shadow cursor-pointer hover:bg-gray-100" />
+        )}
       </div>
 
       {/* Content */}
@@ -112,9 +101,7 @@ const MedicineCard: React.FC<MedicineCardProps> = ({ product }) => {
               </div>
             </div>
           ) : (
-            <span className="text-gray-700 font-bold text-sm sm:text-base">
-              {product.price}
-            </span>
+            <span className="text-gray-700 font-bold text-sm sm:text-base">{product.price}</span>
           )}
         </div>
       </div>

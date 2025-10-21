@@ -1,6 +1,6 @@
 // utils/toasts.ts
 import { toast } from 'sonner';
-import { IoMdNotifications } from "react-icons/io";
+import { IoMdNotifications } from 'react-icons/io';
 import React from 'react';
 
 export const Toast = (message: string) => {

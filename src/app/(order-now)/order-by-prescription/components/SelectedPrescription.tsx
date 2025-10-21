@@ -17,7 +17,6 @@ export default function SelectedPrescription() {
   const selectedPrescriptionUrls = useAppSelector(
     (state) => state.prescription.quickOrderSelectedPrescription
   );
-  console.log(selectedPrescriptionUrls);
   // Get all prescriptions to find the actual prescription objects
   const allPrescriptions = useAppSelector((state) => state.prescription.saved);
 

@@ -211,7 +211,6 @@ export default async function Home() {
           : parseInt(b.sequence as any) || Number.MAX_SAFE_INTEGER;
       return seqA - seqB;
     });
-  console.log(sections);
   return (
     <main>
       <HeroSection />
@@ -220,7 +219,6 @@ export default async function Home() {
       <Membership />
       <FeatureCards />
       <ConsultationCards />
-      
 
       {/* ✅ Render sorted, filtered dynamic sections */}
       {sections.map((section) => (

@@ -200,7 +200,7 @@ export default function PatientCard({
 }: PatientCardProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
-  const dispatch = useAppDispatch()
+  const dispatch = useAppDispatch();
 
   // 📅 Calculate Age
   const getAge = (dob: string) => {
@@ -287,10 +287,11 @@ export default function PatientCard({
   };
   return (
     <div
-      className={`relative border rounded-xl p-4 sm:p-5 transition-all bg-white shadow-sm hover:shadow-md cursor-pointer ${selected
+      className={`relative border rounded-xl p-4 sm:p-5 transition-all bg-white shadow-sm hover:shadow-md cursor-pointer ${
+        selected
           ? 'border-primary ring-2 ring-primary/30'
           : 'border-gray-200 hover:border-primary/40'
-        }`}
+      }`}
       onClick={handleCardClick}
     >
       {/* Main Section */}

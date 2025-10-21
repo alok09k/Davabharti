@@ -7,7 +7,7 @@ import { fetchCart } from '@/features/cart/cartThunks';
 import { CartItem } from '@/features/cart/types';
 import Link from 'next/link';
 import Loader from '@/components/ui/loader';
-import emptyCart from '@/assets/emptyCart.png'
+import emptyCart from '@/assets/emptyCart.png';
 import Image from 'next/image';
 import { fetchMe } from '@/features/auth/authThunks';
 
@@ -17,17 +17,16 @@ export default function Cart() {
 
   useEffect(() => {
     dispatch(fetchCart());
-    dispatch(fetchMe())
+    dispatch(fetchMe());
   }, [dispatch]);
 
   if (!carts || carts.length === 0) {
-    return <div className="w-full flex flex-col items-center justify-center py-10">
-      <Image src={emptyCart} alt="Empty Cart" className="w-40 h-40 object-contain mb-4" />
-      <p className="text-black font-semibold text-md">
-        Your Medicine/Healthcare cart is empty!
-      </p>
-    </div>
-      ;
+    return (
+      <div className="w-full flex flex-col items-center justify-center py-10">
+        <Image src={emptyCart} alt="Empty Cart" className="w-40 h-40 object-contain mb-4" />
+        <p className="text-black font-semibold text-md">Your Medicine/Healthcare cart is empty!</p>
+      </div>
+    );
   }
 
   if (error) {
@@ -35,9 +34,13 @@ export default function Cart() {
   }
 
   if (loading) {
-    return <div className="text-center py-10"> <Loader /> </div>;
+    return (
+      <div className="text-center py-10">
+        {' '}
+        <Loader />{' '}
+      </div>
+    );
   }
-
 
   // Usually API returns one active cart, but handle multiple safely
   const currentCart = carts[0];
@@ -73,7 +76,9 @@ export default function Cart() {
             <dl className="mt-6 space-y-4">
               <div className="flex items-center justify-between">
                 <dt className="text-sm text-gray-600">Subtotal</dt>
-                <dd className="text-sm font-medium text-gray-900">₹{Number(currentCart.sub_total).toFixed(2)}</dd>
+                <dd className="text-sm font-medium text-gray-900">
+                  ₹{Number(currentCart.sub_total).toFixed(2)}
+                </dd>
               </div>
 
               <div className="flex items-center justify-between border-t border-gray-200 pt-4">

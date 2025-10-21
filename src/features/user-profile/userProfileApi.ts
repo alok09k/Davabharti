@@ -104,7 +104,6 @@ export const deleteAddressApi = async (id: string): Promise<void> => {
   await api.delete(`/customer/address/${id}`);
 };
 
-
 export const createFamilyMemberApi = async (
   payload: CreateFamilyMemberPayload
 ): Promise<FamilyMember> => {

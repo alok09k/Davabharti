@@ -32,9 +32,13 @@ interface SortingDropdownProps {
   disabled?: boolean;
 }
 
-const SortingDropdown = ({ selectedSort, onSortChange, disabled = false }: SortingDropdownProps) => {
+const SortingDropdown = ({
+  selectedSort,
+  onSortChange,
+  disabled = false,
+}: SortingDropdownProps) => {
   const handleValueChange = (value: string) => {
-    const option = sortOptions.find(opt => opt.value === value) || sortOptions[0];
+    const option = sortOptions.find((opt) => opt.value === value) || sortOptions[0];
     onSortChange(option);
   };
 
@@ -43,19 +47,13 @@ const SortingDropdown = ({ selectedSort, onSortChange, disabled = false }: Sorti
       <Select value={selectedSort.value} onValueChange={handleValueChange} disabled={disabled}>
         <SelectTrigger className="w-full h-10 border-gray-300 bg-white hover:bg-gray-50 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed">
           <div className="flex items-center justify-between w-full">
-            <span className="text-sm text-gray-700 truncate">
-              Sort: {selectedSort.label}
-            </span>
-            
+            <span className="text-sm text-gray-700 truncate">Sort: {selectedSort.label}</span>
           </div>
         </SelectTrigger>
-        <SelectContent 
-          align="end"
-          className="bg-white border-gray-200 shadow-lg max-h-60"
-        >
+        <SelectContent align="end" className="bg-white border-gray-200 shadow-lg max-h-60">
           {sortOptions.map((option) => (
-            <SelectItem 
-              key={option.value} 
+            <SelectItem
+              key={option.value}
               value={option.value}
               className="text-sm cursor-pointer hover:bg-gray-50 focus:bg-gray-50"
             >

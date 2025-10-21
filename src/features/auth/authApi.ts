@@ -10,7 +10,6 @@ import type {
 const AUTH_BASE = '/auth';
 
 export const sendOtpApi = async (body: OtpRequestBody): Promise<OtpRequestResponse> => {
-  console.log(body);
   const { data } = await api.post(`${AUTH_BASE}/otp-request`, body);
   return data as OtpRequestResponse;
 };

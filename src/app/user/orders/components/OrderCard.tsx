@@ -47,18 +47,14 @@ export default function OrderCard({ order }: { order: Order }) {
       <div className="flex justify-between items-center mb-4">
         <div className="flex items-center gap-2">
           <Package className="w-5 h-5 text-primary" />
-          <p className="font-semibold text-gray-900">
-            Order #{order.orderNo}
-          </p>
+          <p className="font-semibold text-gray-900">Order #{order.orderNo}</p>
         </div>
         <span
           className={`text-xs font-medium px-3 py-1 rounded-full ${statusClass(
             order.deliveryStatus
           )}`}
         >
-          {order.deliveryStatus
-            .replace(/_/g, ' ')
-            .replace(/\b\w/g, (char) => char.toUpperCase())}
+          {order.deliveryStatus.replace(/_/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase())}
         </span>
       </div>
 
@@ -81,12 +77,13 @@ export default function OrderCard({ order }: { order: Order }) {
           <div>
             <p className="text-gray-500">Rx Approval</p>
             <p
-              className={`font-medium text-sm ${order.rxApprovalStatus === 'APPROVED'
+              className={`font-medium text-sm ${
+                order.rxApprovalStatus === 'APPROVED'
                   ? 'text-green-600'
                   : order.rxApprovalStatus === 'REJECTED'
                     ? 'text-red-600'
                     : 'text-orange-600'
-                }`}
+              }`}
             >
               {order.rxApprovalStatus}
             </p>
@@ -98,9 +95,7 @@ export default function OrderCard({ order }: { order: Order }) {
           <IndianRupee className="w-4 h-4 text-gray-500" />
           <div>
             <p className="text-gray-500">Final Amount</p>
-            <p className="font-semibold text-gray-900">
-              ₹{Number(order.finalAmount).toFixed(2)}
-            </p>
+            <p className="font-semibold text-gray-900">₹{Number(order.finalAmount).toFixed(2)}</p>
           </div>
         </div>
 
@@ -114,7 +109,6 @@ export default function OrderCard({ order }: { order: Order }) {
             {order.orderStatus.replace(/_/g, ' ')} {/* optional: make it readable */}
           </span>
         </div>
-
       </div>
 
       {/* Footer */}

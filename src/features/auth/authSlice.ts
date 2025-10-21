@@ -19,17 +19,13 @@ const authSlice = createSlice({
       state.loading = false;
       state.error = null;
 
-  
       setToken(null);
 
-     
       try {
         localStorage.removeItem('persist:userProfile');
         localStorage.removeItem('persist:root'); // if you persist entire store
         localStorage.removeItem('app_access_token'); // your token key
-      } catch (err) {
-        console.warn('Error clearing persisted storage', err);
-      }
+      } catch (err) {}
     },
 
     setUser: (state, action: PayloadAction<User>) => {
@@ -71,17 +67,17 @@ const authSlice = createSlice({
       state.error = null;
     });
     builder.addCase(fetchMe.fulfilled, (state, action) => {
-  state.loading = false;
-  state.user = action.payload;
-});
+      state.loading = false;
+      state.user = action.payload;
+    });
 
-builder.addCase(fetchMe.rejected, (state, action) => {
-  state.loading = false;
-  state.error = action.payload ?? 'Failed to fetch user';
-  // DON'T clear token here - user might be authenticated but profile incomplete
-  // state.token = null;
-  // setToken(null);
-});
+    builder.addCase(fetchMe.rejected, (state, action) => {
+      state.loading = false;
+      state.error = action.payload ?? 'Failed to fetch user';
+      // DON'T clear token here - user might be authenticated but profile incomplete
+      // state.token = null;
+      // setToken(null);
+    });
   },
 });
 

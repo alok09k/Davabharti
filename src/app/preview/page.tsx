@@ -56,7 +56,7 @@ export default function PreviewPage() {
       prescription: orderSelectedPrescription?.length > 0 ? orderSelectedPrescription : undefined,
     };
 
-    console.log('Final order payload:', payload);
+    ;
     const res = await dispatch(createProductOrder(payload)).unwrap();
     router.push('/user/orders');
   };
@@ -110,7 +110,7 @@ export default function PreviewPage() {
         {/* Billing */}
         <div className="mt-6">
           <form
-            onSubmit={handleSubmit((data) => console.log('Payment option:', data.paymentOption))}
+            onSubmit={handleSubmit((data) => }
             className="bg-white px-4 py-6 sm:rounded-lg sm:px-6 lg:grid lg:grid-cols-12 lg:gap-x-8 lg:px-8 lg:py-4"
           >
             {/* 🏠 Address & Payment */}

@@ -136,7 +136,6 @@ function PlaceOrderButton() {
         );
       }
     } catch (err: any) {
-      console.error('Order creation failed:', err);
       setLocalError(err?.message || 'Something went wrong while placing your order.');
     }
   }

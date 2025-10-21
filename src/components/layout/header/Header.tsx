@@ -25,27 +25,24 @@ import { useAuthModal } from '@/hooks/useAuthModal';
 
 import { setShowSidebarOpen } from '@/features/user-profile/userProfileSlice';
 
-
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
-  const { carts, } = useSelector((state: RootState) => state.cart)
-  const dispatch = useDispatch<AppDispatch>()
-  
-  
+  const { carts } = useSelector((state: RootState) => state.cart);
+  const dispatch = useDispatch<AppDispatch>();
+
   const { user, restore } = useAuth();
 
   const { openLogin, openSignup } = useAuthModal();
 
-  const showSidebarOpen = useAppSelector((state) => state.userProfile.showSidebarOpen)
-
+  const showSidebarOpen = useAppSelector((state) => state.userProfile.showSidebarOpen);
 
   useEffect(() => {
     const token = getToken();
     if (token && !user) {
       setToken(token);
       restore();
-      dispatch(fetchCart())
+      dispatch(fetchCart());
     }
   }, [user, restore]);
 
@@ -58,79 +55,76 @@ function Header() {
   };
 
   // Category data with dropdown items
-const categories = [
-  {
-    name: 'Health Resource Center',
-    items: [
-      { id: 1, name: 'All Diseases', href: '/comming-soon' },
-      { id: 2, name: 'All Medicines', href: '/medicines' },
-      { id: 3, name: 'Medicines by Therapeutic Class', href: '/medicines' },
-    ],
-  },
-  {
-  name: 'Hair Care',
-  items: [
-    { id: 4, name: 'Shampoos', href: '/comming-soon' },
-    { id: 5, name: 'Hair Oils', href: '/comming-soon' },
-    { id: 6, name: 'Hair Serums', href: '/comming-soon' },
-    { id: 7, name: 'Dandruff Treatments', href: '/comming-soon' },
-  ],
-},
-{
-  name: 'Fitness & Health',
-  items: [
-    { id: 8, name: 'Protein Supplements', href: '/comming-soon' },
-    { id: 9, name: 'Fitness Equipment', href: '/comming-soon' },
-    { id: 10, name: 'Health Monitors', href: '/comming-soon' },
-  ],
-},
-{
-  name: 'Sexual Wellness',
-  items: [
-    { id: 11, name: 'Contraceptives', href: '/comming-soon' },
-    { id: 12, name: 'Supplements', href: '/comming-soon' },
-    { id: 13, name: 'Personal Care', href: '/comming-soon' },
-  ],
-},
-{
-  name: 'Vitamins & Nutrition',
-  items: [
-    { id: 14, name: 'Multivitamins', href: '/comming-soon' },
-    { id: 15, name: 'Vitamin C', href: '/comming-soon' },
-    { id: 16, name: 'Vitamin D', href: '/comming-soon' },
-    { id: 17, name: 'Mineral Supplements', href: '/comming-soon' },
-  ],
-},
-{
-  name: 'Supports & Braces',
-  items: [
-    { id: 18, name: 'Knee Supports', href: '/comming-soon' },
-    { id: 19, name: 'Back Braces', href: '/comming-soon' },
-    { id: 20, name: 'Wrist Supports', href: '/comming-soon' },
-  ],
-},
-{
-  name: 'Immunity Boosters',
-  items: [
-    { id: 21, name: 'Ayurvedic Immunity', href: '/comming-soon' },
-    { id: 22, name: 'Vitamin C Supplements', href: '/comming-soon' },
-    { id: 23, name: 'Herbal Tonics', href: '/comming-soon' },
-  ],
-},
-{
-  name: 'Homeopathy',
-  items: [
-    { id: 24, name: 'Common Remedies', href: '/comming-soon' },
-    { id: 25, name: 'Specialty Medicines', href: '/comming-soon' },
-    { id: 26, name: 'Consultation', href: '/comming-soon' },
-  ],
-},
+  const categories = [
+    {
+      name: 'Health Resource Center',
+      items: [
+        { id: 1, name: 'All Diseases', href: '/comming-soon' },
+        { id: 2, name: 'All Medicines', href: '/medicines' },
+        { id: 3, name: 'Medicines by Therapeutic Class', href: '/medicines' },
+      ],
+    },
+    {
+      name: 'Hair Care',
+      items: [
+        { id: 4, name: 'Shampoos', href: '/comming-soon' },
+        { id: 5, name: 'Hair Oils', href: '/comming-soon' },
+        { id: 6, name: 'Hair Serums', href: '/comming-soon' },
+        { id: 7, name: 'Dandruff Treatments', href: '/comming-soon' },
+      ],
+    },
+    {
+      name: 'Fitness & Health',
+      items: [
+        { id: 8, name: 'Protein Supplements', href: '/comming-soon' },
+        { id: 9, name: 'Fitness Equipment', href: '/comming-soon' },
+        { id: 10, name: 'Health Monitors', href: '/comming-soon' },
+      ],
+    },
+    {
+      name: 'Sexual Wellness',
+      items: [
+        { id: 11, name: 'Contraceptives', href: '/comming-soon' },
+        { id: 12, name: 'Supplements', href: '/comming-soon' },
+        { id: 13, name: 'Personal Care', href: '/comming-soon' },
+      ],
+    },
+    {
+      name: 'Vitamins & Nutrition',
+      items: [
+        { id: 14, name: 'Multivitamins', href: '/comming-soon' },
+        { id: 15, name: 'Vitamin C', href: '/comming-soon' },
+        { id: 16, name: 'Vitamin D', href: '/comming-soon' },
+        { id: 17, name: 'Mineral Supplements', href: '/comming-soon' },
+      ],
+    },
+    {
+      name: 'Supports & Braces',
+      items: [
+        { id: 18, name: 'Knee Supports', href: '/comming-soon' },
+        { id: 19, name: 'Back Braces', href: '/comming-soon' },
+        { id: 20, name: 'Wrist Supports', href: '/comming-soon' },
+      ],
+    },
+    {
+      name: 'Immunity Boosters',
+      items: [
+        { id: 21, name: 'Ayurvedic Immunity', href: '/comming-soon' },
+        { id: 22, name: 'Vitamin C Supplements', href: '/comming-soon' },
+        { id: 23, name: 'Herbal Tonics', href: '/comming-soon' },
+      ],
+    },
+    {
+      name: 'Homeopathy',
+      items: [
+        { id: 24, name: 'Common Remedies', href: '/comming-soon' },
+        { id: 25, name: 'Specialty Medicines', href: '/comming-soon' },
+        { id: 26, name: 'Consultation', href: '/comming-soon' },
+      ],
+    },
+  ];
 
-];
-
-
-
-const serviceMenuItems = [
+  const serviceMenuItems = [
     {
       name: 'Medicines',
       href: '/medicines',
@@ -153,10 +147,7 @@ const serviceMenuItems = [
     },
   ];
 
-
-
   return (
-
     <>
       {/* Top Navbar - Always visible */}
       <TopNavbar />
@@ -201,23 +192,20 @@ const serviceMenuItems = [
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-3">
                 {user ? (
-
-                  
                   <div
                     className="flex items-center gap-2 cursor-pointer"
                     onClick={() => dispatch(setShowSidebarOpen(true))} // ✅ works on entire area
                   >
-                     <AccountSidebar />
+                    <AccountSidebar />
                   </div>
                 ) : (
-                  <button onClick={() => openLogin()}><div className="flex items-center gap-2">
-                     
-                    <FaRegUser className="text-xl text-gray-700" />
-                    <span className="text-sm text-gray-700">Login</span>
-                  </div></button>
-
+                  <button onClick={() => openLogin()}>
+                    <div className="flex items-center gap-2">
+                      <FaRegUser className="text-xl text-gray-700" />
+                      <span className="text-sm text-gray-700">Login</span>
+                    </div>
+                  </button>
                 )}
-
               </div>
               <Link href="/cart" className="flex items-center gap-1 hover:text-blue-600">
                 <IoCartOutline className="text-xl" />
@@ -227,9 +215,7 @@ const serviceMenuItems = [
 
           {/* Mobile Search Bar - Always visible on mobile */}
           <div className="px-4 pb-4">
-
             <SearchBar />
-
           </div>
         </header>
       </div>
@@ -293,49 +279,47 @@ const serviceMenuItems = [
               </ul>
             </div> */}
             <div>
-  <h3 className="font-semibold text-gray-900 mb-3">Categories</h3>
-  <ul className="space-y-2">
-    {categories.map((category, index) => (
-      <li key={category.name} className="text-gray-700 border-b border-gray-100">
-        <button
-          onClick={() => toggleDropdown(index)}
-          className="w-full py-2 px-3 flex justify-between items-center hover:bg-gray-50"
-        >
-          {category.name}
-          <IoIosArrowDown
-            className={`h-4 w-4 text-gray-400 transition-transform ${
-              activeDropdown === index ? 'rotate-180' : ''
-            }`}
-          />
-        </button>
+              <h3 className="font-semibold text-gray-900 mb-3">Categories</h3>
+              <ul className="space-y-2">
+                {categories.map((category, index) => (
+                  <li key={category.name} className="text-gray-700 border-b border-gray-100">
+                    <button
+                      onClick={() => toggleDropdown(index)}
+                      className="w-full py-2 px-3 flex justify-between items-center hover:bg-gray-50"
+                    >
+                      {category.name}
+                      <IoIosArrowDown
+                        className={`h-4 w-4 text-gray-400 transition-transform ${
+                          activeDropdown === index ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
 
-        {activeDropdown === index && (
-          <ul className="ml-4 bg-gray-50 rounded-md mt-1">
-            {category.items.map((item) => (
-              <li
-                key={item.id}
-                className="py-2 px-3 text-gray-600 border-b border-gray-100 last:border-b-0"
-              >
-                <a href={item.href} className="block hover:text-gray-900">
-                  {item.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
-      </li>
-    ))}
-  </ul>
-</div>
-
+                    {activeDropdown === index && (
+                      <ul className="ml-4 bg-gray-50 rounded-md mt-1">
+                        {category.items.map((item) => (
+                          <li
+                            key={item.id}
+                            className="py-2 px-3 text-gray-600 border-b border-gray-100 last:border-b-0"
+                          >
+                            <a href={item.href} className="block hover:text-gray-900">
+                              {item.name}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       )}
 
       {/* Desktop Layout - Hidden on mobile */}
 
-      <div className='hidden md:block sticky top-0 z-30'>
-
+      <div className="hidden md:block sticky top-0 z-30">
         <header>
           {/* Service Navbar */}
           <div className="w-full bg-white border-b border-gray-200">
@@ -347,10 +331,11 @@ const serviceMenuItems = [
                     <li
                       key={index}
                       className={`block text-sm sm:text-base px-2 sm:px-3 cursor-pointer rounded-sm transition-colors 
-              ${item.name === 'Become a Partner'
-                          ? 'text-primary font-semibold'
-                          : 'text-gray-900 hover:text-primary'
-                        }`}
+              ${
+                item.name === 'Become a Partner'
+                  ? 'text-primary font-semibold'
+                  : 'text-gray-900 hover:text-primary'
+              }`}
                     >
                       <Link href={item.href}>{item.name}</Link>
                     </li>
@@ -376,22 +361,16 @@ const serviceMenuItems = [
               {/* Left Section */}
               <div className="flex items-center gap-4">
                 <Link href="/">
-                  <Image
-                    src={logo}
-                    alt="Logo"
-                    className="h-16 sm:h-14 w-auto cursor-pointer"
-                  />
+                  <Image src={logo} alt="Logo" className="h-16 sm:h-14 w-auto cursor-pointer" />
                 </Link>
                 <div className="hidden sm:block w-px h-8 bg-gray-300" />
                 <div className="hidden sm:flex">
                   <LocationBox />
                 </div>
-
               </div>
 
               {/* Search bar */}
               <div className="flex flex-1 items-center">
-
                 <SearchBar />
 
                 <button className="bg-primary p-3 rounded-md ml-2 cursor-pointer">
@@ -408,16 +387,16 @@ const serviceMenuItems = [
                     className="flex items-center gap-2 cursor-pointer"
                     onClick={() => dispatch(setShowSidebarOpen(true))} // ✅ works on entire area
                   >
-                     <AccountSidebar />
-                  
+                    <AccountSidebar />
                   </div>
                 ) : (
                   // 🚪 Show Login link if no user
-                  <button onClick={() => openLogin()}><div className="flex items-center gap-2">
-                     
-                    <FaRegUser className="text-xl text-gray-700" />
-                    <span className="text-sm text-gray-700">Login</span>
-                  </div></button>
+                  <button onClick={() => openLogin()}>
+                    <div className="flex items-center gap-2">
+                      <FaRegUser className="text-xl text-gray-700" />
+                      <span className="text-sm text-gray-700">Login</span>
+                    </div>
+                  </button>
                 )}
 
                 {/* 🛒 Cart Section */}
@@ -428,32 +407,26 @@ const serviceMenuItems = [
 
                     {/* Rounded Full Badge */}
 
-                    {
-                      carts.map(cart => cart.items.length).reduce((a, b) => a + b, 0) > 0 ? (<span className="absolute -top-1 -right-2 sm:-top-1.5 sm:-right-2.5 bg-primary text-white text-[10px] sm:text-xs font-semibold w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center rounded-full">
-                        {carts.map(cart => cart.items.length).reduce((a, b) => a + b, 0)}
-                      </span>) : (<></>)
-                    }
-
-
+                    {carts.map((cart) => cart.items.length).reduce((a, b) => a + b, 0) > 0 ? (
+                      <span className="absolute -top-1 -right-2 sm:-top-1.5 sm:-right-2.5 bg-primary text-white text-[10px] sm:text-xs font-semibold w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center rounded-full">
+                        {carts.map((cart) => cart.items.length).reduce((a, b) => a + b, 0)}
+                      </span>
+                    ) : (
+                      <></>
+                    )}
                   </div>
 
                   {/* Label */}
                   <span className="hidden sm:inline">Cart</span>
                 </Link>
-
-
-
               </div>
             </div>
           </div>
-
         </header>
-
       </div>
 
       {/* Desktop Categories Navbar */}
-      <BottomNavBarDesktop catagories={categories} />
-
+      <BottomNavBarDesktop />
     </>
 
     //  <>
@@ -464,10 +437,6 @@ const serviceMenuItems = [
     //    </header>
     //   <div className='h-8 w-full bg-primary'></div>
     //  </>
-
-
-
-
   );
 }
 

@@ -45,7 +45,6 @@
 
 // export default AuthGuard;
 
-
 // components/AuthGuard.tsx (Updated)
 'use client';
 import { useEffect, useState } from 'react';

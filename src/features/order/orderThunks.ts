@@ -90,7 +90,6 @@ export const createPrescriptionOrder = createAsyncThunk<
   { rejectValue: string }
 >('order/createPrescriptionOrder', async (payload, thunkAPI) => {
   try {
-    console.log(payload);
     return await createPrescriptionOrderApi(payload);
   } catch (err: any) {
     return thunkAPI.rejectWithValue(

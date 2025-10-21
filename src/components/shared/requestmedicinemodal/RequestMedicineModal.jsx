@@ -1,21 +1,26 @@
-import { useForm } from "react-hook-form";
-import { useAppDispatch } from "@/store/hooks";
-import { setShowReqMedicineModal } from "@/features/user-profile/userProfileSlice";
+import { useForm } from 'react-hook-form';
+import { useAppDispatch } from '@/store/hooks';
+import { setShowReqMedicineModal } from '@/features/user-profile/userProfileSlice';
 
 export default function RequestMedicineModal({ name, onSubmit }) {
   const dispatch = useAppDispatch();
 
-  const { register, handleSubmit, reset, formState: { errors } } = useForm({
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm({
     defaultValues: {
       medicineName: name, // ✅ Auto fill from props
-      quantity: 1
-    }
+      quantity: 1,
+    },
   });
 
   const submitForm = (data) => {
     onSubmit({
       medicineName: name, // ✅ Use prop directly
-      quantity: Number(data.quantity)
+      quantity: Number(data.quantity),
     });
     reset();
     dispatch(setShowReqMedicineModal(false));
@@ -31,12 +36,11 @@ export default function RequestMedicineModal({ name, onSubmit }) {
       <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-lg">
         <h2 className="mb-4 text-xl font-semibold">Request Medicine</h2>
         <form onSubmit={handleSubmit(submitForm)} className="space-y-4">
-
           {/* ✅ Auto-filled Medicine Name */}
           <div>
             <label className="mb-1 block text-sm font-medium">Medicine Name*</label>
             <input
-              {...register("medicineName")}
+              {...register('medicineName')}
               value={name} // ✅ Always use prop
               readOnly
               className="w-full rounded-md border px-3 py-2 bg-gray-100 text-gray-700"
@@ -49,7 +53,7 @@ export default function RequestMedicineModal({ name, onSubmit }) {
             <input
               type="number"
               min="1"
-              {...register("quantity", { required: "Quantity is required" })}
+              {...register('quantity', { required: 'Quantity is required' })}
               className="w-full rounded-md border px-3 py-2 outline-none focus:ring focus:ring-blue-300"
             />
             {errors.quantity && (

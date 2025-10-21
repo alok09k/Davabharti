@@ -24,7 +24,6 @@
 //     offset,
 //   } = useAppSelector((state) => state.medicines);
 
-
 //   const hasMore = offset < total;
 //   const observerRef = useRef<IntersectionObserver | null>(null);
 
@@ -95,8 +94,6 @@
 //   };
 
 //   const clearAll = () => setAppliedFilters({});
-
-
 
 //   // ----------------- JSX -----------------
 //   return (
@@ -201,9 +198,6 @@
 // };
 
 // export default Medicines;
-
-
-
 
 //----------------------------------after load-more-----------------------
 
@@ -433,12 +427,14 @@
 
 // export default Medicines;
 
-
 'use client';
 
 import { useEffect, useState } from 'react';
 import Filter, { filterSections, AppliedFilters } from '@/components/shared/filter/Filter';
-import SortingDropdown, { SortOption, sortOptions } from '@/components/shared/sorting/SortingDropdown';
+import SortingDropdown, {
+  SortOption,
+  sortOptions,
+} from '@/components/shared/sorting/SortingDropdown';
 import MedicineCard from '@/components/shared/card/MedicineCard';
 import Shimmer from '@/components/shared/shimmer/Shimmer';
 import { fetchMedicines } from '@/features/medicines/medicinesThunks';
@@ -450,9 +446,7 @@ const LIMIT = 20;
 
 const Medicines = () => {
   const dispatch = useAppDispatch();
-  const { items: medicines, loading, error, total } = useAppSelector(
-    (state) => state.medicines
-  );
+  const { items: medicines, loading, error, total } = useAppSelector((state) => state.medicines);
 
   // ----------------- Pagination -----------------
   const [page, setPage] = useState(0);
@@ -527,7 +521,6 @@ const Medicines = () => {
   // ----------------- Error Handling -----------------
   useEffect(() => {
     if (error) {
-      console.error('Failed to load medicines:', error);
       // You can add a toast notification here
       // toast.error(`Failed to load medicines: ${error}`);
     }
@@ -564,7 +557,6 @@ const Medicines = () => {
   return (
     <div className="bg-white w-full px-4 sm:px-6 md:px-1 max-w-7xl mx-auto">
       <div className="flex flex-col lg:flex-row lg:gap-x-8 relative">
-
         {/* Sidebar */}
         <aside className="w-full lg:w-64 lg:sticky lg:top-36 h-fit">
           <Filter
@@ -621,10 +613,7 @@ const Medicines = () => {
                 {loading && (
                   <div className="h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-blue-600" />
                 )}
-                <SortingDropdown
-                  selectedSort={selectedSort}
-                  onSortChange={handleSortChange}
-                />
+                <SortingDropdown selectedSort={selectedSort} onSortChange={handleSortChange} />
               </div>
             </div>
           </div>
@@ -691,9 +680,7 @@ const Medicines = () => {
 
           {/* Error */}
           {error && (
-            <div className="text-red-500 mt-4 text-center">
-              Failed to load medicines: {error}
-            </div>
+            <div className="text-red-500 mt-4 text-center">Failed to load medicines: {error}</div>
           )}
         </main>
       </div>
@@ -702,7 +689,7 @@ const Medicines = () => {
       {showScroll && (
         <button
           onClick={scrollToTop}
-          title='Move To Top'
+          title="Move To Top"
           className="fixed bottom-6 right-6 bg-blue-600 text-white p-3 rounded-full shadow-lg hover:bg-blue-700 transition-all z-50"
           aria-label="Scroll to top"
         >

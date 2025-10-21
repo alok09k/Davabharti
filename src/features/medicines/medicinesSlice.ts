@@ -94,8 +94,8 @@
 
 // export const { clearMedicines, setMedicinesParams, clearError } = medicinesSlice.actions;
 // export default medicinesSlice.reducer;
- 
-                                                                            //before sorting
+
+//before sorting
 
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { Medicine, MedicineDetail } from './types';
@@ -191,8 +191,8 @@ const medicinesSlice = createSlice({
 
 export const { clearMedicines, setMedicinesParams, clearError } = medicinesSlice.actions;
 export default medicinesSlice.reducer;
-                                                                          // --------------------------after sorting-------------------------------
-                                                                          // src/features/medicines/medicinesSlice.ts
+// --------------------------after sorting-------------------------------
+// src/features/medicines/medicinesSlice.ts
 // import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 // import { fetchMedicinesApi, type FetchMedicinesParams } from './medicinesApi';
 // import type { Medicine } from './types';

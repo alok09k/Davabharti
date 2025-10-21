@@ -30,13 +30,12 @@ export default function RootLayout({
       <body className={`${inter.variable} antialiased`}>
         <ReduxProvider>
           <ModalProvider>
-          <Header />
-           <AuthModal />
-          {children}
-          <Footer />
-
-          <HydrationMarker />
-          <Toaster position="top-right" theme="light" /> {/* ✅ Global toaster */}
+            <Header />
+            <AuthModal />
+            {children}
+            <Footer />
+            <HydrationMarker />
+            <Toaster position="top-right" theme="light" /> {/* ✅ Global toaster */}
           </ModalProvider>
         </ReduxProvider>
       </body>

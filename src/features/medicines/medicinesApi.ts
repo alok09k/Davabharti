@@ -64,7 +64,7 @@ export interface FetchMedicinesParams {
   brand?: string;
   form?: string;
   condition?: string;
-   column?: string; // Add this for sorting column
+  column?: string; // Add this for sorting column
   order_by?: 'ASC' | 'DESC'; // Add this for sorting order
 }
 
@@ -91,7 +91,7 @@ export const fetchMedicinesApi = async (
   const { data } = await api.get(ENDPOINTS.MEDICINES.LIST, {
     params: {
       ...params,
-       column: params.column,
+      column: params.column,
       order_by: params.order_by,
     },
   });
@@ -106,7 +106,6 @@ export const fetchMedicinesApi = async (
     offset: params.offset ?? 0,
   };
 };
-
 
 // ✅ Fetch single medicine by ID (detailed response)
 export const fetchMedicineByIdApi = async (id: string): Promise<MedicineDetail> => {

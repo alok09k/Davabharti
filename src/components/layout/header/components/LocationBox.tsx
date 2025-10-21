@@ -24,7 +24,6 @@ export default function LocationBox() {
         'Unknown area';
       setLocation(city);
     } catch (err) {
-      console.error('Reverse geocode failed:', err);
       setLocation('Location not found');
     } finally {
       setLoading(false);
@@ -43,7 +42,6 @@ export default function LocationBox() {
         reverseGeocode(pos.coords.latitude, pos.coords.longitude);
       },
       (err) => {
-        console.error('Location error:', err);
         if (err.code === 1) setLocation('Permission denied');
         else setLocation('Unable to get location');
         setLoading(false);

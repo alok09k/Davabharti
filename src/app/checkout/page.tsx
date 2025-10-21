@@ -15,7 +15,11 @@ import Loader from '@/components/ui/loader';
 import { GoArrowLeft } from 'react-icons/go';
 import PatientDrawer from '@/components/shared/patient-drawer/PatientDrawer';
 import { setShowPatientForm } from '@/features/user-profile/userProfileSlice';
-import { createFamilyMember, deleteFamilyMember, updateFamilyMember } from '@/features/user-profile/userProfileThunks';
+import {
+  createFamilyMember,
+  deleteFamilyMember,
+  updateFamilyMember,
+} from '@/features/user-profile/userProfileThunks';
 
 export default function Checkout() {
   const [showCoupon, setShowCoupon] = useState(false); // ✅ fixed typo
@@ -33,9 +37,6 @@ export default function Checkout() {
   const [editingPatient, setEditingPatient] = useState<any>(null);
   const [isEditing, setIsEditing] = useState(false);
 
-
-
-
   const handleFormSubmit = async (data: any) => {
     try {
       if (isEditing && editingPatient) {
@@ -46,9 +47,7 @@ export default function Checkout() {
       dispatch(setShowPatientForm(false));
       setEditingPatient(null);
       setIsEditing(false);
-    } catch (error) {
-      console.error('Failed to save patient:', error);
-    }
+    } catch (error) {}
   };
 
   if (loading)
@@ -62,9 +61,7 @@ export default function Checkout() {
     <>
       <div className="bg-gray-50 min-h-screen px-3 sm:px-5 md:px-8 lg:px-12 py-6 sm:py-8">
         {/* ✅ Page Title */}
-        <h1 className="text-center text-2xl sm:text-3xl font-bold text-gray-800 ">
-          Checkout
-        </h1>
+        <h1 className="text-center text-2xl sm:text-3xl font-bold text-gray-800 ">Checkout</h1>
 
         <div className="flex items-center mb-5">
           <Link href="/cart">

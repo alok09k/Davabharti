@@ -60,15 +60,15 @@ api.interceptors.response.use(
         window.location.href = '/login';
       }
     }
-    
+
     // Don't redirect for profile-related 404 errors
     if (error.config?.url?.includes('/customer/me') && error.response?.status === 404) {
       // Let the component handle this gracefully
       return Promise.reject(error);
     }
-    
+
     return Promise.reject(error);
   }
 );
 
-export default api
+export default api;

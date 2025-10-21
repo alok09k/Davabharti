@@ -24,8 +24,7 @@
 //   );
 // }
 
-
-/////////////working code 
+/////////////working code
 // import SearchError from "./SearchError";
 // import SearchClient, { ResultType } from "./SearchClient";
 // import { FetchMedicinesParams } from "@/features/medicines/medicinesApi";
@@ -61,13 +60,13 @@
 //     );
 
 //     if (!res.ok) {
-//       console.error("❌ Search API Error:", res.status, await res.text());
+//       ;
 //       throw new Error("Failed to fetch");
 //     }
 
 //     const data = await res.json();
 //     const medicines = data?.data?.medicines ?? data?.results ?? [];
-//     (console.log(medicines))
+//     (
 //     // ✅ No result case
 //     if (!medicines.length) {
 //       return <SearchError message={`No results found for "${term}"`} />;
@@ -85,12 +84,10 @@
 //     // ✅ Important: key={term} → auto re-render when term changes
 //     return <SearchClient key={term} initialData={results} term={term} />;
 //   } catch (err) {
-//     console.error("Search error:", err);
+//     ;
 //     return <SearchError message="Failed to load search results." />;
 //   }
 // }
-
-
 
 // import SearchError from "./SearchError";
 // import SearchClient, { ResultType } from "./SearchClient";
@@ -121,7 +118,7 @@
 //     });
 
 //     if (!res.ok) {
-//       console.error("Search API error:", res.status, await res.text());
+//       ;
 //       throw new Error("Failed to fetch main product");
 //     }
 
@@ -177,12 +174,12 @@
 //     // 6️⃣ Render client component (auto-refresh on term change)
 //     return <SearchClient key={term} initialData={results} term={term} />;
 //   } catch (err) {
-//     console.error("Search error:", err);
+//     ;
 //     return <SearchError message="Failed to load search results." />;
 //   }
 // }
-import SearchClient from "@/app/search/SearchClient";
-import SearchError from "@/app/search/SearchError";
+import SearchClient from '@/app/search/SearchClient';
+import SearchError from '@/app/search/SearchError';
 
 /**
  * Server Component for the search results page.
@@ -196,17 +193,17 @@ export default async function SearchPage({
 }) {
   // ✅ Await searchParams (Next.js requires this if it's a Promise)
   const params = await searchParams;
-  const term = params.term?.trim() || "";
+  const term = params.term?.trim() || '';
 
   try {
     const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
-    if (!BASE_URL) throw new Error("API base URL not configured");
+    if (!BASE_URL) throw new Error('API base URL not configured');
 
     // Fetch the first batch of results
     const res = await fetch(
       `${BASE_URL}/api/v1/medicine?limit=25&offset=0&search_term=${encodeURIComponent(term)}`,
       {
-        cache: "no-store", // disable caching to always get fresh results
+        cache: 'no-store', // disable caching to always get fresh results
       }
     );
 
@@ -222,15 +219,8 @@ export default async function SearchPage({
     }
 
     // Pass data to the client-side component
-    return (
-      <SearchClient
-        initialData={medicines}
-        totalCount={totalCount}
-        term={term}
-      />
-    );
+    return <SearchClient initialData={medicines} totalCount={totalCount} term={term} />;
   } catch (error) {
-    console.error("Search page error:", error);
     return <SearchError message="Failed to load search results." />;
   }
 }

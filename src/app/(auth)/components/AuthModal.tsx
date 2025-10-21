@@ -13,14 +13,14 @@
 //   const { authModal, closeAuthModal, redirectUrl, openAuthModal } = useModal();
 //   const isOpen = authModal !== null;
 //   const otpInputRefs = useRef<(HTMLInputElement | null)[]>([]);
-  
+
 //   const auth = useAuthFlow(authModal === 'login' ? 'LOGIN' : 'SIGNUP');
 
 //   // Handle successful authentication
 //   useEffect(() => {
 //     if (auth.isAuthenticated && isOpen) {
 //       closeAuthModal();
-      
+
 //       // Redirect if there's a redirect URL
 //       if (redirectUrl) {
 //         window.location.href = redirectUrl;
@@ -39,7 +39,7 @@
 //         auth.setError(null);
 //         auth.setSuccess(null);
 //       }, 300);
-      
+
 //       return () => clearTimeout(timer);
 //     }
 //   }, [isOpen]);
@@ -62,7 +62,7 @@
 //   // Enhanced OTP change handler with backspace improvements
 //   const handleOtpChange = (index: number, value: string) => {
 //     auth.handleOtpChange(index, value);
-    
+
 //     // Auto-focus next input
 //     if (value && index < 5 && otpInputRefs.current[index + 1]) {
 //       otpInputRefs.current[index + 1]?.focus();
@@ -73,15 +73,15 @@
 //   const handleOtpKeyDown = (index: number, e: React.KeyboardEvent<HTMLInputElement>) => {
 //     if (e.key === 'Backspace') {
 //       e.preventDefault();
-      
+
 //       const currentOtp = [...auth.otp];
-      
+
 //       // If current field is empty and we're not on first field
 //       if (!currentOtp[index] && index > 0) {
 //         // Focus previous field and clear it
 //         otpInputRefs.current[index - 1]?.focus();
 //         auth.handleOtpChange(index - 1, '');
-//       } 
+//       }
 //       // If current field has value, clear it but stay focused
 //       else if (currentOtp[index]) {
 //         auth.handleOtpChange(index, '');
@@ -105,15 +105,15 @@
 //     e.preventDefault();
 //     const pasteData = e.clipboardData.getData('text').replace(/[^\d]/g, '').slice(0, 6);
 //     const newOtp = [...auth.otp];
-    
+
 //     pasteData.split('').forEach((char, index) => {
 //       if (index < 6) {
 //         newOtp[index] = char;
 //       }
 //     });
-    
+
 //     auth.setOtp(newOtp);
-    
+
 //     // Focus the next empty field or last field
 //     const nextEmptyIndex = newOtp.findIndex(val => !val);
 //     const focusIndex = nextEmptyIndex === -1 ? 5 : nextEmptyIndex;
@@ -204,10 +204,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import {
-  Dialog,
-  DialogContent,
-} from '@/components/ui/dialog';
+import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { useModal } from '@/context/ModalContext';
 import AuthLayout from './AuthLayout';
 import { useAuthFlow } from '../hooks/useAuthFlow';
@@ -217,14 +214,14 @@ export default function AuthModal() {
   const { authModal, closeAuthModal, redirectUrl, openAuthModal } = useModal();
   const isOpen = authModal !== null;
   const otpInputRefs = useRef<(HTMLInputElement | null)[]>([]);
-  
+
   const auth = useAuthFlow(authModal === 'login' ? 'LOGIN' : 'SIGNUP');
 
   // Handle successful authentication
   useEffect(() => {
     if (auth.isAuthenticated && isOpen) {
       closeAuthModal();
-      
+
       // Redirect if there's a redirect URL
       if (redirectUrl) {
         window.location.href = redirectUrl;
@@ -243,7 +240,7 @@ export default function AuthModal() {
         auth.setError(null);
         auth.setSuccess(null);
       }, 300);
-      
+
       return () => clearTimeout(timer);
     }
   }, [isOpen]);
@@ -266,7 +263,7 @@ export default function AuthModal() {
   // Enhanced OTP change handler with backspace improvements
   const handleOtpChange = (index: number, value: string) => {
     auth.handleOtpChange(index, value);
-    
+
     // Auto-focus next input
     if (value && index < 5 && otpInputRefs.current[index + 1]) {
       otpInputRefs.current[index + 1]?.focus();
@@ -277,15 +274,15 @@ export default function AuthModal() {
   const handleOtpKeyDown = (index: number, e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Backspace') {
       e.preventDefault();
-      
+
       const currentOtp = [...auth.otp];
-      
+
       // If current field is empty and we're not on first field
       if (!currentOtp[index] && index > 0) {
         // Focus previous field and clear it
         otpInputRefs.current[index - 1]?.focus();
         auth.handleOtpChange(index - 1, '');
-      } 
+      }
       // If current field has value, clear it but stay focused
       else if (currentOtp[index]) {
         auth.handleOtpChange(index, '');
@@ -309,17 +306,17 @@ export default function AuthModal() {
     e.preventDefault();
     const pasteData = e.clipboardData.getData('text').replace(/[^\d]/g, '').slice(0, 6);
     const newOtp = [...auth.otp];
-    
+
     pasteData.split('').forEach((char, index) => {
       if (index < 6) {
         newOtp[index] = char;
       }
     });
-    
+
     auth.setOtp(newOtp);
-    
+
     // Focus the next empty field or last field
-    const nextEmptyIndex = newOtp.findIndex(val => !val);
+    const nextEmptyIndex = newOtp.findIndex((val) => !val);
     const focusIndex = nextEmptyIndex === -1 ? 5 : nextEmptyIndex;
     if (otpInputRefs.current[focusIndex]) {
       otpInputRefs.current[focusIndex]?.focus();
@@ -353,7 +350,7 @@ export default function AuthModal() {
         } else {
           // Close modal and stay on current page
           closeAuthModal();
-          
+
           // Only redirect if there's a specific redirect URL
           if (redirectUrl) {
             window.location.href = redirectUrl;
@@ -369,7 +366,9 @@ export default function AuthModal() {
   return (
     <Dialog open={isOpen} onOpenChange={closeAuthModal}>
       <DialogContent className="max-w-[95vw] md:max-w-6xl md:h-[95vh] md:h-[85vh] p-0 overflow-hidden bg-transparent border-none">
-        <DialogTitle className='ssr-only'>{auth.stage === 'phone' ? (authModal as 'login' | 'signup') : 'otp'}</DialogTitle>
+        <DialogTitle className="ssr-only">
+          {auth.stage === 'phone' ? (authModal as 'login' | 'signup') : 'otp'}
+        </DialogTitle>
         <div className="bg-white rounded-lg h-full flex items-center justify-center">
           <AuthLayout
             type={auth.stage === 'phone' ? (authModal as 'login' | 'signup') : 'otp'}
@@ -383,8 +382,8 @@ export default function AuthModal() {
                   ? 'Requesting OTP...'
                   : undefined
                 : auth.verifying
-                ? 'Verifying...'
-                : undefined
+                  ? 'Verifying...'
+                  : undefined
             }
             error={auth.error}
             success={auth.success}

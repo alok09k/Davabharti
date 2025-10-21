@@ -147,16 +147,15 @@ export default function PatientsPage() {
       dispatch(setShowPatientForm(false));
       setEditingPatient(null);
       setIsEditing(false);
-    } catch (error) {
-      console.error('Failed to save patient:', error);
-    }
+    } catch (error) {}
   };
 
   return (
     <div className="w-full bg-gray-50 p-4 sm:p-6">
-      <div className="space-y-4"> {/* removed max-w-7xl mx-auto */}
+      <div className="space-y-4">
+        {' '}
+        {/* removed max-w-7xl mx-auto */}
         <h2 className="text-lg sm:text-xl font-semibold text-gray-900">Manage Patients</h2>
-
         <button
           onClick={handleAddPatient}
           className="flex items-center gap-2 text-blue-600 font-medium text-sm border border-gray-200 rounded-md px-4 py-3 bg-white hover:bg-blue-50 transition"
@@ -164,7 +163,6 @@ export default function PatientsPage() {
           <HiPlus className="w-5 h-5" />
           ADD A NEW PATIENT
         </button>
-
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
           {familyMembers.map((p) => (
             <PatientCard
@@ -183,6 +181,5 @@ export default function PatientsPage() {
         isEditing={isEditing}
       />
     </div>
-
   );
 }
