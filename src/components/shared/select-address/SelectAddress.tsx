@@ -399,10 +399,9 @@ export default function SelectAddress({ onEdit, onDelete, showGrayButton }: Prop
   // Show empty state if no addresses
   if (localAddresses.length === 0) {
     return (
-      <div className="w-full">
+      <div className="w-full ">
         <h2 className="text-lg md:text-xl font-semibold mb-4">Select Delivery Address</h2>
-        <div className="text-center py-8">
-          <p className="text-gray-500 mb-4">No addresses found</p>
+        <div className="text-center py-8 flex item-center justify-center">
           <AddressDrawer
             onAdd={handleAddAddress}
             buttonLabel="Add Your First Address"

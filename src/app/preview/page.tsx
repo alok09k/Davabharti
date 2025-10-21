@@ -47,6 +47,7 @@ export default function PreviewPage() {
 
     const payload: CreateProductOrderPayload = {
       deliveryAddress: sanitizedAddress,
+      paymentMethod: selectedPayment,
       items: currentCart.items.map((item) => ({
         medicineId: item.medicine.id,
         quantity: item.quantity,
@@ -148,8 +149,8 @@ export default function PreviewPage() {
                           <input
                             type="radio"
                             value="online"
-                            checked={field.value === 'online'}
-                            onChange={() => field.onChange('online')}
+                            checked={field.value === 'Online'}
+                            onChange={() => field.onChange('Online')}
                             className="text-primary focus:ring-primary"
                           />
                           <span className="text-gray-700 text-sm">Online Payment</span>
@@ -158,8 +159,8 @@ export default function PreviewPage() {
                           <input
                             type="radio"
                             value="cod"
-                            checked={field.value === 'cod'}
-                            onChange={() => field.onChange('cod')}
+                            checked={field.value === 'COD'}
+                            onChange={() => field.onChange('COD')}
                             className="text-primary focus:ring-primary"
                           />
                           <span className="text-gray-700 text-sm">Cash on Delivery (COD)</span>

@@ -727,6 +727,7 @@ import { FcGoogle } from 'react-icons/fc';
 import { House, X } from 'lucide-react';
 import { useModal } from '@/context/ModalContext';
 import { useRouter } from 'next/navigation';
+import { useAppSelector } from '@/store/hooks';
 
 interface AuthLayoutProps {
   type: 'login' | 'signup' | 'otp';
@@ -775,6 +776,10 @@ export const bannerItems = [
   },
 ];
 
+
+
+
+
 const AuthLayout: React.FC<AuthLayoutProps> = ({
   type,
   onSubmit,
@@ -789,26 +794,27 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
   onResend,
 }) => {
   const { closeAuthModal } = useModal();
-  const router=useRouter()
+  const router = useRouter()
   const isLogin = type === 'login';
   const title = isLogin ? 'Login' : type === 'signup' ? 'Sign Up' : 'Enter OTP';
+  const saveMobile = useAppSelector((state) => state.userProfile.saveMobile)
   const description = isLogin
     ? 'Get access to your orders, lab tests & doctor consultations'
     : type === 'signup'
-    ? 'Please enter your Mobile number to receive One Time Password (OTP)'
-    : 'Enter the OTP sent to your mobile number';
- function handleBackToHome (){
-  router.push("/")
-  closeAuthModal()
- }
+      ? 'Please enter your Mobile number to receive One Time Password (OTP)'
+      : `We have sent an OTP on +91${saveMobile}`;
+  function handleBackToHome() {
+    router.push("/")
+    closeAuthModal()
+  }
   return (
     <div className="relative w-full h-full flex items-center justify-center">
       {/* Close button for modal */}
       <button
-       onClick={handleBackToHome}
+        onClick={handleBackToHome}
         className="absolute top-2 left-2 md:top-4 md:left-4 z-20 p-1 md:p-2 rounded-full bg-gray-100 md:bg-white md:hover:gray-300 hover:bg-gray-200 transition-colors"
       >
-      
+
         <House className="w-4 h-4 md:w-5 md:h-5" />
       </button>
       <button
@@ -842,16 +848,33 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
         {/* Form Section - Centered on both mobile and desktop */}
         <div className="w-full md:w-1/2 flex flex-col px-4 md:px-8 py-6 md:py-8 bg-white overflow-y-auto justify-center">
           <div className="w-full max-w-md mx-auto">
-            
+
             {/* Title & Description - Reduced bottom margin */}
             <div className="flex flex-col items-center text-center mb-6 md:mb-8">
               <h1 className="text-2xl md:text-3xl font-extrabold text-gray-900 tracking-tight">{title}</h1>
-              <p className="text-gray-500 mt-2 text-sm md:text-base max-w-md">{description}</p>
+              {/* <p className="text-gray-500 mt-2 text-sm md:text-base max-w-md">{description}</p> */}
+              {type === 'otp' ? (
+                <div className="flex items-center gap-2 mt-2">
+                  <p className="text-gray-600 text-sm md:text-base">
+                    OTP sent to <span className="font-semibold">+91 {saveMobile}</span>
+                  </p>
+                  <button
+                    className="text-primary font-semibold text-sm hover:underline cursor-pointer"
+                  >
+                    Change
+                  </button>
+                </div>
+              ) : (
+                <p className="text-gray-500 mt-2 text-sm md:text-base max-w-md">
+                  {description}
+                </p>
+              )}
+
             </div>
 
             {/* Inputs + Actions - Reduced spacing */}
             <div className={`flex flex-col w-full ${type === 'otp' ? 'space-y-4' : 'space-y-4'}`}>
-              
+
               {type !== 'otp' && (
                 <>
                   <button
@@ -861,7 +884,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
                     <FcGoogle className="text-xl" />
                     Continue with Google
                   </button>
-                  
+
                   {/* OR separator - Reduced margin */}
                   <div className="flex justify-center mt-1">
                     <p className="text-sm text-gray-400 font-medium">OR</p>
@@ -893,9 +916,8 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
               {/* Error / Success Messages */}
               {(error || success) && (
                 <p
-                  className={`text-center text-sm ${
-                    error ? 'text-red-500' : 'text-green-600'
-                  }`}
+                  className={`text-center text-sm ${error ? 'text-red-500' : 'text-green-600'
+                    }`}
                 >
                   {error || success}
                 </p>
@@ -905,11 +927,10 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
               <button
                 onClick={onSubmit}
                 disabled={loading}
-                className={`w-full py-3 text-base font-semibold rounded-lg text-white flex justify-center items-center gap-2 transition-all shadow-md ${
-                  loading
-                    ? 'bg-primary/70 cursor-not-allowed'
-                    : 'bg-primary hover:bg-primary/90 hover:shadow-lg'
-                }`}
+                className={`w-full py-3 text-base font-semibold rounded-lg text-white flex justify-center items-center gap-2 transition-all shadow-md ${loading
+                  ? 'bg-primary/70 cursor-not-allowed'
+                  : 'bg-primary hover:bg-primary/90 hover:shadow-lg'
+                  }`}
               >
                 {loading ? (
                   <>

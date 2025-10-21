@@ -241,6 +241,7 @@ interface UserProfileState {
   showPatientForm: boolean;
   showReqMedicineModal: boolean;
   showSidebarOpen: boolean;
+  saveMobile: string | null;
   loading: boolean;
   error?: string;
   successMessage?: string;
@@ -253,6 +254,7 @@ const initialState: UserProfileState = {
   selectedAddressForOrder: null,
   selectedFamilyMemberForOrder: [],
   showPatientForm: false,
+  saveMobile: null,
   showReqMedicineModal: false,
   showSidebarOpen: false,
   loading: false,
@@ -293,6 +295,9 @@ const userProfileSlice = createSlice({
     },
     setShowSidebarOpen: (state, action) => {
       state.showSidebarOpen = action.payload; // 👈 boolean true/false
+    },
+    setSaveMobile: (state, action) => {
+      state.saveMobile = action.payload; 
     },
     clearSelectedAddressForOrder: (state) => {
       state.selectedAddressForOrder = null;
@@ -464,6 +469,7 @@ export const {
   setShowReqMedicineModal,
   setShowSidebarOpen,
   togglePatientForm,
+  setSaveMobile
 } = userProfileSlice.actions;
 
 export default userProfileSlice.reducer;

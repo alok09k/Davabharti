@@ -95,6 +95,7 @@ export interface CreateProductOrderPayload {
   items: { medicineId: string; quantity: number }[];
   prescription?: string[];
   familyMemberIds?: string[];
+  paymentMethod: string;
 }
 
 // ✅ Create prescription order payload

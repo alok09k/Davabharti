@@ -18,6 +18,8 @@ import {
 } from 'lucide-react';
 import Image from 'next/image';
 import { format } from 'date-fns';
+import Link from 'next/link';
+import { GoArrowLeft } from 'react-icons/go';
 
 const OrderDetailPage = () => {
   const { id } = useParams();
@@ -33,7 +35,7 @@ const OrderDetailPage = () => {
 
   const { selectedOrder, loading, error } = useAppSelector((state) => state.order);
 
-   if (loading)
+  if (loading)
     return (
       <div className="flex items-center justify-center lg:ml-100 lg:mt-50">
         <div role="status">
@@ -66,6 +68,19 @@ const OrderDetailPage = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50/30 px-4 py-8">
+
+      <div className="flex items-center mb-5">
+        <Link href="/user/orders">
+          <button
+            type="button"
+            className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-md shadow-sm text-gray-700 hover:bg-gray-50 transition-all duration-200 cursor-pointer"
+          >
+            <GoArrowLeft className="text-lg" />
+            <span className="font-medium">Back</span>
+          </button>
+        </Link>
+      </div>
+
       <div className="max-w-6xl mx-auto">
         {/* Header with gradient */}
         <div className="bg-white   shadow-sm border p-6 mb-8 text-white  rounded-lg">

@@ -9,6 +9,7 @@ import Link from 'next/link';
 import Loader from '@/components/ui/loader';
 import emptyCart from '@/assets/emptyCart.png'
 import Image from 'next/image';
+import { fetchMe } from '@/features/auth/authThunks';
 
 export default function Cart() {
   const dispatch = useAppDispatch();
@@ -16,16 +17,8 @@ export default function Cart() {
 
   useEffect(() => {
     dispatch(fetchCart());
+    dispatch(fetchMe())
   }, [dispatch]);
-
-  if (error) {
-    return <div className="text-center text-red-600 py-10">{error}</div>;
-  }
-
-  if (loading) {
-    return <div className="text-center py-10"> <Loader /> </div>;
-  }
-
 
   if (!carts || carts.length === 0) {
     return <div className="w-full flex flex-col items-center justify-center py-10">
@@ -36,6 +29,15 @@ export default function Cart() {
     </div>
       ;
   }
+
+  if (error) {
+    return <div className="text-center text-red-600 py-10">{error}</div>;
+  }
+
+  if (loading) {
+    return <div className="text-center py-10"> <Loader /> </div>;
+  }
+
 
   // Usually API returns one active cart, but handle multiple safely
   const currentCart = carts[0];

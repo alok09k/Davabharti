@@ -3,6 +3,7 @@ import { sendOtp, verifyOtp, fetchMe } from '../authThunks';
 import { logout as logoutAction, setUser } from '../authSlice';
 import { selectAuthUser, selectIsAuthenticated, selectAuthLoading } from '../authSelectors';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { setSaveMobile } from '@/features/user-profile/userProfileSlice';
 
 export const useAuth = () => {
   const dispatch = useAppDispatch();
@@ -12,10 +13,13 @@ export const useAuth = () => {
 
   const requestOtp = useCallback(
     (phone: string, purpose: 'SIGNUP' | 'LOGIN' | 'RESET') => {
+      dispatch(setSaveMobile(phone));
       return dispatch(sendOtp({ phone_number: phone, purpose }));
     },
     [dispatch]
   );
+
+
 
   const verifyOtpCode = useCallback(
     (phone: string, otp: string) => {
