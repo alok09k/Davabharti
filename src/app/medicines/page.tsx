@@ -1185,7 +1185,7 @@ export default Medicines;
 //   };
 // }
 
-// const MedicineCardCell: React.FC<CellProps> = ({ columnIndex, rowIndex, style, data }) => {
+// const MedicineCardCell = ({ columnIndex, rowIndex, style, data }: CellProps) => {
 //   const { medicines, columnCount } = data;
 //   const index = rowIndex * columnCount + columnIndex;
   
@@ -1535,27 +1535,20 @@ export default Medicines;
 //           <div ref={gridContainerRef} className="flex-1 min-h-[600px]">
 //             {gridDimensions.width > 0 && medicines.length > 0 && (
 //               <Grid
-//   columnCount={columnCount}
-//   columnWidth={columnWidth}
-//   height={gridDimensions.height}
-//   rowCount={rowCount}
-//   rowHeight={rowHeight}
-//   width={gridDimensions.width}
-//   itemData={{
-//     medicines,
-//     columnCount,
-//   }}
-//   className="scrollbar-hidden"
-// >
-//   {({ columnIndex, rowIndex, style }: { columnIndex: number; rowIndex: number; style: React.CSSProperties }) => (
-//     <MedicineCardCell
-//       columnIndex={columnIndex}
-//       rowIndex={rowIndex}
-//       style={style}
-//       data={{ medicines, columnCount }}
-//     />
-//   )}
-// </Grid>
+//                 columnCount={columnCount}
+//                 columnWidth={columnWidth}
+//                 height={gridDimensions.height}
+//                 rowCount={rowCount}
+//                 rowHeight={rowHeight}
+//                 width={gridDimensions.width}
+//                 itemData={{
+//                   medicines,
+//                   columnCount,
+//                 }}
+//                 className="scrollbar-hidden"
+//               >
+//                 {MedicineCardCell}
+//               </Grid>
 //             )}
 //             {medicines.length === 0 && !loading && (
 //               <div className="text-center py-12 text-gray-500">

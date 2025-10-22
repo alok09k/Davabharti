@@ -50,6 +50,7 @@ import ImageZoom from '@/components/shared/zoom-image/ImageZoom';
 
 import RequestMedicineModal from '@/components/shared/requestmedicinemodal/RequestMedicineModal';
 import { setShowReqMedicineModal } from '@/features/user-profile/userProfileSlice';
+import { useAuthModal } from '@/hooks/useAuthModal';
 
 const faqData = [
   {
@@ -82,6 +83,7 @@ const medicine = () => {
   const { id } = useParams(); // Extract ID from URL
   const dispatch = useAppDispatch();
   const router = useRouter();
+  const { openLogin } = useAuthModal();
   //   useEffect(() => {
   //     if (id) {
   //         dispatch(fetchMedicineById(id as string)); // Fetch medicine by ID
@@ -127,7 +129,7 @@ const medicine = () => {
 
     if (!token) {
       alert('You must be logged in to add items to the cart.');
-      router.push('/login'); // redirect to login page
+     openLogin(window.location.pathname);
       return;
     }
 
