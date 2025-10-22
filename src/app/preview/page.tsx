@@ -12,6 +12,7 @@ import type { CreateProductOrderPayload } from '@/features/order/types';
 import Loader from '@/components/ui/loader';
 import { GoArrowLeft } from "react-icons/go";
 import { useRouter } from 'next/navigation';
+import { initiatePaymentApi } from '@/features/order/orderApi';
 
 interface BillingSummaryForm {
   paymentOption: 'Online' | 'COD'; // ⚠️ match API
@@ -36,25 +37,65 @@ export default function PreviewPage() {
     dispatch(fetchCart());
   }, [dispatch]);
 
-  const confirmOrderHandler = async (data: BillingSummaryForm) => {
-    if (!currentCart || !address) return;
+  // const confirmOrderHandler = async (data: BillingSummaryForm) => {
+  //   if (!currentCart || !address) return;
 
-    const { id, is_default, ...sanitizedAddress } = address;
+  //   const { id, is_default, ...sanitizedAddress } = address;
 
-    const payload: CreateProductOrderPayload = {
-      deliveryAddress: sanitizedAddress,
-      paymentMethod: data.paymentOption,
-      items: currentCart.items.map((item) => ({
-        medicineId: item.medicine.id,
-        quantity: item.quantity,
-      })),
-      familyMemberIds: selectedFamilyMemberForOrder,
-      prescription: orderSelectedPrescription?.length > 0 ? orderSelectedPrescription : undefined,
-    };
+  //   const payload: CreateProductOrderPayload = {
+  //     deliveryAddress: sanitizedAddress,
+  //     paymentMethod: data.paymentOption,
+  //     items: currentCart.items.map((item) => ({
+  //       medicineId: item.medicine.id,
+  //       quantity: item.quantity,
+  //     })),
+  //     familyMemberIds: selectedFamilyMemberForOrder,
+  //     prescription: orderSelectedPrescription?.length > 0 ? orderSelectedPrescription : undefined,
+  //   };
 
-    await dispatch(createProductOrder(payload)).unwrap();
-    router.push('/user/orders');
+  //   await dispatch(createProductOrder(payload)).unwrap();
+  //   router.push('/user/orders');
+  // };
+
+const confirmOrderHandler = async (data: BillingSummaryForm) => {
+  if (!currentCart || !address) return;
+
+  const { id, is_default, ...sanitizedAddress } = address;
+
+  const payload: CreateProductOrderPayload = {
+    deliveryAddress: sanitizedAddress,
+    paymentMethod: data.paymentOption,
+    items: currentCart.items.map((item) => ({
+      medicineId: item.medicine.id,
+      quantity: item.quantity,
+    })),
+    familyMemberIds: selectedFamilyMemberForOrder,
+    prescription:
+      orderSelectedPrescription?.length > 0 ? orderSelectedPrescription : undefined,
   };
+
+  try {
+    const order = await dispatch(createProductOrder(payload)).unwrap();
+
+    // ✅ COD → redirect immediately
+    if (data.paymentOption === 'COD') {
+      router.push('/user/orders');
+      return;
+    }
+
+    // ✅ Online Payment → initiate backend payment flow
+    const returnUrl = `${window.location.origin}/payment/success`; // or `/payment/status`
+    const paymentData = await initiatePaymentApi(order.orderId, returnUrl);
+
+    // If backend returns redirect URL:
+    if (paymentData?.redirectUrl) {
+      window.location.href = paymentData.redirectUrl;
+    }
+  } catch (error) {
+    console.error('Order failed:', error);
+  }
+};
+
 
   if (loading)
     return (

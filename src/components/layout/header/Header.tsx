@@ -373,9 +373,7 @@ function Header() {
               <div className="flex flex-1 items-center">
                 <SearchBar />
 
-                <button className="bg-primary p-3 rounded-md ml-2 cursor-pointer">
-                  <FiSearch className="text-white text-xl" />
-                </button>
+              
               </div>
 
               {/* Right Section */}

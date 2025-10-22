@@ -69,19 +69,35 @@ import type {
 } from './types';
 
 // ✅ Create product order
+// export const createProductOrder = createAsyncThunk<
+//   string,
+//   CreateProductOrderPayload,
+//   { rejectValue: string }
+// >('order/createProductOrder', async (payload, thunkAPI) => {
+//   try {
+//     return await createProductOrderApi(payload);
+//   } catch (err: any) {
+//     return thunkAPI.rejectWithValue(
+//       err?.response?.data?.message ?? 'Failed to create product order'
+//     );
+//   }
+// });
 export const createProductOrder = createAsyncThunk<
-  string,
+  { orderId: string; message: string },
   CreateProductOrderPayload,
   { rejectValue: string }
 >('order/createProductOrder', async (payload, thunkAPI) => {
   try {
     return await createProductOrderApi(payload);
+    
   } catch (err: any) {
     return thunkAPI.rejectWithValue(
       err?.response?.data?.message ?? 'Failed to create product order'
     );
   }
 });
+
+
 
 // ✅ Create prescription order
 export const createPrescriptionOrder = createAsyncThunk<

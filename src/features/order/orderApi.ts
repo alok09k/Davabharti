@@ -41,11 +41,26 @@ import type {
 } from './types';
 
 // ✅ Create product order
+// export const createProductOrderApi = async (
+//   payload: CreateProductOrderPayload
+// ): Promise<string> => {
+//   const { data } = await api.post<CreateOrderResponse>(ENDPOINTS.ORDER.CREATE_PRODUCT, payload);
+//   return data.message;
+// };
 export const createProductOrderApi = async (
   payload: CreateProductOrderPayload
-): Promise<string> => {
-  const { data } = await api.post<CreateOrderResponse>(ENDPOINTS.ORDER.CREATE_PRODUCT, payload);
-  return data.message;
+): Promise<{ orderId: string; message: string }> => {
+  const { data } = await api.post<CreateOrderResponse & { data: { orderId: string } }>(
+    ENDPOINTS.ORDER.CREATE_PRODUCT,
+    payload
+  );
+  return { orderId: data.data.orderId, message: data.message };
+};
+
+// ✅ Initiate payment
+export const initiatePaymentApi = async (orderId: string, returnUrl: string) => {
+  const { data } = await api.get(`/payment/initiate?orderId=${orderId}&returnUrl=${returnUrl}`);
+  return data; // backend may redirect or send redirect URL
 };
 
 // ✅ Create prescription order
