@@ -1,9 +1,9 @@
-// "use client";
+// 'use client';
 
-// import React, { useRef, useState } from "react";
-// import Image from "next/image";
+// import React, { useRef, useState, useEffect } from 'react';
+// import Image from 'next/image';
 
-// type PreviewPosition = "right" | "above" | "inside";
+// type PreviewPosition = 'right' | 'above' | 'inside';
 
 // interface ImageZoomProps {
 //   src: string;
@@ -19,16 +19,24 @@
 
 // export default function ImageZoom({
 //   src,
-//   alt = "",
+//   alt = '',
 //   width = 600,
 //   height = 600,
 //   zoomScale = 2,
 //   previewSize = 320,
-//   previewPosition = "right",
+//   previewPosition = 'right',
 // }: ImageZoomProps) {
 //   const containerRef = useRef<HTMLDivElement | null>(null);
 //   const [isHover, setIsHover] = useState(false);
 //   const [pos, setPos] = useState({ x: 50, y: 50 });
+//   const [isMobile, setIsMobile] = useState(false);
+
+//   useEffect(() => {
+//     const handleResize = () => setIsMobile(window.innerWidth < 1024);
+//     handleResize();
+//     window.addEventListener('resize', handleResize);
+//     return () => window.removeEventListener('resize', handleResize);
+//   }, []);
 
 //   const handleMouseMove = (e: React.MouseEvent) => {
 //     const el = containerRef.current;
@@ -42,52 +50,51 @@
 //   };
 
 //   const getPreviewStyle = (): React.CSSProperties => {
-//     if (previewPosition === "inside") {
+//     if (previewPosition === 'inside') {
 //       return {
-//         position: "absolute",
+//         position: 'absolute',
 //         inset: 0,
 //         backgroundImage: `url(${src})`,
-//         backgroundRepeat: "no-repeat",
+//         backgroundRepeat: 'no-repeat',
 //         backgroundPosition: `${pos.x}% ${pos.y}%`,
 //         backgroundSize: `${zoomScale * 100}%`,
 //         borderRadius: 8,
 //       };
 //     }
 
-//     // On mobile: above
-//     const isMobile = window.innerWidth < 1024;
-//     if (isMobile || previewPosition === "above") {
+//     // Mobile: top-right inside container, smaller
+//     if (isMobile) {
+//       const size = previewSize / 2; // smaller than desktop
 //       return {
-//         position: "absolute",
-//         bottom: "100%",
-//         left: 0,
-//         width: "100%",
-//         height: `${previewSize}px`,
+//         position: 'absolute',
+//         top: 8,
+//         right: 8,
+//         width: `${size}px`,
+//         height: `${size}px`,
 //         backgroundImage: `url(${src})`,
-//         backgroundRepeat: "no-repeat",
+//         backgroundRepeat: 'no-repeat',
 //         backgroundPosition: `${pos.x}% ${pos.y}%`,
 //         backgroundSize: `${zoomScale * 100}%`,
-//         boxShadow: "0 8px 24px rgba(0,0,0,0.12)",
+//         boxShadow: '0 4px 12px rgba(0,0,0,0.12)',
 //         borderRadius: 8,
-//         marginBottom: 12,
-//         zIndex: 50,
+//         zIndex: 20,
 //       };
 //     }
 
-//     // Default: right
+//     // Desktop: right side
 //     return {
-//       position: "absolute",
+//       position: 'absolute',
 //       top: 0,
 //       left: `calc(100% + 12px)`,
 //       width: `${previewSize}px`,
 //       height: `${previewSize}px`,
 //       backgroundImage: `url(${src})`,
-//       backgroundRepeat: "no-repeat",
+//       backgroundRepeat: 'no-repeat',
 //       backgroundPosition: `${pos.x}% ${pos.y}%`,
 //       backgroundSize: `${zoomScale * 100}%`,
-//       boxShadow: "0 8px 24px rgba(0,0,0,0.12)",
+//       boxShadow: '0 8px 24px rgba(0,0,0,0.12)',
 //       borderRadius: 8,
-//       zIndex: 50,
+//       zIndex: 20,
 //     };
 //   };
 
@@ -98,40 +105,31 @@
 //       onMouseLeave={() => setIsHover(false)}
 //       onMouseMove={handleMouseMove}
 //       className="relative w-full max-w-full"
-//       style={{
-//         width: "100%",
-//         height: "auto",
-//         overflow: "visible",
-//       }}
+//       style={{ width: '100%', height: 'auto', overflow: 'visible' }}
 //     >
 //       {/* Main image wrapper */}
-//       <div
-//         className="relative w-full"
-//         style={{
-//           aspectRatio: `${width} / ${height}`,
-//         }}
-//       >
+//       <div className="relative w-full" style={{ aspectRatio: `${width} / ${height}` }}>
 //         <Image
 //           src={src}
 //           alt={alt}
 //           fill
-//           style={{ objectFit: "contain" }} // ensures it fits container
+//           style={{ objectFit: 'contain' }}
 //           sizes="(min-width:1024px) 50vw, 100vw"
 //           priority
 //         />
 
 //         {/* Optional lens indicator */}
-//         {isHover && (
+//         {isHover && !isMobile && (
 //           <div
-//             className="pointer-events-none hidden lg:block"
+//             className="pointer-events-none"
 //             style={{
-//               position: "absolute",
+//               position: 'absolute',
 //               width: 80,
 //               height: 80,
 //               borderRadius: 8,
-//               border: "2px solid rgba(59,130,246,0.35)",
-//               backgroundColor: "rgba(59,130,246,0.06)",
-//               transform: "translate(-50%,-50%)",
+//               border: '2px solid rgba(59,130,246,0.35)',
+//               backgroundColor: 'rgba(59,130,246,0.06)',
+//               transform: 'translate(-50%,-50%)',
 //               left: `${pos.x}%`,
 //               top: `${pos.y}%`,
 //             }}
@@ -139,18 +137,16 @@
 //         )}
 
 //         {/* Zoom preview */}
-//         {isHover && (
-//           <div className="block" style={getPreviewStyle()} />
-//         )}
+//         {isHover && <div style={getPreviewStyle()} />}
 //       </div>
 //     </div>
 //   );
 // }
 
+
 'use client';
 
 import React, { useRef, useState, useEffect } from 'react';
-import Image from 'next/image';
 
 type PreviewPosition = 'right' | 'above' | 'inside';
 
@@ -211,9 +207,8 @@ export default function ImageZoom({
       };
     }
 
-    // Mobile: top-right inside container, smaller
     if (isMobile) {
-      const size = previewSize / 2; // smaller than desktop
+      const size = previewSize / 2;
       return {
         position: 'absolute',
         top: 8,
@@ -230,7 +225,6 @@ export default function ImageZoom({
       };
     }
 
-    // Desktop: right side
     return {
       position: 'absolute',
       top: 0,
@@ -254,20 +248,35 @@ export default function ImageZoom({
       onMouseLeave={() => setIsHover(false)}
       onMouseMove={handleMouseMove}
       className="relative w-full max-w-full"
-      style={{ width: '100%', height: 'auto', overflow: 'visible' }}
+      style={{
+        width: '100%',
+        height: 'auto',
+        overflow: 'visible',
+      }}
     >
       {/* Main image wrapper */}
-      <div className="relative w-full" style={{ aspectRatio: `${width} / ${height}` }}>
-        <Image
+      <div
+        className="relative w-full flex items-center justify-center bg-white"
+        style={{
+          aspectRatio: `${width} / ${height}`,
+          borderRadius: 8,
+          
+        }}
+      >
+        <img
           src={src}
           alt={alt}
-          fill
-          style={{ objectFit: 'contain' }}
-          sizes="(min-width:1024px) 50vw, 100vw"
-          priority
+          draggable={false}
+          style={{
+            maxWidth: '100%',
+            maxHeight: '100%',
+            objectFit: 'contain',
+            objectPosition: 'center',
+            display: 'block',
+          }}
         />
 
-        {/* Optional lens indicator */}
+        {/* Lens indicator (desktop only) */}
         {isHover && !isMobile && (
           <div
             className="pointer-events-none"
