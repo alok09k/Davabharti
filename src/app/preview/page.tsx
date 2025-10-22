@@ -13,41 +13,37 @@ import Loader from '@/components/ui/loader';
 import { GoArrowLeft } from "react-icons/go";
 import { useRouter } from 'next/navigation';
 
-
-
-
 interface BillingSummaryForm {
-  paymentOption: 'online' | 'cod';
+  paymentOption: 'Online' | 'COD'; // ⚠️ match API
 }
 
 export default function PreviewPage() {
   const dispatch = useAppDispatch();
-  const router = useRouter()
+  const router = useRouter();
+
   const { control, handleSubmit, watch } = useForm<BillingSummaryForm>({
-    defaultValues: { paymentOption: 'online' },
+    defaultValues: { paymentOption: 'Online' }, // ⚠️ match API
   });
 
   const selectedPayment = watch('paymentOption');
+  const { carts, loading } = useAppSelector((state) => state.cart);
+  const { selectedAddressForOrder, selectedFamilyMemberForOrder } = useAppSelector((state) => state.userProfile);
+  const { orderSelectedPrescription } = useAppSelector((state) => state.prescription);
+  const currentCart = carts?.[0];
+  const address = selectedAddressForOrder;
 
   useEffect(() => {
     dispatch(fetchCart());
   }, [dispatch]);
 
-  const { carts, loading } = useAppSelector((state) => state.cart);
-  const currentCart = carts?.[0];
-
-  const { selectedAddressForOrder, selectedFamilyMemberForOrder } = useAppSelector((state) => state.userProfile);
-  const address = selectedAddressForOrder;
-
-  const { orderSelectedPrescription } = useAppSelector((state) => state.prescription);
-
-  const confirmOrderHandler = async () => {
+  const confirmOrderHandler = async (data: BillingSummaryForm) => {
     if (!currentCart || !address) return;
+
     const { id, is_default, ...sanitizedAddress } = address;
 
     const payload: CreateProductOrderPayload = {
       deliveryAddress: sanitizedAddress,
-      paymentMethod: selectedPayment,
+      paymentMethod: data.paymentOption,
       items: currentCart.items.map((item) => ({
         medicineId: item.medicine.id,
         quantity: item.quantity,
@@ -56,11 +52,9 @@ export default function PreviewPage() {
       prescription: orderSelectedPrescription?.length > 0 ? orderSelectedPrescription : undefined,
     };
 
-    ;
-    const res = await dispatch(createProductOrder(payload)).unwrap();
+    await dispatch(createProductOrder(payload)).unwrap();
     router.push('/user/orders');
   };
-
 
   if (loading)
     return (
@@ -73,13 +67,10 @@ export default function PreviewPage() {
     return <div className="text-center py-10">Your cart is empty.</div>;
   }
 
-
-
   return (
     <div className="bg-gray-50">
       <div className="mx-auto max-w-2xl sm:px-6 sm:py-5 lg:max-w-6xl lg:px-8">
-
-
+        {/* Back Button */}
         <div className="flex items-center pt-5">
           <Link href="/checkout">
             <button
@@ -97,20 +88,29 @@ export default function PreviewPage() {
           <h2 className="sr-only">Products purchased</h2>
           <div className="space-y-4">
             {currentCart.items.map((item: CartItem) => (
-              <PreviewCard key={item.id} item={item} />
+              <PreviewCard
+                key={item.id}
+                item={{
+                  ...item,
+                  medicine: {
+                    ...item.medicine,
+                    images: item.medicine.images ?? [], // ✅ fallback
+                  },
+                }}
+              />
             ))}
           </div>
         </div>
 
-        {/* Prescription section */}
+        {/* Prescription Section */}
         <div className="my-5">
           <PrescriptionSection />
         </div>
 
-        {/* Billing */}
+        {/* Billing Section */}
         <div className="mt-6">
           <form
-            onSubmit={handleSubmit((data) => }
+            onSubmit={handleSubmit(confirmOrderHandler)}
             className="bg-white px-4 py-6 sm:rounded-lg sm:px-6 lg:grid lg:grid-cols-12 lg:gap-x-8 lg:px-8 lg:py-4"
           >
             {/* 🏠 Address & Payment */}
@@ -120,19 +120,11 @@ export default function PreviewPage() {
                 <dt className="font-medium text-gray-900">Delivery address</dt>
                 <dd className="mt-3 text-gray-500 leading-relaxed">
                   <span className="block font-semibold text-gray-800">{address?.name}</span>
-                  {address?.address_line_1 && (
-                    <span className="block">{address.address_line_1}</span>
-                  )}
-                  {address?.address_line_2 && (
-                    <span className="block">{address.address_line_2}</span>
-                  )}
-                  <span className="block">
-                    {address?.city_district} - {address?.pincode}
-                  </span>
+                  {address?.address_line_1 && <span className="block">{address.address_line_1}</span>}
+                  {address?.address_line_2 && <span className="block">{address.address_line_2}</span>}
+                  <span className="block">{address?.city_district} - {address?.pincode}</span>
                   <span className="block">{address?.state}</span>
-                  <span className="block text-gray-600 text-xs mt-1">
-                    +91 {address?.phone_number}
-                  </span>
+                  <span className="block text-gray-600 text-xs mt-1">+91 {address?.phone_number}</span>
                 </dd>
               </div>
 
@@ -148,7 +140,7 @@ export default function PreviewPage() {
                         <label className="flex items-center gap-2 cursor-pointer">
                           <input
                             type="radio"
-                            value="online"
+                            value="Online"
                             checked={field.value === 'Online'}
                             onChange={() => field.onChange('Online')}
                             className="text-primary focus:ring-primary"
@@ -158,7 +150,7 @@ export default function PreviewPage() {
                         <label className="flex items-center gap-2 cursor-pointer">
                           <input
                             type="radio"
-                            value="cod"
+                            value="COD"
                             checked={field.value === 'COD'}
                             onChange={() => field.onChange('COD')}
                             className="text-primary focus:ring-primary"
@@ -194,8 +186,7 @@ export default function PreviewPage() {
               {/* Confirm Order Button */}
               <div className="pt-6">
                 <button
-                  type="button"
-                  onClick={confirmOrderHandler}
+                  type="submit"
                   className="w-full bg-primary text-white text-sm font-medium py-3 rounded-lg cursor-pointer transition-all"
                 >
                   Confirm Order

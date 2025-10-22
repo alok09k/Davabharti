@@ -233,7 +233,6 @@
 // export default Filter;
 
 
-
 'use client';
 
 import { memo, useEffect, useState } from 'react';
@@ -321,11 +320,25 @@ const Filter = ({
         }
       });
       
-      setSubCategoryOptions(allSubCategories);
+      // Remove duplicates in case same subcategory appears in multiple categories
+      const uniqueSubCategories = allSubCategories.filter((subCat, index, self) => 
+        index === self.findIndex(s => s.value === subCat.value)
+      );
+      
+      setSubCategoryOptions(uniqueSubCategories);
     } else {
       setSubCategoryOptions([]);
+      
+      // If no categories selected but subcategories are in appliedFilters, clear them
+      if (appliedFilters['subCategory'] && appliedFilters['subCategory'].length > 0) {
+        setAppliedFilters(prev => {
+          const updated = { ...prev };
+          delete updated['subCategory'];
+          return updated;
+        });
+      }
     }
-  }, [appliedFilters['category'], categories]);
+  }, [appliedFilters['category'], categories, setAppliedFilters]);
 
   // Build filter sections dynamically
   filterSections = [

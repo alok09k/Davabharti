@@ -14,18 +14,21 @@ import PrescriptionSection from '@/components/shared/prescription-section/Prescr
 import Loader from '@/components/ui/loader';
 import { GoArrowLeft } from 'react-icons/go';
 import PatientDrawer from '@/components/shared/patient-drawer/PatientDrawer';
-import { setShowPatientForm } from '@/features/user-profile/userProfileSlice';
+import { setSelectedAddressForOrder, setShowPatientForm } from '@/features/user-profile/userProfileSlice';
 import {
   createFamilyMember,
   deleteFamilyMember,
   updateFamilyMember,
 } from '@/features/user-profile/userProfileThunks';
+import { useRouter } from 'next/navigation';
 
 export default function Checkout() {
   const [showCoupon, setShowCoupon] = useState(false); // ✅ fixed typo
   const { user } = useAppSelector((state) => state.userProfile);
   const address = user?.addresses?.[0];
   const dispatch = useAppDispatch();
+
+  const router=useRouter()
   useEffect(() => {
     dispatch(fetchCart());
   }, []);
@@ -49,6 +52,11 @@ export default function Checkout() {
       setIsEditing(false);
     } catch (error) {}
   };
+
+ function handlePreview (){
+  if(!setSelectedAddressForOrder) return
+  router.push("/preview")
+ }
 
   if (loading)
     return (
@@ -142,11 +150,11 @@ export default function Checkout() {
                 Add Rs 156.88 worth of eligible items to get FREE Delivery
               </div>
 
-              <Link href="/preview">
-                <button className="mt-5 w-full bg-primary text-white font-semibold py-2.5 sm:py-3 rounded-md hover:bg-primary/90 transition cursor-pointer">
+             
+                <button onClick={handlePreview} disabled={!setSelectedAddressForOrder} className="mt-5 w-full bg-primary text-white font-semibold py-2.5 sm:py-3 rounded-md hover:bg-primary/90 transition cursor-pointer">
                   Preview Order
                 </button>
-              </Link>
+             
             </section>
           </div>
         </div>

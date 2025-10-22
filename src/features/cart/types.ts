@@ -8,6 +8,7 @@ export interface CartItem {
     productCode: string;
     prescriptionRequired: boolean;
     packagingSize: string;
+    images?: string[];
   };
 }
 

@@ -54,6 +54,7 @@ const MedicineCard: React.FC<MedicineCardProps> = ({ product }) => {
           src={imageUrl}
           className="aspect-square rounded-lg bg-gray-100 object-cover w-full h-auto group-hover:opacity-80 transition-opacity duration-200"
           onClick={() => handleClick(product.id)}
+          loading='lazy'
         />
 
         {product.in_stock ? (
