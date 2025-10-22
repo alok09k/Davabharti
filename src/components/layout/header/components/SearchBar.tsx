@@ -8,6 +8,8 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchMedicines } from '@/features/medicines/medicinesThunks';
 import { clearMedicines } from '@/features/medicines/medicinesSlice';
 import debounce from '@/utility/debounce';
+import { FaCross } from 'react-icons/fa';
+import { IoMdClose } from "react-icons/io";
 
 export default function SearchBar() {
   const dispatch = useAppDispatch();
@@ -43,6 +45,13 @@ export default function SearchBar() {
     return () => document.removeEventListener('click', handleClickOutside);
   }, []);
 
+  const crossHandler = () => {
+    setQuery('');                // Clear input
+    setShowDropdown(false);      // Hide dropdown
+    dispatch(clearMedicines());  // Clear search results
+  };
+
+
   return (
     <div ref={containerRef} className="relative w-full max-w-xl">
       {/* 🔍 Search input */}
@@ -57,7 +66,14 @@ export default function SearchBar() {
           className="flex-1 outline-none bg-transparent text-sm placeholder-gray-500 py-1"
           aria-label="Search for medicines"
         />
+        {query && (
+          <IoMdClose
+            className="text-gray-600 text-xl cursor-pointer"
+            onClick={crossHandler}
+          />
+        )}
       </div>
+
 
       {/* 🔽 Dropdown results */}
       {showDropdown && (
@@ -78,8 +94,8 @@ export default function SearchBar() {
             const discount =
               med.mrp && med.sale_price
                 ? Math.round(
-                    ((parseFloat(med.mrp) - parseFloat(med.sale_price)) / parseFloat(med.mrp)) * 100
-                  )
+                  ((parseFloat(med.mrp) - parseFloat(med.sale_price)) / parseFloat(med.mrp)) * 100
+                )
                 : 0;
 
             return (
@@ -135,9 +151,8 @@ export default function SearchBar() {
                 {/* Right section */}
                 <div className="hidden sm:flex flex-col items-end text-xs">
                   <span
-                    className={`${
-                      med.in_stock ? 'text-green-600 font-medium' : 'text-red-500 font-medium'
-                    }`}
+                    className={`${med.in_stock ? 'text-green-600 font-medium' : 'text-red-500 font-medium'
+                      }`}
                   >
                     {med.in_stock ? 'In Stock' : 'Out of Stock'}
                   </span>

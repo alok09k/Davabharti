@@ -14,6 +14,7 @@ import { fetchSectionsApi } from '@/features/sections/sectionsApi';
 import { mapMedicinesToProducts } from '@/features/sections/mapper';
 import type { SectionsApiResponse } from '@/features/sections/types';
 import CategorySection from '@/components/shared/page-components/Category/CategorySection';
+import SectionTemp from './home/components/SectionTemp';
 
 export const metadata = {
   title: 'Davbharti',
@@ -223,6 +224,16 @@ export default async function Home() {
       {/* ✅ Render sorted, filtered dynamic sections */}
       {sections.map((section) => (
         <Section
+          key={section.id}
+          title={section.name}
+          products={mapMedicinesToProducts(section.medicines)}
+          seeAllFilter={section.see_all_filter ?? section.id}
+        />
+      ))}
+
+      {/* temp section */}
+      {sections.map((section) => (
+        <SectionTemp
           key={section.id}
           title={section.name}
           products={mapMedicinesToProducts(section.medicines)}

@@ -110,7 +110,7 @@ export default function PreviewPage() {
         {/* Billing */}
         <div className="mt-6">
           <form
-            onSubmit={handleSubmit((data) => }
+            onSubmit={() => handleSubmit((data) )}
             className="bg-white px-4 py-6 sm:rounded-lg sm:px-6 lg:grid lg:grid-cols-12 lg:gap-x-8 lg:px-8 lg:py-4"
           >
             {/* 🏠 Address & Payment */}

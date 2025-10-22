@@ -801,13 +801,13 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
       {/* Close button for modal */}
       <button
         onClick={handleBackToHome}
-        className="absolute top-2 left-2 md:top-4 md:left-4 z-20 p-1 md:p-2 rounded-full bg-gray-100 md:bg-white md:hover:gray-300 hover:bg-gray-200 transition-colors"
+        className="absolute top-2 left-2 md:top-4 md:left-4 z-20 p-1 md:p-2 rounded-full bg-gray-100 md:bg-white md:hover:gray-300 hover:bg-gray-200 transition-colors cursor-pointer"
       >
         <House className="w-4 h-4 md:w-5 md:h-5" />
       </button>
       <button
         onClick={closeAuthModal}
-        className="absolute top-2 right-2 md:top-4 md:right-4 z-20 p-1 md:p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
+        className="absolute top-2 right-2 md:top-4 md:right-4 z-20 p-1 md:p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors cursor-pointer"
       >
         <X className="w-4 h-4 md:w-5 md:h-5" />
       </button>
@@ -862,7 +862,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
                 <>
                   <button
                     onClick={onGoogleLogin}
-                    className="w-full text-sm md:text-base border border-gray-300 text-gray-600 rounded-lg px-4 py-3 flex items-center justify-center gap-3 hover:bg-gray-50 transition-all shadow-sm hover:shadow-md"
+                    className="w-full text-sm md:text-base border border-gray-300 text-gray-600 rounded-lg px-4 py-3 flex items-center justify-center gap-3 hover:bg-gray-50 transition-all shadow-sm hover:shadow-md cursor-pointer"
                   >
                     <FcGoogle className="text-xl" />
                     Continue with Google
@@ -908,7 +908,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
               <button
                 onClick={onSubmit}
                 disabled={loading}
-                className={`w-full py-3 text-base font-semibold rounded-lg text-white flex justify-center items-center gap-2 transition-all shadow-md ${
+                className={`w-full py-3 text-base font-semibold rounded-lg text-white flex justify-center items-center gap-2 transition-all shadow-md cursor-pointer ${
                   loading
                     ? 'bg-primary/70 cursor-not-allowed'
                     : 'bg-primary hover:bg-primary/90 hover:shadow-lg'
@@ -918,7 +918,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
                   <>
                     <svg
                       className="animate-spin h-4 w-4 text-white"
-                      xmlns="http://www.w3.org/2000/svg"
+                      // xmlns="http://www.w3.org/2000/svg"
                       fill="none"
                       viewBox="0 0 24 24"
                     >

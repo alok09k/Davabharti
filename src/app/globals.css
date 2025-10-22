@@ -257,3 +257,9 @@ body.hydrated .hydrated-show {
   display: inline-block;
   animation: marquee 15s linear infinite;
 }
+
+/* Hide shadcn default dialog close button */
+button[data-dialog-close] {
+  display: none !important;
+}
+
