@@ -54,14 +54,14 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onClick }) => {
           {discountedPrice ? (
             <>
               <h3 className="text-red-400 font-semibold text-start text-[12px] md:text-[16px] tracking-[0.03em] word-spacing-[0.5rem]">
-                MRP <span className=" line-through">₹{product.price}</span>
+                MRP <span className=" line-through">₹{(product.price).toFixed(2)}</span>
               </h3>
               <div className="mt-1.4 md:mt-2">
                 <span className="text-gray-600 font-bold text-[12px] md:text-[14px] text-start text-[14px] md:text-[16px] tracking-[0.03em] word-spacing-[0.5rem]">
                   ₹{discountedPrice}
                 </span>
                 <span className="text-primary font-bold text-[10px] md:text-[12px] ml-[8px] tracking-[0.03em] word-spacing-[0.5rem]">
-                  ({product.discount}%)
+                  ({(product.discount).toFixed(2)}%)
                 </span>
               </div>
             </>
