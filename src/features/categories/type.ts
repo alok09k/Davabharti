@@ -2,7 +2,7 @@ export interface Category {
   id: string;
   name: string;
   is_active: boolean;
-  imageUrl: string; // Changed from image_url to match API
+  imageUrl: string;
   sub_category_count: number;
   subcategories: SubCategory[];
 }
@@ -12,7 +12,22 @@ export interface SubCategory {
   name: string;
 }
 
+export interface ApiResponse<T> {
+  data: T;
+  status: string;
+  message: string;
+  errors: any;
+}
+
 export interface CategoriesListResponse {
   categories: Category[];
   total_count: number;
+}
+
+// Update the API service to use correct types
+export interface CategoriesApiResponse {
+  data: CategoriesListResponse;
+  status: string;
+  message: string;
+  errors: any;
 }

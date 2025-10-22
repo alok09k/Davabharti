@@ -28,7 +28,7 @@ export default function ProductCarouselClient({ products }: ProductCarouselClien
     window.addEventListener('resize', updateHeights);
     return () => window.removeEventListener('resize', updateHeights);
   }, []);
-
+ 
   return (
     <>
       <Carousel<Product>
@@ -46,7 +46,7 @@ export default function ProductCarouselClient({ products }: ProductCarouselClien
             // Only set height after measurement
             style={maxHeight ? { minHeight: maxHeight } : undefined}
           >
-            <ProductCard product={product} onClick={(p) => } />
+            <ProductCard product={product}  />
           </div>
         )}
         renderLoader={() => <ShimmerProductCard />}
