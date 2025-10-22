@@ -88,7 +88,7 @@ function BottomNavBarDesktop() {
               className="relative group py-4 flex-shrink-0"
             >
               {/* Category Name */}
-              <div className="flex items-center text-gray-800 font-medium text-md gap-1 whitespace-nowrap cursor-pointer hover:text-blue-600 transition-colors duration-200">
+              <div className="flex items-center text-gray-800 font-medium text-sm gap-1 whitespace-nowrap cursor-pointer hover:text-blue-600 transition-colors duration-200">
                 {category.name} 
                 <IoIosArrowDown className="h-3 w-3 transition-transform duration-200 group-hover:rotate-180" />
               </div>
@@ -99,7 +99,7 @@ function BottomNavBarDesktop() {
                   <a
                     key={item.id}
                     href={item.href}
-                    className="block px-4 py-2 text-gray-700 hover:bg-gray-100 cursor-pointer transition-colors duration-200"
+                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer transition-colors duration-200"
                   >
                     {item.name}
                   </a>

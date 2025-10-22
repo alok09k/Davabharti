@@ -12,10 +12,12 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'www.emedbucket.com',
+        pathname: '/**', // ✅ allow all image paths
       },
       {
         protocol: 'https',
         hostname: 'res.cloudinary.com',
+        pathname: '/**', // ✅ allow all image paths
       },
     ],
   },
