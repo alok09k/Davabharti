@@ -88,15 +88,33 @@ export const createProductOrder = createAsyncThunk<
   { rejectValue: string }
 >('order/createProductOrder', async (payload, thunkAPI) => {
   try {
-    return await createProductOrderApi(payload);
-    
+    const { orderId, message } = await createProductOrderApi(payload);
+
+    // ❌ If backend doesn’t return valid orderId → treat as failure
+    if (!orderId) {
+      if (payload.paymentMethod === 'ONLINE') {
+        window.location.href = '/payment/failed';
+      }
+      return thunkAPI.rejectWithValue('Order failed to create');
+    }
+
+    // ✅ COD → return without redirection (handled in PreviewPage)
+    if (payload.paymentMethod === 'COD') {
+      return { orderId, message };
+    }
+
+    // ✅ ONLINE → success redirect
+    window.location.href = `/payment/success?status=success&orderId=${orderId}`;
+    return { orderId, message };
   } catch (err: any) {
-    return thunkAPI.rejectWithValue(
-      err?.response?.data?.message ?? 'Failed to create product order'
-    );
+    const errorMsg = err?.response?.data?.message ?? 'Failed to create product order';
+    // Only redirect to failed if it was an online payment
+    if (payload.paymentMethod === 'ONLINE') {
+      window.location.href = '/payment/failed';
+    }
+    return thunkAPI.rejectWithValue(errorMsg);
   }
 });
-
 
 
 // ✅ Create prescription order

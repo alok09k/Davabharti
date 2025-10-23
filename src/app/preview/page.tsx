@@ -77,17 +77,15 @@ const confirmOrderHandler = async (data: BillingSummaryForm) => {
   try {
     const order = await dispatch(createProductOrder(payload)).unwrap();
 
-    // ✅ COD → redirect immediately
     if (data.paymentOption === 'COD') {
+      // ✅ COD goes directly to orders
       router.push('/user/orders');
       return;
     }
 
-    // ✅ Online Payment → initiate backend payment flow
-    const returnUrl = `${window.location.origin}/payment/success`; // or `/payment/status`
+    // ✅ Online → initiate payment after order creation
+    const returnUrl = `${window.location.origin}/payment/success`;
     const paymentData = await initiatePaymentApi(order.orderId, returnUrl);
-
-    // If backend returns redirect URL:
     if (paymentData?.redirectUrl) {
       window.location.href = paymentData.redirectUrl;
     }
@@ -95,6 +93,7 @@ const confirmOrderHandler = async (data: BillingSummaryForm) => {
     console.error('Order failed:', error);
   }
 };
+
 
 
   if (loading)
