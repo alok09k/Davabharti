@@ -2,6 +2,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { getToken, setToken } from './utils/tokenManager';
 import { AuthState, User } from './types';
 import { fetchMe, sendOtp, verifyOtp } from './authThunks';
+import { clearSelectedAddressForOrder, clearSelectedFamilyMemberForOrder } from '../user-profile/userProfileSlice';
 
 const initialState: AuthState = {
   user: null,
@@ -20,9 +21,11 @@ const authSlice = createSlice({
       state.error = null;
 
       setToken(null);
-
+      clearSelectedAddressForOrder()
+      clearSelectedFamilyMemberForOrder()
       try {
         localStorage.removeItem('persist:userProfile');
+         localStorage.removeItem('persist:prescription');
         localStorage.removeItem('persist:root'); // if you persist entire store
         localStorage.removeItem('app_access_token'); // your token key
       } catch (err) {}
