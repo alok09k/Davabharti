@@ -769,6 +769,8 @@ export const bannerItems = [
   },
 ];
 
+
+
 const AuthLayout: React.FC<AuthLayoutProps> = ({
   type,
   onSubmit,
@@ -796,6 +798,13 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
     router.push('/');
     closeAuthModal();
   }
+
+  const handleNavigateAndClose = (path: string) => {
+    closeAuthModal();     // close modal
+    router.push(path);    // navigate
+  };
+
+
   return (
     <div className="relative w-full h-full flex items-center justify-center">
       {/* Close button for modal */}
@@ -908,11 +917,10 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
               <button
                 onClick={onSubmit}
                 disabled={loading}
-                className={`w-full py-3 text-base font-semibold rounded-lg text-white flex justify-center items-center gap-2 transition-all shadow-md cursor-pointer ${
-                  loading
-                    ? 'bg-primary/70 cursor-not-allowed'
-                    : 'bg-primary hover:bg-primary/90 hover:shadow-lg'
-                }`}
+                className={`w-full py-3 text-base font-semibold rounded-lg text-white flex justify-center items-center gap-2 transition-all shadow-md cursor-pointer ${loading
+                  ? 'bg-primary/70 cursor-not-allowed'
+                  : 'bg-primary hover:bg-primary/90 hover:shadow-lg'
+                  }`}
               >
                 {loading ? (
                   <>
@@ -961,21 +969,28 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
                   </div>
                   <p className="mt-2 text-xs text-gray-500 leading-relaxed">
                     By {isLogin ? 'logging in' : 'signing up'}, you agree to our{' '}
-                    <Link href="#" className="text-primary underline hover:text-primary/80">
+                    <button
+                      onClick={() => handleNavigateAndClose('/terms-condition')}
+                      className="text-primary underline hover:text-primary/80 cursor-pointer"
+                    >
                       Terms and Conditions
-                    </Link>{' '}
+                    </button>{' '}
                     &{' '}
-                    <Link href="#" className="text-primary underline hover:text-primary/80">
+                    <button
+                      onClick={() => handleNavigateAndClose('/privacy-policy')}
+                      className="text-primary underline hover:text-primary/80 cursor-pointer"
+                    >
                       Privacy Policy
-                    </Link>
+                    </button>
                   </p>
+
                 </div>
               )}
             </div>
           </div>
         </div>
-      </div>
-    </div>
+      </div >
+    </div >
   );
 };
 

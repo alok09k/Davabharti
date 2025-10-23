@@ -366,9 +366,9 @@ export default function AuthModal() {
   return (
     <Dialog open={isOpen} onOpenChange={closeAuthModal}>
       <DialogContent className="max-w-[95vw] md:max-w-6xl md:h-[95vh] md:h-[85vh] p-0 overflow-hidden bg-transparent border-none">
-        <DialogTitle className="ssr-only">
+        {/* <DialogTitle className="ssr-only">
           {auth.stage === 'phone' ? (authModal as 'login' | 'signup') : 'otp'}
-        </DialogTitle>
+        </DialogTitle> */}
         <div className="bg-white rounded-lg h-full flex items-center justify-center">
           <AuthLayout
             type={auth.stage === 'phone' ? (authModal as 'login' | 'signup') : 'otp'}

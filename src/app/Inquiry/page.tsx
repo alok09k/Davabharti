@@ -7,6 +7,8 @@ import { RiCustomerService2Fill } from 'react-icons/ri';
 import health from '@/assets/health.jpg';
 import Image from 'next/image';
 import inquiry from '@/assets/Inquiry.jpg';
+import { createInquiry } from '@/features/inquiry/inquiryThunks';
+import { useAppDispatch } from '@/store/hooks';
 
 export default function InquiryPage() {
   const {
@@ -16,8 +18,9 @@ export default function InquiryPage() {
     formState: { errors },
   } = useForm();
 
+  const dispatch = useAppDispatch();
   const onSubmit = (data: any) => {
-    reset();
+    dispatch(createInquiry(data));
   };
 
   return (
@@ -46,7 +49,7 @@ export default function InquiryPage() {
                 Full Name <span className="text-red-500">*</span>
               </label>
               <input
-                {...register('name', { required: 'Full name is required' })}
+                // {...register('name', { required: 'Full name is required' })}
                 className="w-full border rounded-lg px-4 py-2 focus:ring-primary focus:border-primary outline-none"
                 placeholder="Enter your full name"
               />
@@ -59,13 +62,13 @@ export default function InquiryPage() {
                 Phone Number <span className="text-red-500">*</span>
               </label>
               <input
-                {...register('phone', {
-                  required: 'Phone number is required',
-                  pattern: {
-                    value: /^[6-9]\d{9}$/,
-                    message: 'Enter a valid phone number',
-                  },
-                })}
+                // {...register('phone', {
+                //   required: 'Phone number is required',
+                //   pattern: {
+                //     value: /^[6-9]\d{9}$/,
+                //     message: 'Enter a valid phone number',
+                //   },
+                // })}
                 className="w-full border rounded-lg px-4 py-2 focus:ring-primary focus:border-primary outline-none"
                 placeholder="Enter your phone number"
               />
@@ -77,19 +80,19 @@ export default function InquiryPage() {
               <label className="block font-medium mb-1">Email (optional)</label>
               <input
                 type="email"
-                {...register('email')}
+                // {...register('email')}
                 className="w-full border rounded-lg px-4 py-2 focus:ring-primary focus:border-primary outline-none"
                 placeholder="Enter your email address"
               />
             </div>
 
-            {/* Message */}
+            {/* Question */}
             <div>
               <label className="block font-medium mb-1">
                 Health Concern <span className="text-red-500">*</span>
               </label>
               <textarea
-                {...register('message', {
+                {...register('question', {
                   required: 'Message is required',
                 })}
                 className="w-full border rounded-lg px-4 py-2 focus:ring-primary focus:border-primary outline-none resize-none"

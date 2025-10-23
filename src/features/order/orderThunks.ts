@@ -60,13 +60,16 @@ import {
   createPrescriptionOrderApi,
   fetchOrdersApi,
   fetchOrderDetailApi,
+  cancelOrderApi,
 } from './orderApi';
 import type {
   CreateProductOrderPayload,
   CreatePrescriptionOrderPayload,
   OrderSummary,
   OrderDetail,
+  CancelOrderPayload,
 } from './types';
+import { Toast } from '@/components/ui/toast';
 
 // ✅ Create product order
 // export const createProductOrder = createAsyncThunk<
@@ -89,7 +92,7 @@ export const createProductOrder = createAsyncThunk<
 >('order/createProductOrder', async (payload, thunkAPI) => {
   try {
     return await createProductOrderApi(payload);
-    
+
   } catch (err: any) {
     return thunkAPI.rejectWithValue(
       err?.response?.data?.message ?? 'Failed to create product order'
@@ -135,6 +138,19 @@ export const fetchOrderDetail = createAsyncThunk<OrderDetail, string, { rejectVa
     } catch (err: any) {
       return thunkAPI.rejectWithValue(
         err?.response?.data?.message ?? 'Failed to fetch order details'
+      );
+    }
+  }
+);
+
+export const cancelOrder = createAsyncThunk<CancelOrderPayload, { rejectValue: string }>(
+  'order/cancelOrder',
+  async ({ orderId, reasonOfCancel }, thunkAPI) => {
+    try {
+      return await cancelOrderApi(orderId, reasonOfCancel);
+    } catch (err: any) {
+      return thunkAPI.rejectWithValue(
+        err?.response?.data?.message ?? 'Failed to cancel order'
       );
     }
   }

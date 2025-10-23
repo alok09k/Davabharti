@@ -145,3 +145,10 @@ export interface OrderDetailResponse {
   message: string;
   errors: any;
 }
+
+export interface CancelOrderPayload {
+  orderId: string;
+  reasonOfCancel: string;
+  message: string;
+  error: any;
+}

@@ -115,7 +115,7 @@ const Footer = () => {
                 </Link>
               </li>
               <li className="mb-6">
-                <Link href="privacy-policy" className="text-gray-600 hover:text-gray-900">
+                <Link href="/privacy-policy" className="text-gray-600 hover:text-gray-900">
                   Privacy Policy
                 </Link>
               </li>
