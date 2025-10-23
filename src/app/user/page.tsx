@@ -50,7 +50,7 @@ export default function UserAccountSettings() {
   };
 
   return (
-    <div className="flex items-center justify-center bg-gray-50 px-4 py-10">
+    <div className="flex items-center justify-center bg-gray-50 px-4">
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="w-full max-w-5xl bg-white rounded-md border border-gray-200 p-6 md:p-10 flex flex-col md:flex-row gap-8"

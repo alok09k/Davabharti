@@ -267,7 +267,7 @@ export default function PatientsPage() {
           <HiPlus className="w-5 h-5" />
           ADD A NEW PATIENT
         </button>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-5">
           {familyMembers.map((p) => (
             <PatientCard
               key={p.id}
