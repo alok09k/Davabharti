@@ -184,7 +184,7 @@ export default async function Home() {
         />
       ))}
 
-      <AboutUs />
+      {/* <AboutUs /> */}
       <WhyChooseUs />
       <ReferSection />
       <BlogSection />

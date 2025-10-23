@@ -21,6 +21,7 @@ import { useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@/store';
 import { useDispatch } from 'react-redux';
 
+
 import { useAuthModal } from '@/hooks/useAuthModal';
 
 import { setShowSidebarOpen } from '@/features/user-profile/userProfileSlice';
@@ -36,6 +37,7 @@ function Header() {
   const { openLogin, openSignup } = useAuthModal();
 
   const showSidebarOpen = useAppSelector((state) => state.userProfile.showSidebarOpen);
+
 
   useEffect(() => {
     const token = getToken();
@@ -139,7 +141,7 @@ function Header() {
     },
     {
       name: 'Health Insight ',
-      href: '/comming-soon',
+      href: '/blogs',
     },
     {
       name: 'Become a Partner',
@@ -209,6 +211,14 @@ function Header() {
               </div>
               <Link href="/cart" className="flex items-center gap-1 hover:text-blue-600">
                 <IoCartOutline className="text-xl" />
+
+                 {carts.map((cart) => cart.items.length).reduce((a, b) => a + b, 0) > 0 ? (
+                      <span className="absolute top-4 right-1 sm:-top-5 sm:right-0 bg-primary text-white text-[10px] sm:text-xs font-semibold w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center rounded-full">
+                        {carts.map((cart) => cart.items.length).reduce((a, b) => a + b, 0)}
+                      </span>
+                    ) : (
+                      <></>
+                    )}
               </Link>
             </div>
           </div>
@@ -289,9 +299,8 @@ function Header() {
                     >
                       {category.name}
                       <IoIosArrowDown
-                        className={`h-4 w-4 text-gray-400 transition-transform ${
-                          activeDropdown === index ? 'rotate-180' : ''
-                        }`}
+                        className={`h-4 w-4 text-gray-400 transition-transform ${activeDropdown === index ? 'rotate-180' : ''
+                          }`}
                       />
                     </button>
 
@@ -331,11 +340,10 @@ function Header() {
                     <li
                       key={index}
                       className={`block text-sm sm:text-base px-2 sm:px-3 cursor-pointer rounded-sm transition-colors 
-              ${
-                item.name === 'Become a Partner'
-                  ? 'text-primary font-semibold'
-                  : 'text-gray-900 hover:text-primary'
-              }`}
+              ${item.name === 'Become a Partner'
+                          ? 'text-primary font-semibold'
+                          : 'text-gray-900 hover:text-primary'
+                        }`}
                     >
                       <Link href={item.href}>{item.name}</Link>
                     </li>
@@ -373,7 +381,7 @@ function Header() {
               <div className="flex flex-1 items-center">
                 <SearchBar />
 
-              
+
               </div>
 
               {/* Right Section */}

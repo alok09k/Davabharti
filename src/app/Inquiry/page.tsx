@@ -125,10 +125,10 @@ export default function InquiryPage() {
               Email us for general queries, including marketing and partnership opportunities.
             </p>
             <a
-              href="mailto:hello@flowbite.com"
-              className="text-blue-500 font-medium mt-1 hover:underline"
+              // href="care@davabharti.com"
+              className="text-primary font-medium mt-1 hover:underline"
             >
-              hello@flowbite.com
+              care@davabharti.com
             </a>
           </div>
 
@@ -141,8 +141,8 @@ export default function InquiryPage() {
             <p className="text-gray-800 max-w-xs">
               Call us to speak to a member of our team. We are always happy to help.
             </p>
-            <a href="tel:+16467865060" className="text-blue-500 font-medium mt-1 hover:underline">
-              +1 (646) 786-5060
+            <a href="" className="text-primary font-medium mt-1 hover:underline">
+              +91 8955801801 
             </a>
           </div>
 
@@ -157,7 +157,7 @@ export default function InquiryPage() {
             </p>
             <a
               href="#"
-              className="mt-2 border border-blue-500 text-blue-500 px-4 py-1.5 rounded-lg text-sm hover:bg-blue-600 hover:text-white transition"
+              className="mt-2 border border-blue-700 text-primary px-4 py-1.5 rounded-lg text-sm  hover:text-white transition"
             >
               Support center
             </a>
