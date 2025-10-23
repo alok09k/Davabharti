@@ -57,8 +57,15 @@ api.interceptors.response.use(
       // Token invalid or expired
       setToken(null);
       if (typeof window !== 'undefined') {
-        window.location.href = '/login';
+        // Dispatch custom event instead of redirecting
+        window.dispatchEvent(new CustomEvent('auth:login-required', {
+          detail: { 
+            returnUrl: window.location.pathname,
+            message: 'Session expired. Please log in again.'
+          }
+        }));
       }
+
     }
 
     // Don't redirect for profile-related 404 errors

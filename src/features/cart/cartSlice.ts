@@ -131,7 +131,7 @@ const cartSlice = createSlice({
       .addCase(fetchCart.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
-        Toast('Failed to fetch cart');
+       
       })
       .addCase(addToCart.fulfilled, (state, action) => {
         // ✅ Improved add to cart logic
