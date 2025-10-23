@@ -60,13 +60,16 @@ import {
   createPrescriptionOrderApi,
   fetchOrdersApi,
   fetchOrderDetailApi,
+  cancelOrderApi,
 } from './orderApi';
 import type {
   CreateProductOrderPayload,
   CreatePrescriptionOrderPayload,
   OrderSummary,
   OrderDetail,
+  CancelOrderPayload,
 } from './types';
+import { Toast } from '@/components/ui/toast';
 
 // ✅ Create product order
 // export const createProductOrder = createAsyncThunk<
@@ -88,6 +91,7 @@ export const createProductOrder = createAsyncThunk<
   { rejectValue: string }
 >('order/createProductOrder', async (payload, thunkAPI) => {
   try {
+
     const { orderId, message } = await createProductOrderApi(payload);
 
     // ❌ If backend doesn’t return valid orderId → treat as failure
@@ -106,6 +110,7 @@ export const createProductOrder = createAsyncThunk<
     // ✅ ONLINE → success redirect
     window.location.href = `/payment/success?status=success&orderId=${orderId}`;
     return { orderId, message };
+
   } catch (err: any) {
     const errorMsg = err?.response?.data?.message ?? 'Failed to create product order';
     // Only redirect to failed if it was an online payment
@@ -153,6 +158,19 @@ export const fetchOrderDetail = createAsyncThunk<OrderDetail, string, { rejectVa
     } catch (err: any) {
       return thunkAPI.rejectWithValue(
         err?.response?.data?.message ?? 'Failed to fetch order details'
+      );
+    }
+  }
+);
+
+export const cancelOrder = createAsyncThunk<CancelOrderPayload, { rejectValue: string }>(
+  'order/cancelOrder',
+  async ({ orderId, reasonOfCancel }, thunkAPI) => {
+    try {
+      return await cancelOrderApi(orderId, reasonOfCancel);
+    } catch (err: any) {
+      return thunkAPI.rejectWithValue(
+        err?.response?.data?.message ?? 'Failed to cancel order'
       );
     }
   }

@@ -215,7 +215,7 @@
 
 // export const { clearUserProfile, clearError, clearSuccess } = userProfileSlice.actions;
 // export default userProfileSlice.reducer;
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { toast } from 'sonner';
 import {
   fetchUserProfile,
@@ -242,6 +242,9 @@ interface UserProfileState {
   showReqMedicineModal: boolean;
   showSidebarOpen: boolean;
   saveMobile: string | null;
+  editingPatient: any | null;
+  isRemarkOpen: boolean;
+  isEditing: boolean;
   loading: boolean;
   error?: string;
   successMessage?: string;
@@ -257,6 +260,9 @@ const initialState: UserProfileState = {
   saveMobile: null,
   showReqMedicineModal: false,
   showSidebarOpen: false,
+  isRemarkOpen: false,
+  editingPatient: null,
+  isEditing: false,
   loading: false,
 };
 
@@ -304,6 +310,20 @@ const userProfileSlice = createSlice({
     },
     clearSelectedFamilyMemberForOrder: (state) => {
       state.selectedFamilyMemberForOrder = [];
+    },
+    setEditingPatient: (state, action: PayloadAction<any>) => {
+      state.editingPatient = action.payload;
+      state.isEditing = true;
+    },
+    clearEditingPatient: (state) => {
+      state.editingPatient = null;
+      state.isEditing = false;
+    },
+    setIsEditing: (state, action: PayloadAction<boolean>) => {
+      state.isEditing = action.payload;
+    },
+    setIsRemarkOpen: (state, action) => {
+      state.isRemarkOpen = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -476,6 +496,10 @@ export const {
   setShowSidebarOpen,
   togglePatientForm,
   setSaveMobile,
+  setEditingPatient,
+  clearEditingPatient,
+  setIsEditing,
+  setIsRemarkOpen,
 } = userProfileSlice.actions;
 
 export default userProfileSlice.reducer;

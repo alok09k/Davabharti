@@ -104,29 +104,30 @@ import {
 } from '@/features/user-profile/userProfileSlice';
 import PatientCard from '@/components/shared/card/PacientCard';
 import PatientDrawer from '@/components/shared/patient-drawer/PatientDrawer';
+import { setEditingPatient, setIsEditing } from "@/features/user-profile/userProfileSlice";
 
 export default function PatientsPage() {
   const dispatch = useAppDispatch();
   const { familyMembers, loading } = useAppSelector((state) => state.userProfile);
 
-  const [editingPatient, setEditingPatient] = useState<any>(null);
-  const [isEditing, setIsEditing] = useState(false);
+  const editingPatient = useAppSelector((state) => state.userProfile.editingPatient);
+  const isEditing = useAppSelector((state) => state.userProfile.isEditing);
 
   useEffect(() => {
     dispatch(fetchFamilyMembers());
   }, [dispatch]);
 
   const handleAddPatient = () => {
-    setEditingPatient(null);
-    setIsEditing(false);
+    dispatch(setEditingPatient(null));
+    dispatch(setIsEditing(false));
     dispatch(setShowPatientForm(true));
   };
 
   const handleEditPatient = (id: string) => {
     const patientToEdit = familyMembers.find((p) => p.id === id);
     if (patientToEdit) {
-      setEditingPatient(patientToEdit);
-      setIsEditing(true);
+      dispatch(setEditingPatient(patientToEdit));
+      dispatch(setIsEditing(true));
       dispatch(setShowPatientForm(true));
     }
   };
@@ -147,7 +148,7 @@ export default function PatientsPage() {
       dispatch(setShowPatientForm(false));
       setEditingPatient(null);
       setIsEditing(false);
-    } catch (error) {}
+    } catch (error) { }
   };
 
   return (

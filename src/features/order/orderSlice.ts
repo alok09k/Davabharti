@@ -88,6 +88,7 @@ import {
   createPrescriptionOrder,
   fetchOrders,
   fetchOrderDetail,
+  cancelOrder,
 } from './orderThunks';
 import type { OrderSummary, OrderDetail } from './types';
 import { Toast } from '@/components/ui/toast';
@@ -182,6 +183,21 @@ const orderSlice = createSlice({
       .addCase(fetchOrderDetail.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
+      })
+
+       // ✅ Cancel Order
+      .addCase(cancelOrder.pending, (state) => {
+        state.loading = true;
+        state.error = undefined;
+      })
+      .addCase(cancelOrder.fulfilled, (state, action) => {
+        state.loading = false;
+        const message = action.payload.message;
+        Toast(message)
+      })
+      .addCase(cancelOrder.rejected, (state, action) => {
+        state.loading = false;
+        Toast("Error in Cancel the Order")
       });
   },
 });

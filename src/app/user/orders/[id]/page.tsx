@@ -20,6 +20,8 @@ import Image from 'next/image';
 import { format } from 'date-fns';
 import Link from 'next/link';
 import { GoArrowLeft } from 'react-icons/go';
+import RemarkDrawer from '../components/RemarkDrawer';
+import { setIsRemarkOpen } from '@/features/user-profile/userProfileSlice';
 
 const OrderDetailPage = () => {
   const { id } = useParams();
@@ -27,13 +29,20 @@ const OrderDetailPage = () => {
   const hasFetched = useRef(false);
 
   useEffect(() => {
-    if (!hasFetched.current && id) {
-      hasFetched.current = true;
+    if (id) {
       dispatch(fetchOrderDetail(id as string));
     }
-  }, [dispatch, id]);
+  }, [id, dispatch]);
+
 
   const { selectedOrder, loading, error } = useAppSelector((state) => state.order);
+
+  const cancelHandler = () => {
+    alert('Are you sure you want to cancel the order?');
+    dispatch(setIsRemarkOpen(true));
+  }
+
+  const isRemarkOpen = useAppSelector((state => state.userProfile.isRemarkOpen))
 
   if (loading)
     return (
@@ -77,7 +86,7 @@ const OrderDetailPage = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50/30 px-4 py-8">
-      <div className="flex items-center mb-5">
+      <div className="flex items-center justify-between mb-5">
         <Link href="/user/orders">
           <button
             type="button"
@@ -87,6 +96,13 @@ const OrderDetailPage = () => {
             <span className="font-medium">Back</span>
           </button>
         </Link>
+
+        {
+          order.orderStatus === 'CANCELLED_BY_CUSTOMER' ? <></> : <button className='className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-md shadow-sm text-gray-700 hover:bg-red-100 transition-all duration-200 cursor-pointer' onClick={() => cancelHandler()}>
+            cancel
+          </button>
+        }
+
       </div>
 
       <div className="max-w-6xl mx-auto">
@@ -317,13 +333,12 @@ const OrderDetailPage = () => {
                     <span className="text-gray-600">Rx Status</span>
                   </div>
                   <span
-                    className={`font-medium ${
-                      order.rxApprovalStatus === 'APPROVED'
-                        ? 'text-green-600'
-                        : order.rxApprovalStatus === 'REJECTED'
-                          ? 'text-red-600'
-                          : 'text-orange-600'
-                    }`}
+                    className={`font-medium ${order.rxApprovalStatus === 'APPROVED'
+                      ? 'text-green-600'
+                      : order.rxApprovalStatus === 'REJECTED'
+                        ? 'text-red-600'
+                        : 'text-orange-600'
+                      }`}
                   >
                     {order.rxApprovalStatus}
                   </span>
@@ -372,6 +387,11 @@ const OrderDetailPage = () => {
           </div>
         </div>
       </div>
+      {isRemarkOpen && (
+        <div className="fixed inset-0 flex justify-end bg-black/50 z-100">
+          <RemarkDrawer />
+        </div>
+      )}
     </div>
   );
 };

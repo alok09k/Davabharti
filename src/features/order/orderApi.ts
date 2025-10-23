@@ -38,6 +38,7 @@ import type {
   OrderDetailResponse,
   OrderSummary,
   OrderDetail,
+  CancelOrderPayload,
 } from './types';
 
 // ✅ Create product order
@@ -84,5 +85,10 @@ export const fetchOrdersApi = async (): Promise<OrderSummary[]> => {
 // ✅ Get single order details
 export const fetchOrderDetailApi = async (id: string): Promise<OrderDetail> => {
   const { data } = await api.get<OrderDetailResponse>(ENDPOINTS.ORDER.DETAIL(id));
+  return data.data;
+};
+
+export const cancelOrderApi = async (orderId: string, reasonOfCancel: string): Promise<CancelOrderPayload> => {
+  const { data } = await api.post<OrderDetailResponse>(ENDPOINTS.ORDER.CANCEL(orderId), { reasonOfCancel });
   return data.data;
 };

@@ -14,13 +14,14 @@ import PrescriptionSection from '@/components/shared/prescription-section/Prescr
 import Loader from '@/components/ui/loader';
 import { GoArrowLeft } from 'react-icons/go';
 import PatientDrawer from '@/components/shared/patient-drawer/PatientDrawer';
-import { setSelectedAddressForOrder, setShowPatientForm } from '@/features/user-profile/userProfileSlice';
+import {setSelectedAddressForOrder,setShowPatientForm} from '@/features/user-profile/userProfileSlice';
 import {
   createFamilyMember,
   deleteFamilyMember,
   updateFamilyMember,
 } from '@/features/user-profile/userProfileThunks';
 import { useRouter } from 'next/navigation';
+import { setEditingPatient, setIsEditing} from "@/features/user-profile/userProfileSlice";
 
 export default function Checkout() {
   const [showCoupon, setShowCoupon] = useState(false); // ✅ fixed typo
@@ -28,7 +29,7 @@ export default function Checkout() {
   const address = user?.addresses?.[0];
   const dispatch = useAppDispatch();
 
-  const router=useRouter()
+  const router = useRouter()
   useEffect(() => {
     dispatch(fetchCart());
   }, []);
@@ -37,8 +38,9 @@ export default function Checkout() {
   const currentCart = carts[0];
 
   const saved = useAppSelector((state) => state.prescription.orderSelectedPrescription);
-  const [editingPatient, setEditingPatient] = useState<any>(null);
-  const [isEditing, setIsEditing] = useState(false);
+  const editingPatient = useAppSelector((state) => state.userProfile.editingPatient);
+  const isEditing = useAppSelector((state) => state.userProfile.isEditing);
+
 
   const handleFormSubmit = async (data: any) => {
     try {
@@ -48,15 +50,15 @@ export default function Checkout() {
         await dispatch(createFamilyMember(data)).unwrap();
       }
       dispatch(setShowPatientForm(false));
-      setEditingPatient(null);
-      setIsEditing(false);
-    } catch (error) {}
+      dispatch(setEditingPatient(null));
+      dispatch(setIsEditing(false));
+    } catch (error) { }
   };
 
- function handlePreview (){
-  if(!setSelectedAddressForOrder) return
-  router.push("/preview")
- }
+  function handlePreview() {
+    if (!setSelectedAddressForOrder) return
+    router.push("/preview")
+  }
 
   if (loading)
     return (
@@ -94,8 +96,8 @@ export default function Checkout() {
             <div>
               <SelectPatient
                 onEditPatient={(patient) => {
-                  setEditingPatient(patient);
-                  setIsEditing(true);
+                  dispatch(setEditingPatient(patient));
+                  dispatch(setIsEditing(true));
                   dispatch(setShowPatientForm(true));
                 }}
               />
@@ -150,11 +152,11 @@ export default function Checkout() {
                 Add Rs 156.88 worth of eligible items to get FREE Delivery
               </div>
 
-             
-                <button onClick={handlePreview} disabled={!setSelectedAddressForOrder} className="mt-5 w-full bg-primary text-white font-semibold py-2.5 sm:py-3 rounded-md hover:bg-primary/90 transition cursor-pointer">
-                  Preview Order
-                </button>
-             
+
+              <button onClick={handlePreview} disabled={!setSelectedAddressForOrder} className="mt-5 w-full bg-primary text-white font-semibold py-2.5 sm:py-3 rounded-md hover:bg-primary/90 transition cursor-pointer">
+                Preview Order
+              </button>
+
             </section>
           </div>
         </div>

@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { toast } from 'sonner';
 import { createInquiry } from './inquiryThunks';
 import type { Inquiry } from './types';
+import { Toast } from '@/components/ui/toast';
 
 interface InquiryState {
   inquiries: Inquiry[];
@@ -35,12 +35,12 @@ const inquirySlice = createSlice({
         state.loading = false;
         state.inquiries.unshift(action.payload);
         state.successMessage = 'Inquiry created successfully';
-        toast.success('Inquiry created successfully');
+        Toast('Inquiry created successfully');
       })
       .addCase(createInquiry.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload ?? 'Failed to create inquiry';
-        toast.error(state.error);
+        Toast(state.error);
       });
   },
 });
