@@ -38,7 +38,7 @@ import type {
   OrderDetailResponse,
   OrderSummary,
   OrderDetail,
-  OrderCanelPayload,
+  CancelOrderPayload,
 } from './types';
 
 // ✅ Create product order
@@ -50,14 +50,15 @@ import type {
 // };
 export const createProductOrderApi = async (
   payload: CreateProductOrderPayload
-): Promise<{ orderId: string; message: string }> => {
-  const { data } = await api.post<CreateOrderResponse & { data: { orderId: string } }>(
-    ENDPOINTS.ORDER.CREATE_PRODUCT,
-    payload
-  );
-  return { orderId: data.data.orderId, message: data.message };
-};
+): Promise<{ orderId: string; message: string; status: string }> => {
+  const { data } = await api.post(ENDPOINTS.ORDER.CREATE_PRODUCT, payload);
 
+  return {
+    orderId: data.data.order.id,
+    message: data.message,
+    status: data.status,
+  };
+};
 // ✅ Initiate payment
 export const initiatePaymentApi = async (orderId: string, returnUrl: string) => {
   const { data } = await api.get(`/payment/initiate?orderId=${orderId}&returnUrl=${returnUrl}`);
@@ -87,7 +88,7 @@ export const fetchOrderDetailApi = async (id: string): Promise<OrderDetail> => {
   return data.data;
 };
 
-export const cancelOrderApi = async (orderId: string, reasonOfCancel: string): Promise<OrderCanelPayload> => {
+export const cancelOrderApi = async (orderId: string, reasonOfCancel: string): Promise<CancelOrderPayload> => {
   const { data } = await api.post<OrderDetailResponse>(ENDPOINTS.ORDER.CANCEL(orderId), { reasonOfCancel });
-  return data;
+  return data.data;
 };

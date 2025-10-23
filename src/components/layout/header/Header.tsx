@@ -25,6 +25,7 @@ import { useDispatch } from 'react-redux';
 import { useAuthModal } from '@/hooks/useAuthModal';
 
 import { setShowSidebarOpen } from '@/features/user-profile/userProfileSlice';
+import BottomNavBarMobile from './components/BottomNavBarMobile';
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -251,7 +252,7 @@ function Header() {
               <ul className="space-y-2">
                 {serviceMenuItems.map((item, index) => (
                   <li key={index} className="py-2 px-3 text-gray-700 border-b border-gray-100">
-                    <Link href={item.href}>{item.name}</Link>
+                    <Link href={item.href} onClick={() => setIsMenuOpen(false)}>{item.name}</Link>
                   </li>
                 ))}
               </ul>
@@ -288,7 +289,7 @@ function Header() {
                 ))}
               </ul>
             </div> */}
-            <div>
+            {/* <div>
               <h3 className="font-semibold text-gray-900 mb-3">Categories</h3>
               <ul className="space-y-2">
                 {categories.map((category, index) => (
@@ -321,7 +322,8 @@ function Header() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </div> */}
+            <BottomNavBarMobile />
           </div>
         </div>
       )}
