@@ -57,7 +57,7 @@ export default function Orders() {
     );
 
   return (
-    <div className="bg-gray-50 px-4 py-10 ">
+    <div className="bg-gray-50 px-4 py-1">
       <div className="mx-auto max-w-6xl space-y-6">
         <h2 className="text-2xl font-semibold text-gray-800 mb-4">My Orders</h2>
         {orders.map((order) => (
