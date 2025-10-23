@@ -170,11 +170,12 @@ import { UserCircleIcon } from '@heroicons/react/24/outline';
 import { useAppDispatch } from '@/store/hooks';
 import { setShowPatientForm } from '@/features/user-profile/userProfileSlice';
 
+// ✅ Updated to match FamilyMember type
 interface Patient {
   id?: string;
   userId?: string;
   name: string;
-  relationship: 'FATHER' | 'MOTHER' | 'SPOUSE' | 'CHILD' | 'OTHER';
+  relationship: 'SELF' | 'SPOUSE' | 'CHILD' | 'PARENT' | 'SIBLING' | 'OTHER';
   dob: string;
   gender: 'MALE' | 'FEMALE' | 'OTHER';
   isDeleted?: boolean;
@@ -270,21 +271,35 @@ export default function PatientCard({
     }
     setMenuOpen(false);
   };
-  // Add this helper function to PatientCard:
+
+  // ✅ Updated relationship mapping to handle both old and new values
   const formatRelationship = (relationship: string) => {
     const relationshipMap: { [key: string]: string } = {
-      SELF: 'Self',
-      SPOUSE: 'Spouse',
-      CHILD: 'Child',
-      PARENT: 'Parent',
-      SIBLING: 'Sibling',
-      OTHER: 'Other',
-      FATHER: 'Father', // Handle old data
-      MOTHER: 'Mother', // Handle old data
+      // New values
+      'SELF': 'Self',
+      'SPOUSE': 'Spouse',
+      'CHILD': 'Child',
+      'PARENT': 'Parent',
+      'SIBLING': 'Sibling',
+      'OTHER': 'Other',
+      // Old values (for backward compatibility)
+      'FATHER': 'Father',
+      'MOTHER': 'Mother',
     };
 
     return relationshipMap[relationship] || relationship;
   };
+
+  // ✅ Format gender display
+  const formatGender = (gender: string) => {
+    const genderMap: { [key: string]: string } = {
+      'MALE': 'Male',
+      'FEMALE': 'Female', 
+      'OTHER': 'Other'
+    };
+    return genderMap[gender] || gender;
+  };
+
   return (
     <div
       className={`relative border rounded-xl p-4 sm:p-5 transition-all bg-white shadow-sm hover:shadow-md cursor-pointer ${
@@ -317,7 +332,7 @@ export default function PatientCard({
             </p>
 
             <p>
-              <span className="font-medium text-gray-600">Gender:</span> {patient.gender}
+              <span className="font-medium text-gray-600">Gender:</span> {formatGender(patient.gender)}
             </p>
             <p>
               <span className="font-medium text-gray-600">Date of Birth:</span>{' '}

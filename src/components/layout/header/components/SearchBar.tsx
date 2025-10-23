@@ -350,7 +350,7 @@ export default function SearchBar() {
                         ? Math.round(((parseFloat(med.mrp) - parseFloat(med.sale_price)) / parseFloat(med.mrp)) * 100)
                         : 0;
 
-                    const imgSrc = med.images?.[0]?.startsWith('http') ? med.images[0] : '/medicines/placeholder.jpg';
+                    const imgSrc = med.images?.[0]?.startsWith('http') ? med.images[0] : '/placeholder.jpg';
 
                     return (
                       <Link

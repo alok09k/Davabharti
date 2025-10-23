@@ -26,6 +26,7 @@ import { useAuthModal } from '@/hooks/useAuthModal';
 
 import { setShowSidebarOpen } from '@/features/user-profile/userProfileSlice';
 import BottomNavBarMobile from './components/BottomNavBarMobile';
+import { Home } from 'lucide-react';
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -128,6 +129,10 @@ function Header() {
   ];
 
   const serviceMenuItems = [
+    {
+      name: <Home className='text-primary font-bold hidden md:block'/>,
+      href: '/',
+    },
     {
       name: 'Medicines',
       href: '/medicines',

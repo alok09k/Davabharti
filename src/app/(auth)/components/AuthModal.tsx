@@ -1,13 +1,11 @@
 // 'use client';
 
 // import { useEffect, useRef } from 'react';
-// import {
-//   Dialog,
-//   DialogContent,
-// } from '@/components/ui/dialog';
+// import { Dialog, DialogContent } from '@/components/ui/dialog';
 // import { useModal } from '@/context/ModalContext';
 // import AuthLayout from './AuthLayout';
 // import { useAuthFlow } from '../hooks/useAuthFlow';
+// import { DialogTitle } from '@radix-ui/react-dialog';
 
 // export default function AuthModal() {
 //   const { authModal, closeAuthModal, redirectUrl, openAuthModal } = useModal();
@@ -115,7 +113,7 @@
 //     auth.setOtp(newOtp);
 
 //     // Focus the next empty field or last field
-//     const nextEmptyIndex = newOtp.findIndex(val => !val);
+//     const nextEmptyIndex = newOtp.findIndex((val) => !val);
 //     const focusIndex = nextEmptyIndex === -1 ? 5 : nextEmptyIndex;
 //     if (otpInputRefs.current[focusIndex]) {
 //       otpInputRefs.current[focusIndex]?.focus();
@@ -136,15 +134,42 @@
 //     }
 //   };
 
+//   // Handle form submission
+//   const handleSubmit = async () => {
+//     if (auth.stage === 'phone') {
+//       await auth.handleSendOtp();
+//     } else {
+//       const result = await auth.handleVerifyOtp();
+//       if (result.success) {
+//         if (result.requiresProfileCompletion) {
+//           // Redirect to profile completion page
+//           window.location.href = '/user';
+//         } else {
+//           // Close modal and stay on current page
+//           closeAuthModal();
+
+//           // Only redirect if there's a specific redirect URL
+//           if (redirectUrl) {
+//             window.location.href = redirectUrl;
+//           }
+//           // Otherwise, just close the modal and user stays on current page
+//         }
+//       }
+//     }
+//   };
+
 //   if (!isOpen) return null;
 
 //   return (
 //     <Dialog open={isOpen} onOpenChange={closeAuthModal}>
 //       <DialogContent className="max-w-[95vw] md:max-w-6xl md:h-[95vh] md:h-[85vh] p-0 overflow-hidden bg-transparent border-none">
+//         {/* <DialogTitle className="ssr-only">
+//           {auth.stage === 'phone' ? (authModal as 'login' | 'signup') : 'otp'}
+//         </DialogTitle> */}
 //         <div className="bg-white rounded-lg h-full flex items-center justify-center">
 //           <AuthLayout
 //             type={auth.stage === 'phone' ? (authModal as 'login' | 'signup') : 'otp'}
-//             onSubmit={auth.stage === 'phone' ? auth.handleSendOtp : auth.handleVerifyOtp}
+//             onSubmit={handleSubmit} // Use the new handleSubmit function
 //             onGoogleLogin={auth.handleGoogle}
 //             onSwitchAuth={handleSwitchAuth}
 //             loading={auth.stage === 'phone' ? auth.sending : auth.verifying}
@@ -154,8 +179,8 @@
 //                   ? 'Requesting OTP...'
 //                   : undefined
 //                 : auth.verifying
-//                 ? 'Verifying...'
-//                 : undefined
+//                   ? 'Verifying...'
+//                   : undefined
 //             }
 //             error={auth.error}
 //             success={auth.success}
@@ -201,46 +226,76 @@
 //   );
 // }
 
+
+
+//------------------adding form 
+
+// features/auth/components/AuthModal.tsx
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { useModal } from '@/context/ModalContext';
 import AuthLayout from './AuthLayout';
 import { useAuthFlow } from '../hooks/useAuthFlow';
-import { DialogTitle } from '@radix-ui/react-dialog';
+import { useForm } from 'react-hook-form';
+import { updateUserProfile } from '@/features/user-profile/userProfileThunks';
+import { useAppDispatch } from '@/store/hooks';
+import { clearToken } from '@/features/auth/utils/tokenManager';
+
+interface ProfileFormData {
+  name: string;
+  dob: string;
+  email: string;
+  phone_number: string;
+  gender: string;
+}
 
 export default function AuthModal() {
   const { authModal, closeAuthModal, redirectUrl, openAuthModal } = useModal();
+  const dispatch = useAppDispatch();
   const isOpen = authModal !== null;
   const otpInputRefs = useRef<(HTMLInputElement | null)[]>([]);
-
+  
   const auth = useAuthFlow(authModal === 'login' ? 'LOGIN' : 'SIGNUP');
+  
+  const { register, handleSubmit, reset, formState: { isSubmitting } } = useForm<ProfileFormData>();
 
-  // Handle successful authentication
+  // Reset form when user data changes
   useEffect(() => {
-    if (auth.isAuthenticated && isOpen) {
-      closeAuthModal();
+    if (auth.userData && auth.stage === 'profile') {
+      reset({
+        name: auth.userData.name || '',
+        dob: auth.userData.dob ? auth.userData.dob.split('T')[0] : '',
+        email: auth.userData.email || '',
+        phone_number: auth.userData.phone_number || auth.phone,
+        gender: auth.userData.gender || '',
+      });
+    }
+  }, [auth.userData, auth.stage, auth.phone, reset]);
 
-      // Redirect if there's a redirect URL
+  // Handle successful authentication - ONLY when auth is completed
+  useEffect(() => {
+    if (auth.authCompleted && isOpen) {
+      closeAuthModal();
       if (redirectUrl) {
         window.location.href = redirectUrl;
       }
     }
-  }, [auth.isAuthenticated, isOpen, closeAuthModal, redirectUrl]);
+  }, [auth.authCompleted, isOpen, closeAuthModal, redirectUrl]);
 
   // Reset auth flow when modal closes
   useEffect(() => {
     if (!isOpen) {
-      // Reset the auth flow state after a short delay to allow animation
       const timer = setTimeout(() => {
         auth.setStage('phone');
         auth.setPhone('');
         auth.setOtp(Array(6).fill(''));
         auth.setError(null);
         auth.setSuccess(null);
+        auth.setRequiresProfile(false);
+        auth.setAuthCompleted(false);
       }, 300);
-
       return () => clearTimeout(timer);
     }
   }, [isOpen]);
@@ -260,48 +315,34 @@ export default function AuthModal() {
     openAuthModal(newType, redirectUrl || undefined);
   };
 
-  // Enhanced OTP change handler with backspace improvements
   const handleOtpChange = (index: number, value: string) => {
     auth.handleOtpChange(index, value);
-
-    // Auto-focus next input
     if (value && index < 5 && otpInputRefs.current[index + 1]) {
       otpInputRefs.current[index + 1]?.focus();
     }
   };
 
-  // Enhanced OTP key down handler for backspace behavior
   const handleOtpKeyDown = (index: number, e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Backspace') {
       e.preventDefault();
-
       const currentOtp = [...auth.otp];
 
-      // If current field is empty and we're not on first field
       if (!currentOtp[index] && index > 0) {
-        // Focus previous field and clear it
         otpInputRefs.current[index - 1]?.focus();
         auth.handleOtpChange(index - 1, '');
-      }
-      // If current field has value, clear it but stay focused
-      else if (currentOtp[index]) {
+      } else if (currentOtp[index]) {
         auth.handleOtpChange(index, '');
-      }
-      // Handle multiple backspace when holding
-      else {
-        // Clear all fields from current position backwards
+      } else {
         let clearIndex = index;
         while (clearIndex >= 0) {
           auth.handleOtpChange(clearIndex, '');
           clearIndex--;
         }
-        // Focus first field
         otpInputRefs.current[0]?.focus();
       }
     }
   };
 
-  // Handle OTP paste
   const handleOtpPaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
     e.preventDefault();
     const pasteData = e.clipboardData.getData('text').replace(/[^\d]/g, '').slice(0, 6);
@@ -314,8 +355,6 @@ export default function AuthModal() {
     });
 
     auth.setOtp(newOtp);
-
-    // Focus the next empty field or last field
     const nextEmptyIndex = newOtp.findIndex((val) => !val);
     const focusIndex = nextEmptyIndex === -1 ? 5 : nextEmptyIndex;
     if (otpInputRefs.current[focusIndex]) {
@@ -323,72 +362,92 @@ export default function AuthModal() {
     }
   };
 
-  // Enhanced resend OTP handler
   const handleResendOtp = () => {
     if (auth.handleResend) {
-      // Clear OTP fields
       auth.setOtp(Array(6).fill(''));
-      // Focus first input
       setTimeout(() => {
         otpInputRefs.current[0]?.focus();
       }, 100);
-      // Call original resend handler
       auth.handleResend();
     }
   };
 
-  // Handle form submission
-  const handleSubmit = async () => {
+  // Handle form submission for phone/OTP stages
+  const handleAuthSubmit = async () => {
     if (auth.stage === 'phone') {
       await auth.handleSendOtp();
-    } else {
+    } else if (auth.stage === 'otp') {
       const result = await auth.handleVerifyOtp();
       if (result.success) {
         if (result.requiresProfileCompletion) {
-          // Redirect to profile completion page
-          window.location.href = '/user';
+          // Move to profile stage instead of closing modal
+          auth.setStage('profile');
+          auth.setRequiresProfile(true);
         } else {
-          // Close modal and stay on current page
-          closeAuthModal();
-
-          // Only redirect if there's a specific redirect URL
-          if (redirectUrl) {
-            window.location.href = redirectUrl;
-          }
-          // Otherwise, just close the modal and user stays on current page
+          // Profile is already complete, mark auth as completed
+          auth.setAuthCompleted(true);
         }
       }
     }
   };
 
+  // Handle profile form submission
+  const handleProfileSubmit = async (data: ProfileFormData) => {
+    try {
+      await dispatch(updateUserProfile(data)).unwrap();
+      // Profile completed successfully, mark auth as completed
+      auth.setAuthCompleted(true);
+    } catch (error) {
+      console.error('Profile update failed:', error);
+      auth.setError('Failed to update profile. Please try again.');
+    }
+  };
+
+  // Handle modal close - remove token if profile not completed
+  const handleModalClose = () => {
+    if (auth.requiresProfile && !auth.authCompleted) {
+      clearToken(); // Remove token if user closes modal without completing profile
+    }
+    closeAuthModal();
+  };
+
   if (!isOpen) return null;
 
+  // Determine current type for AuthLayout
+  const getCurrentType = () => {
+    if (auth.stage === 'profile') return 'profile';
+    if (auth.stage === 'otp') return 'otp';
+    return authModal as 'login' | 'signup';
+  };
+
   return (
-    <Dialog open={isOpen} onOpenChange={closeAuthModal}>
+    <Dialog open={isOpen} onOpenChange={handleModalClose}>
       <DialogContent className="max-w-[95vw] md:max-w-6xl md:h-[95vh] md:h-[85vh] p-0 overflow-hidden bg-transparent border-none">
-        {/* <DialogTitle className="ssr-only">
-          {auth.stage === 'phone' ? (authModal as 'login' | 'signup') : 'otp'}
-        </DialogTitle> */}
         <div className="bg-white rounded-lg h-full flex items-center justify-center">
           <AuthLayout
-            type={auth.stage === 'phone' ? (authModal as 'login' | 'signup') : 'otp'}
-            onSubmit={handleSubmit} // Use the new handleSubmit function
+            type={getCurrentType()}
+            onSubmit={handleAuthSubmit}
             onGoogleLogin={auth.handleGoogle}
             onSwitchAuth={handleSwitchAuth}
-            loading={auth.stage === 'phone' ? auth.sending : auth.verifying}
+            loading={auth.stage === 'phone' ? auth.sending : auth.stage === 'otp' ? auth.verifying : isSubmitting}
             loadingText={
               auth.stage === 'phone'
                 ? auth.sending
                   ? 'Requesting OTP...'
                   : undefined
-                : auth.verifying
-                  ? 'Verifying...'
-                  : undefined
+                : auth.stage === 'otp'
+                  ? auth.verifying
+                    ? 'Verifying...'
+                    : undefined
+                  : isSubmitting
+                    ? 'Saving Profile...'
+                    : undefined
             }
             error={auth.error}
             success={auth.success}
             secondsLeft={auth.secondsLeft}
             onResend={handleResendOtp}
+            userData={auth.userData}
           >
             {auth.stage === 'phone' && (
               <input
@@ -421,6 +480,101 @@ export default function AuthModal() {
                   />
                 ))}
               </div>
+            )}
+
+            {auth.stage === 'profile' && (
+              <form onSubmit={handleSubmit(handleProfileSubmit)} className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-sm font-medium text-gray-700 mb-2 block">
+                      Name *
+                    </label>
+                    <input
+                      {...register('name', { required: 'Name is required' })}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                      placeholder="Enter your full name"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-sm font-medium text-gray-700 mb-2 block">
+                      Date of Birth *
+                    </label>
+                    <input
+                      {...register('dob', { required: 'Date of birth is required' })}
+                      type="date"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-sm font-medium text-gray-700 mb-2 block">
+                      Email *
+                    </label>
+                    <input
+                      {...register('email', { 
+                        required: 'Email is required',
+                        pattern: {
+                          value: /^\S+@\S+$/i,
+                          message: 'Invalid email address'
+                        }
+                      })}
+                      type="email"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                      placeholder="you@example.com"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-sm font-medium text-gray-700 mb-2 block">
+                      Mobile Number *
+                    </label>
+                    <input
+                      {...register('phone_number')}
+                      type="tel"
+                      value={auth.phone}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm bg-gray-50 cursor-not-allowed"
+                      disabled
+                    />
+                    <p className="text-xs text-gray-500 mt-1">Phone number cannot be changed</p>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="text-sm font-medium text-gray-700 mb-2 block">
+                    Gender *
+                  </label>
+                  <select
+                    {...register('gender', { required: 'Gender is required' })}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                  >
+                    <option value="">Select Gender</option>
+                    <option value="MALE">Male</option>
+                    <option value="FEMALE">Female</option>
+                    <option value="OTHER">Other</option>
+                    <option value="PREFER_NOT_TO_SAY">Prefer not to say</option>
+                  </select>
+                </div>
+
+                <div className="flex gap-3 pt-4">
+                  <button
+                    type="button"
+                    onClick={handleModalClose}
+                    className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-50 transition-colors cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="flex-1 bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    {isSubmitting ? 'Saving...' : 'Complete Profile'}
+                  </button>
+                </div>
+              </form>
             )}
           </AuthLayout>
         </div>

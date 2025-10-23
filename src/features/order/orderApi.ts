@@ -40,6 +40,7 @@ import type {
   OrderDetail,
   CancelOrderPayload,
 } from './types';
+import axios from 'axios';
 
 // ✅ Create product order
 // export const createProductOrderApi = async (
@@ -51,18 +52,60 @@ import type {
 export const createProductOrderApi = async (
   payload: CreateProductOrderPayload
 ): Promise<{ orderId: string; message: string; status: string }> => {
-  const { data } = await api.post(ENDPOINTS.ORDER.CREATE_PRODUCT, payload);
+  console.log('📤 Sending order creation request:', payload);
+  
+  const response = await api.post(ENDPOINTS.ORDER.CREATE_PRODUCT, payload);
+  
+  console.log('📥 Order creation response:', response.data);
+  console.log('📥 Full response:', response);
 
-  return {
-    orderId: data.data.order.id,
-    message: data.message,
-    status: data.status,
-  };
+  // Check if the response structure matches what we expect
+  if (response.data && response.data.data && response.data.data.order) {
+    return {
+      orderId: response.data.data.order.id,
+      message: response.data.message,
+      status: response.data.status,
+    };
+  } else {
+    console.error('❌ Unexpected response structure:', response.data);
+    throw new Error('Unexpected response structure from order creation API');
+  }
 };
 // ✅ Initiate payment
 export const initiatePaymentApi = async (orderId: string, returnUrl: string) => {
-  const { data } = await api.get(`/payment/initiate?orderId=${orderId}&returnUrl=${returnUrl}`);
-  return data; // backend may redirect or send redirect URL
+  try {
+    console.log('Calling payment initiate API with:', { orderId, returnUrl });
+     localStorage.setItem(`order`, JSON.stringify(orderId));
+    const response = await axios.get(
+      `${process.env.NEXT_PUBLIC_API_BASE_URL}/payment/initiate?orderId=${orderId}&returnUrl=${returnUrl}`,
+      {
+        // Important: Get raw response as text, not JSON
+        transformResponse: [(data) => data],
+        headers: {
+          'Accept': 'text/html, application/json', // Accept both HTML and JSON
+        },
+      }
+    );
+    
+    console.log('Payment API response type:', typeof response.data);
+    
+    // If it's HTML (string), return it as HTML content
+    if (typeof response.data === 'string') {
+      return {
+        html: response.data,
+        type: 'html'
+      };
+    }
+    
+    // If it's JSON (object), return as before
+    return {
+      ...response.data,
+      type: 'json'
+    };
+  } catch (error) {
+    console.error('Payment initiation API error:', error);
+    throw error;
+  }
 };
 
 // ✅ Create prescription order

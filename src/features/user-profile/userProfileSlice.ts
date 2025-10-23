@@ -459,10 +459,19 @@ const userProfileSlice = createSlice({
 
       // ✅ Delete Family Member
       .addCase(deleteFamilyMember.fulfilled, (state, action) => {
-        state.loading = false;
-        state.familyMembers = state.familyMembers.filter((m) => m.id !== action.meta.arg);
-        state.successMessage = 'Patient deleted successfully';
-        Toast('Patient deleted successfully');
+          state.loading = false;
+  const deletedMemberId = action.meta.arg;
+  
+  state.familyMembers = state.familyMembers.filter((m) => m.id !== deletedMemberId);
+  
+  // Clear from selectedFamilyMemberForOrder if it was selected
+  state.selectedFamilyMemberForOrder = state.selectedFamilyMemberForOrder.filter(
+    (id) => id !== deletedMemberId
+  );
+  
+  state.successMessage = 'Patient deleted successfully';
+  Toast('Patient deleted successfully');
+
       })
       .addCase(deleteFamilyMember.rejected, (state, action) => {
         state.loading = false;

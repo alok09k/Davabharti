@@ -8,11 +8,13 @@ import { createProductOrder } from '@/features/order/orderThunks';
 import { CartItem } from '@/features/cart/types';
 import PrescriptionSection from '@/components/shared/prescription-section/PrescriptionSection';
 import PreviewCard from './components/PreviewCard';
-import type { CreateProductOrderPayload } from '@/features/order/types';
+import type { CreateProductOrderPayload, DeliveryAddress } from '@/features/order/types';
 import Loader from '@/components/ui/loader';
 import { GoArrowLeft } from "react-icons/go";
 import { useRouter } from 'next/navigation';
 import { initiatePaymentApi } from '@/features/order/orderApi';
+import { clearCart } from '@/features/cart/cartSlice';
+import { clearSelectedFamilyMemberForOrder } from '@/features/user-profile/userProfileSlice';
 
 interface BillingSummaryForm {
   paymentOption: 'Online' | 'COD'; // ⚠️ match API
@@ -58,39 +60,68 @@ export default function PreviewPage() {
   // };
 
 const confirmOrderHandler = async (data: BillingSummaryForm) => {
-  if (!currentCart || !address) return;
+  if (!currentCart || !address) {
+    console.error('Missing cart or address');
+    return;
+  }
 
-  const { id, is_default, ...sanitizedAddress } = address;
+  console.log('💰 Payment method from form data:', data.paymentOption); // This should show 'COD'
 
+  // ✅ Create clean deliveryAddress with ONLY the required fields
+  const sanitizedAddress: DeliveryAddress = {
+    name: address.name,
+    phone_number: address.phone_number,
+    address_line_1: address.address_line_1,
+    address_line_2: address.address_line_2,
+    city_district: address.city_district,
+    pincode: address.pincode,
+    state: address.state
+  };
+
+  // ✅ Create complete payload matching the backend requirements
   const payload: CreateProductOrderPayload = {
+    deliveryDate: null,
     deliveryAddress: sanitizedAddress,
-    paymentMethod: data.paymentOption,
+    discountAmount: 0, // Set appropriate discount if any
+    paymentMethod: data.paymentOption, // ✅ Use the payment option from form data
     items: currentCart.items.map((item) => ({
       medicineId: item.medicine.id,
       quantity: item.quantity,
     })),
-    familyMemberIds: selectedFamilyMemberForOrder,
-    prescription:
-      orderSelectedPrescription?.length > 0 ? orderSelectedPrescription : undefined,
+    familyMemberIds: selectedFamilyMemberForOrder || [],
+    prescription: orderSelectedPrescription?.length > 0 ? orderSelectedPrescription : undefined,
   };
+
+  console.log('📦 Final order payload:', payload);
+  console.log('🔍 Payment method in payload:', payload.paymentMethod); // This should be 'COD'
 
   try {
     const order = await dispatch(createProductOrder(payload)).unwrap();
+    console.log('✅ Order created successfully:', order);
+     dispatch(clearCart());
 
     if (data.paymentOption === 'COD') {
-      // ✅ COD goes directly to orders
+      console.log('🚚 COD selected - redirecting to orders page');
       router.push('/user/orders');
       return;
     }
 
-    // ✅ Online → initiate payment after order creation
+    // Online payment flow...
     const returnUrl = `${window.location.origin}/payment/success`;
+    console.log('🌐 Initiating payment with returnUrl:', returnUrl);
+    
     const paymentData = await initiatePaymentApi(order.orderId, returnUrl);
-    if (paymentData?.redirectUrl) {
-      window.location.href = paymentData.redirectUrl;
+    
+    if (paymentData?.html) {
+      document.open();
+      document.write(paymentData.html);
+      document.close();
+    } else {
+      router.push('/payment/failed');
     }
   } catch (error) {
-    console.error('Order failed:', error);
+    console.error('💥 Order creation failed:', error);
+    router.push('/payment/failed');
   }
 };
 

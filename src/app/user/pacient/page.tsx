@@ -87,9 +87,107 @@
 //         </div>
 //     );
 // }
+// 'use client';
+
+// import { useEffect, useState } from 'react';
+// import { HiPlus } from 'react-icons/hi';
+// import { useAppDispatch, useAppSelector } from '@/store/hooks';
+// import {
+//   fetchFamilyMembers,
+//   createFamilyMember,
+//   updateFamilyMember,
+//   deleteFamilyMember,
+// } from '@/features/user-profile/userProfileThunks';
+// import {
+//   setSelectedFamilyMemberForOrder,
+//   setShowPatientForm,
+// } from '@/features/user-profile/userProfileSlice';
+// import PatientCard from '@/components/shared/card/PacientCard';
+// import PatientDrawer from '@/components/shared/patient-drawer/PatientDrawer';
+// import { setEditingPatient, setIsEditing } from "@/features/user-profile/userProfileSlice";
+
+// export default function PatientsPage() {
+//   const dispatch = useAppDispatch();
+//   const { familyMembers, loading } = useAppSelector((state) => state.userProfile);
+
+//   const editingPatient = useAppSelector((state) => state.userProfile.editingPatient);
+//   const isEditing = useAppSelector((state) => state.userProfile.isEditing);
+
+//   useEffect(() => {
+//     dispatch(fetchFamilyMembers());
+//   }, [dispatch]);
+
+//   const handleAddPatient = () => {
+//     dispatch(setEditingPatient(null));
+//     dispatch(setIsEditing(false));
+//     dispatch(setShowPatientForm(true));
+//   };
+
+//   const handleEditPatient = (id: string) => {
+//     const patientToEdit = familyMembers.find((p) => p.id === id);
+//     if (patientToEdit) {
+//       dispatch(setEditingPatient(patientToEdit));
+//       dispatch(setIsEditing(true));
+//       dispatch(setShowPatientForm(true));
+//     }
+//   };
+
+//   const handleDeletePatient = async (id: string) => {
+//     if (confirm('Are you sure you want to delete this patient?')) {
+//       await dispatch(deleteFamilyMember(id)).unwrap();
+//     }
+//   };
+
+//   const handleFormSubmit = async (data: any) => {
+//     try {
+//       if (isEditing && editingPatient) {
+//         await dispatch(updateFamilyMember({ id: editingPatient.id, payload: data })).unwrap();
+//       } else {
+//         await dispatch(createFamilyMember(data)).unwrap();
+//       }
+//       dispatch(setShowPatientForm(false));
+//       setEditingPatient(null);
+//       setIsEditing(false);
+//     } catch (error) { }
+//   };
+
+//   return (
+//     <div className="w-full bg-gray-50 p-4 sm:p-6">
+//       <div className="space-y-4">
+//         {' '}
+//         {/* removed max-w-7xl mx-auto */}
+//         <h2 className="text-lg sm:text-xl font-semibold text-gray-900">Manage Patients</h2>
+//         <button
+//           onClick={handleAddPatient}
+//           className="flex items-center gap-2 text-blue-600 font-medium text-sm border border-gray-200 rounded-md px-4 py-3 bg-white hover:bg-blue-50 transition"
+//         >
+//           <HiPlus className="w-5 h-5" />
+//           ADD A NEW PATIENT
+//         </button>
+//         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+//           {familyMembers.map((p) => (
+//             <PatientCard
+//               key={p.id}
+//               patient={p}
+//               onEdit={handleEditPatient}
+//               onDelete={handleDeletePatient}
+//             />
+//           ))}
+//         </div>
+//       </div>
+
+//       <PatientDrawer
+//         onSubmit={handleFormSubmit}
+//         initialData={editingPatient}
+//         isEditing={isEditing}
+//       />
+//     </div>
+//   );
+// }
+
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { HiPlus } from 'react-icons/hi';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import {
@@ -99,27 +197,23 @@ import {
   deleteFamilyMember,
 } from '@/features/user-profile/userProfileThunks';
 import {
-  setSelectedFamilyMemberForOrder,
   setShowPatientForm,
+  setEditingPatient,
+  clearEditingPatient,
 } from '@/features/user-profile/userProfileSlice';
 import PatientCard from '@/components/shared/card/PacientCard';
 import PatientDrawer from '@/components/shared/patient-drawer/PatientDrawer';
-import { setEditingPatient, setIsEditing } from "@/features/user-profile/userProfileSlice";
 
 export default function PatientsPage() {
   const dispatch = useAppDispatch();
-  const { familyMembers, loading } = useAppSelector((state) => state.userProfile);
-
-  const editingPatient = useAppSelector((state) => state.userProfile.editingPatient);
-  const isEditing = useAppSelector((state) => state.userProfile.isEditing);
+  const { familyMembers, loading, editingPatient } = useAppSelector((state) => state.userProfile);
 
   useEffect(() => {
     dispatch(fetchFamilyMembers());
   }, [dispatch]);
 
   const handleAddPatient = () => {
-    dispatch(setEditingPatient(null));
-    dispatch(setIsEditing(false));
+    dispatch(clearEditingPatient());
     dispatch(setShowPatientForm(true));
   };
 
@@ -127,35 +221,44 @@ export default function PatientsPage() {
     const patientToEdit = familyMembers.find((p) => p.id === id);
     if (patientToEdit) {
       dispatch(setEditingPatient(patientToEdit));
-      dispatch(setIsEditing(true));
       dispatch(setShowPatientForm(true));
     }
   };
 
   const handleDeletePatient = async (id: string) => {
     if (confirm('Are you sure you want to delete this patient?')) {
-      await dispatch(deleteFamilyMember(id)).unwrap();
+      try {
+        await dispatch(deleteFamilyMember(id)).unwrap();
+        // Success message is handled in the slice
+      } catch (error) {
+        // Error is handled in the slice
+        console.error('Failed to delete patient:', error);
+      }
     }
   };
 
   const handleFormSubmit = async (data: any) => {
     try {
-      if (isEditing && editingPatient) {
-        await dispatch(updateFamilyMember({ id: editingPatient.id, payload: data })).unwrap();
+      if (editingPatient) {
+        await dispatch(
+          updateFamilyMember({
+            id: editingPatient.id,
+            payload: data,
+          })
+        ).unwrap();
       } else {
         await dispatch(createFamilyMember(data)).unwrap();
       }
       dispatch(setShowPatientForm(false));
-      setEditingPatient(null);
-      setIsEditing(false);
-    } catch (error) { }
+      dispatch(clearEditingPatient());
+    } catch (error) {
+      console.error('Failed to save patient:', error);
+    }
   };
 
   return (
     <div className="w-full bg-gray-50 p-4 sm:p-6">
       <div className="space-y-4">
-        {' '}
-        {/* removed max-w-7xl mx-auto */}
         <h2 className="text-lg sm:text-xl font-semibold text-gray-900">Manage Patients</h2>
         <button
           onClick={handleAddPatient}
@@ -179,7 +282,7 @@ export default function PatientsPage() {
       <PatientDrawer
         onSubmit={handleFormSubmit}
         initialData={editingPatient}
-        isEditing={isEditing}
+        isEditing={!!editingPatient}
       />
     </div>
   );
