@@ -340,10 +340,11 @@ const userProfileSlice = createSlice({
           const defaultAddress = action.payload.addresses.find((addr) => addr.is_default);
           state.selectedAddressForOrder = defaultAddress || action.payload.addresses[0];
         }
+        console.log("success",action.payload)
       })
       .addCase(fetchUserProfile.rejected, (state, action) => {
         state.loading = false;
-
+          console.log("failed",action.payload)
         state.error = action.payload ?? 'Failed to load profile';
         Toast('Failed to load profile');
       })
