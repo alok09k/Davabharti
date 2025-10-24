@@ -85,12 +85,11 @@
 // }
 
 // after bug fixed 22-10-25
-
 'use client';
 
 import { useState } from 'react';
 import { HiPlus } from 'react-icons/hi';
-import { IoAddCircleOutline, IoClose } from 'react-icons/io5';
+import { IoClose } from 'react-icons/io5';
 import AddressForm, { AddressFormValues } from '@/app/user/addresses/components/AddressForm';
 import { Address } from '@/features/user-profile/types';
 
@@ -101,6 +100,8 @@ interface AddressDrawerProps {
   buttonLabel?: string;
   showGrayButton?: boolean;
   editData?: Address;
+  open?: boolean;                // ✅ Added for Edit control
+  onOpenChange?: (v: boolean) => void;
 }
 
 export default function AddressDrawer({
@@ -110,9 +111,19 @@ export default function AddressDrawer({
   buttonLabel = 'Add New Address',
   showGrayButton = false,
   editData,
+  open,
+  onOpenChange,
 }: AddressDrawerProps) {
-  const [showDrawer, setShowDrawer] = useState(false);
+  const isControlled = open !== undefined;
+  const [internalOpen, setInternalOpen] = useState(false);
+  const showDrawer = isControlled ? open! : internalOpen;
   const isEditing = !!editData;
+
+  const setOpen = (value: boolean) => {
+    if (!isControlled) setInternalOpen(value);
+    onOpenChange?.(value);
+    if (!value) onClose?.();
+  };
 
   const handleSubmit = (data: AddressFormValues) => {
     if (isEditing && onEdit) {
@@ -120,37 +131,16 @@ export default function AddressDrawer({
     } else if (onAdd) {
       onAdd(data);
     }
-    setShowDrawer(false);
-  };
-
-  const handleOpen = () => {
-    setShowDrawer(true);
-  };
-
-  const handleClose = () => {
-  
-    setShowDrawer(false);
-    onClose?.();
+    setOpen(false);
   };
 
   return (
     <>
-      {/* Trigger Button */}
-      {showGrayButton && (
+      {/* ✅ Trigger button ONLY when not in Edit Mode */}
+      {!isControlled && !showGrayButton && (
         <button
           type="button"
-          onClick={handleOpen}
-          className="flex min-h-[140px] bg-gray-50 items-center justify-center flex-col border-2 border-dashed border-gray-200 rounded-md p-4 text-sm text-gray-600 hover:border-primary hover:text-primary transition"
-          aria-label={buttonLabel}
-        >
-          <IoAddCircleOutline className="w-7 h-7 mb-2" />
-          <span className="font-medium">{buttonLabel}</span>
-        </button>
-      )}
-      {!showGrayButton && (
-        <button
-          type="button"
-          onClick={handleOpen}
+          onClick={() => setOpen(true)}
           className="flex items-center gap-2 text-blue-600 font-medium text-sm border border-gray-200 rounded-md px-4 py-3 bg-white hover:bg-blue-50 transition cursor-pointer"
         >
           <HiPlus className="w-5 h-5" />
@@ -169,7 +159,7 @@ export default function AddressDrawer({
           className={`flex-1 bg-black/30 backdrop-blur-sm transition-opacity duration-300 ${
             showDrawer ? 'opacity-100' : 'opacity-0 pointer-events-none'
           }`}
-          onClick={handleClose}
+          onClick={() => setOpen(false)}
         ></div>
 
         {/* Panel */}
@@ -179,7 +169,7 @@ export default function AddressDrawer({
             <h3 className="text-lg font-semibold text-gray-800">
               {isEditing ? 'Edit Address' : buttonLabel}
             </h3>
-            <button onClick={handleClose} className="p-2 rounded-full hover:bg-gray-100 transition">
+            <button onClick={() => setOpen(false)} className="p-2 rounded-full hover:bg-gray-100 transition">
               <IoClose className="text-2xl text-gray-600 cursor-pointer" />
             </button>
           </div>

@@ -192,14 +192,14 @@ import PrescriptionSection from '@/components/shared/prescription-section/Prescr
 import Loader from '@/components/ui/loader';
 import { GoArrowLeft } from 'react-icons/go';
 import PatientDrawer from '@/components/shared/patient-drawer/PatientDrawer';
-import {setSelectedAddressForOrder,setShowPatientForm} from '@/features/user-profile/userProfileSlice';
+import { setSelectedAddressForOrder, setShowPatientForm } from '@/features/user-profile/userProfileSlice';
 import {
   createFamilyMember,
   deleteFamilyMember,
   updateFamilyMember,
 } from '@/features/user-profile/userProfileThunks';
 import { useRouter } from 'next/navigation';
-import { setEditingPatient, setIsEditing} from "@/features/user-profile/userProfileSlice";
+import { setEditingPatient, setIsEditing } from "@/features/user-profile/userProfileSlice";
 
 // Import shadcn alert dialog components
 import {
@@ -218,12 +218,15 @@ import { selectIsAuthenticated } from '@/features/auth/authSelectors';
 export default function Checkout() {
   const [showCoupon, setShowCoupon] = useState(false); // ✅ fixed typo
   const [showAddressAlert, setShowAddressAlert] = useState(false); // ✅ state for address alert
+
   const [authChecked, setAuthChecked] = useState(false);
   const { user,selectedAddressForOrder } = useAppSelector((state) => state.userProfile);
+
   const address = user?.addresses?.[0];
   const dispatch = useAppDispatch();
 
   const router = useRouter()
+
   useEffect(() => {
     dispatch(fetchCart());
   }, []);
@@ -238,8 +241,16 @@ export default function Checkout() {
     setAuthChecked(true);
   }, [selectIsAuthenticated, router]);
 
+
+
+
   const { carts, loading } = useAppSelector((state) => state.cart);
   const currentCart = carts[0];
+  useEffect(() => {
+    if (!carts.length) {
+      dispatch(fetchCart());
+    }
+  }, [carts.length, dispatch]);
 
   const saved = useAppSelector((state) => state.prescription.orderSelectedPrescription);
   const editingPatient = useAppSelector((state) => state.userProfile.editingPatient);
@@ -261,10 +272,10 @@ export default function Checkout() {
 
   function handlePreview() {
     if (!selectedAddressForOrder) {
-      console.log("hii")
-      setShowAddressAlert(true); // Show alert if no address selected
+      setShowAddressAlert(true);
       return;
     }
+
     router.push("/preview");
   }
 
@@ -372,8 +383,8 @@ export default function Checkout() {
                 Add Rs 156.88 worth of eligible items to get FREE Delivery
               </div>
 
-              <button 
-                onClick={handlePreview} 
+              <button
+                onClick={handlePreview}
                 className="mt-5 w-full bg-primary text-white font-semibold py-2.5 sm:py-3 rounded-md hover:bg-primary/90 transition cursor-pointer"
               >
                 Preview Order

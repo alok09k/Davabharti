@@ -18,12 +18,15 @@ import { FaHospitalUser } from 'react-icons/fa6';
 import { FaClipboardList } from 'react-icons/fa6';
 import { clearToken } from '@/features/auth/utils/tokenManager';
 import { useRouter } from 'next/navigation';
+import { useAppDispatch } from '@/store/hooks';
+import { clearCart, refreshCart } from '@/features/cart/cartSlice';
 
 export default function AccountSidebar() {
   const [open, setOpen] = useState(false);
   const sidebarRef = useRef<HTMLDivElement>(null);
   const { user, logout } = useAuth();
   const router = useRouter();
+  const dispatch = useAppDispatch()
 
   // ✅ Close sidebar on outside click
   useEffect(() => {
@@ -36,11 +39,13 @@ export default function AccountSidebar() {
     if (open) document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [open]);
-  const logOutHandler = () => {
-    logout();
-    setOpen(false);
-    router.push('/');
+  const logOutHandler = async () => {
+    await logout();
+    dispatch(clearCart());
+    router.replace('/');
+    router.refresh();
   };
+
   return (
     <>
       {/* 🧍 Trigger Button */}
@@ -64,9 +69,8 @@ export default function AccountSidebar() {
       {/* 📱 Sidebar Drawer */}
       <div
         ref={sidebarRef}
-        className={`fixed top-0 right-0 h-full w-72 sm:w-80 md:w-96 bg-white shadow-2xl z-50 transform transition-transform duration-300 ${
-          open ? 'translate-x-0' : 'translate-x-full'
-        }`}
+        className={`fixed top-0 right-0 h-full w-72 sm:w-80 md:w-96 bg-white shadow-2xl z-50 transform transition-transform duration-300 ${open ? 'translate-x-0' : 'translate-x-full'
+          }`}
       >
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200">
