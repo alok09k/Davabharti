@@ -275,14 +275,20 @@ export default function AuthModal() {
   }, [auth.userData, auth.stage, auth.phone, reset]);
 
   // Handle successful authentication - ONLY when auth is completed
-  useEffect(() => {
-    if (auth.authCompleted && isOpen) {
-      closeAuthModal();
+useEffect(() => {
+  if (auth.authCompleted && isOpen) {
+    console.log('Auth completed, closing modal and redirecting');
+    closeAuthModal();
+    
+    // Use setTimeout to ensure modal is closed before redirect
+    setTimeout(() => {
       if (redirectUrl) {
+        console.log('Redirecting to:', redirectUrl);
         window.location.href = redirectUrl;
       }
-    }
-  }, [auth.authCompleted, isOpen, closeAuthModal, redirectUrl]);
+    }, 100);
+  }
+}, [auth.authCompleted, isOpen, closeAuthModal, redirectUrl]);;
 
   // Reset auth flow when modal closes
   useEffect(() => {

@@ -72,41 +72,33 @@ export const createProductOrderApi = async (
   }
 };
 // ✅ Initiate payment
-export const initiatePaymentApi = async (orderId: string, returnUrl: string) => {
+// ✅ Initiate payment - Modified to handle redirect URL
+// ✅ Initiate payment - Build redirect URL with orderId
+// ✅ Initiate payment - Backend handles redirect
+export const initiatePaymentApi = async (orderId: string): Promise<{ redirectUrl: string }> => {
   try {
-    console.log('Calling payment initiate API with:', { orderId, returnUrl });
-     localStorage.setItem(`order`, JSON.stringify(orderId));
+    console.log('Calling payment initiate API with orderId:', orderId);
+    localStorage.setItem(`order`, JSON.stringify(orderId));
+    
     const response = await axios.get(
-      `${process.env.NEXT_PUBLIC_API_BASE_URL}/payment/initiate?orderId=${orderId}&returnUrl=${returnUrl}`,
-      {
-        // Important: Get raw response as text, not JSON
-        transformResponse: [(data) => data],
-        headers: {
-          'Accept': 'text/html, application/json', // Accept both HTML and JSON
-        },
-      }
+      `${process.env.NEXT_PUBLIC_API_BASE_URL}/payment/initiate?orderId=${orderId}`
     );
     
-    console.log('Payment API response type:', typeof response.data);
+    console.log('Payment API response:', response.data);
     
-    // If it's HTML (string), return it as HTML content
-    if (typeof response.data === 'string') {
-      return {
-        html: response.data,
-        type: 'html'
-      };
+    // Backend should return the payment gateway URL
+    if (response.data.redirectUrl) {
+      return { redirectUrl: response.data.redirectUrl };
     }
     
-    // If it's JSON (object), return as before
-    return {
-      ...response.data,
-      type: 'json'
-    };
+    throw new Error('No redirect URL in response');
+    
   } catch (error) {
     console.error('Payment initiation API error:', error);
     throw error;
   }
 };
+
 
 // ✅ Create prescription order
 export const createPrescriptionOrderApi = async (

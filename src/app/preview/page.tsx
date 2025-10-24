@@ -39,35 +39,82 @@ export default function PreviewPage() {
     dispatch(fetchCart());
   }, [dispatch]);
 
-  // const confirmOrderHandler = async (data: BillingSummaryForm) => {
-  //   if (!currentCart || !address) return;
+  
 
-  //   const { id, is_default, ...sanitizedAddress } = address;
+// const confirmOrderHandler = async (data: BillingSummaryForm) => {
+//   if (!currentCart || !address) {
+//     console.error('Missing cart or address');
+//     return;
+//   }
 
-  //   const payload: CreateProductOrderPayload = {
-  //     deliveryAddress: sanitizedAddress,
-  //     paymentMethod: data.paymentOption,
-  //     items: currentCart.items.map((item) => ({
-  //       medicineId: item.medicine.id,
-  //       quantity: item.quantity,
-  //     })),
-  //     familyMemberIds: selectedFamilyMemberForOrder,
-  //     prescription: orderSelectedPrescription?.length > 0 ? orderSelectedPrescription : undefined,
-  //   };
+//   console.log('💰 Payment method from form data:', data.paymentOption); // This should show 'COD'
 
-  //   await dispatch(createProductOrder(payload)).unwrap();
-  //   router.push('/user/orders');
-  // };
+//   // ✅ Create clean deliveryAddress with ONLY the required fields
+//   const sanitizedAddress: DeliveryAddress = {
+//     name: address.name,
+//     phone_number: address.phone_number,
+//     address_line_1: address.address_line_1,
+//     address_line_2: address.address_line_2,
+//     city_district: address.city_district,
+//     pincode: address.pincode,
+//     state: address.state
+//   };
 
+//   // ✅ Create complete payload matching the backend requirements
+//   const payload: CreateProductOrderPayload = {
+//     deliveryDate: null,
+//     deliveryAddress: sanitizedAddress,
+//     discountAmount: 0, // Set appropriate discount if any
+//     paymentMethod: data.paymentOption, // ✅ Use the payment option from form data
+//     items: currentCart.items.map((item) => ({
+//       medicineId: item.medicine.id,
+//       quantity: item.quantity,
+//     })),
+//     familyMemberIds: selectedFamilyMemberForOrder || [],
+//     prescription: orderSelectedPrescription?.length > 0 ? orderSelectedPrescription : undefined,
+//   };
+
+//   console.log('📦 Final order payload:', payload);
+//   console.log('🔍 Payment method in payload:', payload.paymentMethod); // This should be 'COD'
+
+//   try {
+//     const order = await dispatch(createProductOrder(payload)).unwrap();
+//     console.log('✅ Order created successfully:', order);
+//      dispatch(clearCart());
+
+//     if (data.paymentOption === 'COD') {
+//       console.log('🚚 COD selected - redirecting to orders page');
+//       router.push('/user/orders');
+//       return;
+//     }
+
+//     // Online payment flow...
+//     const returnUrl = `${window.location.origin}/payment/success`;
+//     console.log('🌐 Initiating payment with returnUrl:', returnUrl);
+    
+//     const paymentData = await initiatePaymentApi(order.orderId, returnUrl);
+    
+//     if (paymentData?.html) {
+//       document.open();
+//       document.write(paymentData.html);
+//       document.close();
+//     } else {
+//       router.push('/payment/failed');
+//     }
+//   } catch (error) {
+//     console.error('💥 Order creation failed:', error);
+//     router.push('/payment/failed');
+//   }
+// };
 const confirmOrderHandler = async (data: BillingSummaryForm) => {
   if (!currentCart || !address) {
     console.error('Missing cart or address');
     return;
   }
 
-  console.log('💰 Payment method from form data:', data.paymentOption); // This should show 'COD'
+  console.log('💰 Payment method from form data:', data.paymentOption);
 
-  // ✅ Create clean deliveryAddress with ONLY the required fields
+  // ✅ Create clean deliveryAddress
   const sanitizedAddress: DeliveryAddress = {
     name: address.name,
     phone_number: address.phone_number,
@@ -78,12 +125,11 @@ const confirmOrderHandler = async (data: BillingSummaryForm) => {
     state: address.state
   };
 
-  // ✅ Create complete payload matching the backend requirements
   const payload: CreateProductOrderPayload = {
     deliveryDate: null,
     deliveryAddress: sanitizedAddress,
-    discountAmount: 0, // Set appropriate discount if any
-    paymentMethod: data.paymentOption, // ✅ Use the payment option from form data
+    discountAmount: 0,
+    paymentMethod: data.paymentOption,
     items: currentCart.items.map((item) => ({
       medicineId: item.medicine.id,
       quantity: item.quantity,
@@ -93,38 +139,34 @@ const confirmOrderHandler = async (data: BillingSummaryForm) => {
   };
 
   console.log('📦 Final order payload:', payload);
-  console.log('🔍 Payment method in payload:', payload.paymentMethod); // This should be 'COD'
 
-  try {
+   try {
     const order = await dispatch(createProductOrder(payload)).unwrap();
     console.log('✅ Order created successfully:', order);
-     dispatch(clearCart());
+    
+    dispatch(clearCart());
+    dispatch(clearSelectedFamilyMemberForOrder());
 
     if (data.paymentOption === 'COD') {
-      console.log('🚚 COD selected - redirecting to orders page');
       router.push('/user/orders');
       return;
     }
 
-    // Online payment flow...
-    const returnUrl = `${window.location.origin}/payment/success`;
-    console.log('🌐 Initiating payment with returnUrl:', returnUrl);
+    const paymentUrl = `${process.env.NEXT_PUBLIC_API_BASE_URL}/payment/initiate?orderId=${order.orderId}`;
+    console.log('🔄 Opening payment gateway:', paymentUrl);
     
-    const paymentData = await initiatePaymentApi(order.orderId, returnUrl);
+    // ✅ Open payment in new tab/window
+    window.open(paymentUrl, '_blank');
+   
     
-    if (paymentData?.html) {
-      document.open();
-      document.write(paymentData.html);
-      document.close();
-    } else {
-      router.push('/payment/failed');
-    }
+    // Optional: Redirect to orders page or stay on current page
+    // router.push('/user/orders');
+    
   } catch (error) {
-    console.error('💥 Order creation failed:', error);
+    console.error('💥 Order creation failed: eeeeeeeeeeeeeeeeeeeeee', error);
     router.push('/payment/failed');
   }
 };
-
 
 
   if (loading)

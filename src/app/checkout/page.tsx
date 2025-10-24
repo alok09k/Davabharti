@@ -212,10 +212,13 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { getToken } from '@/features/auth/utils/tokenManager';
+import { selectIsAuthenticated } from '@/features/auth/authSelectors';
 
 export default function Checkout() {
   const [showCoupon, setShowCoupon] = useState(false); // ✅ fixed typo
   const [showAddressAlert, setShowAddressAlert] = useState(false); // ✅ state for address alert
+  const [authChecked, setAuthChecked] = useState(false);
   const { user,selectedAddressForOrder } = useAppSelector((state) => state.userProfile);
   const address = user?.addresses?.[0];
   const dispatch = useAppDispatch();
@@ -224,6 +227,16 @@ export default function Checkout() {
   useEffect(() => {
     dispatch(fetchCart());
   }, []);
+  // Check authentication status
+  useEffect(() => {
+    const token = getToken();
+    if (!token || !selectIsAuthenticated) {
+      // Redirect to cart if not authenticated
+      router.push('/cart');
+      return;
+    }
+    setAuthChecked(true);
+  }, [selectIsAuthenticated, router]);
 
   const { carts, loading } = useAppSelector((state) => state.cart);
   const currentCart = carts[0];
@@ -255,12 +268,24 @@ export default function Checkout() {
     router.push("/preview");
   }
 
-  if (loading)
+    useEffect(() => {
+    if (authChecked) {
+      dispatch(fetchCart());
+    }
+  }, [authChecked]);
+
+
+
+  // Show loading while checking auth or loading cart
+  if (!authChecked || loading) {
     return (
       <div className="flex items-center justify-center w-full h-[60vh]">
         <Loader />
       </div>
     );
+  }
+
+
 
   return (
     <>
