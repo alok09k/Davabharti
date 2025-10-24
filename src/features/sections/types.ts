@@ -11,6 +11,7 @@ export interface SectionMedicine {
 
 export interface Section {
   id: string;
+  imageUrl?:string
   name: string;
   see_all_filter: string | null;
   is_hidden: boolean;

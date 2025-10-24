@@ -229,7 +229,7 @@ export default async function Home() {
   // Server-side fetch sections for SSR
   let sectionsData: SectionsApiResponse | null = null;
   try {
-    const res = await fetchSectionsApi({ limit: 10, offset: 1 });
+    const res = await fetchSectionsApi({ limit: 15, offset: 0 });
     sectionsData = res;
   } catch (err) {
     // Swallow: continue rendering even if fetch fails
@@ -253,7 +253,7 @@ export default async function Home() {
           : parseInt(b.sequence as any) || Number.MAX_SAFE_INTEGER;
       return seqA - seqB;
     });
-
+console.log(sections)
   // Define the static sections in the order you want
   const staticSections = [
     <CategorySection key="category" />,
@@ -268,20 +268,28 @@ export default async function Home() {
       <HeroSection />
       
       {/* Interleave dynamic sections with static sections */}
-      {sections.map((section, index) => (
-        <React.Fragment key={section.id}>
-          {/* Render dynamic section */}
-          <Section
-            title={section.name}
-            products={mapMedicinesToProducts(section.medicines)}
-            seeAllFilter={section.see_all_filter ?? section.id}
-          />
-          
-          {/* Render corresponding static section if it exists */}
-          {staticSections[index] && staticSections[index]}
-        </React.Fragment>
-      ))}
-      
+     {sections.map((section, index) => (
+  <React.Fragment key={section.id}>
+    {/* Render dynamic section conditionally */}
+    {section.imageUrl ? (
+      <SectionTemp
+        key={`temp-${section.id}`}
+        title={section.name}
+        products={mapMedicinesToProducts(section.medicines)}
+        seeAllFilter={section.see_all_filter ?? section.id}
+      />
+    ) : (
+      <Section
+        title={section.name}
+        products={mapMedicinesToProducts(section.medicines)}
+        seeAllFilter={section.see_all_filter ?? section.id}
+      />
+    )}
+
+    {/* Render corresponding static section if it exists */}
+    {staticSections[index] && staticSections[index]}
+  </React.Fragment>
+))}
       {/* Render remaining static sections if we have more static sections than dynamic ones */}
       {staticSections.slice(sections.length).map((section, index) => (
         <React.Fragment key={`remaining-${index}`}>
@@ -289,7 +297,7 @@ export default async function Home() {
         </React.Fragment>
       ))}
 
-      {/* Temp sections */}
+      {/* Temp sections
       {sections.map((section) => (
         <SectionTemp
           key={`temp-${section.id}`}
@@ -297,7 +305,7 @@ export default async function Home() {
           products={mapMedicinesToProducts(section.medicines)}
           seeAllFilter={section.see_all_filter ?? section.id}
         />
-      ))}
+      ))} */}
 
       {/* <AboutUs /> */}
       <WhyChooseUs />
