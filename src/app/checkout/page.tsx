@@ -221,9 +221,9 @@ export default function Checkout() {
   const dispatch = useAppDispatch();
 
   const router = useRouter()
-  useEffect(() => {
-    dispatch(fetchCart());
-  }, []);
+  // useEffect(() => {
+  //   dispatch(fetchCart());
+  // }, []);
 
   const { carts, loading } = useAppSelector((state) => state.cart);
   const currentCart = carts[0];

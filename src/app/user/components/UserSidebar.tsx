@@ -13,12 +13,15 @@ import { FaClipboardList, FaUserGroup } from 'react-icons/fa6';
 import { HiChevronRight } from 'react-icons/hi';
 import { FaBars, FaTimes } from 'react-icons/fa';
 import { useAuth } from '@/features/auth/hook/useAuth';
+import { useAppDispatch } from '@/store/hooks';
+import { clearCart, refreshCart } from '@/features/cart/cartSlice';
 
 export default function UserSidebar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const { logout } = useAuth();
   const router = useRouter();
+  const dispatch = useAppDispatch();
 
   const menuItems = [
     { icon: <FaUserCog />, label: 'Manage Profiles', href: '/user' },
@@ -28,10 +31,13 @@ export default function UserSidebar() {
     { icon: <FaClipboardList />, label: 'Prescription', href: '/user/prescription' },
   ];
 
-  const logOutHandler = () => {
-    logout();
-    router.push('/');
+  const logOutHandler = async () => {
+    await logout();
+    dispatch(clearCart());
+    router.replace('/');
+    router.refresh();
   };
+
 
   return (
     <>
@@ -54,9 +60,8 @@ export default function UserSidebar() {
       {/* Sidebar */}
       <aside
         className={`fixed lg:static top-0 left-0 h-full lg:h-auto w-64 md:w-72 bg-white border-r shadow-md lg:shadow-none z-50 rounded-r-2xl rounded-l-2xl
-        transform transition-transform duration-300 ease-in-out ${
-          isOpen ? 'translate-x-0' : '-translate-x-full'
-        } lg:translate-x-0`}
+        transform transition-transform duration-300 ease-in-out ${isOpen ? 'translate-x-0' : '-translate-x-full'
+          } lg:translate-x-0`}
       >
         {/* Close Button */}
         <div className="flex items-center justify-between p-4 border-b lg:hidden">
@@ -76,11 +81,10 @@ export default function UserSidebar() {
                 href={item.href}
                 onClick={() => setIsOpen(false)}
                 className={`flex items-center justify-between px-4 py-3 rounded-xl border transition shadow-sm hover:shadow-md
-                ${
-                  active
+                ${active
                     ? 'bg-[#E8F1FF] border-[#20539F] text-[#20539F]'
                     : 'border-gray-200 bg-white text-gray-700 hover:border-[#20539F]/50'
-                }`}
+                  }`}
               >
                 <div className="flex items-center gap-3">
                   <span className={`text-lg ${active ? 'text-[#20539F]' : 'text-gray-500'}`}>
