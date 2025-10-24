@@ -39,9 +39,10 @@ import { CheckCircle, XCircle } from 'lucide-react';
 export default function PaymentSuccessPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const status = searchParams.get('status');
+  const rawStatus = searchParams.get('status');
+  const status = rawStatus?.toLowerCase(); // ✅ Makes it safe
   const orderId = searchParams.get('orderId');
-  const [countdown, setCountdown] = useState(5);
+  const [countdown, setCountdown] = useState(10);
 
   useEffect(() => {
     if (status === 'success' || status === 'failed') {
@@ -77,13 +78,13 @@ export default function PaymentSuccessPage() {
         ) : (
           <XCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
         )}
-        
+
         <h1 className="text-2xl font-semibold text-gray-800 mb-2">
           {isSuccess ? 'Payment Successful!' : 'Payment Failed'}
         </h1>
-        
+
         <p className="text-gray-600 mb-4">
-          {isSuccess 
+          {isSuccess
             ? 'Thank you for your order. Your payment has been processed successfully.'
             : 'We encountered an issue while processing your payment. Please try again.'
           }
@@ -98,7 +99,7 @@ export default function PaymentSuccessPage() {
         <p className="text-gray-500 text-sm mb-6">
           Redirecting in {countdown} seconds...
         </p>
-        
+
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           {isSuccess ? (
             <button
