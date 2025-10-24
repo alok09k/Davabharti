@@ -208,9 +208,9 @@ export default function PatientsPage() {
   const dispatch = useAppDispatch();
   const { familyMembers, loading, editingPatient } = useAppSelector((state) => state.userProfile);
 
-  // useEffect(() => {
-  //   dispatch(fetchFamilyMembers());
-  // }, [dispatch]);
+  useEffect(() => {
+    dispatch(fetchFamilyMembers());
+  }, [dispatch]);
 
   const handleAddPatient = () => {
     dispatch(clearEditingPatient());

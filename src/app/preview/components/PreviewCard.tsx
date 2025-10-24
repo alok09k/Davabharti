@@ -31,7 +31,7 @@ export default function PreviewCard({ item }: MedicineCardProps) {
     <div className="flex items-start justify-between border border-gray-200 rounded-md p-4 shadow-sm bg-white hover:shadow-md transition">
       {/* 🩺 Medicine Image */}
       <div className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 relative">
-        <Image
+        <img
           src={imageSrc}
           alt={item.medicine.productName}
           fill

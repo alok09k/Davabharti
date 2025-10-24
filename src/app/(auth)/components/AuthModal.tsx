@@ -26,9 +26,9 @@
 //   const dispatch = useAppDispatch();
 //   const isOpen = authModal !== null;
 //   const otpInputRefs = useRef<(HTMLInputElement | null)[]>([]);
-  
+
 //   const auth = useAuthFlow(authModal === 'login' ? 'LOGIN' : 'SIGNUP');
-  
+
 //   const { register, handleSubmit, reset, formState: { isSubmitting } } = useForm<ProfileFormData>();
 
 //   // Reset form when user data changes
@@ -49,7 +49,7 @@
 //   if (auth.authCompleted && isOpen) {
 //     console.log('Auth completed, closing modal and redirecting');
 //     closeAuthModal();
-    
+
 //     // Use setTimeout to ensure modal is closed before redirect
 //     setTimeout(() => {
 //       if (redirectUrl) {
@@ -386,16 +386,16 @@ export default function AuthModal() {
   const dispatch = useAppDispatch();
   const isOpen = authModal !== null;
   const otpInputRefs = useRef<(HTMLInputElement | null)[]>([]);
-  
+
   const auth = useAuthFlow(authModal === 'login' ? 'LOGIN' : 'SIGNUP');
-  
+
   const { register, handleSubmit, reset, formState: { isSubmitting } } = useForm<ProfileFormData>();
 
   // Check for pending Google auth on modal open
   useEffect(() => {
     if (isOpen) {
       const pendingGoogleUser = localStorage.getItem('pendingGoogleUser');
-      
+
       if (pendingGoogleUser) {
         try {
           const { token, userData } = JSON.parse(pendingGoogleUser);
@@ -416,7 +416,7 @@ export default function AuthModal() {
   useEffect(() => {
     if (auth.stage === 'profile') {
       const googleUserData = auth.getGoogleUserData();
-      
+
       if (googleUserData) {
         // Pre-fill with Google user data
         reset({
@@ -444,7 +444,7 @@ export default function AuthModal() {
     if (auth.authCompleted && isOpen) {
       console.log('Auth completed, closing modal and redirecting');
       closeAuthModal();
-      
+
       setTimeout(() => {
         if (redirectUrl) {
           console.log('Redirecting to:', redirectUrl);
@@ -599,9 +599,9 @@ export default function AuthModal() {
             onGoogleLogin={auth.handleGoogleLogin}
             onSwitchAuth={handleSwitchAuth}
             loading={
-              auth.stage === 'phone' ? auth.sending : 
-              auth.stage === 'otp' ? auth.verifying : 
-              auth.googleLoading ? true : isSubmitting
+              auth.stage === 'phone' ? auth.sending :
+                auth.stage === 'otp' ? auth.verifying :
+                  auth.googleLoading ? true : isSubmitting
             }
             loadingText={
               auth.stage === 'phone'
@@ -623,6 +623,9 @@ export default function AuthModal() {
             secondsLeft={auth.secondsLeft}
             onResend={handleResendOtp}
             userData={auth.userData}
+            onChangeNumber={() => {
+              auth.setStage('phone');
+            }}
           >
             {auth.stage === 'phone' && (
               <input
@@ -689,7 +692,7 @@ export default function AuthModal() {
                       Email *
                     </label>
                     <input
-                      {...register('email', { 
+                      {...register('email', {
                         required: 'Email is required',
                         pattern: {
                           value: /^\S+@\S+$/i,

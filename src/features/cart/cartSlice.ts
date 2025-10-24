@@ -131,21 +131,28 @@ const cartSlice = createSlice({
       .addCase(fetchCart.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
-       
+
       })
       .addCase(addToCart.fulfilled, (state, action) => {
         // ✅ Improved add to cart logic
         const updatedCart = action.payload;
         const existingCartIndex = state.carts.findIndex(cart => cart.id === updatedCart.id);
-        
+
         if (existingCartIndex >= 0) {
           state.carts[existingCartIndex] = updatedCart;
         } else {
           state.carts.push(updatedCart);
         }
-        
+
         state.successMessage = 'Item added to cart';
         Toast('Item added to cart');
+      })
+      .addCase(addToCart.rejected, (state, action) => {
+        state.loading = false;
+        const payload = action.payload as any;
+        const backendMessage = payload;
+        state.error = backendMessage;
+        Toast(backendMessage);
       })
       .addCase(updateCart.pending, (state) => {
         state.loading = true;
