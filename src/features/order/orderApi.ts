@@ -111,6 +111,31 @@ export const createPrescriptionOrderApi = async (
   return data.message;
 };
 
+export const updatePrescriptionOrderPaymentApi = async (
+  orderId: string, 
+  paymentMethod: 'Online' | 'COD'
+): Promise<{ message: string; status: string }> => {
+  console.log('🔄 Updating prescription order payment method:', { orderId, paymentMethod });
+  
+  const response = await api.patch(
+    `${ENDPOINTS.ORDER.BASE}/prescription/${orderId}`,
+    { paymentMethod }
+  );
+  
+  console.log('📥 Payment method update response:', response.data);
+
+  if (response.data && response.data.status === 'success') {
+    return {
+      message: response.data.message,
+      status: response.data.status,
+    };
+  } else {
+    console.error('❌ Payment method update failed:', response.data);
+    throw new Error(response.data?.message || 'Failed to update payment method');
+  }
+};
+
+
 // ✅ Get customer’s all orders
 export const fetchOrdersApi = async (): Promise<OrderSummary[]> => {
   const { data } = await api.get<OrderListResponse>(ENDPOINTS.ORDER.BASE);
@@ -125,5 +150,5 @@ export const fetchOrderDetailApi = async (id: string): Promise<OrderDetail> => {
 
 export const cancelOrderApi = async (orderId: string, reasonOfCancel: string): Promise<CancelOrderPayload> => {
   const { data } = await api.post<OrderDetailResponse>(ENDPOINTS.ORDER.CANCEL(orderId), { reasonOfCancel });
-  return data.data;
+  return data;
 };

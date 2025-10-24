@@ -38,7 +38,18 @@ export default function OrderCard({ order }: { order: Order }) {
     }
   };
 
-  const handleView = () => router.push(`/user/orders/${order.id}`);
+  // const handleView = () => router.push(`/user/orders/${order.id}`);
+const handleView = () => {
+  // For prescription orders in DRAFT status after RX approval, go to payment page
+  if (order.orderType === 'PRESCRIPTION' && 
+      order.orderStatus === 'DRAFT' && 
+      order.rxApprovalStatus === 'APPROVED') {
+    router.push(`/user/orders/payment/${order.id}`);
+  } else {
+    // For other orders, go to order details
+    router.push(`/user/orders/${order.id}`);
+  }
+};
 
   return (
     <div
