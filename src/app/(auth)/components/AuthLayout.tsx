@@ -1025,7 +1025,7 @@ interface AuthLayoutProps {
   onResend?: () => void;
   onProfileComplete?: () => void;
   userData?: any;
-  onChangeNumber?: () => void;
+    onChangeNumber?: () => void;
 }
 
 export const bannerItems = [
@@ -1074,7 +1074,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
   onResend,
   onProfileComplete,
   userData,
-  onChangeNumber,
+    onChangeNumber,
 }) => {
   const { closeAuthModal } = useModal();
   const router = useRouter();
@@ -1106,7 +1106,6 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
     closeAuthModal();
     router.push(path);
   };
-
   const changeNumberHanlder = () => {
     
   }
