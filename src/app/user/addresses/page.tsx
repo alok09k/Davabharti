@@ -114,18 +114,15 @@ import AddressDrawer from '@/components/shared/address-drawer/AddressDrawer';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchUserProfile } from '@/features/user-profile/userProfileThunks';
 import { IoLocationOutline } from 'react-icons/io5';
-import { getToken } from '@/features/auth/utils/tokenManager';
 
 export default function Addresses() {
   const dispatch = useAppDispatch();
   const { user, loading } = useAppSelector((state) => state.userProfile);
 
   useEffect(() => {
-    const token = getToken();
-    if (token) {
-      dispatch(fetchUserProfile());
-    }
+    dispatch(fetchUserProfile());
   }, [dispatch]);
+
   // Remove this local state update - let Redux handle it
   // const handleAddAddress = (data: any) => {
   //   setAddresses((prev) => [...prev, { id: Date.now().toString(), ...data }]);

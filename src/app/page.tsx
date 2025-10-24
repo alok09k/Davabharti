@@ -95,6 +95,105 @@
 
 
 
+// import dynamic from 'next/dynamic';
+// import React from 'react';
+
+// // ✅ Keep these two static imports
+// import AboutUs from '@/components/shared/page-components/about-us/AboutUs';
+// import ConsultationCards from '@/components/shared/page-components/ConsultationCards';
+
+// // ✅ Dynamic imports (lazy-loaded only when needed)
+// const DownloadAppSection = dynamic(() => import('@/components/shared/page-components/DownloadAppSection'));
+// const FeatureCards = dynamic(() => import('@/components/shared/card/FeatureCards'));
+// const FeatureSection = dynamic(() => import('@/components/shared/page-components/FeatureSection'));
+// const HeroSection = dynamic(() => import('@/app/home/components/Hero/HeroSection'));
+// const Section = dynamic(() => import('@/app/home/components/Section'));
+// const ReferSection = dynamic(() => import('@/components/shared/page-components/ReferSection'));
+// const WhyChooseUs = dynamic(() => import('@/components/shared/page-components/why-choose-us/WhyChooseus'));
+// const Membership = dynamic(() => import('@/components/shared/page-components/Membership'));
+// const BlogSection = dynamic(() => import('@/components/shared/page-components/BlogSection'));
+// const CategorySection = dynamic(() => import('@/components/shared/page-components/Category/CategorySection'));
+// const SectionTemp = dynamic(() => import('@/app/home/components/SectionTemp'));
+
+// // ✅ Server-side functions and types
+// import { fetchSectionsApi } from '@/features/sections/sectionsApi';
+// import { mapMedicinesToProducts } from '@/features/sections/mapper';
+// import type { SectionsApiResponse } from '@/features/sections/types';
+
+// export const metadata = {
+//   title: 'Davbharti',
+//   description:
+//     'Order medicines, healthcare products, and book consultations. Fast delivery and verified sellers.',
+// };
+
+// export default async function Home() {
+//   // Server-side fetch sections for SSR
+//   let sectionsData: SectionsApiResponse | null = null;
+//   try {
+//     const res = await fetchSectionsApi({ limit: 10, offset: 1 });
+//     sectionsData = res;
+//   } catch (err) {
+//     // Swallow: continue rendering even if fetch fails
+//     sectionsData = null;
+//   }
+
+//   // ✅ Extract and process sections
+//   const sections = (sectionsData?.data?.sections ?? [])
+//     .filter(
+//       (section) =>
+//         !section.is_hidden && Array.isArray(section.medicines) && section.medicines.length > 0
+//     )
+//     .sort((a, b) => {
+//       const seqA =
+//         typeof a.sequence === 'number'
+//           ? a.sequence
+//           : parseInt(a.sequence as any) || Number.MAX_SAFE_INTEGER;
+//       const seqB =
+//         typeof b.sequence === 'number'
+//           ? b.sequence
+//           : parseInt(b.sequence as any) || Number.MAX_SAFE_INTEGER;
+//       return seqA - seqB;
+//     });
+
+//   return (
+//     <main>
+//       <HeroSection />
+//       <CategorySection />
+//       <FeatureSection />
+//       <Membership />
+//       <FeatureCards />
+//       <ConsultationCards />
+
+//       {/* ✅ Dynamic sections */}
+//       {sections.map((section) => (
+//         <Section
+//           key={section.id}
+//           title={section.name}
+//           products={mapMedicinesToProducts(section.medicines)}
+//           seeAllFilter={section.see_all_filter ?? section.id}
+//         />
+//       ))}
+
+//       {/* Temp sections */}
+//       {sections.map((section) => (
+//         <SectionTemp
+//           key={`temp-${section.id}`}
+//           title={section.name}
+//           products={mapMedicinesToProducts(section.medicines)}
+//           seeAllFilter={section.see_all_filter ?? section.id}
+//         />
+//       ))}
+
+//       {/* <AboutUs /> */}
+//       <WhyChooseUs />
+//       <ReferSection />
+//       <BlogSection />
+//       <DownloadAppSection />
+//     </main>
+//   );
+// }
+
+
 import dynamic from 'next/dynamic';
 import React from 'react';
 
@@ -155,23 +254,39 @@ export default async function Home() {
       return seqA - seqB;
     });
 
+  // Define the static sections in the order you want
+  const staticSections = [
+    <CategorySection key="category" />,
+    <FeatureSection key="feature" />,
+    <Membership key="membership" />,
+    <FeatureCards key="feature-cards" />,
+    <ConsultationCards key="consultation" />
+  ];
+
   return (
     <main>
       <HeroSection />
-      <CategorySection />
-      <FeatureSection />
-      <Membership />
-      <FeatureCards />
-      <ConsultationCards />
-
-      {/* ✅ Dynamic sections */}
-      {sections.map((section) => (
-        <Section
-          key={section.id}
-          title={section.name}
-          products={mapMedicinesToProducts(section.medicines)}
-          seeAllFilter={section.see_all_filter ?? section.id}
-        />
+      
+      {/* Interleave dynamic sections with static sections */}
+      {sections.map((section, index) => (
+        <React.Fragment key={section.id}>
+          {/* Render dynamic section */}
+          <Section
+            title={section.name}
+            products={mapMedicinesToProducts(section.medicines)}
+            seeAllFilter={section.see_all_filter ?? section.id}
+          />
+          
+          {/* Render corresponding static section if it exists */}
+          {staticSections[index] && staticSections[index]}
+        </React.Fragment>
+      ))}
+      
+      {/* Render remaining static sections if we have more static sections than dynamic ones */}
+      {staticSections.slice(sections.length).map((section, index) => (
+        <React.Fragment key={`remaining-${index}`}>
+          {section}
+        </React.Fragment>
       ))}
 
       {/* Temp sections */}

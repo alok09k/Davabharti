@@ -54,16 +54,16 @@ const AuthGuard: React.FC<AuthGuardProps> = ({ children }) => {
 
   const isLoading = checkingAuth || loading;
 
-  // if (isLoading) {
-  //   return (
-  //     <div className="h-screen flex justify-center items-center bg-gray-50">
-  //       <div className="text-center">
-  //         <p className="text-gray-600 text-lg font-medium mb-4">Loading user data...</p>
-  //         <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto"></div>
-  //       </div>
-  //     </div>
-  //   );
-  // }
+  if (isLoading) {
+    return (
+      <div className="h-screen flex justify-center items-center bg-gray-50">
+        <div className="text-center">
+          <p className="text-gray-600 text-lg font-medium mb-4">Loading user data...</p>
+          <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto"></div>
+        </div>
+      </div>
+    );
+  }
 
   return <>{children}</>;
 };
