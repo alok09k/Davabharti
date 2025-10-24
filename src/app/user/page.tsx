@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { FaUserLarge } from 'react-icons/fa6';
 import { fetchUserProfile, updateUserProfile } from '@/features/user-profile/userProfileThunks';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { getToken } from '@/features/auth/utils/tokenManager';
 
 interface ProfileFormData {
   name: string;
@@ -27,8 +28,11 @@ export default function UserAccountSettings() {
   });
 
   useEffect(() => {
-    dispatch(fetchUserProfile());
-  }, []);
+    const token = getToken();
+    if (token) {
+      dispatch(fetchUserProfile());
+    }
+  }, [dispatch]);
 
   const { user } = useAppSelector((state) => state.userProfile);
 
