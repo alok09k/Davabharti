@@ -30,16 +30,20 @@ export default function SelectPatient({ onEditPatient }: SelectPatientProps) {
 
   const [selectedPatients, setSelectedPatients] = useState<string[]>([]);
 
+  // Fetch once (only if empty)
   useEffect(() => {
-    dispatch(fetchFamilyMembers());
-  }, [dispatch]);
+    if (!familyMembers || familyMembers.length === 0) {
+      dispatch(fetchFamilyMembers());
+    }
+  }, [familyMembers?.length, dispatch]);
 
-  // ✅ Sync Redux → local state (on mount / rehydrate)
+  // Sync Redux → local
   useEffect(() => {
-    if (selectedFamilyMemberForOrder?.length) {
+    if (Array.isArray(selectedFamilyMemberForOrder)) {
       setSelectedPatients(selectedFamilyMemberForOrder);
     }
   }, [selectedFamilyMemberForOrder]);
+
 
   // ✅ Handle selection toggle properly
   const handleSelect = (id: string) => {

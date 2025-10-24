@@ -169,7 +169,7 @@ export default function Cart() {
       <div className="w-full flex flex-col items-center justify-center py-10">
         <Image src={emptyCart} alt="Empty Cart" className="w-40 h-40 object-contain mb-4" />
         <p className="text-black font-semibold text-md">Your Medicine/Healthcare cart is empty!</p>
-        <Link href="/products" className="mt-4 bg-primary text-white px-6 py-2 rounded-lg">
+        <Link href="/" className="mt-4 bg-primary text-white px-6 py-2 rounded-lg">
           Continue Shopping
         </Link>
       </div>

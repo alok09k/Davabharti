@@ -90,7 +90,7 @@ export default function CategoryCarousel({ categories }: CategoryCarouselProps) 
                   height={160}
                   className="w-full h-[160px] object-contain p-4 cursor-pointer"
                   onClick={() => clickHandler(category.id)}
-                  priority={false}
+                  priority
                 />
               </div>
               <p
