@@ -226,7 +226,7 @@ export default function PatientsPage() {
   };
 
   const handleDeletePatient = async (id: string) => {
-    if (confirm('Are you sure you want to delete this patient?')) {
+   
       try {
         await dispatch(deleteFamilyMember(id)).unwrap();
         // Success message is handled in the slice
@@ -234,7 +234,7 @@ export default function PatientsPage() {
         // Error is handled in the slice
         console.error('Failed to delete patient:', error);
       }
-    }
+    
   };
 
   const handleFormSubmit = async (data: any) => {
