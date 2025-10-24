@@ -28,7 +28,7 @@ function Page() {
       <section className="w-full md:w-[50dvw] md:max-h-[80dvh] flex flex-col border border-gray-300 shadow">
         {/* Scrollable content */}
         <div className="flex-1 overflow-y-auto px-4 md:px-10 py-4">
-          <SelectAddress showGrayButton={true} />
+          <SelectAddress />
         </div>
 
         {/* Fixed footer */}

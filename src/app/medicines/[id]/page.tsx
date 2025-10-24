@@ -129,7 +129,7 @@ const medicine = () => {
 
     if (!token) {
       alert('You must be logged in to add items to the cart.');
-     openLogin(window.location.pathname);
+      openLogin(window.location.pathname);
       return;
     }
 
@@ -201,7 +201,7 @@ const medicine = () => {
                   medicine.images.map((image) => (
                     <TabPanel key={image.id}>
                       <ImageZoom
-                        src={image.url}
+                        src={image.url || 'https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png'}
                         alt={image.alt || medicine.productName}
                         width={300}
                         height={400}
@@ -250,7 +250,7 @@ const medicine = () => {
                       {Math.round(
                         ((Number(medicine.mrp) - Number(medicine.salePrice)) /
                           Number(medicine.mrp)) *
-                          100
+                        100
                       )}
                       % OFF
                     </p>
