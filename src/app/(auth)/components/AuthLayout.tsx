@@ -1025,6 +1025,7 @@ interface AuthLayoutProps {
   onResend?: () => void;
   onProfileComplete?: () => void;
   userData?: any;
+  onChangeNumber?: () => void;
 }
 
 export const bannerItems = [
@@ -1073,6 +1074,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
   onResend,
   onProfileComplete,
   userData,
+  onChangeNumber,
 }) => {
   const { closeAuthModal } = useModal();
   const router = useRouter();
@@ -1104,6 +1106,10 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
     closeAuthModal();
     router.push(path);
   };
+
+  const changeNumberHanlder = () => {
+    
+  }
 
   return (
     <div className="relative w-full h-full flex items-center justify-center">
@@ -1155,7 +1161,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
                   <p className="text-gray-600 text-sm md:text-base">
                     OTP sent to <span className="font-semibold">+91 {saveMobile}</span>
                   </p>
-                  <button className="text-primary font-semibold text-sm hover:underline cursor-pointer">
+                  <button className="text-primary font-semibold text-sm hover:underline cursor-pointer" onClick={onChangeNumber}>
                     Change
                   </button>
                 </div>
