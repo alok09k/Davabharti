@@ -406,12 +406,12 @@ function AddressCardInner({ data, selected = false, onSelect, onEdit, onDelete }
       {/* Edit Address Drawer - Only render when showEditDrawer is true */}
       {showEditDrawer && (
         <AddressDrawer
+          open={showEditDrawer}
+          onOpenChange={setShowEditDrawer}
           editData={data}
-          buttonLabel="Edit Address"
           onEdit={handleEditSubmit}
-          onClose={handleEditClose}
-          showGrayButton={false}
         />
+
       )}
     </>
   );
