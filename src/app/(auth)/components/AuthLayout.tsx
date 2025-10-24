@@ -998,7 +998,7 @@
 // export default AuthLayout;
 
 
-// features/auth/components/AuthLayout.tsx
+
 'use client';
 
 import React, { ReactNode } from 'react';
