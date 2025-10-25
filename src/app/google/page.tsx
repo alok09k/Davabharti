@@ -228,7 +228,6 @@
 //   );
 // }
 
-
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -263,16 +262,11 @@ export default function GoogleCallbackPage() {
 
         // ✅ Case 1: Profile exists and has phone_number → complete login
         if (profile && profile.phone_number) {
-          localStorage.removeItem('pendingGoogleUser');
           setStatus('redirecting');
           router.push('/'); // redirect to homepage
         } 
         // ✅ Case 2: Profile exists but missing phone → redirect to /user
         else {
-          localStorage.setItem(
-            'pendingGoogleUser',
-            JSON.stringify({ token, userData: profile })
-          );
           setStatus('redirecting');
           router.push('/user'); // redirect to user profile page
         }
@@ -280,7 +274,6 @@ export default function GoogleCallbackPage() {
         // ✅ Case 3: Profile fetch failed (likely new Google user)
         console.error('Profile fetch failed after Google login:', error);
         clearToken();
-        localStorage.setItem('pendingGoogleUser', JSON.stringify({ token }));
         setStatus('redirecting');
         router.push('/user'); // redirect to user profile page
       }
