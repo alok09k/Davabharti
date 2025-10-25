@@ -131,6 +131,104 @@
 //   return null;
 // }
 
+// 'use client';
+
+// import { useEffect, useState } from 'react';
+// import { useRouter, useSearchParams } from 'next/navigation';
+// import { useAppDispatch } from '@/store/hooks';
+// import { setToken, clearToken } from '@/features/auth/utils/tokenManager';
+// import { fetchUserProfile } from '@/features/user-profile/userProfileThunks';
+
+// export default function GoogleCallbackPage() {
+//   const router = useRouter();
+//   const dispatch = useAppDispatch();
+//   const searchParams = useSearchParams();
+//   const [status, setStatus] = useState<'processing' | 'redirecting' | 'error'>('processing');
+
+//   useEffect(() => {
+//     const handleGoogleCallback = async () => {
+//       const token = searchParams.get('token');
+
+//       if (!token) {
+//         console.error('No token found in Google callback URL');
+//         setStatus('error');
+//         setTimeout(() => router.push('/'), 2000);
+//         return;
+//       }
+
+//       try {
+//         // Save the token first
+//         setToken(token);
+
+//         // Fetch user profile using the new token
+//         const profile = await dispatch(fetchUserProfile()).unwrap();
+
+//         // ✅ Case 1: Profile exists and has phone_number → complete login
+//         if (profile && profile.phone_number) {
+//           localStorage.removeItem('pendingGoogleUser');
+//           setStatus('redirecting');
+//           // Use hard redirect for complete login
+//           window.location.href = '/';
+//         } 
+//         // ✅ Case 2: Profile exists but missing phone → needs signup form
+//         else {
+//           localStorage.setItem(
+//             'pendingGoogleUser',
+//             JSON.stringify({ token, userData: profile })
+//           );
+//           setStatus('redirecting');
+//           // Use hard redirect to avoid hydration issues
+//           window.location.href = '/?openAuthModal=signup';
+//         }
+//       } catch (error) {
+//         // ✅ Case 3: Profile fetch failed (likely new Google user)
+//         console.error('Profile fetch failed after Google login:', error);
+//         clearToken();
+//         localStorage.setItem('pendingGoogleUser', JSON.stringify({ token }));
+//         setStatus('redirecting');
+//         // Use hard redirect to avoid hydration issues
+//         window.location.href = '/?openAuthModal=signup';
+//       }
+//     };
+
+//     handleGoogleCallback();
+//   }, [dispatch, router, searchParams]);
+
+//   return (
+//     <div className="flex h-screen items-center justify-center">
+//       <div className="text-center">
+//         {status === 'processing' && (
+//           <>
+//             <p className="text-gray-600 text-lg mb-4">
+//               Connecting your Google account...
+//             </p>
+//             <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto"></div>
+//           </>
+//         )}
+        
+//         {status === 'redirecting' && (
+//           <>
+//             <p className="text-gray-600 text-lg mb-4">
+//               Success! Redirecting you...
+//             </p>
+//             <div className="w-8 h-8 border-4 border-green-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
+//           </>
+//         )}
+        
+//         {status === 'error' && (
+//           <>
+//             <p className="text-red-600 text-lg mb-4">
+//               Authentication failed. Redirecting to home page...
+//             </p>
+//             <div className="w-8 h-8 border-4 border-red-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
+//           </>
+//         )}
+//       </div>
+//     </div>
+//   );
+// }
+
+
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -167,18 +265,16 @@ export default function GoogleCallbackPage() {
         if (profile && profile.phone_number) {
           localStorage.removeItem('pendingGoogleUser');
           setStatus('redirecting');
-          // Use hard redirect for complete login
-          window.location.href = '/';
+          router.push('/'); // redirect to homepage
         } 
-        // ✅ Case 2: Profile exists but missing phone → needs signup form
+        // ✅ Case 2: Profile exists but missing phone → redirect to /user
         else {
           localStorage.setItem(
             'pendingGoogleUser',
             JSON.stringify({ token, userData: profile })
           );
           setStatus('redirecting');
-          // Use hard redirect to avoid hydration issues
-          window.location.href = '/?openAuthModal=signup';
+          router.push('/user'); // redirect to user profile page
         }
       } catch (error) {
         // ✅ Case 3: Profile fetch failed (likely new Google user)
@@ -186,8 +282,7 @@ export default function GoogleCallbackPage() {
         clearToken();
         localStorage.setItem('pendingGoogleUser', JSON.stringify({ token }));
         setStatus('redirecting');
-        // Use hard redirect to avoid hydration issues
-        window.location.href = '/?openAuthModal=signup';
+        router.push('/user'); // redirect to user profile page
       }
     };
 

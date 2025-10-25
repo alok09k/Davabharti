@@ -16,7 +16,7 @@ export default function RootClientProviders({ children }: { children: ReactNode 
       <ModalProvider>
         <Header />
         <AuthModal />
-        <GlobalModalHandler />
+        {/* <GlobalModalHandler /> */}
         {children}
         <Footer />
         <HydrationMarker />
