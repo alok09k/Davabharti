@@ -235,6 +235,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useAppDispatch } from '@/store/hooks';
 import { setToken, clearToken } from '@/features/auth/utils/tokenManager';
 import { fetchUserProfile } from '@/features/user-profile/userProfileThunks';
+import { setUser } from '@/features/auth/authSlice';
+import { User } from '@/features/auth/types';
 
 export default function GoogleCallbackPage() {
   const router = useRouter();
@@ -259,7 +261,18 @@ export default function GoogleCallbackPage() {
 
         // Fetch user profile using the new token
         const profile = await dispatch(fetchUserProfile()).unwrap();
+       // Map UserProfile to User type
+const user: User = {
+  id: profile.id ?? '', // provide fallback if undefined
+  name: profile.name,
+  email: profile.email,
+  phone_number: profile.phone_number ?? '',
+  dob: profile.dob,
+  gender: profile.gender,
+ 
+};
 
+dispatch(setUser(user)) 
         // ✅ Case 1: Profile exists and has phone_number → complete login
         if (profile && profile.phone_number) {
           setStatus('redirecting');
@@ -269,6 +282,7 @@ export default function GoogleCallbackPage() {
         else {
           setStatus('redirecting');
           router.push('/user'); // redirect to user profile page
+          console.error('Profile fetch success after Google login:', profile);
         }
       } catch (error) {
         // ✅ Case 3: Profile fetch failed (likely new Google user)
