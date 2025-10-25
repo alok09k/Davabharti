@@ -3,7 +3,7 @@ import { setIsRemarkOpen } from "@/features/user-profile/userProfileSlice";
 import { useAppDispatch } from "@/store/hooks";
 import { useForm } from "react-hook-form";
 import { IoClose } from "react-icons/io5";
-import { cancelOrder } from "@/features/order/orderThunks";
+import { cancelOrder, fetchOrderDetail } from "@/features/order/orderThunks";
 import { useParams } from "next/navigation";
 
 
@@ -21,6 +21,7 @@ export default function RemarkDrawer() {
         try {
             await dispatch(cancelOrder({ orderId, reasonOfCancel })).unwrap(); 
             dispatch(setIsRemarkOpen(false)); 
+            dispatch(fetchOrderDetail(orderId));
             reset(); // ✅ clear form
         } catch (err) {
             console.error("Cancel order failed:", err);
