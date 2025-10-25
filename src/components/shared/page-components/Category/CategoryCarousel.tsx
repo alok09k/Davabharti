@@ -3,9 +3,11 @@ import React, { useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
-import { Category } from '@/types/category';
+
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import { useRouter } from 'next/navigation';
+import { Category } from '@/features/categories/type';
+
 
 const Slider = dynamic(() => import('react-slick'), { ssr: false });
 
@@ -76,7 +78,7 @@ export default function CategoryCarousel({ categories }: CategoryCarouselProps) 
   };
 
   return (
-    <div className="relative w-full overflow-hidden">
+    <div className="relative w-full overflow-hidden md:px-4">
       {/* key forces a clean remount when slidesToShow changes */}
       <Slider key={slidesToShow} {...settings}>
         {categories.map((category) => (
@@ -90,7 +92,7 @@ export default function CategoryCarousel({ categories }: CategoryCarouselProps) 
                   height={160}
                   className="w-full h-[160px] object-contain p-4 cursor-pointer"
                   onClick={() => clickHandler(category.id)}
-                  priority
+                  // priority
                 />
               </div>
               <p

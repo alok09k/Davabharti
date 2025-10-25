@@ -1,7 +1,6 @@
 // 'use client';
 
 // import React, { useRef, useState, useEffect } from 'react';
-// import Image from 'next/image';
 
 // type PreviewPosition = 'right' | 'above' | 'inside';
 
@@ -62,9 +61,8 @@
 //       };
 //     }
 
-//     // Mobile: top-right inside container, smaller
 //     if (isMobile) {
-//       const size = previewSize / 2; // smaller than desktop
+//       const size = previewSize / 2;
 //       return {
 //         position: 'absolute',
 //         top: 8,
@@ -81,7 +79,6 @@
 //       };
 //     }
 
-//     // Desktop: right side
 //     return {
 //       position: 'absolute',
 //       top: 0,
@@ -105,20 +102,35 @@
 //       onMouseLeave={() => setIsHover(false)}
 //       onMouseMove={handleMouseMove}
 //       className="relative w-full max-w-full"
-//       style={{ width: '100%', height: 'auto', overflow: 'visible' }}
+//       style={{
+//         width: '100%',
+//         height: 'auto',
+//         overflow: 'visible',
+//       }}
 //     >
 //       {/* Main image wrapper */}
-//       <div className="relative w-full" style={{ aspectRatio: `${width} / ${height}` }}>
-//         <Image
+//       <div
+//         className="relative w-full flex items-center justify-center bg-white"
+//         style={{
+//           aspectRatio: `${width} / ${height}`,
+//           borderRadius: 8,
+          
+//         }}
+//       >
+//         <img
 //           src={src}
 //           alt={alt}
-//           fill
-//           style={{ objectFit: 'contain' }}
-//           sizes="(min-width:1024px) 50vw, 100vw"
-//           priority
+//           draggable={false}
+//           style={{
+//             maxWidth: '100%',
+//             maxHeight: '100%',
+//             objectFit: 'contain',
+//             objectPosition: 'center',
+//             display: 'block',
+//           }}
 //         />
 
-//         {/* Optional lens indicator */}
+//         {/* Lens indicator (desktop only) */}
 //         {isHover && !isMobile && (
 //           <div
 //             className="pointer-events-none"
@@ -143,10 +155,10 @@
 //   );
 // }
 
-
 'use client';
 
 import React, { useRef, useState, useEffect } from 'react';
+
 
 type PreviewPosition = 'right' | 'above' | 'inside';
 
@@ -175,6 +187,13 @@ export default function ImageZoom({
   const [isHover, setIsHover] = useState(false);
   const [pos, setPos] = useState({ x: 50, y: 50 });
   const [isMobile, setIsMobile] = useState(false);
+  const [imageSrc, setImageSrc] = useState(src); // <-- state to store image source
+  const placeholderImage ="https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png";
+  const isPlaceholder = imageSrc === placeholderImage;
+
+  useEffect(() => {
+    setImageSrc(src); // update when src changes
+  }, [src]);
 
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 1024);
@@ -199,7 +218,7 @@ export default function ImageZoom({
       return {
         position: 'absolute',
         inset: 0,
-        backgroundImage: `url(${src})`,
+        backgroundImage: `url(${imageSrc})`,
         backgroundRepeat: 'no-repeat',
         backgroundPosition: `${pos.x}% ${pos.y}%`,
         backgroundSize: `${zoomScale * 100}%`,
@@ -215,7 +234,7 @@ export default function ImageZoom({
         right: 8,
         width: `${size}px`,
         height: `${size}px`,
-        backgroundImage: `url(${src})`,
+        backgroundImage: `url(${imageSrc})`,
         backgroundRepeat: 'no-repeat',
         backgroundPosition: `${pos.x}% ${pos.y}%`,
         backgroundSize: `${zoomScale * 100}%`,
@@ -231,7 +250,7 @@ export default function ImageZoom({
       left: `calc(100% + 12px)`,
       width: `${previewSize}px`,
       height: `${previewSize}px`,
-      backgroundImage: `url(${src})`,
+      backgroundImage: `url(${imageSrc})`,
       backgroundRepeat: 'no-repeat',
       backgroundPosition: `${pos.x}% ${pos.y}%`,
       backgroundSize: `${zoomScale * 100}%`,
@@ -248,25 +267,18 @@ export default function ImageZoom({
       onMouseLeave={() => setIsHover(false)}
       onMouseMove={handleMouseMove}
       className="relative w-full max-w-full"
-      style={{
-        width: '100%',
-        height: 'auto',
-        overflow: 'visible',
-      }}
+      style={{ width: '100%', height: 'auto', overflow: 'visible' }}
     >
-      {/* Main image wrapper */}
+      {/* Main image */}
       <div
         className="relative w-full flex items-center justify-center bg-white"
-        style={{
-          aspectRatio: `${width} / ${height}`,
-          borderRadius: 8,
-          
-        }}
+        style={{ aspectRatio: `${width} / ${height}`, borderRadius: 8 }}
       >
         <img
-          src={src}
+          src={imageSrc}
           alt={alt}
           draggable={false}
+          onError={() => setImageSrc(placeholderImage)} // ✅ fallback when image fails
           style={{
             maxWidth: '100%',
             maxHeight: '100%',
@@ -276,26 +288,27 @@ export default function ImageZoom({
           }}
         />
 
-        {/* Lens indicator (desktop only) */}
-        {isHover && !isMobile && (
-          <div
-            className="pointer-events-none"
-            style={{
-              position: 'absolute',
-              width: 80,
-              height: 80,
-              borderRadius: 8,
-              border: '2px solid rgba(59,130,246,0.35)',
-              backgroundColor: 'rgba(59,130,246,0.06)',
-              transform: 'translate(-50%,-50%)',
-              left: `${pos.x}%`,
-              top: `${pos.y}%`,
-            }}
-          />
-        )}
+        {/* Lens (desktop only) */}
+{isHover && !isMobile && !isPlaceholder && (
+  <div
+    className="pointer-events-none"
+    style={{
+      position: 'absolute',
+      width: 80,
+      height: 80,
+      borderRadius: 8,
+      border: '2px solid rgba(59,130,246,0.35)',
+      backgroundColor: 'rgba(59,130,246,0.06)',
+      transform: 'translate(-50%,-50%)',
+      left: `${pos.x}%`,
+      top: `${pos.y}%`,
+    }}
+  />
+)}
 
-        {/* Zoom preview */}
-        {isHover && <div style={getPreviewStyle()} />}
+{/* Zoom Preview */}
+{isHover && !isPlaceholder && <div style={getPreviewStyle()} />}
+
       </div>
     </div>
   );

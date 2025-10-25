@@ -110,6 +110,8 @@ const medicine = () => {
 
   const [startedFetch, setStartedFetch] = useState<boolean>(false);
 
+  const placeholderImage ="https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png";
+
   useEffect(() => {
     if (id) {
       setStartedFetch(true); // mark that fetch has started
@@ -141,7 +143,7 @@ const medicine = () => {
   };
 
   const showReqMedicineModal = useAppSelector((state) => state.userProfile.showReqMedicineModal);
-
+console.log(medicine?.images)
   if (loading) {
     return (
       <div className="text-center py-10">
@@ -183,7 +185,15 @@ const medicine = () => {
                       >
                         <span className="sr-only">{image.name}</span>
                         <span className="absolute inset-0 overflow-hidden rounded-md">
-                          <img alt="" src={image.url} className="size-full object-contain" />
+                          <img
+          alt={image.name || "Medicine image"}
+          src={image.url || placeholderImage}
+          className="size-full object-contain"
+          onError={(e) => {
+            const target = e.currentTarget as HTMLImageElement;
+            target.src = placeholderImage;
+          }}
+        />
                         </span>
                         <span
                           aria-hidden="true"
@@ -195,20 +205,36 @@ const medicine = () => {
               </div>
 
               <TabPanels className="border border-gray-200">
-                {medicine &&
-                  medicine.images.map((image) => (
-                    <TabPanel key={image.id}>
-                      <ImageZoom
-                        src={image.url || 'https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png'}
-                        alt={image.alt || medicine.productName}
-                        width={300}
-                        height={400}
-                        zoomScale={2.2}
-                        previewSize={250} // smaller on mobile
-                        previewPosition="right" // automatically switches above on mobile
-                      />
-                    </TabPanel>
-                  ))}
+                {medicine && (
+  medicine.images && medicine.images.length > 0 ? (
+    medicine.images.map((image) => (
+      <TabPanel key={image.id}>
+        <ImageZoom
+          src={image.url}
+          alt={image.alt || medicine.productName}
+          width={300}
+          height={400}
+          zoomScale={2.2}
+          previewSize={250}
+          previewPosition="right"
+        />
+      </TabPanel>
+    ))
+  ) : (
+    // ✅ fallback if no images
+    <TabPanel>
+      <ImageZoom
+        src={placeholderImage}
+        alt={medicine.productName || "No image available"}
+        width={300}
+        height={400}
+        zoomScale={2.2}
+        previewSize={250}
+        previewPosition="right"
+      />
+    </TabPanel>
+  )
+)}
               </TabPanels>
             </TabGroup>
 

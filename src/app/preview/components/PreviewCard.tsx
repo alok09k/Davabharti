@@ -1,6 +1,6 @@
 'use client';
 import Image from 'next/image';
-import placeholder from '@/assets/shelcal.webp'; // ✅ Fallback placeholder image
+
 
 interface Item {
   id: string;
@@ -22,10 +22,11 @@ interface MedicineCardProps {
 
 export default function PreviewCard({ item }: MedicineCardProps) {
   const total = item.priceAtTime * item.quantity;
+  const placeholderImage = "https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png";
   const imageSrc =
     item.medicine.images && item.medicine.images.length > 0
       ? item.medicine.images[0]
-      : placeholder.src; // ✅ fallback to local image if no URL
+      : placeholderImage; // ✅ fallback to local image if no URL
 
   return (
     <div className="flex items-start justify-between border border-gray-200 rounded-md p-4 shadow-sm bg-white hover:shadow-md transition">
@@ -34,9 +35,12 @@ export default function PreviewCard({ item }: MedicineCardProps) {
         <img
           src={imageSrc}
           alt={item.medicine.productName}
-          fill
+          //fill
           className="rounded-md object-contain"
           sizes="80px"
+          onError={(e) => {
+    e.currentTarget.src = placeholderImage;
+  }}
         />
       </div>
 

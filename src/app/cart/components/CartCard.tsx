@@ -210,11 +210,11 @@ export default function CartCard({ item, onCartUpdate }: CartCardProps) {
       setDeleting(false);
     }
   };
-
+const placeholderImage = "https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png";
   const imageSrc =
     item.medicine.images && item.medicine.images.length > 0
       ? item.medicine.images[0]
-      : '/placeholder-image.png'; // Use a proper placeholder
+      : placeholderImage; // Use a proper placeholder
 
   const handleMinus = () => {
     const newQty = Math.max(quantity - 1, 1);
@@ -238,11 +238,14 @@ export default function CartCard({ item, onCartUpdate }: CartCardProps) {
       <div className="flex items-start justify-between px-5 py-4 sm:py-5">
         {/* Medicine Image */}
         <div className="w-24 h-20 sm:w-35 sm:h-28 shrink-0">
-          <img
-            src={imageSrc}
-            alt={item?.medicine?.productName}
-            className="w-full h-full p-2 object-contain rounded-md cursor-pointer"
-          />
+        <img
+  src={imageSrc}
+  alt={item?.medicine?.productName || "Product image"}
+  className="w-full h-full p-2 object-contain rounded-md cursor-pointer"
+  onError={(e) => {
+    e.currentTarget.src = placeholderImage;
+  }}
+/>
         </div>
 
         {/* Medicine Details */}

@@ -350,7 +350,13 @@ export default function SearchBar() {
                         ? Math.round(((parseFloat(med.mrp) - parseFloat(med.sale_price)) / parseFloat(med.mrp)) * 100)
                         : 0;
 
-                    const imgSrc = med.images?.[0]?.startsWith('http') ? med.images[0] : '/placeholder.jpg';
+                    const placeholderImage = "https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png";
+
+// Determine a valid image source
+const imgSrc =
+  med.images && med.images.length > 0 && med.images[0]?.startsWith("http") && med.images[0]?.trim() !== ""
+    ? med.images[0]
+    : placeholderImage;
 
                     return (
                       <Link
@@ -361,7 +367,15 @@ export default function SearchBar() {
                       >
                         <div className="flex items-start gap-3">
                           <div className="relative w-12 h-12 flex-shrink-0 rounded-md overflow-hidden bg-gray-100">
-                            <img src={imgSrc} alt={med.product_name} className="object-contain w-full h-full p-1" loading="lazy" />
+                            <img
+  src={imgSrc}
+  alt={med.product_name}
+  className="object-contain w-full h-full p-1"
+  loading="lazy"
+  onError={(e) => {
+    e.currentTarget.src = placeholderImage;
+  }}
+/>
                           </div>
                           <div className="flex flex-col">
                             <span className="font-medium text-gray-900 text-sm line-clamp-1">{med.product_name}</span>

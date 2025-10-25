@@ -148,7 +148,7 @@ const MedicineCard: React.FC<MedicineCardProps> = ({ product }) => {
   const { openLogin } = useAuthModal();
 
   // Use placeholder if no image
-  const placeholderImage ="https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png";;
+  const placeholderImage ="https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png";
   const imageUrl =
     product.imageSrc && product.imageSrc.trim() !== '' ? product.imageSrc : placeholderImage;
 
