@@ -163,16 +163,17 @@ export default function CartCard({ item, onCartUpdate }: CartCardProps) {
   const [updating, setUpdating] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
+
+
   const prescriptionLabel = item.medicine.prescriptionRequired
     ? 'Item requires prescription'
     : 'Prescription not required';
 
   // ✅ Improved quantity change handler
-  const handleQuantityChange = async (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const newQty = parseInt(e.target.value);
-    
+  const handleQuantityChange = async (newQty: number) => {
+
     if (newQty === quantity) return; // No change needed
-    
+
     setQuantity(newQty);
     setUpdating(true);
 
@@ -183,7 +184,7 @@ export default function CartCard({ item, onCartUpdate }: CartCardProps) {
           payload: { quantity: newQty },
         })
       ).unwrap();
-      
+
       // ✅ Success - trigger parent refresh instead of reload
       onCartUpdate?.();
     } catch (error) {
@@ -215,6 +216,17 @@ export default function CartCard({ item, onCartUpdate }: CartCardProps) {
       ? item.medicine.images[0]
       : '/placeholder-image.png'; // Use a proper placeholder
 
+  const handleMinus = () => {
+    const newQty = Math.max(quantity - 1, 1);
+    handleQuantityChange(newQty);
+  };
+
+  const handlePlus = () => {
+    const newQty = quantity + 1;
+    handleQuantityChange(newQty);
+  };
+
+
   return (
     <div className="border border-gray-200 rounded-md bg-white shadow-sm my-4">
       {/* 💊 Prescription Info */}
@@ -243,23 +255,23 @@ export default function CartCard({ item, onCartUpdate }: CartCardProps) {
 
             {/* ✅ Quantity selector with loading state */}
             <div className="relative">
-              <select
-                value={quantity}
-                onChange={handleQuantityChange}
-                disabled={updating}
-                className={`rounded-md border border-gray-300 bg-white text-gray-700 text-xs sm:text-sm px-2 py-1 outline-none focus:ring-1 focus:ring-primary cursor-pointer ${
-                  updating ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
-                }`}
-              >
-                {[...Array(10)].map((_, i) => (
-                  <option key={i + 1} value={i + 1}>
-                    {i + 1}
-                  </option>
-                ))}
-              </select>
-              {updating && (
-                <div className="absolute -top-1 -right-1 w-2 h-2 bg-blue-500 rounded-full animate-ping" />
-              )}
+              <div className="flex items-center border border-gray-300 rounded-sm overflow-hidden w-32 h-10 bg-white">
+                <button
+                  className="w-14 h-full flex items-center justify-center text-gray-500 text-lg hover:bg-gray-100 cursor-pointer"
+                  onClick={() => handleMinus()}
+                >
+                  −
+                </button>
+                <div className="w-full h-full flex items-center justify-center text-black text-base font-medium border-x border-gray-300">
+                  {quantity}
+                </div>
+                <button
+                  className="w-14 h-full flex items-center justify-center text-gray-500 text-lg hover:bg-gray-100 cursor-pointer"
+                  onClick={() => handlePlus()}
+                >
+                  +
+                </button>
+              </div>
             </div>
           </div>
 
@@ -274,11 +286,10 @@ export default function CartCard({ item, onCartUpdate }: CartCardProps) {
             <button
               onClick={handleDelete}
               disabled={deleting}
-              className={`flex items-center gap-1 text-primary text-xs sm:text-sm ${
-                deleting ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:opacity-80'
-              }`}
+              className={`flex items-center gap-1 text-primary text-xs sm:text-sm ${deleting ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:opacity-80'
+                }`}
             >
-              <FiTrash2 className="w-4 h-4" /> 
+              <FiTrash2 className="w-4 h-4" />
               {deleting ? 'Deleting...' : 'Delete'}
             </button>
           </div>

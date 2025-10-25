@@ -636,7 +636,7 @@ function Header() {
                   <div className="relative">
                     <IoCartOutline className="text-xl" />
                     {carts.map((cart) => cart.items.length).reduce((a, b) => a + b, 0) > 0 ? (
-                      <span className="absolute top-4 right-1 sm:-top-5 sm:right-0 bg-primary text-white text-[10px] sm:text-xs font-semibold w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center rounded-full">
+                      <span className="absolute -top-3 -right-3 sm:-top-5 sm:right-0 bg-primary text-white text-[10px] sm:text-xs font-semibold w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center rounded-full">
                         {carts.map((cart) => cart.items.length).reduce((a, b) => a + b, 0)}
                       </span>
                     ) : null}

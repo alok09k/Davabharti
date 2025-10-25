@@ -51,6 +51,7 @@ import ImageZoom from '@/components/shared/zoom-image/ImageZoom';
 import RequestMedicineModal from '@/components/shared/requestmedicinemodal/RequestMedicineModal';
 import { setShowReqMedicineModal } from '@/features/user-profile/userProfileSlice';
 import { useAuthModal } from '@/hooks/useAuthModal';
+import { CiSquareMinus, CiSquarePlus } from "react-icons/ci";
 
 const faqData = [
   {
@@ -103,11 +104,9 @@ const medicine = () => {
   // if (!medicine) {
   //   return <div className="text-center py-20">No medicine found.</div>;
 
-  const { control, handleSubmit, watch } = useForm({
-    defaultValues: {
-      quantity: 1,
-    },
-  });
+
+
+  const [quantity, setQuantity] = useState(1);
 
   const [startedFetch, setStartedFetch] = useState<boolean>(false);
 
@@ -120,8 +119,7 @@ const medicine = () => {
 
   const { current: medicine, loading, error } = useAppSelector((state) => state.medicines);
 
-  const cartHandler = (data) => {
-    const quantity = Number(data.quantity);
+  const cartHandler = () => {
 
     if (!medicine?.id) return;
 
@@ -293,44 +291,37 @@ const medicine = () => {
               </div>
 
               {medicine?.inStock ? (
-                <form
-                  onSubmit={handleSubmit(cartHandler)}
+                <div
                   className="mt-6 flex items-center w-full gap-3 flex-wrap sm:flex-nowrap"
                 >
-                  <div className="flex items-center h-10 w-24 relative">
-                    <Controller
-                      name="quantity"
-                      control={control}
-                      render={({ field }) => (
-                        <select
-                          {...field}
-                          aria-label="Select quantity"
-                          className="w-full appearance-none rounded-md bg-white py-2 pr-8 pl-3 text-base text-gray-900 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm"
-                        >
-                          {[...Array(8)].map((_, i) => (
-                            <option key={i + 1} value={i + 1}>
-                              {i + 1}
-                            </option>
-                          ))}
-                        </select>
-                      )}
-                    />
-                    <ChevronDownIcon
-                      aria-hidden="true"
-                      className="pointer-events-none absolute right-2 size-5 text-gray-500 sm:size-4"
-                    />
+                  <div className="flex items-center border border-gray-300 rounded-sm overflow-hidden w-32 h-10 bg-white">
+                    <button
+                      className="w-14 h-full flex items-center justify-center text-gray-500 text-lg hover:bg-gray-100 cursor-pointer"
+                      onClick={() => setQuantity(prev => Math.max(prev - 1, 1))}
+                    >
+                      −
+                    </button>
+                    <div className="w-full h-full flex items-center justify-center text-black text-base font-medium border-x border-gray-300">
+                      {quantity}
+                    </div>
+                    <button
+                      className="w-14 h-full flex items-center justify-center text-gray-500 text-lg hover:bg-gray-100 cursor-pointer"
+                      onClick={() => setQuantity(prev => (prev) + 1)}
+                    >
+                      +
+                    </button>
                   </div>
-
                   <div className="flex-1">
                     <button
                       type="submit"
                       className="flex items-center gap-3 cursor-pointer justify-evenly rounded-md bg-primary px-4 py-2 text-base font-medium text-white"
+                      onClick={cartHandler}
                     >
                       <AiOutlineShoppingCart />
                       Add to Cart
                     </button>
                   </div>
-                </form>
+                </div>
               ) : (
                 <div className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4">
                   <div className="flex items-start justify-between gap-4">
