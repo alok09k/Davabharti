@@ -370,7 +370,7 @@ import AuthLayout from './AuthLayout';
 import { useAuthFlow } from '../hooks/useAuthFlow';
 import { useForm } from 'react-hook-form';
 import { updateUserProfile } from '@/features/user-profile/userProfileThunks';
-import { useAppDispatch } from '@/store/hooks';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { clearToken } from '@/features/auth/utils/tokenManager';
 
 interface ProfileFormData {
@@ -386,10 +386,23 @@ export default function AuthModal() {
   const dispatch = useAppDispatch();
   const isOpen = authModal !== null;
   const otpInputRefs = useRef<(HTMLInputElement | null)[]>([]);
+  const saveMobile = useAppSelector((state) => state.userProfile.saveMobile);
+
+  
 
   const auth = useAuthFlow(authModal === 'login' ? 'LOGIN' : 'SIGNUP');
 
   const { register, handleSubmit, reset, formState: { isSubmitting } } = useForm<ProfileFormData>();
+
+  useEffect(() => {
+  if (saveMobile) {
+    reset((prev) => ({
+      ...prev,
+      phone_number: saveMobile,
+    }));
+  }
+}, [saveMobile, reset]);
+
 
   // Check for pending Google auth on modal open
   useEffect(() => {
@@ -589,6 +602,8 @@ export default function AuthModal() {
     return authModal as 'login' | 'signup';
   };
 
+
+
   return (
     <Dialog open={isOpen} onOpenChange={handleModalClose}>
       <DialogContent className="max-w-[95vw] md:max-w-6xl md:h-[95vh] md:h-[85vh] p-0 overflow-hidden bg-transparent border-none">
@@ -714,6 +729,7 @@ export default function AuthModal() {
                       type="tel"
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                       placeholder="Optional - add later"
+                      disabled
                     />
                     <p className="text-xs text-gray-500 mt-1">
                       You can add your mobile number later if needed
