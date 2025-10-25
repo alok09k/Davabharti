@@ -6,6 +6,7 @@ import {
   fetchOrdersApi,
   fetchOrderDetailApi,
   cancelOrderApi,
+  returnOrderApi,
 } from './orderApi';
 import type {
   CreateProductOrderPayload,
@@ -13,6 +14,8 @@ import type {
   OrderSummary,
   OrderDetail,
   CancelOrderPayload,
+  ReturnOrderResponse,
+  ReturnOrderPayload,
 } from './types';
 
 export const createProductOrder = createAsyncThunk<
@@ -105,3 +108,19 @@ export const cancelOrder = createAsyncThunk<CancelOrderPayload, { rejectValue: s
     }
   }
 );
+
+// ✅ Return Order
+export const returnOrder = createAsyncThunk<
+  ReturnOrderResponse,
+  ReturnOrderPayload,
+  { rejectValue: string }
+>('order/returnOrder', async (payload, thunkAPI) => {
+  try {
+    const response = await returnOrderApi(payload.orderId, payload);
+    return response;
+  } catch (err: any) {
+    return thunkAPI.rejectWithValue(
+      err?.message || err?.response?.data?.message || 'Failed to return order'
+    );
+  }
+});

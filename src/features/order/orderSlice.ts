@@ -89,6 +89,7 @@ import {
   fetchOrders,
   fetchOrderDetail,
   cancelOrder,
+  returnOrder,
 } from './orderThunks';
 import type { OrderSummary, OrderDetail } from './types';
 import { Toast } from '@/components/ui/toast';
@@ -198,7 +199,24 @@ const orderSlice = createSlice({
       .addCase(cancelOrder.rejected, (state, action) => {
         state.loading = false;
         Toast("Error in Cancel the Order")
-      });
+      })
+      // ✅ Return Order
+  .addCase(returnOrder.pending, (state) => {
+    state.loading = true;
+    state.error = undefined;
+  })
+  .addCase(returnOrder.fulfilled, (state, action) => {
+    state.loading = false;
+    const { message, data } = action.payload;
+    Toast(`${message} | Refund: ₹${data.totalRefundAmount}`);
+  })
+  .addCase(returnOrder.rejected, (state, action) => {
+    state.loading = false;
+    const errorMessage =
+      action.payload || action.error?.message || 'Failed to return order';
+    Toast(errorMessage);
+    state.error = errorMessage;
+  });
   },
 });
 

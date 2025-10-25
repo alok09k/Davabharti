@@ -39,6 +39,8 @@ import type {
   OrderSummary,
   OrderDetail,
   CancelOrderPayload,
+  ReturnOrderPayload,
+  ReturnOrderResponse,
 } from './types';
 import axios from 'axios';
 
@@ -151,4 +153,25 @@ export const fetchOrderDetailApi = async (id: string): Promise<OrderDetail> => {
 export const cancelOrderApi = async (orderId: string, reasonOfCancel: string): Promise<CancelOrderPayload> => {
   const { data } = await api.post<OrderDetailResponse>(ENDPOINTS.ORDER.CANCEL(orderId), { reasonOfCancel });
   return data;
+};
+
+// ✅ Return order API
+export const returnOrderApi = async (
+  orderId: string,
+  payload: ReturnOrderPayload
+): Promise<ReturnOrderResponse> => {
+  try {
+    console.log('📦 Initiating return for order:', orderId, payload);
+
+    const { data } = await api.post<ReturnOrderResponse>(
+      ENDPOINTS.ORDER.RETURN(orderId),
+      payload
+    );
+
+    console.log('📥 Return order response:', data);
+    return data;
+  } catch (error: any) {
+    console.error('❌ Error returning order:', error);
+    throw error.response?.data || error;
+  }
 };
