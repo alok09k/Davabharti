@@ -1,9 +1,109 @@
+// import { useState } from "react";
+// import { FaBookmark } from "react-icons/fa";
+// import noimage from '@/assets/noimage.png'
+// import { useRouter } from "next/navigation";
+// import { addToCart } from "@/features/cart/cartThunks";
+// import { useAppDispatch } from "@/store/hooks";
+
+// export interface Product {
+//   id: string;
+//   name: string;
+//   images: string;
+//   price: number; // final sale price
+//   mrp?: number; // original price
+//   discount?: number; // percentage
+//   description: string;
+// }
+
+// interface ProductCardProps {
+//   product: Product;
+//   onClick?: (product: Product) => void;
+// }
+
+// const MedicineCardTemp: React.FC<ProductCardProps> = ({ product }) => {
+//   const [count, setCount] = useState(0);
+
+//   // Price Calculation
+//   const mrp = product?.mrp || product.price;
+//   const discount = product?.discount || 0;
+//   const salePrice = mrp - (mrp * discount) / 100;
+
+//   const router = useRouter();
+//   const handleClick = (id: string) => {
+//     router.push(`/medicines/${id}`);
+//   };
+
+//   const dispatch = useAppDispatch();
+//   const clickHanlder = (id: string) => {
+//     dispatch(
+//       addToCart({
+//         medicineId: id,
+//         quantity: 1,
+//       })
+//     );
+//   };
+
+//   return (
+//     <div className="bg-white rounded-xl p-3 relative transition w-full h-[330px] flex flex-col">
+//       {/* Wishlist Icon */}
+//       {/* <button className="absolute top-3 right-3 bg-white p-2 transition">
+//         <FaBookmark className="text-gray-600 text-lg cursor-pointer" />
+//       </button> */}
+
+//       {/* Product Image */}
+//       <div className="w-full h-32 sm:h-36 lg:h-40 bg-white rounded-lg flex items-center justify-center overflow-hidden cursor-pointer">
+//         <img
+//           src={product?.images || "https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png"}
+//           alt={product?.name || "Product Image"}
+//           className="object-contain h-full w-auto"
+//           onClick={() => handleClick(product.id)}
+//         />
+//       </div>
+
+//       {/* Product Info */}
+//       <div className="mt-2 flex flex-col flex-grow">
+//         <h3 className="text-gray-800 text-sm font-medium line-clamp-2 leading-snug cursor-pointer" onClick={() => handleClick(product.id)}>
+//           {product.name}
+//         </h3>
+
+//         <div className="mt-2 flex items-center gap-2">
+//           <p className="text-sm font-semibold text-black">
+//             ₹{salePrice.toFixed(2)}
+//           </p>
+//           {discount > 0 && (
+//             <p className="text-xs text-gray-500 line-through">₹{mrp.toFixed(2)}</p>
+//           )}
+//         </div>
+
+//         {discount > 1 && (
+//           <p className="text-sm font-semibold text-pink-700 mt-1">
+//             {discount}% OFF
+//           </p>
+//         )}
+
+//         {/* Add / Quantity Buttons */}
+//         <div className="mt-auto">
+//           <button
+//             onClick={() => clickHanlder(product.id)}
+//             className="bg-primary text-white mt-3 w-full py-2 rounded-full text-base font-semibold cursor-pointer"
+//           >
+//             Add to cart
+//           </button>
+//         </div>
+//       </div>
+//     </div>
+//   );
+// };
+
+// export default MedicineCardTemp;
+
+
+'use client';
 import { useState } from "react";
-import { FaBookmark } from "react-icons/fa";
-import noimage from '@/assets/noimage.png'
 import { useRouter } from "next/navigation";
 import { addToCart } from "@/features/cart/cartThunks";
 import { useAppDispatch } from "@/store/hooks";
+import noimage from '@/assets/noimage.png';
 
 export interface Product {
   id: string;
@@ -23,18 +123,18 @@ interface ProductCardProps {
 const MedicineCardTemp: React.FC<ProductCardProps> = ({ product }) => {
   const [count, setCount] = useState(0);
 
-  // Price Calculation
   const mrp = product?.mrp || product.price;
   const discount = product?.discount || 0;
   const salePrice = mrp - (mrp * discount) / 100;
 
   const router = useRouter();
+  const dispatch = useAppDispatch();
+
   const handleClick = (id: string) => {
     router.push(`/medicines/${id}`);
   };
 
-  const dispatch = useAppDispatch();
-  const clickHanlder = (id: string) => {
+  const clickHandler = (id: string) => {
     dispatch(
       addToCart({
         medicineId: id,
@@ -43,48 +143,50 @@ const MedicineCardTemp: React.FC<ProductCardProps> = ({ product }) => {
     );
   };
 
+  const placeholderImage = "https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png";
+
   return (
     <div className="bg-white rounded-xl p-3 relative transition w-full h-[330px] flex flex-col">
-      {/* Wishlist Icon */}
-      {/* <button className="absolute top-3 right-3 bg-white p-2 transition">
-        <FaBookmark className="text-gray-600 text-lg cursor-pointer" />
-      </button> */}
-
       {/* Product Image */}
       <div className="w-full h-32 sm:h-36 lg:h-40 bg-white rounded-lg flex items-center justify-center overflow-hidden cursor-pointer">
         <img
-          src={product?.images || "https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png"}
+          src={product?.images || placeholderImage}
           alt={product?.name || "Product Image"}
           className="object-contain h-full w-auto"
           onClick={() => handleClick(product.id)}
+          onError={(e) => {
+            const target = e.currentTarget as HTMLImageElement;
+            if (target.src !== placeholderImage) {
+              target.src = placeholderImage;
+            }
+          }}
         />
       </div>
 
       {/* Product Info */}
       <div className="mt-2 flex flex-col flex-grow">
-        <h3 className="text-gray-800 text-sm font-medium line-clamp-2 leading-snug cursor-pointer" onClick={() => handleClick(product.id)}>
+        <h3
+          className="text-gray-800 text-sm font-medium line-clamp-2 leading-snug cursor-pointer"
+          onClick={() => handleClick(product.id)}
+        >
           {product.name}
         </h3>
 
         <div className="mt-2 flex items-center gap-2">
-          <p className="text-sm font-semibold text-black">
-            ₹{salePrice.toFixed(2)}
-          </p>
+          <p className="text-sm font-semibold text-black">₹{salePrice.toFixed(2)}</p>
           {discount > 0 && (
             <p className="text-xs text-gray-500 line-through">₹{mrp.toFixed(2)}</p>
           )}
         </div>
 
         {discount > 1 && (
-          <p className="text-sm font-semibold text-pink-700 mt-1">
-            {discount}% OFF
-          </p>
+          <p className="text-sm font-semibold text-pink-700 mt-1">{discount}% OFF</p>
         )}
 
-        {/* Add / Quantity Buttons */}
+        {/* Add to Cart Button */}
         <div className="mt-auto">
           <button
-            onClick={() => clickHanlder(product.id)}
+            onClick={() => clickHandler(product.id)}
             className="bg-primary text-white mt-3 w-full py-2 rounded-full text-base font-semibold cursor-pointer"
           >
             Add to cart
