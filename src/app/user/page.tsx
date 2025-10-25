@@ -108,7 +108,7 @@ export default function UserAccountSettings() {
                 type="tel"
                 className="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg text-sm cursor-not-allowed"
                 placeholder="Enter your phone number"
-                disabled
+                
               />
             </div>
           </div>
