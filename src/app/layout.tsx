@@ -8,6 +8,7 @@ import ReduxProvider from '@/store/ReduxProvider';
 import { Toaster } from '@/components/ui/sonner'; // 👈 Import Sonner Toaster
 import { ModalProvider } from '@/context/ModalContext';
 import AuthModal from './(auth)/components/AuthModal';
+import GlobalModalHandler from './GlobalModalHandler';
 
 const inter = Inter({
   variable: '--font-inter',
@@ -32,6 +33,7 @@ export default function RootLayout({
           <ModalProvider>
             <Header />
             <AuthModal />
+            <GlobalModalHandler />
             {children}
             <Footer />
             <HydrationMarker />
