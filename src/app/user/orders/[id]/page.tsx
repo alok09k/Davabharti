@@ -7,6 +7,7 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchOrderDetail } from '@/features/order/orderThunks';
 import { setIsRemarkOpen } from '@/features/user-profile/userProfileSlice';
 import { getFinalOrderStatus } from '@/utility/getFinalOrderStatus';
+import { setShowReturnDrawer } from '@/features/user-profile/userProfileSlice';
 
 import {
   Package,
@@ -19,6 +20,7 @@ import {
 } from 'lucide-react';
 import { format } from 'date-fns';
 import RemarkDrawer from '../components/RemarkDrawer';
+import ReturnDrawer from '@/components/shared/return-drawer/ReturnDrawer';
 
 type OrderType = 'PRODUCT' | 'PRESCRIPTION';
 
@@ -32,6 +34,12 @@ const OrderDetailPage = () => {
 
   const { selectedOrder, loading } = useAppSelector((s) => s.order);
   const isRemarkOpen = useAppSelector((s) => s.userProfile.isRemarkOpen);
+  const showReturnDrawer = useAppSelector((state) => state.userProfile.showReturnDrawer);
+
+  const handleReturnSubmit = (data: any) => {
+    console.log("Return submitted:", data);
+    setShowReturnDrawer(false);
+  };
 
   if (loading) {
     return (
@@ -84,6 +92,8 @@ const OrderDetailPage = () => {
     order?.orderStatus !== 'CANCELLED_BY_CUSTOMER' &&
     order?.deliveryStatus !== 'DELIVERED' &&
     order?.deliveryStatus !== 'RETURNED';
+
+  const canReturn = order?.deliveryStatus == 'DELIVERED' && order?.orderStatus == "COMPLETED";
 
   const openCancel = () => dispatch(setIsRemarkOpen(true));
 
@@ -237,7 +247,7 @@ const OrderDetailPage = () => {
           <Card className="md:col-span-2">
             <CardTitle>Payment Information</CardTitle>
             <Divider />
-             <InfoRow icon={<CreditCard className="w-4 h-4 text-gray-400" />} label="Payment Method" value={order?.payment?.paymentMethod || 'Online'} />
+            <InfoRow icon={<CreditCard className="w-4 h-4 text-gray-400" />} label="Payment Method" value={order?.payment?.paymentMethod || 'Online'} />
             <InfoRow icon={<CreditCard className="w-4 h-4 text-gray-400" />} label="Payment" value={order.payment?.status || 'N/A'} />
             <InfoRow icon={<CreditCard className="w-4 h-4 text-gray-400" />} label="Payment Ref" value={order.payment?.paymentRef || 'N/A'} />
             <InfoRow
@@ -268,9 +278,19 @@ const OrderDetailPage = () => {
               <div className="mt-5">
                 <button
                   onClick={openCancel}
-                  className="w-full px-4 py-2 rounded-md bg-red-600 text-white font-medium hover:bg-red-700 transition"
+                  className="w-full px-4 py-2 rounded-md bg-red-600 text-white font-medium hover:bg-red-700 transition cursor-pointer"
                 >
                   Cancel Order
+                </button>
+              </div>
+            )}
+            {canReturn && (
+              <div className="mt-5">
+                <button
+                  onClick={() => dispatch(setShowReturnDrawer(true))}
+                  className="w-full px-4 py-2 rounded-md bg-red-600 text-white font-medium hover:bg-red-700 transition cursor-pointer"
+                >
+                  Return Order
                 </button>
               </div>
             )}
@@ -283,6 +303,9 @@ const OrderDetailPage = () => {
         <div className="fixed inset-0 z-30 flex justify-end bg-black/40">
           <RemarkDrawer />
         </div>
+      )}
+      {showReturnDrawer && (
+        <ReturnDrawer onSubmit={handleReturnSubmit} />
       )}
     </div>
   );

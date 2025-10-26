@@ -245,6 +245,7 @@ interface UserProfileState {
   editingPatient: any | null;
   isRemarkOpen: boolean;
   isEditing: boolean;
+  showReturnDrawer: boolean;
   loading: boolean;
   error?: string;
   successMessage?: string;
@@ -263,6 +264,7 @@ const initialState: UserProfileState = {
   isRemarkOpen: false,
   editingPatient: null,
   isEditing: false,
+  showReturnDrawer: false,
   loading: false,
 };
 
@@ -324,6 +326,9 @@ const userProfileSlice = createSlice({
     },
     setIsRemarkOpen: (state, action) => {
       state.isRemarkOpen = action.payload;
+    },
+    setShowReturnDrawer: (state, action) => {
+      state.showReturnDrawer = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -510,6 +515,7 @@ export const {
   clearEditingPatient,
   setIsEditing,
   setIsRemarkOpen,
+  setShowReturnDrawer,
 } = userProfileSlice.actions;
 
 export default userProfileSlice.reducer;

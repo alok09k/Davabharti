@@ -218,8 +218,8 @@ export default function Cart() {
                   key={item.id} 
                   item={item} 
                   subTotal={currentCart.sub_total}
-                  onCartUpdate={handleRefreshCart}
-                
+                  onCartUpdate={handleRefreshCart} 
+                  
                 />
               ))}
             </div>

@@ -63,7 +63,7 @@
 //   return (
 //     <div ref={containerRef} className="relative w-full ">
 //       {/* 🔍 Search input */}
-     
+
 //       <div className="w-full flex items-center">
 //         <div className="flex items-center gap-2 bg-gray-100 px-3 py-2 rounded-lg border border-gray-200 focus-within:ring-2 focus-within:ring-blue-500">
 //           <FiSearch className="text-gray-600 text-xl" />
@@ -85,13 +85,13 @@
 //             />
 //           )}
 //         </div>     
-      
+
 //                     <button onClick={ handleSearchSubmit} className="bg-primary p-3 rounded-md ml-2 cursor-pointer">
 //                   <FiSearch className="text-white text-xl" />
 //                 </button>
 //         </div>
-      
-      
+
+
 
 //       {/* 🔽 Dropdown results */}
 //       {showDropdown && (
@@ -196,8 +196,8 @@ import { IoMdClose } from 'react-icons/io';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import {fetchMedicines} from "@/features/medicines/medicinesThunks" 
-import {  clearMedicines } from '@/features/medicines/medicinesSlice';
+import { fetchMedicines } from "@/features/medicines/medicinesThunks"
+import { clearMedicines } from '@/features/medicines/medicinesSlice';
 import debounce from '@/utility/debounce';
 
 /* ---------------- Virtual List Hook ---------------- */
@@ -352,11 +352,11 @@ export default function SearchBar() {
 
                     const placeholderImage = "https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png";
 
-// Determine a valid image source
-const imgSrc =
-  med.images && med.images.length > 0 && med.images[0]?.startsWith("http") && med.images[0]?.trim() !== ""
-    ? med.images[0]
-    : placeholderImage;
+                    // Determine a valid image source
+                    const imgSrc =
+                      med.images && med.images.length > 0 && med.images[0]?.startsWith("http") && med.images[0]?.trim() !== ""
+                        ? med.images[0]
+                        : placeholderImage;
 
                     return (
                       <Link
@@ -368,14 +368,14 @@ const imgSrc =
                         <div className="flex items-start gap-3">
                           <div className="relative w-12 h-12 flex-shrink-0 rounded-md overflow-hidden bg-gray-100">
                             <img
-  src={imgSrc}
-  alt={med.product_name}
-  className="object-contain w-full h-full p-1"
-  loading="lazy"
-  onError={(e) => {
-    e.currentTarget.src = placeholderImage;
-  }}
-/>
+                              src={imgSrc}
+                              alt={med.product_name}
+                              className="object-contain w-full h-full p-1"
+                              loading="lazy"
+                              onError={(e) => {
+                                e.currentTarget.src = placeholderImage;
+                              }}
+                            />
                           </div>
                           <div className="flex flex-col">
                             <span className="font-medium text-gray-900 text-sm line-clamp-1">{med.product_name}</span>
