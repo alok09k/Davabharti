@@ -52,6 +52,7 @@ import RequestMedicineModal from '@/components/shared/requestmedicinemodal/Reque
 import { setShowReqMedicineModal } from '@/features/user-profile/userProfileSlice';
 import { useAuthModal } from '@/hooks/useAuthModal';
 import { CiSquareMinus, CiSquarePlus } from "react-icons/ci";
+import ProfileAlertDialog from '@/components/shared/alert/ProfileAlert';
 
 const faqData = [
   {
@@ -85,6 +86,8 @@ const medicine = () => {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const { openLogin } = useAuthModal();
+  const { user } = useAppSelector((state) => state.userProfile);
+     const [showProfileDialog, setShowProfileDialog] = useState(false);
   //   useEffect(() => {
   //     if (id) {
   //         dispatch(fetchMedicineById(id as string)); // Fetch medicine by ID
@@ -109,6 +112,7 @@ const medicine = () => {
   const [quantity, setQuantity] = useState(1);
 
   const [startedFetch, setStartedFetch] = useState<boolean>(false);
+  
 
   const placeholderImage ="https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png";
 
@@ -128,8 +132,13 @@ const medicine = () => {
     const token = getToken(); // check if user is logged in
 
     if (!token) {
-      alert('You must be logged in to add items to the cart.');
       openLogin(window.location.pathname);
+      return;
+    }
+
+    // ✅ Profile completeness check
+    if (!user?.email || !user?.phone_number) {
+      setShowProfileDialog(true);
       return;
     }
 
@@ -167,6 +176,12 @@ console.log(medicine?.images)
   }
 
   return (
+    <>
+    {/* Alert */}
+          <ProfileAlertDialog
+            open={showProfileDialog}
+            onClose={() => setShowProfileDialog(false)}
+          />
     <div className="bg-white">
       <main className="mx-auto max-w-7xl sm:px-6 sm:pt-16 lg:px-8">
         <div className="mx-auto max-w-2xl lg:max-w-none">
@@ -398,6 +413,7 @@ console.log(medicine?.images)
       <Faq faqs={faqData} />
       {showReqMedicineModal && <RequestMedicineModal name={medicine?.productName} />}
     </div>
+    </>
   );
 };
 

@@ -121,9 +121,11 @@
 import { AiOutlineShoppingCart } from 'react-icons/ai';
 import { useRouter } from 'next/navigation';
 import { addToCart } from '@/features/cart/cartThunks';
-import { useAppDispatch } from '@/store/hooks';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { getToken } from '@/features/auth/utils/tokenManager';
 import { useAuthModal } from '@/hooks/useAuthModal';
+import { useState } from 'react';
+import ProfileAlertDialog from '../alert/ProfileAlert';
 
 interface MedicineCardProps {
   product: {
@@ -146,6 +148,9 @@ const MedicineCard: React.FC<MedicineCardProps> = ({ product }) => {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const { openLogin } = useAuthModal();
+  const { user } = useAppSelector((state) => state.userProfile);
+   const [showProfileDialog, setShowProfileDialog] = useState(false);
+
 
   // Use placeholder if no image
   const placeholderImage ="https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png";
@@ -164,7 +169,11 @@ const MedicineCard: React.FC<MedicineCardProps> = ({ product }) => {
       openLogin(window.location.pathname); // open login modal if not logged in
       return;
     }
-
+   // ✅ Profile completeness check
+    if (!user?.email || !user?.phone_number) {
+      setShowProfileDialog(true);
+      return;
+    }
     dispatch(
       addToCart({
         medicineId: id,
@@ -174,6 +183,11 @@ const MedicineCard: React.FC<MedicineCardProps> = ({ product }) => {
   };
 
   return (
+    <>{/* Alert */}
+      <ProfileAlertDialog
+        open={showProfileDialog}
+        onClose={() => setShowProfileDialog(false)}
+      />
     <div className="group relative border-r border-b border-gray-200 p-2 sm:p-4 md:p-6 cursor-pointer">
       {/* Image + Cart */}
       <div className="relative">
@@ -235,6 +249,7 @@ const MedicineCard: React.FC<MedicineCardProps> = ({ product }) => {
         </div>
       </div>
     </div>
+    </>
   );
 };
 

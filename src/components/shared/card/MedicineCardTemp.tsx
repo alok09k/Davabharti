@@ -102,8 +102,11 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { addToCart } from "@/features/cart/cartThunks";
-import { useAppDispatch } from "@/store/hooks";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import noimage from '@/assets/noimage.png';
+import { getToken } from "@/features/auth/utils/tokenManager";
+import { useAuthModal } from "@/hooks/useAuthModal";
+import ProfileAlertDialog from "../alert/ProfileAlert";
 
 export interface Product {
   id: string;
@@ -122,19 +125,30 @@ interface ProductCardProps {
 
 const MedicineCardTemp: React.FC<ProductCardProps> = ({ product }) => {
   const [count, setCount] = useState(0);
-
+  const { user } = useAppSelector((state) => state.userProfile);
+     const [showProfileDialog, setShowProfileDialog] = useState(false);
   const mrp = product?.mrp || product.price;
   const discount = product?.discount || 0;
   const salePrice = mrp - (mrp * discount) / 100;
 
   const router = useRouter();
   const dispatch = useAppDispatch();
-
+  const { openLogin } = useAuthModal();
   const handleClick = (id: string) => {
     router.push(`/medicines/${id}`);
   };
 
   const clickHandler = (id: string) => {
+    const token = getToken();
+        if (!token) {
+          openLogin(window.location.pathname); // open login modal if not logged in
+          return;
+        }
+        // ✅ Profile completeness check
+    if (!user?.email || !user?.phone_number) {
+      setShowProfileDialog(true);
+      return;
+    }
     dispatch(
       addToCart({
         medicineId: id,
@@ -146,6 +160,11 @@ const MedicineCardTemp: React.FC<ProductCardProps> = ({ product }) => {
   const placeholderImage = "https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png";
 
   return (
+    <>{/* Alert */}
+      <ProfileAlertDialog
+        open={showProfileDialog}
+        onClose={() => setShowProfileDialog(false)}
+      />
     <div className="bg-white rounded-xl p-3 relative transition w-full h-[330px] flex flex-col">
       {/* Product Image */}
       <div className="w-full h-32 sm:h-36 lg:h-40 bg-white rounded-lg flex items-center justify-center overflow-hidden cursor-pointer">
@@ -194,6 +213,7 @@ const MedicineCardTemp: React.FC<ProductCardProps> = ({ product }) => {
         </div>
       </div>
     </div>
+    </>
   );
 };
 

@@ -768,7 +768,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { useModal } from '@/context/ModalContext';
 import AuthLayout from './AuthLayout';
 import { useAuthFlow } from '../hooks/useAuthFlow';
@@ -971,6 +971,7 @@ export default function AuthModal() {
   return (
     <Dialog open={isOpen} onOpenChange={handleModalClose}>
       <DialogContent className="max-w-[95vw] md:max-w-6xl md:h-[95vh] md:h-[85vh] p-0 overflow-hidden bg-transparent border-none">
+        <DialogTitle className='sr-only'>{authModal === 'login' ? 'LOGIN' : 'SIGNUP'}</DialogTitle>
         <div className="bg-white rounded-lg h-full flex items-center justify-center">
           <AuthLayout
             type={getCurrentType()}
