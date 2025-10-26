@@ -25,9 +25,8 @@
 import axios from 'axios';
 import { getToken, setToken } from '@/features/auth/utils/tokenManager'; // rename tokenstorage.ts to tokenManager.ts
 
-const baseURL = process.env.NEXT_PUBLIC_API_BASE_URL
-  ? `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/v1`
-  : 'https://dv-back.thundergits.com/api/v1';
+const baseURL = `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/v1`
+
 
 const api = axios.create({
   baseURL,

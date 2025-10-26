@@ -4,8 +4,11 @@ import { IoClose } from "react-icons/io5";
 import ReturnForm from "@/app/user/orders/components/ReturnForm";
 import { setShowReturnDrawer } from "@/features/user-profile/userProfileSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-
-export default function ReturnDrawer({ onSubmit }: { onSubmit: (data: any) => void }) {
+interface ReturnDrawerProps {
+  orderId: string;
+ 
+}
+export default function ReturnDrawer({ orderId }: ReturnDrawerProps) {
     const showReturnDrawer = useAppSelector((state) => state.userProfile.showReturnDrawer);
     const dispatch = useAppDispatch();
 
@@ -32,7 +35,7 @@ export default function ReturnDrawer({ onSubmit }: { onSubmit: (data: any) => vo
                 </div>
 
                 <div className="p-5 overflow-y-auto flex-1">
-                    <ReturnForm onSubmit={onSubmit} />
+                    <ReturnForm orderId={orderId}  />
                 </div>
             </div>
         </div>

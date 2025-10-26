@@ -1096,9 +1096,9 @@ export default function AuthModal() {
                       placeholder="Optional - add later"
                       disabled
                     />
-                    <p className="text-xs text-gray-500 mt-1">
+                    {/* <p className="text-xs text-gray-500 mt-1">
                       You can add your mobile number later if needed
-                    </p>
+                    </p> */}
                   </div>
                 </div>
 

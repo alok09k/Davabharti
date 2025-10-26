@@ -84,11 +84,8 @@ export interface CancelOrderPayload {
 // ✅ Order Return Payload
 export interface ReturnOrderPayload {
   orderId: string;
-  returnedItems: {
-    orderLineItemId: string;
-    quantity: number;
-  }[];
-  reason?: string;
+ reasonOfReturn: string;  
+  images: string[]; 
 }
 
 // ✅ Order Return Response
@@ -108,4 +105,9 @@ export interface ReturnOrderResponse {
     }[];
     totalRefundAmount: number;
   };
+}
+
+export interface UploadProofResponse {
+  success: boolean;
+  url: string;
 }

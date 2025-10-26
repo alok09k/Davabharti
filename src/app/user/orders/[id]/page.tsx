@@ -4,7 +4,7 @@ import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { fetchOrderDetail } from '@/features/order/orderThunks';
+import { fetchOrderDetail, returnOrder } from '@/features/order/orderThunks';
 import { setIsRemarkOpen } from '@/features/user-profile/userProfileSlice';
 import { getFinalOrderStatus } from '@/utility/getFinalOrderStatus';
 import { setShowReturnDrawer } from '@/features/user-profile/userProfileSlice';
@@ -36,10 +36,7 @@ const OrderDetailPage = () => {
   const isRemarkOpen = useAppSelector((s) => s.userProfile.isRemarkOpen);
   const showReturnDrawer = useAppSelector((state) => state.userProfile.showReturnDrawer);
 
-  const handleReturnSubmit = (data: any) => {
-    console.log("Return submitted:", data);
-    setShowReturnDrawer(false);
-  };
+  
 
   if (loading) {
     return (
@@ -305,7 +302,7 @@ const OrderDetailPage = () => {
         </div>
       )}
       {showReturnDrawer && (
-        <ReturnDrawer onSubmit={handleReturnSubmit} />
+        <ReturnDrawer orderId={id as string}  />
       )}
     </div>
   );

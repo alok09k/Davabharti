@@ -41,6 +41,7 @@ import type {
   CancelOrderPayload,
   ReturnOrderPayload,
   ReturnOrderResponse,
+  UploadProofResponse,
 } from './types';
 import axios from 'axios';
 
@@ -163,9 +164,15 @@ export const returnOrderApi = async (
   try {
     console.log('📦 Initiating return for order:', orderId, payload);
 
-    const { data } = await api.post<ReturnOrderResponse>(
+    // ✅ Only send what backend expects
+    const body = {
+      reasonOfReturn: payload.reasonOfReturn,
+      images: payload.images,
+    };
+
+    const { data } = await api.patch<ReturnOrderResponse>(
       ENDPOINTS.ORDER.RETURN(orderId),
-      payload
+      body
     );
 
     console.log('📥 Return order response:', data);
@@ -174,4 +181,35 @@ export const returnOrderApi = async (
     console.error('❌ Error returning order:', error);
     throw error.response?.data || error;
   }
+};
+
+
+export const uploadReturnProofApi = async (file: File): Promise<UploadProofResponse> => {
+  const allowed = ['image/jpeg', 'image/jpg', 'image/png'];
+  if (!allowed.includes(file.type)) throw new Error('Unsupported file type');
+  if (file.size > 5 * 1024 * 1024) throw new Error('File too large (max 5MB)');
+
+  // Get Cloudinary signature from backend
+  const folder = 'return_proofs';
+  const { data: sigResponse } = await api.post(ENDPOINTS.CLOUDINARY.SIGNATURE, { folder });
+
+  const { signature, timestamp, cloudname, api_key } = sigResponse.data;
+  const CLOUDINARY_UPLOAD_URL = `https://api.cloudinary.com/v1_1/${cloudname}/auto/upload`;
+
+  // Upload to Cloudinary
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('api_key', api_key);
+  formData.append('timestamp', timestamp.toString());
+  formData.append('signature', signature);
+  formData.append('folder', folder);
+
+  const cloudRes = await axios.post(CLOUDINARY_UPLOAD_URL, formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
+
+  return {
+    success: true,
+    url: cloudRes.data.secure_url,
+  };
 };

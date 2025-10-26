@@ -92,6 +92,8 @@ import { HiPlus } from 'react-icons/hi';
 import { IoClose } from 'react-icons/io5';
 import AddressForm, { AddressFormValues } from '@/app/user/addresses/components/AddressForm';
 import { Address } from '@/features/user-profile/types';
+import { useAppSelector } from '@/store/hooks';
+import ProfileAlertDialog from '../alert/ProfileAlert';
 
 interface AddressDrawerProps {
   onAdd?: (data: AddressFormValues) => void;
@@ -118,14 +120,23 @@ export default function AddressDrawer({
   const [internalOpen, setInternalOpen] = useState(false);
   const showDrawer = isControlled ? open! : internalOpen;
   const isEditing = !!editData;
+  const { user } = useAppSelector((state) => state.userProfile);
+     const [showProfileDialog, setShowProfileDialog] = useState(false);
 
   const setOpen = (value: boolean) => {
     if (!isControlled) setInternalOpen(value);
     onOpenChange?.(value);
     if (!value) onClose?.();
   };
-
+  const handleAddNewAddress =()=>{
+      if (!user?.email || !user?.phone_number) {
+      setShowProfileDialog(true);
+      return;
+    }
+    setOpen(true)
+  }
   const handleSubmit = (data: AddressFormValues) => {
+    
     if (isEditing && onEdit) {
       onEdit(data);
     } else if (onAdd) {
@@ -136,11 +147,15 @@ export default function AddressDrawer({
 
   return (
     <>
+    <ProfileAlertDialog
+        open={showProfileDialog}
+        onClose={() => setShowProfileDialog(false)}
+      />
       {/* ✅ Trigger button ONLY when not in Edit Mode */}
       {!isControlled && !showGrayButton && (
         <button
           type="button"
-          onClick={() => setOpen(true)}
+          onClick={handleAddNewAddress}
           className="flex items-center gap-2 text-blue-600 font-medium text-sm border border-gray-200 rounded-md px-4 py-3 bg-white hover:bg-blue-50 transition cursor-pointer"
         >
           <HiPlus className="w-5 h-5" />
