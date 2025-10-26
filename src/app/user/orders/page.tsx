@@ -76,6 +76,7 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchOrders } from '@/features/order/orderThunks';
 import OrderCard from './components/OrderCard';
 import { Package } from 'lucide-react';
+import { getToken } from '@/features/auth/utils/tokenManager';
 
 const CHUNK_SIZE = 10; // items to add per scroll event
 
@@ -93,10 +94,11 @@ export default function Orders() {
 
   // initial fetch (fetchOrders should fetch the whole list if backend has no pagination)
   useEffect(() => {
-    if (!orders || orders.length === 0) {
+    const token = getToken();
+    if (token) {
       dispatch(fetchOrders());
     }
-  }, [dispatch, orders]);
+  }, [dispatch]);
 
   // IntersectionObserver to observe the last visible card
   const observer = useRef<IntersectionObserver | null>(null);
@@ -126,7 +128,7 @@ export default function Orders() {
 
   if (loading && (!orders || orders.length === 0))
     return (
-      <div className="flex items-center justify-center h-screen">
+      <div className="flex items-center justify-center ">
         <div role="status" className="flex flex-col items-center">
           <svg
             aria-hidden="true"
@@ -154,7 +156,7 @@ export default function Orders() {
 
   if (!orders || orders.length === 0)
     return (
-      <div className="flex justify-center items-center h-screen">
+      <div className="flex justify-center items-center mt-5 lg:mt-25 ">
         <div className="text-center">
           <div className="w-16 h-16 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
             <Package className="w-8 h-8 text-gray-400" />

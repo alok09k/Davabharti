@@ -774,7 +774,7 @@ import AuthLayout from './AuthLayout';
 import { useAuthFlow } from '../hooks/useAuthFlow';
 import { useForm } from 'react-hook-form';
 import { updateUserProfile } from '@/features/user-profile/userProfileThunks';
-import { useAppDispatch } from '@/store/hooks';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { clearToken } from '@/features/auth/utils/tokenManager';
 
 interface ProfileFormData {
@@ -792,8 +792,19 @@ export default function AuthModal() {
   const otpInputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
   const auth = useAuthFlow(authModal === 'login' ? 'LOGIN' : 'SIGNUP');
+  const saveMobile = useAppSelector((state) => state.userProfile.saveMobile);
 
   const { register, handleSubmit, reset, formState: { isSubmitting } } = useForm<ProfileFormData>();
+
+  useEffect(() => {
+    if (saveMobile) {
+      reset((prev) => ({
+        ...prev,
+        phone_number: saveMobile,
+      }));
+    }
+  }, [saveMobile, reset]);
+
 
   // ✅ UPDATED: Reset form when user data changes - only use Redux store data
   useEffect(() => {
@@ -1082,6 +1093,7 @@ export default function AuthModal() {
                       type="tel"
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                       placeholder="Optional - add later"
+                      disabled
                     />
                     <p className="text-xs text-gray-500 mt-1">
                       You can add your mobile number later if needed
