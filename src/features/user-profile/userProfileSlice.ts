@@ -215,7 +215,7 @@
 
 // export const { clearUserProfile, clearError, clearSuccess } = userProfileSlice.actions;
 // export default userProfileSlice.reducer;
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { toast } from 'sonner';
 import {
   fetchUserProfile,
@@ -227,7 +227,7 @@ import {
   updateFamilyMember,
   deleteFamilyMember,
   fetchPrescriptions,
-  deleteAddress
+  deleteAddress,
 } from './userProfileThunks';
 import type { UserProfile, Address, FamilyMember, Prescription } from './types';
 import { Toast } from '@/components/ui/toast';
@@ -239,6 +239,13 @@ interface UserProfileState {
   selectedAddressForOrder: Address | null;
   selectedFamilyMemberForOrder: string[];
   showPatientForm: boolean;
+  showReqMedicineModal: boolean;
+  showSidebarOpen: boolean;
+  saveMobile: string | null;
+  editingPatient: any | null;
+  isRemarkOpen: boolean;
+  isEditing: boolean;
+  showReturnDrawer: boolean;
   loading: boolean;
   error?: string;
   successMessage?: string;
@@ -251,6 +258,13 @@ const initialState: UserProfileState = {
   selectedAddressForOrder: null,
   selectedFamilyMemberForOrder: [],
   showPatientForm: false,
+  saveMobile: null,
+  showReqMedicineModal: false,
+  showSidebarOpen: false,
+  isRemarkOpen: false,
+  editingPatient: null,
+  isEditing: false,
+  showReturnDrawer: false,
   loading: false,
 };
 
@@ -284,11 +298,37 @@ const userProfileSlice = createSlice({
     togglePatientForm: (state) => {
       state.showPatientForm = !state.showPatientForm; // 👈 quick toggle
     },
+    setShowReqMedicineModal: (state, action) => {
+      state.showReqMedicineModal = action.payload; // 👈 boolean true/false
+    },
+    setShowSidebarOpen: (state, action) => {
+      state.showSidebarOpen = action.payload; // 👈 boolean true/false
+    },
+    setSaveMobile: (state, action) => {
+      state.saveMobile = action.payload;
+    },
     clearSelectedAddressForOrder: (state) => {
       state.selectedAddressForOrder = null;
     },
     clearSelectedFamilyMemberForOrder: (state) => {
       state.selectedFamilyMemberForOrder = [];
+    },
+    setEditingPatient: (state, action: PayloadAction<any>) => {
+      state.editingPatient = action.payload;
+      state.isEditing = true;
+    },
+    clearEditingPatient: (state) => {
+      state.editingPatient = null;
+      state.isEditing = false;
+    },
+    setIsEditing: (state, action: PayloadAction<boolean>) => {
+      state.isEditing = action.payload;
+    },
+    setIsRemarkOpen: (state, action) => {
+      state.isRemarkOpen = action.payload;
+    },
+    setShowReturnDrawer: (state, action) => {
+      state.showReturnDrawer = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -305,10 +345,11 @@ const userProfileSlice = createSlice({
           const defaultAddress = action.payload.addresses.find((addr) => addr.is_default);
           state.selectedAddressForOrder = defaultAddress || action.payload.addresses[0];
         }
+        console.log("success",action.payload)
       })
       .addCase(fetchUserProfile.rejected, (state, action) => {
         state.loading = false;
-        console.log(action.payload)
+          console.log("failed",action.payload)
         state.error = action.payload ?? 'Failed to load profile';
         Toast('Failed to load profile');
       })
@@ -324,7 +365,6 @@ const userProfileSlice = createSlice({
         state.error = action.payload ?? 'Failed to fetch family members';
       })
 
-
       // ✅ Update User Profile
       .addCase(updateUserProfile.fulfilled, (state, action) => {
         state.loading = false;
@@ -337,7 +377,7 @@ const userProfileSlice = createSlice({
 
         // ✅ Smart error extraction
         const payload = action.payload as any;
-        const backendMessage = payload
+        const backendMessage = payload;
         state.error = backendMessage;
         Toast(backendMessage);
       })
@@ -380,14 +420,21 @@ const userProfileSlice = createSlice({
           state.user.addresses = state.user.addresses.filter(
             (address) => address.id !== action.payload
           );
+
+          // If the deleted address was the selected one, select another address or clear
+          if (action.payload === state.selectedAddressForOrder?.id) {
+            const remainingAddresses = state.user.addresses;
+            if (remainingAddresses.length > 0) {
+              // Select the first available address
+              state.selectedAddressForOrder = remainingAddresses[0];
+            } else {
+              // No addresses left, clear selection
+              state.selectedAddressForOrder = null;
+            }
+          }
         }
         Toast('Address deleted successfully');
       })
-      .addCase(deleteAddress.rejected, (state, action) => {
-        state.error = action.payload ?? 'Failed to delete address';
-        Toast(state.error);
-      })
-
 
       // ✅ Create Family Member
       .addCase(createFamilyMember.fulfilled, (state, action) => {
@@ -418,10 +465,19 @@ const userProfileSlice = createSlice({
 
       // ✅ Delete Family Member
       .addCase(deleteFamilyMember.fulfilled, (state, action) => {
-        state.loading = false;
-        state.familyMembers = state.familyMembers.filter((m) => m.id !== action.meta.arg);
-        state.successMessage = 'Patient deleted successfully';
-        Toast('Patient deleted successfully');
+          state.loading = false;
+  const deletedMemberId = action.meta.arg;
+  
+  state.familyMembers = state.familyMembers.filter((m) => m.id !== deletedMemberId);
+  
+  // Clear from selectedFamilyMemberForOrder if it was selected
+  state.selectedFamilyMemberForOrder = state.selectedFamilyMemberForOrder.filter(
+    (id) => id !== deletedMemberId
+  );
+  
+  state.successMessage = 'Patient deleted successfully';
+  Toast('Patient deleted successfully');
+
       })
       .addCase(deleteFamilyMember.rejected, (state, action) => {
         state.loading = false;
@@ -451,7 +507,15 @@ export const {
   clearSelectedAddressForOrder,
   clearSelectedFamilyMemberForOrder,
   setShowPatientForm,
+  setShowReqMedicineModal,
+  setShowSidebarOpen,
   togglePatientForm,
+  setSaveMobile,
+  setEditingPatient,
+  clearEditingPatient,
+  setIsEditing,
+  setIsRemarkOpen,
+  setShowReturnDrawer,
 } = userProfileSlice.actions;
 
 export default userProfileSlice.reducer;

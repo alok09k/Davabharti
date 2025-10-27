@@ -19,7 +19,7 @@ export const getToken = (): string | null => {
   return localStorage.getItem(TOKEN_KEY);
 };
 
-export const clearToken = () =>{
- localStorage.removeItem(TOKEN_KEY);
-    delete api.defaults.headers.common['Authorization'];
-}
+export const clearToken = () => {
+  localStorage.removeItem(TOKEN_KEY);
+  delete api.defaults.headers.common['Authorization'];
+};

@@ -194,30 +194,22 @@ export interface Address {
 }
 
 // Relationship Types
-export type FrontendRelationship = 'FATHER' | 'MOTHER' | 'SPOUSE' | 'CHILD' | 'OTHER';
-export type BackendRelationship = 'SELF' | 'SPOUSE' | 'CHILD' | 'PARENT' | 'SIBLING' | 'OTHER';
+export type Relationship = 'SELF' | 'SPOUSE' | 'CHILD' | 'PARENT' | 'SIBLING' | 'OTHER';
 
 // ✅ Family Member
 export interface FamilyMember {
   id?: string;
   userId?: string;
   name: string;
-  relationship: FrontendRelationship;
+  relationship: Relationship;
   dob: string;
   gender: 'MALE' | 'FEMALE' | 'OTHER';
   isDeleted?: boolean;
 }
 
 // Backend Family Member (for API responses that might use backend values)
-export interface BackendFamilyMember {
-  id?: string;
-  userId?: string;
-  name: string;
-  relationship: BackendRelationship;
-  dob: string;
-  gender: 'MALE' | 'FEMALE' | 'OTHER';
-  isDeleted?: boolean;
-}
+
+
 
 // ✅ Prescription
 export interface Prescription {
@@ -263,20 +255,9 @@ export interface FamilyMemberResponse {
   errors: any;
 }
 
-// Backend Family API responses (for raw API responses)
-export interface BackendFamilyMembersResponse {
-  data: { members: BackendFamilyMember[] };
-  status: string;
-  message: string;
-  errors: any;
-}
 
-export interface BackendFamilyMemberResponse {
-  data: { member: BackendFamilyMember };
-  status: string;
-  message: string;
-  errors: any;
-}
+
+
 
 // ✅ Prescriptions response
 export interface PrescriptionsResponse {
@@ -309,18 +290,12 @@ export interface CreateAddressPayload {
 
 export interface CreateFamilyMemberPayload {
   name: string;
-  relationship: FrontendRelationship;
+  relationship: Relationship;
   dob: string;
   gender: 'MALE' | 'FEMALE' | 'OTHER';
 }
 
-// Backend payload for API calls
-export interface BackendCreateFamilyMemberPayload {
-  name: string;
-  relationship: BackendRelationship;
-  dob: string;
-  gender: 'MALE' | 'FEMALE' | 'OTHER';
-}
+
 
 export interface AddressResponse {
   data: { address: Address };
@@ -329,9 +304,3 @@ export interface AddressResponse {
   errors: any;
 }
 
-// Relationship mapping types
-export interface RelationshipMapping {
-  frontendToBackend: Record<FrontendRelationship, BackendRelationship>;
-  backendToFrontend: Record<BackendRelationship, FrontendRelationship>;
-  displayNames: Record<FrontendRelationship | BackendRelationship, string>;
-}

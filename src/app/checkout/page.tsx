@@ -14,26 +14,70 @@ import PrescriptionSection from '@/components/shared/prescription-section/Prescr
 import Loader from '@/components/ui/loader';
 import { GoArrowLeft } from 'react-icons/go';
 import PatientDrawer from '@/components/shared/patient-drawer/PatientDrawer';
-import { setShowPatientForm } from '@/features/user-profile/userProfileSlice';
-import { createFamilyMember, deleteFamilyMember, updateFamilyMember } from '@/features/user-profile/userProfileThunks';
+import { setSelectedAddressForOrder, setShowPatientForm } from '@/features/user-profile/userProfileSlice';
+import {
+  createFamilyMember,
+  deleteFamilyMember,
+  updateFamilyMember,
+} from '@/features/user-profile/userProfileThunks';
+import { useRouter } from 'next/navigation';
+import { setEditingPatient, setIsEditing } from "@/features/user-profile/userProfileSlice";
+
+// Import shadcn alert dialog components
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { getToken } from '@/features/auth/utils/tokenManager';
+import { selectIsAuthenticated } from '@/features/auth/authSelectors';
 
 export default function Checkout() {
   const [showCoupon, setShowCoupon] = useState(false); // ✅ fixed typo
-  const { user } = useAppSelector((state) => state.userProfile);
+  const [showAddressAlert, setShowAddressAlert] = useState(false); // ✅ state for address alert
+  const [showCartAlert, setShowCartAlert] = useState(false); // ✅ state for empty alert
+
+  const [authChecked, setAuthChecked] = useState(false);
+  const { user,selectedAddressForOrder } = useAppSelector((state) => state.userProfile);
+
   const address = user?.addresses?.[0];
   const dispatch = useAppDispatch();
+
+  const router = useRouter()
+
   useEffect(() => {
     dispatch(fetchCart());
   }, []);
+  // Check authentication status
+  useEffect(() => {
+    const token = getToken();
+    if (!token || !selectIsAuthenticated) {
+      // Redirect to cart if not authenticated
+      router.push('/cart');
+      return;
+    }
+    setAuthChecked(true);
+  }, [selectIsAuthenticated, router]);
+
+
+
 
   const { carts, loading } = useAppSelector((state) => state.cart);
   const currentCart = carts[0];
+  useEffect(() => {
+    if (!carts.length) {
+      dispatch(fetchCart());
+    }
+  }, [carts.length, dispatch]);
 
   const saved = useAppSelector((state) => state.prescription.orderSelectedPrescription);
-  const [editingPatient, setEditingPatient] = useState<any>(null);
-  const [isEditing, setIsEditing] = useState(false);
-
-
+  const editingPatient = useAppSelector((state) => state.userProfile.editingPatient);
+  const isEditing = useAppSelector((state) => state.userProfile.isEditing);
 
 
   const handleFormSubmit = async (data: any) => {
@@ -44,27 +88,48 @@ export default function Checkout() {
         await dispatch(createFamilyMember(data)).unwrap();
       }
       dispatch(setShowPatientForm(false));
-      setEditingPatient(null);
-      setIsEditing(false);
-    } catch (error) {
-      console.error('Failed to save patient:', error);
-    }
+      dispatch(setEditingPatient(null));
+      dispatch(setIsEditing(false));
+    } catch (error) { }
   };
 
-  if (loading)
+  function handlePreview() {
+    if (!currentCart || !currentCart.items || currentCart.items.length === 0) {
+      setShowCartAlert(true);
+      return;
+    }
+    if (!selectedAddressForOrder) {
+      setShowAddressAlert(true);
+      return;
+    }
+
+    router.push("/preview");
+  }
+
+    useEffect(() => {
+    if (authChecked) {
+      dispatch(fetchCart());
+    }
+  }, [authChecked]);
+
+
+
+  // Show loading while checking auth or loading cart
+  if (!authChecked || loading) {
     return (
       <div className="flex items-center justify-center w-full h-[60vh]">
         <Loader />
       </div>
     );
+  }
+
+
 
   return (
     <>
       <div className="bg-gray-50 min-h-screen px-3 sm:px-5 md:px-8 lg:px-12 py-6 sm:py-8">
         {/* ✅ Page Title */}
-        <h1 className="text-center text-2xl sm:text-3xl font-bold text-gray-800 ">
-          Checkout
-        </h1>
+        <h1 className="text-center text-2xl sm:text-3xl font-bold text-gray-800 ">Checkout</h1>
 
         <div className="flex items-center mb-5">
           <Link href="/cart">
@@ -89,8 +154,8 @@ export default function Checkout() {
             <div>
               <SelectPatient
                 onEditPatient={(patient) => {
-                  setEditingPatient(patient);
-                  setIsEditing(true);
+                  dispatch(setEditingPatient(patient));
+                  dispatch(setIsEditing(true));
                   dispatch(setShowPatientForm(true));
                 }}
               />
@@ -145,11 +210,12 @@ export default function Checkout() {
                 Add Rs 156.88 worth of eligible items to get FREE Delivery
               </div>
 
-              <Link href="/preview">
-                <button className="mt-5 w-full bg-primary text-white font-semibold py-2.5 sm:py-3 rounded-md hover:bg-primary/90 transition cursor-pointer">
-                  Preview Order
-                </button>
-              </Link>
+              <button
+                onClick={handlePreview}
+                className="mt-5 w-full bg-primary text-white font-semibold py-2.5 sm:py-3 rounded-md hover:bg-primary/90 transition cursor-pointer"
+              >
+                Preview Order
+              </button>
             </section>
           </div>
         </div>
@@ -157,6 +223,37 @@ export default function Checkout() {
 
       {/* ✅ Coupon Modal */}
       {showCoupon && <CouponsAndOffers onClose={() => setShowCoupon(false)} />}
+
+      {/* ✅ Address Alert */}
+      <AlertDialog open={showAddressAlert} onOpenChange={setShowAddressAlert}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Address Required</AlertDialogTitle>
+            <AlertDialogDescription>
+              Please add a delivery address to preview your order.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogAction onClick={() => setShowAddressAlert(false)}>OK</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      {/* ✅ Empty Cart Alert */}
+      <AlertDialog open={showCartAlert} onOpenChange={setShowCartAlert}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Empty Cart</AlertDialogTitle>
+            <AlertDialogDescription>
+              Your cart is empty. Please add some items before proceeding.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogAction onClick={() => setShowCartAlert(false)}>OK</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    
 
       <PatientDrawer
         onSubmit={handleFormSubmit}
@@ -166,3 +263,5 @@ export default function Checkout() {
     </>
   );
 }
+
+

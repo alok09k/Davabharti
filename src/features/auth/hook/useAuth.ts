@@ -3,6 +3,8 @@ import { sendOtp, verifyOtp, fetchMe } from '../authThunks';
 import { logout as logoutAction, setUser } from '../authSlice';
 import { selectAuthUser, selectIsAuthenticated, selectAuthLoading } from '../authSelectors';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { setSaveMobile } from '@/features/user-profile/userProfileSlice';
+import { fetchCart } from '@/features/cart/cartThunks';
 
 export const useAuth = () => {
   const dispatch = useAppDispatch();
@@ -12,6 +14,7 @@ export const useAuth = () => {
 
   const requestOtp = useCallback(
     (phone: string, purpose: 'SIGNUP' | 'LOGIN' | 'RESET') => {
+      dispatch(setSaveMobile(phone));
       return dispatch(sendOtp({ phone_number: phone, purpose }));
     },
     [dispatch]
@@ -24,9 +27,15 @@ export const useAuth = () => {
     [dispatch]
   );
 
-  const restore = useCallback(() => {
-    return dispatch(fetchMe());
+  const restore = useCallback(async () => {
+    try {
+      await dispatch(fetchMe()).unwrap();
+      await dispatch(fetchCart()).unwrap();
+    } catch (error) {
+      console.error("Restore failed:", error);
+    }
   }, [dispatch]);
+
 
   const logout = useCallback(() => {
     dispatch(logoutAction());
@@ -43,6 +52,5 @@ export const useAuth = () => {
     restore,
     logout,
     setUserFromServer,
-   
   };
 };

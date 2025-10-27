@@ -8,57 +8,165 @@ import { createProductOrder } from '@/features/order/orderThunks';
 import { CartItem } from '@/features/cart/types';
 import PrescriptionSection from '@/components/shared/prescription-section/PrescriptionSection';
 import PreviewCard from './components/PreviewCard';
-import type { CreateProductOrderPayload } from '@/features/order/types';
+import type { CreateProductOrderPayload, DeliveryAddress } from '@/features/order/types';
 import Loader from '@/components/ui/loader';
 import { GoArrowLeft } from "react-icons/go";
 import { useRouter } from 'next/navigation';
-
-
-
+import { initiatePaymentApi } from '@/features/order/orderApi';
+import { clearCart } from '@/features/cart/cartSlice';
+import { clearSelectedFamilyMemberForOrder } from '@/features/user-profile/userProfileSlice';
 
 interface BillingSummaryForm {
-  paymentOption: 'online' | 'cod';
+  paymentOption: 'Online' | 'COD'; // ⚠️ match API
 }
 
 export default function PreviewPage() {
   const dispatch = useAppDispatch();
-  const router = useRouter()
+  const router = useRouter();
+
   const { control, handleSubmit, watch } = useForm<BillingSummaryForm>({
-    defaultValues: { paymentOption: 'online' },
+    defaultValues: { paymentOption: 'Online' }, // ⚠️ match API
   });
 
   const selectedPayment = watch('paymentOption');
+  const { carts, loading } = useAppSelector((state) => state.cart);
+  const { selectedAddressForOrder, selectedFamilyMemberForOrder } = useAppSelector((state) => state.userProfile);
+  const { orderSelectedPrescription } = useAppSelector((state) => state.prescription);
+  const currentCart = carts?.[0];
+  const address = selectedAddressForOrder;
 
   useEffect(() => {
     dispatch(fetchCart());
   }, [dispatch]);
 
-  const { carts, loading } = useAppSelector((state) => state.cart);
-  const currentCart = carts?.[0];
+  
 
-  const { selectedAddressForOrder, selectedFamilyMemberForOrder } = useAppSelector((state) => state.userProfile);
-  const address = selectedAddressForOrder;
+// const confirmOrderHandler = async (data: BillingSummaryForm) => {
+//   if (!currentCart || !address) {
+//     console.error('Missing cart or address');
+//     return;
+//   }
 
-  const { orderSelectedPrescription } = useAppSelector((state) => state.prescription);
+//   console.log('💰 Payment method from form data:', data.paymentOption); // This should show 'COD'
 
-  const confirmOrderHandler = async () => {
-    if (!currentCart || !address) return;
-    const { id, is_default, ...sanitizedAddress } = address;
+//   // ✅ Create clean deliveryAddress with ONLY the required fields
+//   const sanitizedAddress: DeliveryAddress = {
+//     name: address.name,
+//     phone_number: address.phone_number,
+//     address_line_1: address.address_line_1,
+//     address_line_2: address.address_line_2,
+//     city_district: address.city_district,
+//     pincode: address.pincode,
+//     state: address.state
+//   };
 
-    const payload: CreateProductOrderPayload = {
-      deliveryAddress: sanitizedAddress,
-      items: currentCart.items.map((item) => ({
-        medicineId: item.medicine.id,
-        quantity: item.quantity,
-      })),
-      familyMemberIds: selectedFamilyMemberForOrder,
-      prescription: orderSelectedPrescription?.length > 0 ? orderSelectedPrescription : undefined,
-    };
+//   // ✅ Create complete payload matching the backend requirements
+//   const payload: CreateProductOrderPayload = {
+//     deliveryDate: null,
+//     deliveryAddress: sanitizedAddress,
+//     discountAmount: 0, // Set appropriate discount if any
+//     paymentMethod: data.paymentOption, // ✅ Use the payment option from form data
+//     items: currentCart.items.map((item) => ({
+//       medicineId: item.medicine.id,
+//       quantity: item.quantity,
+//     })),
+//     familyMemberIds: selectedFamilyMemberForOrder || [],
+//     prescription: orderSelectedPrescription?.length > 0 ? orderSelectedPrescription : undefined,
+//   };
 
-    console.log('Final order payload:', payload);
-    const res = await dispatch(createProductOrder(payload)).unwrap();
-    router.push('/user/orders');
+//   console.log('📦 Final order payload:', payload);
+//   console.log('🔍 Payment method in payload:', payload.paymentMethod); // This should be 'COD'
+
+//   try {
+//     const order = await dispatch(createProductOrder(payload)).unwrap();
+//     console.log('✅ Order created successfully:', order);
+//      dispatch(clearCart());
+
+//     if (data.paymentOption === 'COD') {
+//       console.log('🚚 COD selected - redirecting to orders page');
+//       router.push('/user/orders');
+//       return;
+//     }
+
+//     // Online payment flow...
+//     const returnUrl = `${window.location.origin}/payment/success`;
+//     console.log('🌐 Initiating payment with returnUrl:', returnUrl);
+    
+//     const paymentData = await initiatePaymentApi(order.orderId, returnUrl);
+    
+//     if (paymentData?.html) {
+//       document.open();
+//       document.write(paymentData.html);
+//       document.close();
+//     } else {
+//       router.push('/payment/failed');
+//     }
+//   } catch (error) {
+//     console.error('💥 Order creation failed:', error);
+//     router.push('/payment/failed');
+//   }
+// };
+const confirmOrderHandler = async (data: BillingSummaryForm) => {
+  if (!currentCart || !address) {
+    console.error('Missing cart or address');
+    return;
+  }
+
+  console.log('💰 Payment method from form data:', data.paymentOption);
+
+  // ✅ Create clean deliveryAddress
+  const sanitizedAddress: DeliveryAddress = {
+    name: address.name,
+    phone_number: address.phone_number,
+    address_line_1: address.address_line_1,
+    address_line_2: address.address_line_2,
+    city_district: address.city_district,
+    pincode: address.pincode,
+    state: address.state
   };
+
+  const payload: CreateProductOrderPayload = {
+    deliveryDate: null,
+    deliveryAddress: sanitizedAddress,
+    discountAmount: 0,
+    paymentMethod: data.paymentOption,
+    items: currentCart.items.map((item) => ({
+      medicineId: item.medicine.id,
+      quantity: item.quantity,
+    })),
+    familyMemberIds: selectedFamilyMemberForOrder || [],
+    prescription: orderSelectedPrescription?.length > 0 ? orderSelectedPrescription : undefined,
+  };
+
+  console.log('📦 Final order payload:', payload);
+
+   try {
+    const order = await dispatch(createProductOrder(payload)).unwrap();
+    console.log('✅ Order created successfully:', order);
+    
+    dispatch(clearCart());
+    dispatch(clearSelectedFamilyMemberForOrder());
+
+    if (data.paymentOption === 'COD') {
+      router.push('/user/orders');
+      return;
+    }
+
+    const paymentUrl = `${process.env.NEXT_PUBLIC_API_BASE_URL}/payment/initiate?orderId=${order.orderId}`;
+    console.log('🔄 Opening payment gateway:', paymentUrl);
+    
+    // ✅ Open payment in new tab/window
+    window.open(paymentUrl, '_blank');
+   
+    
+    // Optional: Redirect to orders page or stay on current page
+    // router.push('/user/orders');
+    
+  } catch (error) {
+    console.error('💥 Order creation failed: eeeeeeeeeeeeeeeeeeeeee', error);
+    router.push('/payment/failed');
+  }
+};
 
 
   if (loading)
@@ -72,13 +180,10 @@ export default function PreviewPage() {
     return <div className="text-center py-10">Your cart is empty.</div>;
   }
 
-
-
   return (
     <div className="bg-gray-50">
       <div className="mx-auto max-w-2xl sm:px-6 sm:py-5 lg:max-w-6xl lg:px-8">
-
-
+        {/* Back Button */}
         <div className="flex items-center pt-5">
           <Link href="/checkout">
             <button
@@ -96,20 +201,32 @@ export default function PreviewPage() {
           <h2 className="sr-only">Products purchased</h2>
           <div className="space-y-4">
             {currentCart.items.map((item: CartItem) => (
-              <PreviewCard key={item.id} item={item} />
+              <PreviewCard
+                key={item.id}
+                item={{
+                  ...item,
+                  medicine: {
+                    ...item.medicine,
+                    images: item.medicine.images ?? [], // ✅ fallback
+                  },
+                }}
+              />
             ))}
           </div>
         </div>
 
-        {/* Prescription section */}
+        {/* Prescription Section */}
         <div className="my-5">
           <PrescriptionSection />
         </div>
 
-        {/* Billing */}
+        {/* Billing Section */}
         <div className="mt-6">
           <form
-            onSubmit={handleSubmit((data) => console.log('Payment option:', data.paymentOption))}
+
+            onSubmit={handleSubmit(confirmOrderHandler)}
+
+  
             className="bg-white px-4 py-6 sm:rounded-lg sm:px-6 lg:grid lg:grid-cols-12 lg:gap-x-8 lg:px-8 lg:py-4"
           >
             {/* 🏠 Address & Payment */}
@@ -119,19 +236,11 @@ export default function PreviewPage() {
                 <dt className="font-medium text-gray-900">Delivery address</dt>
                 <dd className="mt-3 text-gray-500 leading-relaxed">
                   <span className="block font-semibold text-gray-800">{address?.name}</span>
-                  {address?.address_line_1 && (
-                    <span className="block">{address.address_line_1}</span>
-                  )}
-                  {address?.address_line_2 && (
-                    <span className="block">{address.address_line_2}</span>
-                  )}
-                  <span className="block">
-                    {address?.city_district} - {address?.pincode}
-                  </span>
+                  {address?.address_line_1 && <span className="block">{address.address_line_1}</span>}
+                  {address?.address_line_2 && <span className="block">{address.address_line_2}</span>}
+                  <span className="block">{address?.city_district} - {address?.pincode}</span>
                   <span className="block">{address?.state}</span>
-                  <span className="block text-gray-600 text-xs mt-1">
-                    +91 {address?.phone_number}
-                  </span>
+                  <span className="block text-gray-600 text-xs mt-1">+91 {address?.phone_number}</span>
                 </dd>
               </div>
 
@@ -147,9 +256,9 @@ export default function PreviewPage() {
                         <label className="flex items-center gap-2 cursor-pointer">
                           <input
                             type="radio"
-                            value="online"
-                            checked={field.value === 'online'}
-                            onChange={() => field.onChange('online')}
+                            value="Online"
+                            checked={field.value === 'Online'}
+                            onChange={() => field.onChange('Online')}
                             className="text-primary focus:ring-primary"
                           />
                           <span className="text-gray-700 text-sm">Online Payment</span>
@@ -157,9 +266,9 @@ export default function PreviewPage() {
                         <label className="flex items-center gap-2 cursor-pointer">
                           <input
                             type="radio"
-                            value="cod"
-                            checked={field.value === 'cod'}
-                            onChange={() => field.onChange('cod')}
+                            value="COD"
+                            checked={field.value === 'COD'}
+                            onChange={() => field.onChange('COD')}
                             className="text-primary focus:ring-primary"
                           />
                           <span className="text-gray-700 text-sm">Cash on Delivery (COD)</span>
@@ -193,8 +302,7 @@ export default function PreviewPage() {
               {/* Confirm Order Button */}
               <div className="pt-6">
                 <button
-                  type="button"
-                  onClick={confirmOrderHandler}
+                  type="submit"
                   className="w-full bg-primary text-white text-sm font-medium py-3 rounded-lg cursor-pointer transition-all"
                 >
                   Confirm Order

@@ -11,7 +11,7 @@
 // }
 
 // const CategoryCarouselWrapper: React.FC<CategoryCarouselWrapperProps> = ({ categories }) => {
-//    console.log("fjkef",categories)
+//
 //   return <CategoryCarousel categories={categories} />;
 // };
 

@@ -1,236 +1,259 @@
-// import { fetchMedicinesApi } from '@/features/medicines/medicinesApi';
-// import SearchClient from './SearchClient';
-// import { Metadata } from 'next';
+// 'use client';
 
-// export const dynamic = 'force-dynamic'; // for SSR
+// import { useEffect } from 'react';
+// import { useSearchParams } from 'next/navigation';
+// import { useAppDispatch, useAppSelector } from '@/store/hooks';
+// import { fetchMedicines } from '@/features/medicines/medicinesThunks';
+// import MedicineCard from '@/components/shared/card/MedicineCard';
+// import Shimmer from '@/components/shared/shimmer/Shimmer';
 
-// export async function generateMetadata({ searchParams }: any): Promise<Metadata> {
-//   const term = searchParams.term || 'Medicines';
-//   return {
-//     title: `${term} - Search Results | MediStore`,
-//     description: `Find ${term} and other health products at the best price.`,
-//   };
-// }
+// export default function SearchPage() {
+//   const searchParams = useSearchParams();
+//   const term = searchParams.get('term') || '';
+//   const dispatch = useAppDispatch();
+//   const { items: medicines, loading } = useAppSelector((s) => s.medicines);
 
-// export default async function SearchPage({ searchParams }: any) {
-//   const term = searchParams.term || '';
-//   const initialData = await fetchMedicinesApi({ search_term: term, limit: 10, offset: 0 });
+//   useEffect(() => {
+//     if (term.trim()) {
+//       dispatch(fetchMedicines({ search_term: term, limit: 20, offset: 0 }));
+//     }
+//   }, [term]);
 
 //   return (
-//     <main className="max-w-6xl mx-auto px-4 py-8">
-//       <h1 className="text-xl font-semibold mb-4">Search results for "{term}"</h1>
-//       <SearchClient initialData={initialData} searchTerm={term} />
-//     </main>
+//     <section className="max-w-6xl mx-auto px-4 py-8">
+//       <h1 className="text-lg sm:text-xl md:text-2xl font-semibold mb-6 text-gray-800">
+//         Search results for <span className="text-primary">"{term}"</span>
+//       </h1>
+
+//       {loading && medicines.length === 0 ? (
+//         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+//           {Array.from({ length: 8 }).map((_, i) => (
+//             <Shimmer
+//               key={i}
+//               className="p-2"
+//               elements={[
+//                 { width: 'w-full', height: 'h-40', rounded: 'rounded-lg' },
+//                 { width: 'w-3/4', height: 'h-4' },
+//                 { width: 'w-1/2', height: 'h-4' },
+//               ]}
+//             />
+//           ))}
+//         </div>
+//       ) : medicines.length > 0 ? (
+//         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+//           {medicines.map((medicine) => {
+//             const mrp = parseFloat(medicine.mrp ?? '0');
+//             const salePrice = parseFloat(medicine.sale_price ?? medicine.mrp ?? '0');
+//             const discount = mrp ? Math.round(((mrp - salePrice) / mrp) * 100) : 0;
+//             return (
+//               <MedicineCard
+//                 key={medicine.id}
+//                 product={{
+//                   id: medicine.id,
+//                   name: medicine.product_name,
+//                   description: medicine.packaging_size ?? '',
+//                   price: `₹${salePrice.toFixed(2)}`,
+//                   mrp: mrp ? `₹${mrp.toFixed(2)}` : undefined,
+//                   discount: discount > 0 ? `${discount}% OFF` : undefined,
+//                   rating: 4,
+//                   reviewCount: 0,
+//                   imageSrc: medicine.images?.[0] ?? '/placeholder.jpg',
+//                   imageAlt: medicine.product_name,
+//                   in_stock: medicine.in_stock,
+//                   href: '#',
+//                 }}
+//               />
+//             );
+//           })}
+//         </div>
+//       ) : (
+//         <p className="text-gray-500 text-center mt-10">No results found.</p>
+//       )}
+//     </section>
 //   );
 // }
+'use client';
 
+import { useEffect, useState, useRef, useCallback } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { fetchMedicinesApi } from '@/features/medicines/medicinesApi';
+import MedicineCard from '@/components/shared/card/MedicineCard';
+import Shimmer from '@/components/shared/shimmer/Shimmer';
+import type { Medicine } from '@/features/medicines/types';
 
-/////////////working code 
-// import SearchError from "./SearchError";
-// import SearchClient, { ResultType } from "./SearchClient";
-// import { FetchMedicinesParams } from "@/features/medicines/medicinesApi";
+export default function SearchPage() {
+  const searchParams = useSearchParams();
+  const term = searchParams.get('term') || '';
 
-// export default async function SearchPage({
-//   searchParams,
-// }: {
-//   searchParams: Promise<{ term?: string }>;
-// }) {
-//   const params = await searchParams;
-//   const term = params.term?.trim() || "";
+  // === State ===
+  const [medicines, setMedicines] = useState<Medicine[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [hasMore, setHasMore] = useState(true);
+  const [page, setPage] = useState(0);
+  const observerRef = useRef<HTMLDivElement | null>(null);
 
-//   try {
-//     if (!process.env.NEXT_PUBLIC_API_BASE_URL) {
-//       throw new Error("API base URL is not set");
-//     }
+  const limit = 20;
 
-//     // Build query
-//     const queryParams: FetchMedicinesParams = {
-//       limit: 10,
-//       offset: 0,
-//       search_term: term,
-//     };
-//     const query = new URLSearchParams(queryParams as any).toString();
-
-//     // ✅ Direct API call (SSR-safe)
-//     const res = await fetch(
-//       `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/v1/medicine?${query}`,
-//       {
-//         cache: "no-store", // ensures always fresh results
-//         next: { revalidate: 0 },
-//       }
-//     );
-
-//     if (!res.ok) {
-//       console.error("❌ Search API Error:", res.status, await res.text());
-//       throw new Error("Failed to fetch");
-//     }
-
-//     const data = await res.json();
-//     const medicines = data?.data?.medicines ?? data?.results ?? [];
-//     (console.log(medicines))
-//     // ✅ No result case
-//     if (!medicines.length) {
-//       return <SearchError message={`No results found for "${term}"`} />;
-//     }
-
-//     // ✅ Normalize data
-//     const results: ResultType[] = medicines.map((item: any) => ({
-//       id: item.id,
-//       product_name: item.product_name,
-//       sale_price: Number(item.sale_price ?? item.mrp ?? 0),
-//       images: item.images ?? [],
-//       slug: item.slug,
-//     }));
-
-//     // ✅ Important: key={term} → auto re-render when term changes
-//     return <SearchClient key={term} initialData={results} term={term} />;
-//   } catch (err) {
-//     console.error("Search error:", err);
-//     return <SearchError message="Failed to load search results." />;
-//   }
-// }
-
-
-
-// import SearchError from "./SearchError";
-// import SearchClient, { ResultType } from "./SearchClient";
-// import { FetchMedicinesParams } from "@/features/medicines/medicinesApi";
-
-// export default async function SearchPage({
-//   searchParams,
-// }: {
-//   searchParams: Promise<{ term?: string }>;
-// }) {
-//   const params = await searchParams;
-//   const term = params.term?.trim() || "";
-
-//   try {
-//     const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
-//     if (!BASE_URL) throw new Error("API base URL not set");
-
-//     // 1️⃣ Fetch the searched product
-//     const searchQuery = new URLSearchParams({
-//       limit: "1",
-//       offset: "0",
-//       search_term: term,
-//     }).toString();
-
-//     const res = await fetch(`${BASE_URL}/api/v1/medicine?${searchQuery}`, {
-//       cache: "no-store",
-//       next: { revalidate: 0 },
-//     });
-
-//     if (!res.ok) {
-//       console.error("Search API error:", res.status, await res.text());
-//       throw new Error("Failed to fetch main product");
-//     }
-
-//     const data = await res.json();
-//     const mainProduct = data?.data?.medicines?.[0] ?? data?.results?.[0];
-//     if (!mainProduct) {
-//       return <SearchError message={`No results found for "${term}"`} />;
-//     }
-
-//     // 2️⃣ Extract category and subcategory
-//     const categoryId = mainProduct.category_id || mainProduct.categoryIds?.[0];
-//     const subCategoryId =
-//       mainProduct.sub_category_id || mainProduct.subCategoryIds?.[0];
-
-//     // 3️⃣ Fetch related products (skip the same one)
-//     let related: any[] = [];
-//     if (categoryId || subCategoryId) {
-//       const relatedQuery = new URLSearchParams({
-//         limit: "8",
-//         offset: "0",
-//         ...(categoryId ? { categoryIds: categoryId } : {}),
-//         ...(subCategoryId ? { subCategoryIds: subCategoryId } : {}),
-//       }).toString();
-
-//       const relatedRes = await fetch(
-//         `${BASE_URL}/api/v1/medicine?${relatedQuery}`,
-//         {
-//           cache: "no-store",
-//           next: { revalidate: 0 },
-//         }
-//       );
-
-//       if (relatedRes.ok) {
-//         const relatedData = await relatedRes.json();
-//         related = relatedData?.data?.medicines ?? relatedData?.results ?? [];
-//         // remove duplicate of main product if same ID
-//         related = related.filter((r: any) => r.id !== mainProduct.id);
-//       }
-//     }
-
-//     // 4️⃣ Merge main + related products
-//     const allMedicines = [mainProduct, ...related];
-
-//     // 5️⃣ Normalize data for SearchClient
-//     const results: ResultType[] = allMedicines.map((item: any) => ({
-//       id: item.id,
-//       product_name: item.product_name,
-//       sale_price: Number(item.sale_price ?? item.mrp ?? 0),
-//       images: item.images ?? [],
-//       slug: item.slug,
-//     }));
-
-//     // 6️⃣ Render client component (auto-refresh on term change)
-//     return <SearchClient key={term} initialData={results} term={term} />;
-//   } catch (err) {
-//     console.error("Search error:", err);
-//     return <SearchError message="Failed to load search results." />;
-//   }
-// }
-import SearchClient from "@/app/search/SearchClient";
-import SearchError from "@/app/search/SearchError";
-
-/**
- * Server Component for the search results page.
- * Fetches the first page of medicines matching the given search term,
- * then hydrates SearchClient (a client component) for pagination or lazy loading.
- */
-export default async function SearchPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ term?: string }>;
-}) {
-  // ✅ Await searchParams (Next.js requires this if it's a Promise)
-  const params = await searchParams;
-  const term = params.term?.trim() || "";
-
-  try {
-    const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
-    if (!BASE_URL) throw new Error("API base URL not configured");
-
-    // Fetch the first batch of results
-    const res = await fetch(
-      `${BASE_URL}/api/v1/medicine?limit=25&offset=0&search_term=${encodeURIComponent(term)}`,
-      {
-        cache: "no-store", // disable caching to always get fresh results
+  // === Fetch medicines (with pagination) ===
+  const fetchMedicines = useCallback(
+    async (pageNumber: number, reset = false) => {
+      if (!term.trim()) {
+        setMedicines([]);
+        return;
       }
+      setLoading(true);
+      try {
+        const res = await fetchMedicinesApi({
+          search_term: term,
+          limit,
+          offset: pageNumber * limit, // ✅ proper offset calculation
+        });
+
+        setMedicines((prev) =>
+          reset ? res.items : [...prev, ...res.items]
+        );
+
+        setHasMore(res.items.length === limit);
+      } catch (err) {
+        console.error('Error fetching medicines:', err);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [term]
+  );
+
+  // === Reset when term changes ===
+  useEffect(() => {
+    setPage(0);
+    fetchMedicines(0, true);
+  }, [term, fetchMedicines]);
+
+  // === Infinite scroll (IntersectionObserver) ===
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && hasMore && !loading) {
+          setPage((prev) => {
+            const next = prev + 1;
+            fetchMedicines(next);
+            return next;
+          });
+        }
+      },
+      { rootMargin: '300px' }
     );
 
-    if (!res.ok) throw new Error(`Failed to fetch results: ${res.status}`);
+    if (observerRef.current) observer.observe(observerRef.current);
+    return () => observer.disconnect();
+  }, [hasMore, loading, fetchMedicines]);
 
-    const data = await res.json();
-    const medicines = data?.data?.medicines || [];
-    const totalCount = data?.data?.total_count || 0;
+  // === Virtualization (based on window scroll) ===
+  const [scrollTop, setScrollTop] = useState(0);
+  const rowHeight = 320;
+  const columns = 4;
+  const viewportHeight =
+    typeof window !== 'undefined' ? window.innerHeight : 800;
 
-    // If no medicines found
-    if (!medicines.length) {
-      return <SearchError message={`No results found for "${term}"`} />;
-    }
+  const totalRows = Math.ceil(medicines.length / columns);
+  const totalHeight = totalRows * rowHeight;
+  const visibleRows = Math.ceil(viewportHeight / rowHeight);
+  const startRow = Math.floor(scrollTop / rowHeight);
+  const endRow = Math.min(startRow + visibleRows + 4, totalRows);
 
-    // Pass data to the client-side component
-    return (
-      <SearchClient
-        initialData={medicines}
-        totalCount={totalCount}
-        term={term}
-      />
-    );
-  } catch (error) {
-    console.error("Search page error:", error);
-    return <SearchError message="Failed to load search results." />;
-  }
+  const visibleItems = medicines.slice(startRow * columns, endRow * columns);
+  const offsetY = startRow * rowHeight;
+
+  // === Track scroll position ===
+  useEffect(() => {
+    const handleScroll = () => setScrollTop(window.scrollY);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // === Render ===
+  return (
+    <section className="max-w-6xl mx-auto px-4 py-8">
+      <h1 className="text-lg sm:text-xl md:text-2xl font-semibold mb-6 text-gray-800">
+        Search results for <span className="text-primary">"{term}"</span>
+      </h1>
+
+      {loading && medicines.length === 0 ? (
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <Shimmer
+              key={i}
+              className="p-2"
+              elements={[
+                { width: 'w-full', height: 'h-40', rounded: 'rounded-lg' },
+                { width: 'w-3/4', height: 'h-4' },
+                { width: 'w-1/2', height: 'h-4' },
+              ]}
+            />
+          ))}
+        </div>
+      ) : medicines.length > 0 ? (
+        <>
+          <div
+            style={{
+              height: `${totalHeight}px`,
+              position: 'relative',
+            }}
+          >
+            <div
+              style={{
+                position: 'absolute',
+                top: `${offsetY}px`,
+                left: 0,
+                right: 0,
+              }}
+              className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4"
+            >
+              {visibleItems.map((medicine) => {
+                const mrp = parseFloat(medicine.mrp ?? '0');
+                const salePrice = parseFloat(
+                  medicine.sale_price ?? medicine.mrp ?? '0'
+                );
+                const discount = mrp
+                  ? Math.round(((mrp - salePrice) / mrp) * 100)
+                  : 0;
+
+                return (
+                  <MedicineCard
+                    key={medicine.id}
+                    product={{
+                      id: medicine.id,
+                      name: medicine.product_name,
+                      description: medicine.packaging_size ?? '',
+                      price: `₹${salePrice.toFixed(2)}`,
+                      mrp: mrp ? `₹${mrp.toFixed(2)}` : undefined,
+                      discount: discount > 0 ? `${discount}% OFF` : undefined,
+                      rating: 4,
+                      reviewCount: 0,
+                      imageSrc: medicine.images?.[0] ?? '/placeholder.jpg',
+                      imageAlt: medicine.product_name,
+                      in_stock: medicine.in_stock,
+                      href: '#',
+                    }}
+                  />
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Infinite scroll trigger */}
+          <div
+            ref={observerRef}
+            className="h-10 mt-6 flex justify-center items-center"
+          >
+            {loading && hasMore && (
+              <p className="text-gray-500">Loading more...</p>
+            )}
+          </div>
+        </>
+      ) : (
+        <p className="text-gray-500 text-center mt-10">No results found.</p>
+      )}
+    </section>
+  );
 }

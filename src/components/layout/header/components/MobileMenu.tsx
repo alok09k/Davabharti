@@ -4,24 +4,24 @@
 //     const [isMenuOpen, setIsMenuOpen] = useState(false);
 //      const pathname = usePathname();
 //       const isHomePage = pathname === '/';
-    
+
 //       useEffect(() => {
 //         const token = getToken();
-//         console.log('token', token);
+//         ;
 //         if (token) {
 //           setToken(token);
 //           restore();
 //         }
 //       }, []);
-    
+
 //       const toggleMenu = () => {
 //         setIsMenuOpen(!isMenuOpen);
 //       };
-    
+
 //       const toggleDropdown = (index: any) => {
 //         setActiveDropdown(activeDropdown === index ? null : index);
 //       };
-    
+
 //   return (
 //     <>
 //        <div className="w-full bg-white border-b border-gray-200  md:hidden">

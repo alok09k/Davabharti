@@ -18,13 +18,15 @@ import { FaHospitalUser } from 'react-icons/fa6';
 import { FaClipboardList } from 'react-icons/fa6';
 import { clearToken } from '@/features/auth/utils/tokenManager';
 import { useRouter } from 'next/navigation';
-
+import { useAppDispatch } from '@/store/hooks';
+import { clearCart, refreshCart } from '@/features/cart/cartSlice';
 
 export default function AccountSidebar() {
   const [open, setOpen] = useState(false);
   const sidebarRef = useRef<HTMLDivElement>(null);
-  const { user,logout } = useAuth();
-  const router = useRouter()
+  const { user, logout } = useAuth();
+  const router = useRouter();
+  const dispatch = useAppDispatch()
 
   // ✅ Close sidebar on outside click
   useEffect(() => {
@@ -37,21 +39,23 @@ export default function AccountSidebar() {
     if (open) document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [open]);
-  const logOutHandler = () => {
-    console.log("log out clicked")
-    logout()
-    setOpen(false)
-    router.push("/")
-  }
+  const logOutHandler = async () => {
+    await logout();
+    dispatch(clearCart());
+    router.replace('/');
+    router.refresh();
+  };
+
   return (
     <>
       {/* 🧍 Trigger Button */}
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex items-center justify-center text-gray-700 hover:text-blue-600 transition"
+        className="flex items-center justify-center text-gray-700 hover:text-blue-600 transition cursor-pointer"
       >
         <FaRegUser className="text-xl sm:text-2xl" />
+        <span>{user?.name?.split(' ')[0]}</span>
       </button>
 
       {/* 🩶 Overlay (behind sidebar, clickable to close) */}
@@ -129,7 +133,6 @@ export default function AccountSidebar() {
             >
               <FaClipboardList className="text-gray-500" /> Prescription
             </Link>
-
           </div>
 
           {/* Logout */}

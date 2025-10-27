@@ -58,10 +58,11 @@ export interface Medicine {
   product_name: string; // backend name
   packaging_size?: string;
   mrp?: string;
-  images?:string[]
+  images?: string[];
   sale_price?: string;
   categories?: string[];
   subcategories?: string[];
+  in_stock: string;
 }
 
 // ✅ Detailed type for /medicine/:id
@@ -106,6 +107,7 @@ export interface MedicineDetail {
   categories: Category[];
   subCategories: SubCategory[];
   images: string[];
+  inStock: string;
 }
 
 // ✅ Response wrapper for list endpoint
@@ -118,6 +120,6 @@ export interface MedicinesListResponse {
   brand?: string;
   form?: string;
   condition?: string;
-  sortBy?: string;  
-  sortOrder?: 'asc' | 'desc'; 
+  sortBy?: string;
+  sortOrder?: 'asc' | 'desc';
 }

@@ -1,87 +1,59 @@
-// import { createAsyncThunk } from '@reduxjs/toolkit';
-// import {
-//   createOrderApi,
-//   fetchOrdersApi,
-//   fetchOrderDetailApi,
-// } from './orderApi';
-// import type {
-//   CreateOrderPayload,
-//   OrderSummary,
-//   OrderDetail,
-// } from './types';
 
-// // ✅ Create order
-// export const createOrder = createAsyncThunk<
-//   string,
-//   CreateOrderPayload,
-//   { rejectValue: string }
-// >('order/createOrder', async (payload, thunkAPI) => {
-//   try {
-//     return await createOrderApi(payload);
-//   } catch (err: any) {
-//     return thunkAPI.rejectWithValue(
-//       err?.response?.data?.message ?? 'Failed to create order'
-//     );
-//   }
-// });
-
-// // ✅ Fetch all customer orders
-// export const fetchOrders = createAsyncThunk<
-//   OrderSummary[],
-//   void,
-//   { rejectValue: string }
-// >('order/fetchOrders', async (_, thunkAPI) => {
-//   try {
-//     return await fetchOrdersApi();
-//   } catch (err: any) {
-//     return thunkAPI.rejectWithValue(
-//       err?.response?.data?.message ?? 'Failed to fetch orders'
-//     );
-//   }
-// });
-
-// // ✅ Fetch single order detail
-// export const fetchOrderDetail = createAsyncThunk<
-//   OrderDetail,
-//   string,
-//   { rejectValue: string }
-// >('order/fetchOrderDetail', async (id, thunkAPI) => {
-//   try {
-//     return await fetchOrderDetailApi(id);
-//   } catch (err: any) {
-//     return thunkAPI.rejectWithValue(
-//       err?.response?.data?.message ?? 'Failed to fetch order details'
-//     );
-//   }
-// });
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import {
   createProductOrderApi,
   createPrescriptionOrderApi,
   fetchOrdersApi,
   fetchOrderDetailApi,
+  cancelOrderApi,
+  returnOrderApi,
 } from './orderApi';
 import type {
   CreateProductOrderPayload,
   CreatePrescriptionOrderPayload,
   OrderSummary,
   OrderDetail,
+  CancelOrderPayload,
+  ReturnOrderResponse,
+  ReturnOrderPayload,
 } from './types';
 
-// ✅ Create product order
 export const createProductOrder = createAsyncThunk<
-  string,
+  { orderId: string; message: string },
   CreateProductOrderPayload,
   { rejectValue: string }
 >('order/createProductOrder', async (payload, thunkAPI) => {
   try {
-    return await createProductOrderApi(payload);
+    console.log('🔄 createProductOrder thunk - payload:', payload);
+    
+    const { orderId, message, status } = await createProductOrderApi(payload);
+    
+    console.log('✅ createProductOrder thunk - response:', { orderId, message, status });
+
+    if (!orderId) {
+      console.error('❌ createProductOrder thunk - No orderId returned');
+      return thunkAPI.rejectWithValue('Order failed to create - no order ID returned');
+    }
+
+    if (status !== 'success') {
+      console.error('❌ createProductOrder thunk - API returned non-success status:', status);
+      return thunkAPI.rejectWithValue(`Order creation failed: ${message}`);
+    }
+
+    return { orderId, message };
+
   } catch (err: any) {
-    return thunkAPI.rejectWithValue(
-      err?.response?.data?.message ?? 'Failed to create product order'
-    );
+    console.error('💥 createProductOrder thunk - Error:', err);
+    
+    const errorMsg = err?.response?.data?.message 
+      ?? err?.message 
+      ?? 'Failed to create product order';
+    
+    console.log('Error response data:', err?.response?.data);
+    return thunkAPI.rejectWithValue(errorMsg);
   }
 });
+
 
 // ✅ Create prescription order
 export const createPrescriptionOrder = createAsyncThunk<
@@ -90,7 +62,6 @@ export const createPrescriptionOrder = createAsyncThunk<
   { rejectValue: string }
 >('order/createPrescriptionOrder', async (payload, thunkAPI) => {
   try {
-    console.log(payload);
     return await createPrescriptionOrderApi(payload);
   } catch (err: any) {
     return thunkAPI.rejectWithValue(
@@ -124,3 +95,32 @@ export const fetchOrderDetail = createAsyncThunk<OrderDetail, string, { rejectVa
     }
   }
 );
+
+export const cancelOrder = createAsyncThunk<CancelOrderPayload, { rejectValue: string }>(
+  'order/cancelOrder',
+  async ({ orderId, reasonOfCancel }, thunkAPI) => {
+    try {
+      return await cancelOrderApi(orderId, reasonOfCancel);
+    } catch (err: any) {
+      return thunkAPI.rejectWithValue(
+        err?.response?.data?.message ?? 'Failed to cancel order'
+      );
+    }
+  }
+);
+
+// ✅ Return Order
+export const returnOrder = createAsyncThunk<
+  ReturnOrderResponse,
+  ReturnOrderPayload,
+  { rejectValue: string }
+>('order/returnOrder', async (payload, thunkAPI) => {
+  try {
+    const response = await returnOrderApi(payload.orderId, payload);
+    return response;
+  } catch (err: any) {
+    return thunkAPI.rejectWithValue(
+      err?.message || err?.response?.data?.message || 'Failed to return order'
+    );
+  }
+});

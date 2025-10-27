@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { FaUserLarge } from 'react-icons/fa6';
 import { fetchUserProfile, updateUserProfile } from '@/features/user-profile/userProfileThunks';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { getToken } from '@/features/auth/utils/tokenManager';
 
 interface ProfileFormData {
   name: string;
@@ -27,8 +28,11 @@ export default function UserAccountSettings() {
   });
 
   useEffect(() => {
-    dispatch(fetchUserProfile());
-  }, []);
+    const token = getToken(); // ✅ use getToken here
+    if (token) {
+      dispatch(fetchUserProfile());
+    }
+  }, [dispatch]);
 
   const { user } = useAppSelector((state) => state.userProfile);
 
@@ -50,7 +54,7 @@ export default function UserAccountSettings() {
   };
 
   return (
-    <div className="flex items-center justify-center bg-gray-50 px-4 py-10">
+    <div className="flex items-center justify-center bg-gray-50 px-4">
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="w-full max-w-5xl bg-white rounded-md border border-gray-200 p-6 md:p-10 flex flex-col md:flex-row gap-8"
@@ -102,7 +106,7 @@ export default function UserAccountSettings() {
               <input
                 {...register('phone_number')}
                 type="tel"
-                className="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg text-sm"
+                className="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg text-sm cursor-not-allowed"
                 placeholder="Enter your phone number"
                 disabled
               />

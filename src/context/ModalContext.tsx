@@ -1,4 +1,4 @@
-// contexts/ModalContext.tsx (Updated openAuthModal signature)
+
 'use client';
 
 import React, { createContext, useContext, useState, useCallback } from 'react';

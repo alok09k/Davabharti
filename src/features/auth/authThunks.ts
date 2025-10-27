@@ -72,7 +72,6 @@ export const sendOtp = createAsyncThunk<any, OtpRequestBody, { rejectValue: stri
 //   }
 // });
 
-
 //-----------------after bug not able to login msg-"failed to load profile"--------------
 
 export const verifyOtp = createAsyncThunk<
@@ -95,7 +94,6 @@ export const verifyOtp = createAsyncThunk<
         const me = await getMeApi();
         return { token, user: me.data.user, message: resp.message, is_profile_complete };
       } catch (profileError) {
-        console.warn('Profile fetch failed but continuing with auth:', profileError);
         // Don't throw error here - user might need to complete profile
         return { token, message: resp.message, is_profile_complete: false };
       }

@@ -1,4 +1,4 @@
-// features/prescription/prescriptionSlice.ts
+
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { toast } from 'sonner';
 import type { Prescription } from './types';

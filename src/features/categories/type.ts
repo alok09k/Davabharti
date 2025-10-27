@@ -1,13 +1,33 @@
-export interface Categories {
+export interface Category {
   id: string;
   name: string;
-  is_active: true;
-  image_url: string;
+  is_active: boolean;
+  imageUrl: string;
+  sub_category_count: number;
+  subcategories: SubCategory[];
 }
 
-// Response wrapper for the list endpoint. Many APIs return { data, meta } or { items, total }.
-// This type aims to be flexible; parse in the API function.
+export interface SubCategory {
+  id: string;
+  name: string;
+}
+
+export interface ApiResponse<T> {
+  data: T;
+  status: string;
+  message: string;
+  errors: any;
+}
+
 export interface CategoriesListResponse {
-  items: Categories[];
-  total: number;
+  categories: Category[];
+  total_count: number;
+}
+
+// Update the API service to use correct types
+export interface CategoriesApiResponse {
+  data: CategoriesListResponse;
+  status: string;
+  message: string;
+  errors: any;
 }

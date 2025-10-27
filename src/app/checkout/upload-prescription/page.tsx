@@ -32,9 +32,7 @@ const Page = () => {
         <article className="w-full lg:w-[40vw] bg-white rounded-lg border border-gray-200 shadow-md p-6 flex flex-col min-h-[70vh]">
           {/* Heading */}
           <header className="border-b border-gray-200 pb-3 mb-4">
-            <h3 className="text-lg font-semibold text-gray-800">
-              Guide for a Valid Prescription
-            </h3>
+            <h3 className="text-lg font-semibold text-gray-800">Guide for a Valid Prescription</h3>
           </header>
 
           {/* Content */}

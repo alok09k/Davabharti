@@ -85,10 +85,13 @@ import React, { useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { createPrescriptionOrder, fetchOrders } from '@/features/order/orderThunks';
 import { useRouter } from 'next/navigation';
+import ProfileAlertDialog from '@/components/shared/alert/ProfileAlert';
 
 function PlaceOrderButton() {
   const dispatch = useAppDispatch();
   const router = useRouter();
+  const { user } = useAppSelector((state) => state.userProfile);
+       const [showProfileDialog, setShowProfileDialog] = useState(false);
 
   const selectedPrescriptionUrls = useAppSelector(
     (state) => state.prescription.quickOrderSelectedPrescription
@@ -100,6 +103,11 @@ function PlaceOrderButton() {
 
   async function handlePlaceOrder() {
     if (!selectedAddress || !selectedPrescriptionUrls?.length) return;
+    if (!user?.email || !user?.phone_number) {
+      setShowProfileDialog(true);
+      return;
+    }
+
 
     const { name, phone_number, address_line_1, address_line_2, city_district, pincode, state } =
       selectedAddress;
@@ -136,7 +144,6 @@ function PlaceOrderButton() {
         );
       }
     } catch (err: any) {
-      console.error('Order creation failed:', err);
       setLocalError(err?.message || 'Something went wrong while placing your order.');
     }
   }
@@ -144,6 +151,12 @@ function PlaceOrderButton() {
   const isDisabled = !selectedPrescriptionUrls?.length || !selectedAddress || loading;
 
   return (
+    <>
+    {/* Alert */}
+              <ProfileAlertDialog
+                open={showProfileDialog}
+                onClose={() => setShowProfileDialog(false)}
+              />
     <div className="w-full flex flex-col items-center md:items-end gap-2">
       <button
         onClick={handlePlaceOrder}
@@ -175,6 +188,7 @@ function PlaceOrderButton() {
 
       {localError && <p className="text-red-500 text-sm">{localError}</p>}
     </div>
+    </>
   );
 }
 

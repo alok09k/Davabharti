@@ -8,7 +8,7 @@ const ConsultationCards = () => {
       title: 'Get 20%* off on Medicines',
       desc: 'Upload your prescription and save instantly on medicines.',
       cta: 'UPLOAD NOW',
-      href: '/medicines',
+      href: '/select-prescription',
       icon: <Pill className="w-8 h-8 text-gray-700" />,
       bg: 'bg-green-50',
     },
@@ -16,7 +16,7 @@ const ConsultationCards = () => {
       title: 'Doctor Appointment',
       desc: 'Book your doctor appointments hassle-free with Davabharti.',
       cta: 'BOOK NOW',
-      href: '/doctor-appointment',
+      href: '/comming-soon',
       icon: <Stethoscope className="w-8 h-8 text-gray-700" />,
       bg: 'bg-purple-50',
     },
@@ -24,7 +24,7 @@ const ConsultationCards = () => {
       title: 'Health Insurance',
       desc: 'Explore affordable health insurance plans for your family.',
       cta: 'EXPLORE PLANS',
-      href: '/insurance',
+      href: '/comming-soon',
       icon: <ShieldCheck className="w-8 h-8 text-gray-700" />,
       bg: 'bg-amber-50',
     },
@@ -32,7 +32,7 @@ const ConsultationCards = () => {
       title: '24x7 Support',
       desc: 'Call our support team for medicine orders or consultations.',
       cta: 'CALL NOW',
-      href: '/support',
+      href: '/Inquiry',
       icon: <PhoneCall className="w-8 h-8 text-gray-700" />,
       bg: 'bg-blue-50',
     },
@@ -41,9 +41,9 @@ const ConsultationCards = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-20 my-10">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {cards.map((c) => (
+        {cards.map((c, index) => (
           <Link
-            key={c.title}
+            key={index}
             href={c.href}
             className={`${c.bg} rounded-lg p-5 flex items-start gap-4 hover:shadow-md transition`}
           >
@@ -55,6 +55,7 @@ const ConsultationCards = () => {
             </div>
           </Link>
         ))}
+
       </div>
     </div>
   );

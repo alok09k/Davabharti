@@ -6,6 +6,7 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { deleteFamilyMember, fetchFamilyMembers } from '@/features/user-profile/userProfileThunks';
 import { setSelectedFamilyMemberForOrder } from '@/features/user-profile/userProfileSlice';
 import { setShowPatientForm } from '@/features/user-profile/userProfileSlice';
+import { setIsEditing, setEditingPatient } from '@/features/user-profile/userProfileSlice';
 
 interface Patient {
   id: string;
@@ -29,23 +30,25 @@ export default function SelectPatient({ onEditPatient }: SelectPatientProps) {
 
   const [selectedPatients, setSelectedPatients] = useState<string[]>([]);
 
+  // Fetch once (only if empty)
   useEffect(() => {
-    dispatch(fetchFamilyMembers());
-  }, [dispatch]);
+    if (!familyMembers || familyMembers.length === 0) {
+      dispatch(fetchFamilyMembers());
+    }
+  }, [familyMembers?.length, dispatch]);
 
-  // ✅ Sync Redux → local state (on mount / rehydrate)
+  // Sync Redux → local
   useEffect(() => {
-    if (selectedFamilyMemberForOrder?.length) {
+    if (Array.isArray(selectedFamilyMemberForOrder)) {
       setSelectedPatients(selectedFamilyMemberForOrder);
     }
   }, [selectedFamilyMemberForOrder]);
 
+
   // ✅ Handle selection toggle properly
   const handleSelect = (id: string) => {
     setSelectedPatients((prev) => {
-      const newSelection = prev.includes(id)
-        ? prev.filter((pid) => pid !== id)
-        : [...prev, id];
+      const newSelection = prev.includes(id) ? prev.filter((pid) => pid !== id) : [...prev, id];
 
       // Dispatch updated selection after local state computed
       dispatch(setSelectedFamilyMemberForOrder(newSelection));
@@ -54,8 +57,8 @@ export default function SelectPatient({ onEditPatient }: SelectPatientProps) {
   };
 
 
-  const [editingPatient, setEditingPatient] = useState<any>(null);
-  const [isEditing, setIsEditing] = useState(false);
+  const editingPatient = useAppSelector((state) => state.userProfile.editingPatient);
+  const isEditing = useAppSelector((state) => state.userProfile.isEditing);
 
   const handleEditPatient = (id: string) => {
     const patientToEdit = familyMembers.find((p) => p.id === id);
@@ -64,8 +67,8 @@ export default function SelectPatient({ onEditPatient }: SelectPatientProps) {
         onEditPatient(patientToEdit); // ✅ Pass full patient to parent
       } else {
         // fallback if used standalone (like in profile)
-        setEditingPatient(patientToEdit);
-        setIsEditing(true);
+        dispatch(setEditingPatient(patientToEdit));
+        dispatch(setIsEditing(true));
         dispatch(setShowPatientForm(true));
       }
     }
@@ -77,15 +80,18 @@ export default function SelectPatient({ onEditPatient }: SelectPatientProps) {
     }
   };
 
+  const handleAddPatient = () => {
+    dispatch(setEditingPatient(null));
+    dispatch(setIsEditing(false));
+    dispatch(setShowPatientForm(true));
+  };
 
   return (
     <section className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6 md:p-7">
-      <h2 className="text-lg sm:text-xl font-semibold text-gray-800 mb-4">
-        Select Patients
-      </h2>
+      <h2 className="text-lg sm:text-xl font-semibold text-gray-800 mb-4">Select Patients</h2>
 
       <button
-        onClick={() => dispatch(setShowPatientForm(true))}
+        onClick={() => handleAddPatient()}
         type="button"
         className="flex items-center gap-2 text-sm my-6 font-medium text-blue-600 border border-blue-200 bg-blue-50 px-4 py-2 rounded-md hover:bg-blue-100 transition cursor-pointer"
       >

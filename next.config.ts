@@ -1,4 +1,4 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   eslint: {
@@ -10,12 +10,14 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol: "https",
-        hostname: "www.emedbucket.com",
+        protocol: 'https',
+        hostname: 'www.emedbucket.com',
+        pathname: '/**', // ✅ allow all image paths
       },
       {
-        protocol: "https",
-        hostname: "res.cloudinary.com",
+        protocol: 'https',
+        hostname: 'res.cloudinary.com',
+        pathname: '/**', // ✅ allow all image paths
       },
     ],
   },

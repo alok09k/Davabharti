@@ -1,6 +1,7 @@
-// categoriesThunks.ts
+
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { fetchCategoriesApi, Category } from './categoriesApi';
+import { fetchCategoriesApi } from './categoriesApi';
+import { Category } from './type';
 
 export const fetchCategories = createAsyncThunk<Category[], void, { rejectValue: string }>(
   'categories/fetchCategories',

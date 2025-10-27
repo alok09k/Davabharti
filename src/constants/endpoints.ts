@@ -39,6 +39,8 @@ export const ENDPOINTS = Object.freeze({
     DETAIL: (id: string) => `/order/${id}`,
     CREATE_PRODUCT: '/order/customer/product',
     CREATE_PRESCRIPTION: '/order/customer/prescription',
+    CANCEL: (orderId: string) => `/order/customer/cancel/${orderId}`,
+    RETURN: (orderId: string) => `/order/customer/return/${orderId}`,
   },
   //add endpoints for future features
 });

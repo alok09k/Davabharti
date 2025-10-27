@@ -102,26 +102,24 @@ import type {
 //     try {
 //       return await fetchUserProfileApi();
 //     } catch (err: any) {
-//       console.log("error profile",err)
+//
 //       const message = err?.response?.data?.message ?? 'Failed to fetch user profile';
 //       return thunkAPI.rejectWithValue(message);
 //     }
 //   }
 // );
-// after "profile upload failed" 
+// after "profile upload failed"
 export const fetchUserProfile = createAsyncThunk<UserProfile, void, { rejectValue: string }>(
   'userProfile/fetchUserProfile',
   async (_, thunkAPI) => {
     try {
       return await fetchUserProfileApi();
     } catch (err: any) {
-      console.log("Error fetching profile:", err);
-      
       // Don't throw for 404 or profile not found - user might need to complete profile
       if (err?.response?.status === 404) {
         return thunkAPI.rejectWithValue('Profile not found. Please complete your profile.');
       }
-      
+
       const message = err?.response?.data?.message ?? 'Failed to fetch user profile';
       return thunkAPI.rejectWithValue(message);
     }
@@ -168,12 +166,8 @@ export const updateAddress = createAsyncThunk<
     return thunkAPI.rejectWithValue(message);
   }
 });
- 
-export const deleteAddress = createAsyncThunk<
-  string, 
-  string,
-  { rejectValue: string } 
->(
+
+export const deleteAddress = createAsyncThunk<string, string, { rejectValue: string }>(
   'userProfile/deleteAddress',
   async (id, thunkAPI) => {
     try {
@@ -184,9 +178,6 @@ export const deleteAddress = createAsyncThunk<
     }
   }
 );
-
-
-
 
 // ✅ Family Members
 export const fetchFamilyMembers = createAsyncThunk<FamilyMember[], void, { rejectValue: string }>(

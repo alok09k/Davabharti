@@ -104,6 +104,10 @@ export const deleteAddressApi = async (id: string): Promise<void> => {
   await api.delete(`/customer/address/${id}`);
 };
 
+// export const fetchFamilyMembersApi = async (): Promise<FamilyMember[]> => {
+//   const { data } = await api.get<FamilyMembersResponse>(ENDPOINTS.CUSTOMER.FAMILY_MEMBERS);
+//   return data.data.members;
+// };
 
 export const createFamilyMemberApi = async (
   payload: CreateFamilyMemberPayload
@@ -124,9 +128,10 @@ export const updateFamilyMemberApi = async (
 };
 
 export const deleteFamilyMemberApi = async (id: string): Promise<string> => {
-  const { data } = await api.delete(ENDPOINTS.CUSTOMER.FAMILY_MEMBER_DETAIL(id));
+  const { data } = await api.delete(`/customer/member/${id}`);
   return data.message ?? 'Family member deleted successfully';
 };
+
 
 // ✅ Prescriptions API
 export const fetchPrescriptionsApi = async (): Promise<Prescription[]> => {

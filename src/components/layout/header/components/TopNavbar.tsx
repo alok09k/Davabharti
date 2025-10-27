@@ -1,15 +1,15 @@
-"use client";
+'use client';
 
-import React, { useState } from "react";
-import { usePathname } from "next/navigation";
-import { X } from "lucide-react"; // icon for close button
+import React, { useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { X } from 'lucide-react'; // icon for close button
 
 export default function TopNavbar() {
   const pathname = usePathname();
   const [visible, setVisible] = useState(true);
 
   // Show only on homepage
-  if (pathname !== "/" || !visible) return null;
+  if (pathname !== '/' || !visible) return null;
 
   return (
     <div className="relative w-full bg-primary text-white overflow-hidden">
@@ -18,8 +18,8 @@ export default function TopNavbar() {
         <div className="relative w-full overflow-hidden">
           <div className="animate-marquee whitespace-nowrap text-center">
             <span className="mx-3 text-sm sm:text-base font-medium">
-              🎉 Exclusive Online Offer: Get Upto 10% Off + Extra 15% Savings on
-              Medicines & Healthcare Products 🎁
+              🎉 Exclusive Online Offer: Get Upto 10% Off + Extra 15% Savings on Medicines &
+              Healthcare Products 🎁
             </span>
           </div>
         </div>

@@ -25,9 +25,8 @@
 import axios from 'axios';
 import { getToken, setToken } from '@/features/auth/utils/tokenManager'; // rename tokenstorage.ts to tokenManager.ts
 
-const baseURL = process.env.NEXT_PUBLIC_API_BASE_URL
-  ? `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/v1`
-  : 'https://dv-back.thundergits.com/api/v1';
+const baseURL = `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/v1`
+
 
 const api = axios.create({
   baseURL,
@@ -57,18 +56,25 @@ api.interceptors.response.use(
       // Token invalid or expired
       setToken(null);
       if (typeof window !== 'undefined') {
-        window.location.href = '/login';
+        // Dispatch custom event instead of redirecting
+        window.dispatchEvent(new CustomEvent('auth:login-required', {
+          detail: { 
+            returnUrl: window.location.pathname,
+            message: 'Session expired. Please log in again.'
+          }
+        }));
       }
+
     }
-    
+
     // Don't redirect for profile-related 404 errors
     if (error.config?.url?.includes('/customer/me') && error.response?.status === 404) {
       // Let the component handle this gracefully
       return Promise.reject(error);
     }
-    
+
     return Promise.reject(error);
   }
 );
 
-export default api
+export default api;

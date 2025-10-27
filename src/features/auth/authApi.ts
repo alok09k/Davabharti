@@ -10,7 +10,6 @@ import type {
 const AUTH_BASE = '/auth';
 
 export const sendOtpApi = async (body: OtpRequestBody): Promise<OtpRequestResponse> => {
-  console.log(body);
   const { data } = await api.post(`${AUTH_BASE}/otp-request`, body);
   return data as OtpRequestResponse;
 };
@@ -19,6 +18,7 @@ export const verifyOtpApi = async (body: OtpVerifyBody): Promise<OtpVerifyRespon
   const { data } = await api.post(`${AUTH_BASE}/otp-verify`, body);
   return data as OtpVerifyResponse;
 };
+
 
 export const getMeApi = async (): Promise<{ data: { user: User } }> => {
   const { data } = await api.get('/customer/me');

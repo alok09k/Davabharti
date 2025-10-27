@@ -10,11 +10,7 @@ interface FeatureCardProps {
   defaultOpen?: boolean;
 }
 
-export default function FeatureCard({
-  heading,
-  content,
-  defaultOpen = false,
-}: FeatureCardProps) {
+export default function FeatureCard({ heading, content, defaultOpen = false }: FeatureCardProps) {
   return (
     <section className="mt-8 w-full max-w-3xl mx-auto border-t border-gray-200 pt-6">
       <Disclosure defaultOpen={defaultOpen}>
