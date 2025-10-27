@@ -148,6 +148,7 @@ export default function AddressDrawer({
   return (
     <>
     <ProfileAlertDialog
+    isAddress={true}
         open={showProfileDialog}
         onClose={() => setShowProfileDialog(false)}
       />

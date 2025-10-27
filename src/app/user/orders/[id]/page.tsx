@@ -61,36 +61,78 @@ const OrderDetailPage = () => {
   }
 
   const order = selectedOrder.order ?? selectedOrder;
+  const hasReturn = !!order.returnStatus;
   const finalStatus = getFinalOrderStatus(order);
 
+  // const statusTagClass = (status: string) => {
+  //   switch (status) {
+  //     case 'Delivered':
+  //       return 'bg-green-100 text-green-700 ring-1 ring-green-200';
+  //     case 'Cancelled':
+  //       return 'bg-red-100 text-red-700 ring-1 ring-red-200';
+  //     case 'Order Confirmed':
+  //     case 'Order Placed':
+  //       return 'bg-blue-100 text-blue-700 ring-1 ring-blue-200';
+  //     case 'Awaiting Prescription Approval':
+  //     case 'Waiting for Quotation':
+  //       return 'bg-amber-100 text-amber-700 ring-1 ring-amber-200';
+  //     case 'Rejected by Vendor':
+  //     case 'Rejected by Pharmacist':
+  //       return 'bg-red-100 text-red-700 ring-1 ring-red-200';
+  //     case 'Returned':
+  //       return 'bg-purple-100 text-purple-700 ring-1 ring-purple-200';
+  //     default:
+  //       return 'bg-gray-100 text-gray-700 ring-1 ring-gray-200';
+  //   }
+  // };
+
   const statusTagClass = (status: string) => {
-    switch (status) {
-      case 'Delivered':
-        return 'bg-green-100 text-green-700 ring-1 ring-green-200';
-      case 'Cancelled':
-        return 'bg-red-100 text-red-700 ring-1 ring-red-200';
-      case 'Order Confirmed':
-      case 'Order Placed':
-        return 'bg-blue-100 text-blue-700 ring-1 ring-blue-200';
-      case 'Awaiting Prescription Approval':
-      case 'Waiting for Quotation':
-        return 'bg-amber-100 text-amber-700 ring-1 ring-amber-200';
-      case 'Rejected by Vendor':
-      case 'Rejected by Pharmacist':
-        return 'bg-red-100 text-red-700 ring-1 ring-red-200';
-      case 'Returned':
-        return 'bg-purple-100 text-purple-700 ring-1 ring-purple-200';
-      default:
-        return 'bg-gray-100 text-gray-700 ring-1 ring-gray-200';
-    }
-  };
+  switch (status) {
+    // ✅ Delivery & Order Flow
+    case 'Delivered':
+      return 'bg-green-100 text-green-700 ring-1 ring-green-200';
+    case 'Cancelled':
+      return 'bg-red-100 text-red-700 ring-1 ring-red-200';
+    case 'Order Confirmed':
+    case 'Order Placed':
+      return 'bg-blue-100 text-blue-700 ring-1 ring-blue-200';
+    case 'Awaiting Prescription Approval':
+    case 'Waiting for Quotation':
+      return 'bg-amber-100 text-amber-700 ring-1 ring-amber-200';
+    case 'Rejected by Vendor':
+    case 'Rejected by Pharmacist':
+      return 'bg-red-100 text-red-700 ring-1 ring-red-200';
+    case 'Returned':
+      return 'bg-purple-100 text-purple-700 ring-1 ring-purple-200';
+
+    // ✅ Return Flow (New)
+    case 'Return Initiated':
+      return 'bg-yellow-100 text-yellow-700 ring-1 ring-yellow-200';
+    case 'Return in Transit':
+      return 'bg-blue-100 text-blue-700 ring-1 ring-blue-200';
+    case 'Return Accepted':
+      return 'bg-green-100 text-green-700 ring-1 ring-green-200';
+    case 'Return Rejected':
+      return 'bg-red-100 text-red-700 ring-1 ring-red-200';
+    case 'Return Processing':
+      return 'bg-amber-100 text-amber-700 ring-1 ring-amber-200';
+
+    // ✅ Default
+    default:
+      return 'bg-gray-100 text-gray-700 ring-1 ring-gray-200';
+  }
+};
+
 
   const canCancel =
     order?.orderStatus !== 'CANCELLED_BY_CUSTOMER' &&
     order?.deliveryStatus !== 'DELIVERED' &&
     order?.deliveryStatus !== 'RETURNED';
 
-  const canReturn = order?.deliveryStatus == 'DELIVERED' && order?.orderStatus == "COMPLETED";
+const canReturn =
+  order?.deliveryStatus === 'DELIVERED' &&
+  order?.orderStatus === 'COMPLETED' &&
+  !order?.returnStatus;
 
   const openCancel = () => dispatch(setIsRemarkOpen(true));
 

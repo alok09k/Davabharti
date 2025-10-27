@@ -21,22 +21,60 @@ export default function OrderCard({ order }: { order: Order }) {
   const router = useRouter();
   const finalStatus = getFinalOrderStatus(order);
 
+  // const statusClass = (status: string) => {
+  //   switch (status) {
+  //     case 'Delivered':
+  //       return 'bg-green-100 text-green-700 border border-green-200';
+  //     case 'Cancelled':
+  //       return 'bg-red-100 text-red-700 border border-red-200';
+  //     case 'Order Confirmed':
+  //     case 'Order Placed':
+  //       return 'bg-blue-100 text-blue-700 border border-blue-200';
+  //     case 'Awaiting Prescription Approval':
+  //     case 'Waiting for Quotation':
+  //       return 'bg-yellow-100 text-yellow-700 border border-yellow-200';
+  //     default:
+  //       return 'bg-gray-100 text-gray-700 border border-gray-200';
+  //   }
+  // };
+
   const statusClass = (status: string) => {
-    switch (status) {
-      case 'Delivered':
-        return 'bg-green-100 text-green-700 border border-green-200';
-      case 'Cancelled':
-        return 'bg-red-100 text-red-700 border border-red-200';
-      case 'Order Confirmed':
-      case 'Order Placed':
-        return 'bg-blue-100 text-blue-700 border border-blue-200';
-      case 'Awaiting Prescription Approval':
-      case 'Waiting for Quotation':
-        return 'bg-yellow-100 text-yellow-700 border border-yellow-200';
-      default:
-        return 'bg-gray-100 text-gray-700 border border-gray-200';
-    }
-  };
+  switch (status) {
+    // ✅ Delivery & Order Flow
+    case 'Delivered':
+      return 'bg-green-100 text-green-700 ring-1 ring-green-200';
+    case 'Cancelled':
+      return 'bg-red-100 text-red-700 ring-1 ring-red-200';
+    case 'Order Confirmed':
+    case 'Order Placed':
+      return 'bg-blue-100 text-blue-700 ring-1 ring-blue-200';
+    case 'Awaiting Prescription Approval':
+    case 'Waiting for Quotation':
+      return 'bg-amber-100 text-amber-700 ring-1 ring-amber-200';
+    case 'Rejected by Vendor':
+    case 'Rejected by Pharmacist':
+      return 'bg-red-100 text-red-700 ring-1 ring-red-200';
+    case 'Returned':
+      return 'bg-purple-100 text-purple-700 ring-1 ring-purple-200';
+
+    // ✅ Return Flow (New)
+    case 'Return Initiated':
+      return 'bg-yellow-100 text-yellow-700 ring-1 ring-yellow-200';
+    case 'Return in Transit':
+      return 'bg-blue-100 text-blue-700 ring-1 ring-blue-200';
+    case 'Return Accepted':
+      return 'bg-green-100 text-green-700 ring-1 ring-green-200';
+    case 'Return Rejected':
+      return 'bg-red-100 text-red-700 ring-1 ring-red-200';
+    case 'Return Processing':
+      return 'bg-amber-100 text-amber-700 ring-1 ring-amber-200';
+
+    // ✅ Default
+    default:
+      return 'bg-gray-100 text-gray-700 ring-1 ring-gray-200';
+  }
+};
+
 
   // const handleView = () => router.push(`/user/orders/${order.id}`);
 const handleView = () => {

@@ -4,6 +4,7 @@ interface OrderStatusInput {
   deliveryStatus?: string;
   rxApprovalStatus?: string;
   vendorApprovalStatus?: string;
+   returnStatus?: string;
 }
 
 export function getFinalOrderStatus(order: OrderStatusInput): string {
@@ -13,10 +14,31 @@ export function getFinalOrderStatus(order: OrderStatusInput): string {
     deliveryStatus,
     rxApprovalStatus,
     vendorApprovalStatus,
+    returnStatus
   } = order;
 
   // ✅ Handle final states first
   if (orderStatus === 'CANCELLED_BY_CUSTOMER') return 'Cancelled';
+
+  // 🆕 Handle return flow first (to override Delivered)
+if (returnStatus && typeof returnStatus === 'string') {
+  switch (order.returnStatus) {
+    case 'RETURN_INIT':
+      return 'Return Initiated';
+    case 'RETURN_SHIPPED':
+      return 'Return in Transit';
+    case 'RETURN_COMPLETED':
+      return 'Returned';
+    case 'ACCEPTED':
+      return 'Return Accepted';
+    case 'DECLINED':
+      return 'Return Rejected';
+    default:
+      return 'Return Processing';
+  }
+}
+
+
   if (deliveryStatus === 'DELIVERED') return 'Delivered';
   if (deliveryStatus === 'RETURNED') return 'Returned';
 

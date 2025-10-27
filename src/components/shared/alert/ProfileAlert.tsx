@@ -14,11 +14,12 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 interface ProfileAlertDialogProps {
+  isAddress?:boolean,
   open: boolean;
   onClose: () => void;
 }
 
-const ProfileAlertDialog: React.FC<ProfileAlertDialogProps> = ({ open, onClose }) => {
+const ProfileAlertDialog: React.FC<ProfileAlertDialogProps> = ({ open, onClose ,isAddress=false}) => {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(open);
 
@@ -46,7 +47,7 @@ const ProfileAlertDialog: React.FC<ProfileAlertDialogProps> = ({ open, onClose }
           </AlertDialogTitle>
           <AlertDialogDescription className="text-gray-600">
             Please complete your profile by adding your phone number and email address before
-            proceeding to add items to your cart.
+            proceeding to add {isAddress?"new Address.":"items to your cart."}
           </AlertDialogDescription>
         </AlertDialogHeader>
 

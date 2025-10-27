@@ -193,7 +193,7 @@ const orderSlice = createSlice({
       })
       .addCase(cancelOrder.fulfilled, (state, action) => {
         state.loading = false;
-        const message = action.payload.message;
+        const message = action.payload;
         Toast(message)
       })
       .addCase(cancelOrder.rejected, (state, action) => {
