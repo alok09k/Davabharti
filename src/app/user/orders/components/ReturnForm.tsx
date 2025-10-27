@@ -98,7 +98,7 @@ import { useForm } from 'react-hook-form';
 import { useState } from 'react';
 import { useAppDispatch } from '@/store/hooks';
 import { setShowReturnDrawer } from '@/features/user-profile/userProfileSlice';
-import { returnOrder } from '@/features/order/orderThunks';
+import { fetchOrderDetail, returnOrder } from '@/features/order/orderThunks';
 import ReturnUploadCard from './ReturnUploadCard'; // ✅ new upload card
 import type { ReturnOrderPayload } from '@/features/order/types';
 
@@ -130,6 +130,7 @@ export default function ReturnForm({ orderId }: ReturnFormProps) {
         reset();
         setUploadedImages([]);
         dispatch(setShowReturnDrawer(false));
+        dispatch(fetchOrderDetail(orderId))
       })
       .catch((err) => {
         console.error('❌ Return submission failed:', err);

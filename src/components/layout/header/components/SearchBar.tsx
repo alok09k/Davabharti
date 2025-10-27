@@ -255,16 +255,17 @@ export default function SearchBar() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   // ---------------- Debounced Search ----------------
-  const handleSearch = debounce((term: string) => {
-    if (term.trim().length > 1) {
-      setOffset(0);
-      dispatch(fetchMedicines({ search_term: term, limit: LIMIT, offset: 0 }));
-      setShowDropdown(true);
-    } else {
-      dispatch(clearMedicines());
-      setShowDropdown(false);
-    }
-  }, 400);
+const handleSearch = debounce((term: string) => {
+  if (term.trim().length > 1) {
+    setOffset(0);
+    dispatch(fetchMedicines({ search_term: term, limit: LIMIT, offset: 0 }));
+    setShowDropdown(true);
+  } else {
+    dispatch(clearMedicines());
+    setShowDropdown(false);
+  }
+}, 400);
+
 
   useEffect(() => {
     handleSearch(query);

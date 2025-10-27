@@ -129,7 +129,7 @@ export default function AddressDrawer({
     if (!value) onClose?.();
   };
   const handleAddNewAddress =()=>{
-      if (!user?.email || !user?.phone_number) {
+      if (!user?.is_profile_complete) {
       setShowProfileDialog(true);
       return;
     }

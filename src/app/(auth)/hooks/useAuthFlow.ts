@@ -331,79 +331,142 @@ export function useAuthFlow(mode: 'LOGIN' | 'SIGNUP') {
   };
 
   // ✅ Verify OTP
-  const handleVerifyOtp = async (): Promise<{
-    success: boolean;
-    requiresProfileCompletion?: boolean;
-    userData?: any;
-    message?: string;
-  }> => {
-    setError(null);
-    setSuccess(null);
+  // const handleVerifyOtp = async (): Promise<{
+  //   success: boolean;
+  //   requiresProfileCompletion?: boolean;
+  //   userData?: any;
+  //   message?: string;
+  // }> => {
+  //   setError(null);
+  //   setSuccess(null);
 
-    if (!validPhone(phone)) {
-      setError('Enter a valid 10-digit phone number');
-      return { success: false };
+  //   if (!validPhone(phone)) {
+  //     setError('Enter a valid 10-digit phone number');
+  //     return { success: false };
+  //   }
+
+  //   if (!/^\d{6}$/.test(otpValue)) {
+  //     setError('Enter complete 6-digit OTP');
+  //     return { success: false };
+  //   }
+
+  //   try {
+  //     setVerifying(true);
+
+  //     const resp = (await verifyOtpCode(phone.trim(), otpValue).unwrap?.()) as {
+  //       token: string;
+  //       user?: any;
+  //       message?: string;
+  //       is_profile_complete?: boolean;
+  //     };
+
+  //     if (!resp.token) throw new Error('No access token received from server.');
+
+  //     setToken(resp.token);
+  //     setUserData(resp.user);
+
+  //     // ✅ CRITICAL: ALWAYS call restore() to update auth state
+  //     await restore();
+
+  //     // Check if profile needs completion
+  //     const needsProfileCompletion = resp.is_profile_complete === false;
+
+  //     if (!needsProfileCompletion) {
+  //       // Profile is complete - fetch full profile and mark auth completed
+  //       try {
+  //         await dispatch(fetchUserProfile()).unwrap();
+  //         setAuthCompleted(true);
+  //         setSuccess(resp.message ?? 'Login successful!');
+  //       } catch (profileError) {
+  //         console.error('Profile fetch error:', profileError);
+  //         setAuthCompleted(true);
+  //       }
+  //     } else {
+  //       // Profile needs completion - move to profile stage
+  //       setRequiresProfile(true);
+  //       setStage('profile');
+  //       setSuccess('Please complete your profile to continue');
+  //     }
+
+  //     return {
+  //       success: true,
+  //       requiresProfileCompletion: needsProfileCompletion,
+  //       userData: resp.user,
+  //       message: resp.message,
+  //     };
+  //   } catch (err: any) {
+  //     const backendError =
+  //       err?.data?.message || err?.message || err?.error || 'OTP verification failed';
+  //     setError(backendError);
+  //     clearToken();
+  //     return { success: false, message: backendError };
+  //   } finally {
+  //     setVerifying(false);
+  //   }
+  // };
+const handleVerifyOtp = async () => {
+  setError(null);
+  setSuccess(null);
+
+  if (!validPhone(phone)) {
+    setError('Enter a valid 10-digit phone number');
+    return { success: false };
+  }
+
+  if (!/^\d{6}$/.test(otpValue)) {
+    setError('Enter complete 6-digit OTP');
+    return { success: false };
+  }
+
+  try {
+    setVerifying(true);
+
+    const resp = (await verifyOtpCode(phone.trim(), otpValue).unwrap?.()) as {
+      token: string;
+      user?: any;
+      message?: string;
+      is_profile_complete?: boolean;
+    };
+
+    if (!resp.token) throw new Error('No access token received from server.');
+
+    setToken(resp.token);
+    await restore();
+
+    const needsProfileCompletion = resp.is_profile_complete === false;
+
+    // 🆕 Always fetch profile once token is set
+    const profileData = await dispatch(fetchUserProfile()).unwrap().catch(() => null);
+
+    // Merge partial backend data with existing userData
+    const combinedData = profileData || resp.user || {};
+    setUserData(combinedData);
+
+    if (!needsProfileCompletion) {
+      setAuthCompleted(true);
+      setSuccess(resp.message ?? 'Login successful!');
+    } else {
+      setRequiresProfile(true);
+      setStage('profile');
+      setSuccess('Please complete your profile to continue');
     }
 
-    if (!/^\d{6}$/.test(otpValue)) {
-      setError('Enter complete 6-digit OTP');
-      return { success: false };
-    }
-
-    try {
-      setVerifying(true);
-
-      const resp = (await verifyOtpCode(phone.trim(), otpValue).unwrap?.()) as {
-        token: string;
-        user?: any;
-        message?: string;
-        is_profile_complete?: boolean;
-      };
-
-      if (!resp.token) throw new Error('No access token received from server.');
-
-      setToken(resp.token);
-      setUserData(resp.user);
-
-      // ✅ CRITICAL: ALWAYS call restore() to update auth state
-      await restore();
-
-      // Check if profile needs completion
-      const needsProfileCompletion = resp.is_profile_complete === false;
-
-      if (!needsProfileCompletion) {
-        // Profile is complete - fetch full profile and mark auth completed
-        try {
-          await dispatch(fetchUserProfile()).unwrap();
-          setAuthCompleted(true);
-          setSuccess(resp.message ?? 'Login successful!');
-        } catch (profileError) {
-          console.error('Profile fetch error:', profileError);
-          setAuthCompleted(true);
-        }
-      } else {
-        // Profile needs completion - move to profile stage
-        setRequiresProfile(true);
-        setStage('profile');
-        setSuccess('Please complete your profile to continue');
-      }
-
-      return {
-        success: true,
-        requiresProfileCompletion: needsProfileCompletion,
-        userData: resp.user,
-        message: resp.message,
-      };
-    } catch (err: any) {
-      const backendError =
-        err?.data?.message || err?.message || err?.error || 'OTP verification failed';
-      setError(backendError);
-      clearToken();
-      return { success: false, message: backendError };
-    } finally {
-      setVerifying(false);
-    }
-  };
+    return {
+      success: true,
+      requiresProfileCompletion: needsProfileCompletion,
+      userData: combinedData,
+      message: resp.message,
+    };
+  } catch (err: any) {
+    const backendError =
+      err?.data?.message || err?.message || err?.error || 'OTP verification failed';
+    setError(backendError);
+    clearToken();
+    return { success: false, message: backendError };
+  } finally {
+    setVerifying(false);
+  }
+};
 
   // ✅ Handle Google login initiation
   const handleGoogleLogin = () => {
