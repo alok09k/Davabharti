@@ -13,9 +13,11 @@ import type {
   CreatePrescriptionOrderPayload,
   OrderSummary,
   OrderDetail,
-  CancelOrderPayload,
+
   ReturnOrderResponse,
   ReturnOrderPayload,
+  CancelOrderResponse,
+  CancelOrderParams,
 } from './types';
 
 export const createProductOrder = createAsyncThunk<
@@ -96,14 +98,20 @@ export const fetchOrderDetail = createAsyncThunk<OrderDetail, string, { rejectVa
   }
 );
 
-export const cancelOrder = createAsyncThunk<CancelOrderPayload, { rejectValue: string }>(
-  'order/cancelOrder',
-  async ({ orderId, reasonOfCancel }, thunkAPI) => {
+
+export const cancelOrder = createAsyncThunk<
+  CancelOrderResponse, // ✅ Return type
+  CancelOrderParams,   // ✅ Arg type with orderId + body
+  { rejectValue: string }
+>(
+  "order/cancelOrder",
+  async ({ orderId, body }, thunkAPI) => {
     try {
-      return await cancelOrderApi(orderId, reasonOfCancel);
+      const response = await cancelOrderApi(orderId, body);
+      return response;
     } catch (err: any) {
       return thunkAPI.rejectWithValue(
-        err?.response?.data?.message ?? 'Failed to cancel order'
+        err?.response?.data?.message ?? "Failed to cancel order"
       );
     }
   }

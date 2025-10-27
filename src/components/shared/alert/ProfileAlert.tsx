@@ -46,7 +46,7 @@ const ProfileAlertDialog: React.FC<ProfileAlertDialogProps> = ({ open, onClose ,
             Profile Incomplete
           </AlertDialogTitle>
           <AlertDialogDescription className="text-gray-600">
-            Please complete your profile by adding your phone number and email address before
+            Please complete your profile before
             proceeding to add {isAddress?"new Address.":"items to your cart."}
           </AlertDialogDescription>
         </AlertDialogHeader>

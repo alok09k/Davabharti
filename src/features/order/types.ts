@@ -77,10 +77,52 @@ export interface OrderDetailResponse {
   errors: any;
 }
 
-export interface CancelOrderPayload {
-   reasonOfCancel: string
+// Request body sent in API call
+export interface CancelOrderRequest {
+  reasonOfCancel: string;
 }
 
+// Response body received from API
+export interface OrderDetails {
+  id: string;
+  userId: string;
+  createdById: string;
+  orderNo: string;
+  rxAdminId: string | null;
+  orderDate: string;
+  deliveryDate: string | null;
+  vendorAdminId: string;
+  orderType: string;
+  orderStatus: string;
+  followUpAction: string | null;
+  deliveryStatus: string;
+  rxApprovalStatus: string;
+  vendorApprovalStatus: string;
+  returnStatus: string | null;
+  totalAmount: string;
+  discountAmount: string;
+  finalAmount: string;
+  isDeleted: boolean;
+  reasonOfCancel: string | null;
+  reasonOfReturn: string | null;
+  vendorRejectReason: string | null;
+  rxRejectReason: string | null;
+  remark: string | null;
+  updated_at: string;
+}
+
+export interface CancelOrderResponse {
+  data: Partial<OrderDetail>;
+  status: string;
+  message: string;
+  errors: any;
+}
+
+// ✅ Only orderId goes in params for thunk
+export interface CancelOrderParams {
+  orderId: string;
+  body: CancelOrderRequest; // body contains reasonOfCancel
+}
 // ✅ Order Return Payload
 export interface ReturnOrderPayload {
   orderId: string;

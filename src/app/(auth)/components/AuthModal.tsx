@@ -834,6 +834,8 @@ export default function AuthModal() {
     }
   }, [auth.authCompleted, isOpen, closeAuthModal, redirectUrl]);
 
+  
+
   // Reset auth flow when modal closes
   useEffect(() => {
     if (!isOpen) {

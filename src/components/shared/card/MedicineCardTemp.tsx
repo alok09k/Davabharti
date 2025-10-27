@@ -145,7 +145,7 @@ const MedicineCardTemp: React.FC<ProductCardProps> = ({ product }) => {
           return;
         }
         // ✅ Profile completeness check
-    if (!user?.email || !user?.phone_number) {
+    if (!user?.is_profile_complete) {
       setShowProfileDialog(true);
       return;
     }
