@@ -6,13 +6,13 @@ import deliverboy from '@/assets/deliveryBoy.svg';
 
 const statsData = [
   {
-    title: '51 Million+',
-    description: 'Registered users as of Aug 18, 2025',
+    title: '5 Million+',
+    description: 'Registered users as of October, 2025',
     icon: family,
   },
   {
-    title: '71 Million+',
-    description: 'Orders on PharmEasy till date',
+    title: '7 Million+',
+    description: 'Orders on Davabharti till date',
     icon: deliverboy,
   },
   {
@@ -22,7 +22,7 @@ const statsData = [
   },
   {
     title: '19000+',
-    description: 'Pin codes serviced last 3 months',
+    description: 'Pin codes serviced till date',
     icon: location,
   },
 ];

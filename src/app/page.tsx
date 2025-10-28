@@ -258,8 +258,8 @@ console.log(sections)
   const staticSections = [
     <CategorySection key="category" />,
     <FeatureSection key="feature" />,
-    <Membership key="membership" />,
-    <FeatureCards key="feature-cards" />,
+    // <Membership key="membership" />,
+    // <FeatureCards key="feature-cards" />,
     <ConsultationCards key="consultation" />
   ];
 
