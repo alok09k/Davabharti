@@ -106,9 +106,11 @@ export default function UserAccountSettings() {
               <input
                 {...register('phone_number')}
                 type="tel"
-                className="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg text-sm cursor-not-allowed"
+                className={`w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg text-sm ${
+                  user?.phone_number ? 'cursor-not-allowed bg-gray-50' : ''
+                }`}
                 placeholder="Enter your phone number"
-                disabled
+                disabled={!!user?.phone_number}
               />
             </div>
           </div>

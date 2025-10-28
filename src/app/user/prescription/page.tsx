@@ -1,28 +1,53 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import PrescriptionCard from '@/components/shared/card/PrescriptionCard';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchPrescriptions } from '@/features/user-profile/userProfileThunks';
-import Loader from '../components/Loader';
 import { HiOutlineClipboardList } from 'react-icons/hi';
 
 export default function PrescriptionsPage() {
-  // const [prescriptions, setPrescriptions] = useState([
-  //   { id: 1, image: 'https://via.placeholder.com/300x200.png?text=Prescription+1' },
-  //   { id: 2, image: 'https://via.placeholder.com/300x200.png?text=Prescription+2' },
-  //   { id: 3, image: 'https://via.placeholder.com/300x200.png?text=Prescription+3' },
-  //   { id: 4, image: 'https://via.placeholder.com/300x200.png?text=Prescription+4' },
-  // ]);
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const isSelectionMode = searchParams.get('from') === 'select-prescription';
+  const [selectedPrescriptions, setSelectedPrescriptions] = useState<string[]>([]);
 
-  const handleDelete = (id: number) => {};
+  const handleDelete = (id: string | number) => {};
+
+  const handleSelect = (id: string | number, image: string) => {
+    if (isSelectionMode) {
+      setSelectedPrescriptions(prev => {
+        if (prev.includes(image)) {
+          // If already selected, remove it
+          return prev.filter(url => url !== image);
+        } else {
+          // If not selected, add it
+          return [...prev, image];
+        }
+      });
+    }
+  };
+
+  const handleConfirmSelection = () => {
+    if (selectedPrescriptions.length > 0 && isSelectionMode) {
+      // Navigate back with multiple selected prescriptions
+      const selectedUrls = selectedPrescriptions.map(url => encodeURIComponent(url)).join(',');
+      router.push(`/order-by-prescription?selectedPrescriptions=${selectedUrls}`);
+    }
+  };
 
   const dispatch = useAppDispatch();
   useEffect(() => {
     dispatch(fetchPrescriptions());
   }, []);
 
-  const { prescriptions, loading } = useAppSelector((state) => state.userProfile);
+  const { prescriptions: rawPrescriptions, loading } = useAppSelector((state) => state.userProfile);
+  
+  // Remove duplicate prescriptions based on imageUrl
+  const prescriptions = rawPrescriptions ? rawPrescriptions.filter((prescription, index, self) => 
+    index === self.findIndex(p => p.imageUrl === prescription.imageUrl)
+  ) : [];
 
   if (loading)
     return (
@@ -64,11 +89,50 @@ export default function PrescriptionsPage() {
 
   return (
     <div className=" bg-gray-50 p-4 sm:p-6 md:p-8">
-      <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-6">My Prescriptions</h2>
+      <div className="flex justify-between items-center mb-6">
+        <div>
+          <h2 className="text-xl sm:text-2xl font-semibold text-gray-800">
+            {isSelectionMode ? 'Select Prescriptions' : 'My Prescriptions'}
+          </h2>
+          {isSelectionMode && (
+            <p className="text-sm text-gray-600 mt-1">
+              {selectedPrescriptions.length} prescription{selectedPrescriptions.length !== 1 ? 's' : ''} selected
+            </p>
+          )}
+        </div>
+        {isSelectionMode && (
+          <div className="flex gap-2">
+            {selectedPrescriptions.length > 0 && (
+              <>
+                <button
+                  onClick={() => setSelectedPrescriptions([])}
+                  className="bg-gray-500 text-white px-3 py-2 rounded-lg hover:bg-gray-600 transition text-sm"
+                >
+                  Clear All
+                </button>
+                <button
+                  onClick={handleConfirmSelection}
+                  className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
+                >
+                  Use Selected ({selectedPrescriptions.length})
+                </button>
+              </>
+            )}
+          </div>
+        )}
+      </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-        {prescriptions.map((p) => (
-          <PrescriptionCard key={p.id} id={p.id} image={p.imageUrl} onDelete={handleDelete} />
+        {prescriptions.map((p, index) => (
+          <PrescriptionCard 
+            key={`prescription-${index}-${p.imageUrl}`} 
+            id={p.imageUrl} 
+            image={p.imageUrl} 
+            onDelete={handleDelete}
+            selectionMode={isSelectionMode}
+            onSelect={handleSelect}
+            isSelected={selectedPrescriptions.includes(p.imageUrl)}
+          />
         ))}
       </div>
     </div>
