@@ -31,7 +31,7 @@ const HeroSectionCarousel = () => {
   }, []);
 
   const settings = {
-    dots: false,
+    dots: true,
     infinite: true,
     slidesToShow: 1,
     slidesToScroll: 1,
@@ -45,7 +45,7 @@ const HeroSectionCarousel = () => {
   const images = isMobile ? mobileImages : desktopImages;
 
   return (
-    <div className="w-full max-w-[100vw] overflow-hidden md:px-6 lg:px-0">
+    <div className="w-full max-w-[100vw] overflow-hidden md:px-6 lg:px-0 relative">
       <Slider {...settings}>
         {images.map((image, index) => (
           <div key={index} className="w-full">
@@ -58,6 +58,28 @@ const HeroSectionCarousel = () => {
           </div>
         ))}
       </Slider>
+      <style jsx global>{`
+        .slick-dots {
+          bottom: 20px !important;
+          z-index: 10;
+        }
+        .slick-dots li {
+          margin: 0 5px;
+        }
+        .slick-dots li button {
+          width: 12px !important;
+          height: 12px !important;
+          border-radius: 50% !important;
+          background: rgba(255, 255, 255, 0.5) !important;
+          border: 2px solid white !important;
+        }
+        .slick-dots li button:before {
+          display: none !important;
+        }
+        .slick-dots li.slick-active button {
+          background: white !important;
+        }
+      `}</style>
     </div>
   );
 };
