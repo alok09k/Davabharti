@@ -309,8 +309,8 @@ console.log(sections)
 
       {/* <AboutUs /> */}
       <WhyChooseUs />
-      <ReferSection />
-      <BlogSection />
+      {/* <ReferSection />
+      <BlogSection /> */}
       <DownloadAppSection />
     </main>
   );
