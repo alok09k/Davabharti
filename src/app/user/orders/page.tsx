@@ -68,14 +68,13 @@
 //   );
 // }
 
-
 'use client';
 
 import { useEffect, useRef, useCallback, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchOrders } from '@/features/order/orderThunks';
 import OrderCard from './components/OrderCard';
-import { Package } from 'lucide-react';
+import { AlertTriangle, Package } from 'lucide-react';
 import { getToken } from '@/features/auth/utils/tokenManager';
 
 const CHUNK_SIZE = 10; // items to add per scroll event
@@ -152,7 +151,14 @@ export default function Orders() {
     );
 
   if (error)
-    return <div className="text-center py-10 text-red-500">Failed to load orders: {error}</div>;
+    return (
+      <div className="max-w-md mt-10 flex flex-col items-center gap-3 p-6 rounded-lg bg-yellow-50 border border-yellow-200 text-yellow-700 shadow-sm">
+        <p className="font-semibold text-lg flex items-center gap-4">
+          <AlertTriangle className="w-8 h-8" /> Failed to load orders
+        </p>
+        <p className="text-sm opacity-80">{error}</p>
+      </div>
+    );
 
   if (!orders || orders.length === 0)
     return (
@@ -188,7 +194,7 @@ export default function Orders() {
         {hasMore && (
           <div className="text-center py-4 text-gray-500 text-sm">Loading more orders...</div>
         )}
-
+      
         {/* Optional: hint when all loaded */}
         {!hasMore && orders.length > 0 && (
           <div className="text-center py-4 text-gray-400 text-sm">You've reached the end.</div>
