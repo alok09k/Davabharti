@@ -220,7 +220,7 @@ import { mapMedicinesToProducts } from '@/features/sections/mapper';
 import type { SectionsApiResponse } from '@/features/sections/types';
 
 export const metadata = {
-  title: 'Davbharti',
+  title: 'Dava Bharti',
   description:
     'Order medicines, healthcare products, and book consultations. Fast delivery and verified sellers.',
 };
