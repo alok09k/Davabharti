@@ -672,14 +672,8 @@ function Header() {
         <div className="fixed inset-0 z-50 bg-white md:hidden mt-32 overflow-y-auto">
           <div className="p-4 space-y-6">
             {/* Location Section */}
-            <div className="flex items-center gap-2 bg-gray-100 px-3 py-3 rounded-md">
-              <IoLocation className="text-gray-600" />
-              <input
-                type="text"
-                className="flex-1 outline-none bg-transparent text-sm placeholder-gray-500"
-                placeholder="Enter location"
-              />
-              <MdOutlineMyLocation className="text-gray-600" />
+            <div className="flex items-center gap-2  px-3 py-3 rounded-md">
+             <LocationBox />
             </div>
 
             {/* Service Menu Items */}

@@ -169,7 +169,7 @@ export default function Checkout() {
           {/* 💰 Right Section (Coupons + Summary) */}
           <div className="space-y-6 sm:space-y-8">
             {/* Coupon Section */}
-            <section className="bg-white rounded-lg shadow-sm border border-gray-200 p-2 sm:p-3 md:p-3">
+            {/* <section className="bg-white rounded-lg shadow-sm border border-gray-200 p-2 sm:p-3 md:p-3">
               <button
                 type="button"
                 onClick={() => setShowCoupon(true)} // ✅ open modal
@@ -183,7 +183,7 @@ export default function Checkout() {
                 </div>
                 <HiChevronRight className="text-gray-500 text-lg sm:text-xl" />
               </button>
-            </section>
+            </section> */}
 
             {/* Shopping Summary */}
             <section className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6 md:p-7">
@@ -206,9 +206,9 @@ export default function Checkout() {
                 </div>
               </dl>
 
-              <div className="mt-4 bg-orange-50 text-orange-700 text-xs sm:text-sm rounded-md p-3 text-center leading-snug">
+              {/* <div className="mt-4 bg-orange-50 text-orange-700 text-xs sm:text-sm rounded-md p-3 text-center leading-snug">
                 Add Rs 156.88 worth of eligible items to get FREE Delivery
-              </div>
+              </div> */}
 
               <button
                 onClick={handlePreview}
