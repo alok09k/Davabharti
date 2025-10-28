@@ -77,8 +77,8 @@ export default function AccountSidebar() {
           <div className="flex items-center gap-3">
             <FaUserCircle className="w-10 h-10 text-gray-700" />
             <div>
-              <p className="font-semibold text-gray-800">{user?.name ?? 'John Doe'}</p>
-              <p className="text-sm text-gray-500">{user?.email ?? 'john@example.com'}</p>
+              <p className="font-semibold text-gray-800">{user?.name ?? 'user'}</p>
+              <p className="text-sm text-gray-500">{user?.email ?? 'user@example.com'}</p>
             </div>
           </div>
           <button
