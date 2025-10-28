@@ -198,7 +198,38 @@ import { useRouter } from 'next/navigation';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchMedicines } from "@/features/medicines/medicinesThunks"
 import { clearMedicines } from '@/features/medicines/medicinesSlice';
-import debounce from '@/utility/debounce';
+
+/* ---------------- Custom Debounce Hook ---------------- */
+function useDebounce<T>(callback: (value: T) => void, delay: number) {
+  const callbackRef = useRef(callback);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Update callback ref when callback changes
+  useEffect(() => {
+    callbackRef.current = callback;
+  }, [callback]);
+
+  const debouncedCallback = useCallback((value: T) => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+    }
+    
+    timeoutRef.current = setTimeout(() => {
+      callbackRef.current(value);
+    }, delay);
+  }, [delay]);
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
+
+  return debouncedCallback;
+}
 
 /* ---------------- Virtual List Hook ---------------- */
 function useVirtualList<T>({
@@ -251,25 +282,39 @@ export default function SearchBar() {
   const [query, setQuery] = useState('');
   const [showDropdown, setShowDropdown] = useState(false);
   const [offset, setOffset] = useState(0);
+  const [isSearching, setIsSearching] = useState(false);
+  const [isTyping, setIsTyping] = useState(false);
   const LIMIT = 8;
   const containerRef = useRef<HTMLDivElement>(null);
 
   // ---------------- Debounced Search ----------------
-const handleSearch = debounce((term: string) => {
-  if (term.trim().length > 1) {
-    setOffset(0);
-    dispatch(fetchMedicines({ search_term: term, limit: LIMIT, offset: 0 }));
-    setShowDropdown(true);
-  } else {
-    dispatch(clearMedicines());
-    setShowDropdown(false);
-  }
-}, 400);
+  const executeSearch = useCallback((term: string) => {
+    setIsTyping(false); // User stopped typing
+    if (term.trim().length > 1) {
+      setOffset(0);
+      setIsSearching(true);
+      dispatch(fetchMedicines({ search_term: term, limit: LIMIT, offset: 0 }))
+        .finally(() => setIsSearching(false));
+      setShowDropdown(true);
+    } else {
+      dispatch(clearMedicines());
+      setShowDropdown(false);
+      setIsSearching(false);
+    }
+  }, [dispatch]);
 
+  const debouncedSearch = useDebounce(executeSearch, 400);
 
   useEffect(() => {
-    handleSearch(query);
-  }, [query]);
+    if (query.trim().length > 1) {
+      setIsSearching(false); // Reset searching state
+      setIsTyping(true); // User is typing
+    } else {
+      setIsTyping(false);
+    }
+    
+    debouncedSearch(query);
+  }, [query, debouncedSearch]);
 
   // ---------------- Infinite Scroll ----------------
   const handleLoadMore = useCallback(() => {
@@ -294,6 +339,8 @@ const handleSearch = debounce((term: string) => {
   const resetSearch = () => {
     setQuery('');
     setShowDropdown(false);
+    setIsSearching(false);
+    setIsTyping(false);
     dispatch(clearMedicines());
   };
 
@@ -325,7 +372,13 @@ const handleSearch = debounce((term: string) => {
             placeholder="Search for medicines, creams, syrups..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            onFocus={() => query && setShowDropdown(true)}
+            onFocus={() => query.trim().length > 1 && setShowDropdown(true)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                handleSearchSubmit();
+              }
+            }}
             className="flex-1 outline-none bg-transparent text-sm placeholder-gray-500 py-1"
           />
           {query && <IoMdClose className="text-gray-600 text-xl cursor-pointer" onClick={resetSearch} />}
@@ -336,12 +389,28 @@ const handleSearch = debounce((term: string) => {
       </div>
 
       {/* Dropdown */}
-      {showDropdown && (
+      {(showDropdown || (query.trim().length === 1) || (isTyping && query.trim().length > 1)) && (
         <div className="absolute top-full mt-2 w-full bg-white shadow-xl rounded-lg border border-gray-100 z-50 overflow-hidden">
-          {loading && items.length === 0 && <p className="text-center py-3 text-gray-500 text-sm">Loading...</p>}
-          {!loading && items.length === 0 && query && <p className="text-center py-3 text-gray-500 text-sm">No results found</p>}
+          {query.trim().length === 1 && (
+            <p className="text-center py-3 text-gray-500 text-sm">
+              Type at least 2 characters to search...
+            </p>
+          )}
+          
+          {(showDropdown || (isTyping && query.trim().length > 1)) && (
+            <>
+              {(loading || isSearching || isTyping) && items.length === 0 && (
+                <p className="text-center py-3 text-gray-500 text-sm">
+                  {isTyping ? 'Waiting for you to stop typing...' : isSearching ? 'Searching...' : 'Loading...'}
+                </p>
+              )}
+              {!loading && !isSearching && !isTyping && items.length === 0 && query && (
+                <p className="text-center py-3 text-gray-500 text-sm">No results found</p>
+              )}
+            </>
+          )}
 
-          {items.length > 0 && (
+          {(showDropdown && items.length > 0) && (
             <div ref={dropdownRef} className="overflow-y-auto" style={{ height: CONTAINER_HEIGHT }}>
               <div style={{ height: totalHeight, position: 'relative' }}>
                 <div style={{ transform: `translateY(${offsetY}px)`, position: 'absolute', top: 0, left: 0, right: 0 }}>
@@ -382,8 +451,10 @@ const handleSearch = debounce((term: string) => {
                             <span className="font-medium text-gray-900 text-sm line-clamp-1">{med.product_name}</span>
                             <span className="text-xs text-gray-500">{med.packaging_size}</span>
                             <div className="flex items-center gap-2 mt-0.5">
-                              <span className="text-sm font-semibold text-gray-800">₹{parseFloat(med.sale_price).toFixed(2)}</span>
-                              {med.mrp && med.mrp !== med.sale_price && (
+                              <span className="text-sm font-semibold text-gray-800">
+                                ₹{med.sale_price ? parseFloat(med.sale_price).toFixed(2) : '0.00'}
+                              </span>
+                              {med.mrp && med.sale_price && med.mrp !== med.sale_price && (
                                 <>
                                   <span className="text-xs line-through text-gray-400">₹{parseFloat(med.mrp).toFixed(2)}</span>
                                   <span className="text-xs text-green-600 font-semibold">{discount}% OFF</span>
@@ -393,12 +464,9 @@ const handleSearch = debounce((term: string) => {
                           </div>
                         </div>
                         <div className="hidden sm:flex flex-col items-end text-xs">
-                          <span className={`${med.in_stock ? 'text-green-600' : 'text-red-500'} font-medium`}>
-                            {med.in_stock ? 'In Stock' : 'Out of Stock'}
+                          <span className={`${med.in_stock === 'true' ? 'text-green-600' : 'text-red-500'} font-medium`}>
+                            {med.in_stock === 'true' ? 'In Stock' : 'Out of Stock'}
                           </span>
-                          {med.prescription_required && (
-                            <span className="text-[10px] mt-1 text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded">Rx Required</span>
-                          )}
                         </div>
                       </Link>
                     );
@@ -408,7 +476,9 @@ const handleSearch = debounce((term: string) => {
             </div>
           )}
 
-          {loading && items.length > 0 && <p className="text-center py-2 text-gray-500 text-xs">Loading more...</p>}
+          {showDropdown && loading && items.length > 0 && (
+            <p className="text-center py-2 text-gray-500 text-xs">Loading more...</p>
+          )}
         </div>
       )}
     </div>
