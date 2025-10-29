@@ -96,7 +96,7 @@
 
 import { useForm } from 'react-hook-form';
 import { useState } from 'react';
-import { useAppDispatch } from '@/store/hooks';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { setShowReturnDrawer } from '@/features/user-profile/userProfileSlice';
 import { fetchOrderDetail, returnOrder } from '@/features/order/orderThunks';
 import ReturnUploadCard from './ReturnUploadCard'; // ✅ new upload card
@@ -111,17 +111,22 @@ export default function ReturnForm({ orderId }: ReturnFormProps) {
   const { register, handleSubmit, reset } = useForm<{ reasonOfReturn: string }>();
   const [uploadedImages, setUploadedImages] = useState<string[]>([]);
 
-  const onSubmit = (data: { reasonOfReturn: string,upiId: string }) => {
+  const onSubmit = (data: { reasonOfReturn: string, upiIdForCODRefund: string }) => {
     // if (!uploadedImages.length) {
     //   alert('Please upload at least one image as proof.');
     //   return;
     // }
 
+    const { selectedOrder } = useAppSelector((s) => s.order);
+    const order = selectedOrder.order ;
+  
+
+
     const payload: ReturnOrderPayload = {
       orderId,
       reasonOfReturn: data.reasonOfReturn,
       images: uploadedImages,
-      upiId: data.upiId,
+      upiIdForCODRefund: data.upiIdForCODRefund,
     };
 
     dispatch(returnOrder(payload))
@@ -144,14 +149,17 @@ export default function ReturnForm({ orderId }: ReturnFormProps) {
       <ReturnUploadCard onUploadComplete={setUploadedImages} />
 
       {/* Upi id */}
-      <div>
-        <label className="block text-sm font-medium mb-1">UPI Id *</label>
-        <input
-          {...register('upiId', { required: true })}
-          className="border border-gray-300 rounded-md w-full px-3 py-2 focus:border-primary focus:ring-1 focus:ring-primary outline-none"
-          placeholder="Write Your upi id..."
-        />
-      </div>
+      { order.payment.paymentMethod == "COD" &&
+        <div>
+          <label className="block text-sm font-medium mb-1">UPI Id *</label>
+          <input
+            {...register('upiIdForCODRefund', { required: true })}
+            className="border border-gray-300 rounded-md w-full px-3 py-2 focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+            placeholder="Write Your upi id..."
+          />
+        </div>
+      }
+
       {/* Reason */}
       <div>
         <label className="block text-sm font-medium mb-1">Reason *</label>
