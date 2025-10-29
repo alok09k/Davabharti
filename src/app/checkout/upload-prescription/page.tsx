@@ -40,7 +40,7 @@ const Page = () => {
             {/* Image */}
             <div className="w-full md:w-1/2 h-[250px] md:h-auto rounded-lg overflow-hidden shadow-inner bg-gray-50">
               <img
-                src="/validate_rx.svg"
+                src="/validate_rx.png"
                 alt="Prescription upload preview"
                 className="w-full h-full object-contain"
                 draggable={false}

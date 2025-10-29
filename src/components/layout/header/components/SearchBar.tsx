@@ -360,6 +360,8 @@ export default function SearchBar() {
     containerHeight: CONTAINER_HEIGHT,
     onLoadMore: handleLoadMore,
   });
+  console.log();
+  
 
   return (
     <div ref={containerRef} className="relative w-full">
@@ -464,8 +466,8 @@ export default function SearchBar() {
                           </div>
                         </div>
                         <div className="hidden sm:flex flex-col items-end text-xs">
-                          <span className={`${med.in_stock === 'true' ? 'text-green-600' : 'text-red-500'} font-medium`}>
-                            {med.in_stock === 'true' ? 'In Stock' : 'Out of Stock'}
+                          <span className={`${med.in_stock ? 'text-green-600' : 'text-red-500'} font-medium`}>
+                            {med.in_stock ? 'In Stock' : 'Out of Stock'}
                           </span>
                         </div>
                       </Link>
