@@ -104,7 +104,6 @@ import type { ReturnOrderPayload } from '@/features/order/types';
 
 interface ReturnFormProps {
   orderId: string;
-  
 }
 
 export default function ReturnForm({ orderId }: ReturnFormProps) {
@@ -112,7 +111,7 @@ export default function ReturnForm({ orderId }: ReturnFormProps) {
   const { register, handleSubmit, reset } = useForm<{ reasonOfReturn: string }>();
   const [uploadedImages, setUploadedImages] = useState<string[]>([]);
 
-  const onSubmit = (data: { reasonOfReturn: string }) => {
+  const onSubmit = (data: { reasonOfReturn: string,upiId: string }) => {
     // if (!uploadedImages.length) {
     //   alert('Please upload at least one image as proof.');
     //   return;
@@ -122,6 +121,7 @@ export default function ReturnForm({ orderId }: ReturnFormProps) {
       orderId,
       reasonOfReturn: data.reasonOfReturn,
       images: uploadedImages,
+      upiId: data.upiId,
     };
 
     dispatch(returnOrder(payload))
@@ -143,6 +143,15 @@ export default function ReturnForm({ orderId }: ReturnFormProps) {
       <label className="block text-sm font-medium mb-1">Upload (optional)</label>
       <ReturnUploadCard onUploadComplete={setUploadedImages} />
 
+      {/* Upi id */}
+      <div>
+        <label className="block text-sm font-medium mb-1">UPI Id *</label>
+        <input
+          {...register('upiId', { required: true })}
+          className="border border-gray-300 rounded-md w-full px-3 py-2 focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+          placeholder="Write Your upi id..."
+        />
+      </div>
       {/* Reason */}
       <div>
         <label className="block text-sm font-medium mb-1">Reason *</label>

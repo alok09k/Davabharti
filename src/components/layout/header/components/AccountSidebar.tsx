@@ -50,12 +50,10 @@ export default function AccountSidebar() {
     <>
       {/* 🧍 Trigger Button */}
       <button
-        type="button"
-        onClick={() => setOpen(true)}
         className="flex items-center justify-center text-gray-700 hover:text-blue-600 transition cursor-pointer"
       >
-        <FaRegUser className="text-xl sm:text-2xl" />
-        <span>{user?.name?.split(' ')[0]}</span>
+        <FaRegUser className="text-xl sm:text-2xl" onClick={() => setOpen(true)} />
+        <span onClick={() => router.push('/user')}>{user?.name?.split(' ')[0]}</span>
       </button>
 
       {/* 🩶 Overlay (behind sidebar, clickable to close) */}

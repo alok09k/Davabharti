@@ -128,6 +128,7 @@ export interface ReturnOrderPayload {
   orderId: string;
   reasonOfReturn: string;
   images?: string[];
+  upiId: string;
 }
 
 // ✅ Order Return Response

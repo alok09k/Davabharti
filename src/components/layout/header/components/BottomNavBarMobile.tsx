@@ -42,14 +42,14 @@ function BottomNavBarMobile() {
   if (activeCategoriesWithSubcategories.length === 0) return null;
 
   return (
-    <div className="p-4 space-y-6">
+    <div className="space-y-6">
       <h3 className="font-semibold text-gray-900 mb-3">Categories</h3>
       <ul className="space-y-2">
         {activeCategoriesWithSubcategories.map((category, index) => (
           <li
             key={category.id}
-            className="text-gray-700 border-b border-gray-100 last:border-b-0"
-          >
+            className="text-gray-700 border-b border-gray-100 last:border-b-0 text-start"
+            >
             <button
               onClick={() => toggleDropdown(index)}
               className="w-full py-2 px-3 flex justify-between items-center hover:bg-gray-50"
@@ -63,7 +63,7 @@ function BottomNavBarMobile() {
             </button>
 
             {activeDropdown === index && (
-              <ul className="ml-4 bg-gray-50 rounded-md mt-1">
+              <ul className=" bg-gray-100 rounded-md my-1">
                 {category.subcategories?.map((sub) => (
                   <li
                     key={sub.id}
