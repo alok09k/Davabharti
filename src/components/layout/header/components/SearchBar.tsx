@@ -422,7 +422,7 @@ export default function SearchBar() {
                         ? Math.round(((parseFloat(med.mrp) - parseFloat(med.sale_price)) / parseFloat(med.mrp)) * 100)
                         : 0;
 
-                    const placeholderImage = "https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png";
+                    const placeholderImage = "/no-image.png";
 
                     // Determine a valid image source
                     const imgSrc =

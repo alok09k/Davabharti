@@ -53,7 +53,7 @@
 //       {/* Product Image */}
 //       <div className="w-full h-32 sm:h-36 lg:h-40 bg-white rounded-lg flex items-center justify-center overflow-hidden cursor-pointer">
 //         <img
-//           src={product?.images || "https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png"}
+//           src={product?.images || "/no-image.png"}
 //           alt={product?.name || "Product Image"}
 //           className="object-contain h-full w-auto"
 //           onClick={() => handleClick(product.id)}
@@ -157,7 +157,7 @@ const MedicineCardTemp: React.FC<ProductCardProps> = ({ product }) => {
     );
   };
 
-  const placeholderImage = "https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png";
+  const placeholderImage = "/no-image.png";
 
   return (
     <>{/* Alert */}

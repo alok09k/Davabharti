@@ -28,7 +28,7 @@
 //       price: m.sale_price ?? m.mrp ?? 0,
 //       discount: m.mrp && m.sale_price ? Math.round(((m.mrp - m.sale_price) / m.mrp) * 100) : undefined,
 //       description: m.packaging_size ?? '', // <-- ensure string
-//       image: '/placeholder.png', // placeholder image
+//       image: '/no-image.png', // placeholder image
 //     }))
 //   );
 // };

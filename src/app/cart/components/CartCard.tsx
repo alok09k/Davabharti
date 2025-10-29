@@ -210,7 +210,7 @@ export default function CartCard({ item, onCartUpdate }: CartCardProps) {
       setDeleting(false);
     }
   };
-const placeholderImage = "https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png";
+const placeholderImage = "/no-image.png";
   const imageSrc =
     item.medicine.images && item.medicine.images.length > 0
       ? item.medicine.images[0]

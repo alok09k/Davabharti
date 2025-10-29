@@ -153,7 +153,7 @@ const MedicineCard: React.FC<MedicineCardProps> = ({ product }) => {
 
 
   // Use placeholder if no image
-  const placeholderImage ="https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png";
+  const placeholderImage ="/no-image.png";
   const imageUrl =
     product.imageSrc && product.imageSrc.trim() !== '' ? product.imageSrc : placeholderImage;
 

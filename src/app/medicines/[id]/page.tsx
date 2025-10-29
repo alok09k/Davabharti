@@ -114,7 +114,7 @@ const medicine = () => {
   const [startedFetch, setStartedFetch] = useState<boolean>(false);
 
 
-  const placeholderImage = "https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png";
+  const placeholderImage = "/no-image.png";
 
   useEffect(() => {
     if (id) {

@@ -188,7 +188,7 @@ export default function ImageZoom({
   const [pos, setPos] = useState({ x: 50, y: 50 });
   const [isMobile, setIsMobile] = useState(false);
   const [imageSrc, setImageSrc] = useState(src); // <-- state to store image source
-  const placeholderImage ="https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png";
+  const placeholderImage ="/no-image.png";
   const isPlaceholder = imageSrc === placeholderImage;
 
   useEffect(() => {
