@@ -360,6 +360,8 @@ export default function SearchBar() {
     containerHeight: CONTAINER_HEIGHT,
     onLoadMore: handleLoadMore,
   });
+  console.log();
+  
 
   return (
     <div ref={containerRef} className="relative w-full">
@@ -420,7 +422,7 @@ export default function SearchBar() {
                         ? Math.round(((parseFloat(med.mrp) - parseFloat(med.sale_price)) / parseFloat(med.mrp)) * 100)
                         : 0;
 
-                    const placeholderImage = "https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png";
+                    const placeholderImage = "/no-image.png";
 
                     // Determine a valid image source
                     const imgSrc =
@@ -464,8 +466,8 @@ export default function SearchBar() {
                           </div>
                         </div>
                         <div className="hidden sm:flex flex-col items-end text-xs">
-                          <span className={`${med.in_stock === 'true' ? 'text-green-600' : 'text-red-500'} font-medium`}>
-                            {med.in_stock === 'true' ? 'In Stock' : 'Out of Stock'}
+                          <span className={`${med.in_stock ? 'text-green-600' : 'text-red-500'} font-medium`}>
+                            {med.in_stock ? 'In Stock' : 'Out of Stock'}
                           </span>
                         </div>
                       </Link>

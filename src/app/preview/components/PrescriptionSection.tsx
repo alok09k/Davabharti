@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { IoClose } from 'react-icons/io5';
-import validate_rx from '@/assets/validate_rx.svg';
+import validate_rx from '@/assets/validate_rx.png';
 
 interface PrescriptionPreviewProps {
   prescription: {

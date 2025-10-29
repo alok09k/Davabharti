@@ -41,7 +41,7 @@ function page() {
           <div className="w-full md:w-1/2 h-[280px] md:h-[70%] rounded-lg overflow-hidden flex-shrink-0 shadow-inner">
             {/* Using object-cover to preserve aspect ratio and fill the container */}
             <img
-              src="/validate_rx.svg"
+              src="/validate_rx.png"
               alt="Prescription upload preview"
               className="w-full h-full md:object-cover "
               draggable={false}

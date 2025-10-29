@@ -22,7 +22,7 @@ interface MedicineCardProps {
 
 export default function PreviewCard({ item }: MedicineCardProps) {
   const total = item.priceAtTime * item.quantity;
-  const placeholderImage = "https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png";
+  const placeholderImage = "/no-image.png";
   const imageSrc =
     item.medicine.images && item.medicine.images.length > 0
       ? item.medicine.images[0]

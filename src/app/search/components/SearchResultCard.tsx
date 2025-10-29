@@ -8,6 +8,7 @@ export default function SearchResultCard({ medicine }: { medicine: any }) {
 
   const img = images?.[0] || '/medicines/placeholder.jpg';
   const discount = mrp && sale_price ? Math.round(((mrp - sale_price) / mrp) * 100) : null;
+console.log("is it in stock : " + product_name,in_stock);
 
   return (
     <article className="border border-gray-200 rounded-xl p-3 flex flex-col hover:shadow-md transition">

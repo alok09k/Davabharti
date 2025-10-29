@@ -37,7 +37,7 @@
 //       <div className="p-4 rounded-xl  border border-gray-200 flex justify-center items-center">
 //         <div className="relative w-[90px] h-[100px] md:w-[160px] md:h-[170px] rounded-xl overflow-hidden transition-transform duration-300 hover:scale-105">
 //           <img
-//             src={product?.images || 'https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png'} // fallback if empty
+//             src={product?.images || '/no-image.png'} // fallback if empty
 //             alt={product?.name || 'Product Image'}
 //             loading='lazy'
 //             className="object-cover"
@@ -112,7 +112,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onClick }) => {
   };
 
   const placeholderImage =
-    'https://www.emedbucket.com/emedpro_img/uploads/product/main/thumb.png';
+    '/no-image.png';
 
   return (
     <article
