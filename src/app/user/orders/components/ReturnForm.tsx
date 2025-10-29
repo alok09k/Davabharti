@@ -113,10 +113,10 @@ export default function ReturnForm({ orderId }: ReturnFormProps) {
   const [uploadedImages, setUploadedImages] = useState<string[]>([]);
 
   const onSubmit = (data: { reasonOfReturn: string }) => {
-    if (!uploadedImages.length) {
-      alert('Please upload at least one image as proof.');
-      return;
-    }
+    // if (!uploadedImages.length) {
+    //   alert('Please upload at least one image as proof.');
+    //   return;
+    // }
 
     const payload: ReturnOrderPayload = {
       orderId,
@@ -140,6 +140,7 @@ export default function ReturnForm({ orderId }: ReturnFormProps) {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
       {/* Upload Proof */}
+      <label className="block text-sm font-medium mb-1">Upload (optional)</label>
       <ReturnUploadCard onUploadComplete={setUploadedImages} />
 
       {/* Reason */}
