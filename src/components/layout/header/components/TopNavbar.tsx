@@ -18,8 +18,10 @@ export default function TopNavbar() {
         <div className="relative w-full overflow-hidden">
           <div className="animate-marquee whitespace-nowrap text-center">
             <span className="mx-3 text-sm sm:text-base font-medium">
-              🎉 Exclusive Online Offer: Get Upto 10% Off + Extra 15% Savings on Medicines &
-              Healthcare Products 🎁
+              {/* 🎉 Exclusive Online Offer: Get Upto 10% Off + Extra 15% Savings on Medicines &
+              Healthcare Products 🎁 */}
+              We’ve recently updated our website to a new version. You may experience some temporary issues or unexpected
+               behavior while we finalize improvements. We sincerely apologize for any issues this may cause. — The Entire Davabharti Team
             </span>
           </div>
         </div>

@@ -130,7 +130,7 @@ export default function ReturnForm({ orderId }: ReturnFormProps) {
         reset();
         setUploadedImages([]);
         dispatch(setShowReturnDrawer(false));
-        dispatch(fetchOrderDetail(orderId))
+        dispatch(fetchOrderDetail(orderId));
       })
       .catch((err) => {
         console.error('❌ Return submission failed:', err);
