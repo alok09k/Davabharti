@@ -49,7 +49,7 @@ export default function AccountSidebar() {
   return (
     <>
       {/* 🧍 Trigger Button */}
-      <button
+          <button
         type="button"
         onClick={() => setOpen(true)}
         className="flex items-center justify-center text-gray-700 hover:text-blue-600 transition cursor-pointer"

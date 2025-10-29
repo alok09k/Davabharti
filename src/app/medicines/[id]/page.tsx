@@ -391,11 +391,11 @@ const medicine = () => {
                   typeOfMedicine={medicine?.typeOfMedicine}
                 />
                 {medicine?.description && (
-                  <FeatureCard heading="Description" content={medicine.description} />
+                  <FeatureCard heading="Description" content={medicine.description} defaultOpen />
                 )}
 
                 {medicine?.expertAdvice && (
-                  <FeatureCard heading="Expert Advice" content={medicine.expertAdvice} />
+                  <FeatureCard heading="Expert Advice" content={medicine.expertAdvice}  />
                 )}
 
                 {medicine?.howItWorks && (

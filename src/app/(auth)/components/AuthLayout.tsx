@@ -797,7 +797,7 @@
 //   function handleBackToHome() {
 //     closeAuthModal();
 //     router.push('/');
-    
+
 //   }
 
 //   const handleNavigateAndClose = (path: string) => {
@@ -1025,7 +1025,7 @@ interface AuthLayoutProps {
   onResend?: () => void;
   onProfileComplete?: () => void;
   userData?: any;
-    onChangeNumber?: () => void;
+  onChangeNumber?: () => void;
 }
 
 export const bannerItems = [
@@ -1074,21 +1074,21 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
   onResend,
   onProfileComplete,
   userData,
-    onChangeNumber,
+  onChangeNumber,
 }) => {
   const { closeAuthModal } = useModal();
   const router = useRouter();
-  
+
   const isLogin = type === 'login';
   const isProfile = type === 'profile';
-  
-  const title = isLogin ? 'Login' : 
-                type === 'signup' ? 'Sign Up' : 
-                type === 'otp' ? 'Enter OTP' : 
-                'Complete Your Profile';
-  
+
+  const title = isLogin ? 'Login' :
+    type === 'signup' ? 'Sign Up' :
+      type === 'otp' ? 'Enter OTP' :
+        'Complete Your Profile';
+
   const saveMobile = useAppSelector((state) => state.userProfile.saveMobile);
-  
+
   const description = isLogin
     ? 'Get access to your orders, lab tests & doctor consultations'
     : type === 'signup'
@@ -1107,7 +1107,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
     router.push(path);
   };
   const changeNumberHanlder = () => {
-    
+
   }
 
   return (
@@ -1170,7 +1170,12 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
             </div>
 
             {/* Inputs + Actions */}
-            <div className={`flex flex-col w-full ${type === 'profile' ? 'space-y-4' : 'space-y-4'}`}>
+            <div className={`flex flex-col w-full ${type === 'profile' ? 'space-y-4' : 'space-y-4'}`} onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                onSubmit();
+              }
+            }}>
               {/* Google Login - Only show for phone stage */}
               {type === 'login' || type === 'signup' ? (
                 <>
@@ -1223,11 +1228,10 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
                 <button
                   onClick={onSubmit}
                   disabled={loading}
-                  className={`w-full py-3 text-base font-semibold rounded-lg text-white flex justify-center items-center gap-2 transition-all shadow-md cursor-pointer ${
-                    loading
+                  className={`w-full py-3 text-base font-semibold rounded-lg text-white flex justify-center items-center gap-2 transition-all shadow-md cursor-pointer ${loading
                       ? 'bg-primary/70 cursor-not-allowed'
                       : 'bg-primary hover:bg-primary/90 hover:shadow-lg'
-                  }`}
+                    }`}
                 >
                   {loading ? (
                     <>
@@ -1254,9 +1258,9 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
                     </>
                   ) : (
                     <span>
-                      {isLogin ? 'Login' : 
-                       type === 'signup' ? 'Sign Up' : 
-                       'Verify & Continue'}
+                      {isLogin ? 'Login' :
+                        type === 'signup' ? 'Sign Up' :
+                          'Verify & Continue'}
                     </span>
                   )}
                 </button>

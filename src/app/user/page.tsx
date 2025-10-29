@@ -137,7 +137,7 @@ export default function UserAccountSettings() {
           <div className="flex gap-3 mt-6">
             <button
               type="submit"
-              className="bg-primary text-white px-6 py-2 rounded-md text-sm font-medium hover:bg-primary/90 transition cursor-pointer"
+              className="bg-primary text-white px-8 py-3 rounded-md text-sm font-medium hover:bg-primary/90 transition cursor-pointer"
             >
               Update
             </button>

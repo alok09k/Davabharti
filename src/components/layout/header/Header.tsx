@@ -482,6 +482,7 @@ import { useAuthModal } from '@/hooks/useAuthModal';
 import { setShowSidebarOpen } from '@/features/user-profile/userProfileSlice';
 import BottomNavBarMobile from './components/BottomNavBarMobile';
 import { Home } from 'lucide-react';
+import { CiGlobe } from "react-icons/ci";
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -544,7 +545,7 @@ function Header() {
 
   const serviceMenuItems = [
     {
-      name: <Home className='text-primary font-bold hidden md:block'/>,
+      name: <Home className='text-primary font-bold hidden md:block' />,
       href: '/',
     },
     {
@@ -629,7 +630,7 @@ function Header() {
                   </button>
                 )}
               </div>
-              
+
               {/* ✅ Updated Cart with auth check */}
               {user ? (
                 <Link href="/cart" className="flex items-center gap-1 hover:text-blue-600 relative">
@@ -643,7 +644,7 @@ function Header() {
                   </div>
                 </Link>
               ) : (
-                <button 
+                <button
                   onClick={handleCartClick}
                   className="flex items-center gap-1 hover:text-blue-600 relative"
                 >
@@ -669,16 +670,26 @@ function Header() {
 
       {/* Mobile Menu - Slides in from side */}
       {isMenuOpen && (
-        <div className="fixed inset-0 z-50 bg-white md:hidden mt-32 overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-white md:hidden  overflow-y-auto">
+          {/* Logo */}
+          <Link href="/" className="flex justify-center pt-5">
+            <Image src={logo} alt="Logo" className="h-8 w-auto cursor-pointer" />
+          </Link>
+          <div className="flex justify-end p-4 absolute z-50 right-0 top-1 ">
+            <IoIosClose
+              className="w-8 h-8 text-gray-700  transition-transform hover:rotate-90"
+              onClick={toggleMenu}
+            />
+          </div>
           <div className="p-4 space-y-6">
             {/* Location Section */}
-            <div className="flex items-center gap-2  px-3 py-3 rounded-md">
-             <LocationBox />
+            <div className="flex items-center gap-3 bg-white/80 backdrop-blur-sm border border-gray-200 rounded-2xl px-4 py-3 shadow-sm hover:shadow-md transition">
+              <LocationBox />
             </div>
 
             {/* Service Menu Items */}
             <div>
-              <h3 className="font-semibold text-gray-900 mb-3">Services</h3>
+              <h3 className="font-semibold text-gray-900 ">Services</h3>
               <ul className="space-y-2">
                 {serviceMenuItems.map((item, index) => (
                   <li key={index} className="py-2 px-3 text-gray-700 border-b border-gray-100">
@@ -813,7 +824,7 @@ function Header() {
                     <span className="hidden sm:inline">Cart</span>
                   </Link>
                 ) : (
-                  <button 
+                  <button
                     onClick={handleCartClick}
                     className="flex items-center gap-1 hover:text-blue-600 relative"
                   >

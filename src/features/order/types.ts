@@ -126,8 +126,9 @@ export interface CancelOrderParams {
 // ✅ Order Return Payload
 export interface ReturnOrderPayload {
   orderId: string;
- reasonOfReturn: string;  
-  images: string[]; 
+  reasonOfReturn: string;
+  images?: string[];
+  upiIdForCODRefund: string;
 }
 
 // ✅ Order Return Response
