@@ -45,6 +45,11 @@ export default function AccountSidebar() {
     router.replace('/');
     router.refresh();
   };
+  
+  const handleNameClick = () => {
+    router.push('/user');
+    setOpen(false);
+  }
 
   return (
     <>
@@ -75,9 +80,9 @@ export default function AccountSidebar() {
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200">
           <div className="flex items-center gap-3">
-            <FaUserCircle className="w-10 h-10 text-gray-700" />
+            <FaUserCircle className="w-10 h-10 text-gray-700" onClick={() => handleNameClick()} />
             <div>
-              <p className="font-semibold text-gray-800">{user?.name ?? 'user'}</p>
+              <p className="font-semibold text-gray-800" onClick={() => handleNameClick()}>{user?.name ?? 'user'}</p>
               <p className="text-sm text-gray-500">{user?.email ?? 'user@example.com'}</p>
             </div>
           </div>

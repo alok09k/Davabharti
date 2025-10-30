@@ -10,7 +10,7 @@ const Icons = [apple_store, google_play];
 
 const AppDownloadSection = () => {
   return (
-    <section className="w-full min-h-[500px] overflow-hidden bg-[#a4c2ee]">
+    <section className="w-full py-10 overflow-hidden bg-[#a4c2ee]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-4">
         {/* Flex wrapper */}
         <div className="flex flex-col relative lg:flex-row items-center justify-between gap-10">
@@ -20,7 +20,7 @@ const AppDownloadSection = () => {
             <Image
               src={mobile}
               alt="App preview left"
-              className="hidden md:block absolute -bottom-[300px] w-24 sm:w-72 lg:w-72 object-contain"
+              className="hidden lg:block absolute -bottom-[300px] w-24 sm:w-72 lg:w-72 object-contain"
             />
           </div>
 
@@ -51,10 +51,10 @@ const AppDownloadSection = () => {
           {/* Right Phone Image */}
           <div className="w-full lg:w-1/3 flex justify-center">
             {/* Replace with your image */}
-<Image
+            <Image
               src={mobile}
               alt="App preview left"
-              className="hidden md:block rotate-180 -mt-[200px] w-24 sm:w-72 lg:w-72 object-contain"
+              className="hidden lg:block rotate-180 -mt-[200px] w-24 sm:w-72 lg:w-72 object-contain"
             />
           </div>
         </div>

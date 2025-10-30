@@ -175,7 +175,7 @@ function BottomNavBarDesktop() {
   // Loading state
   if (loading) {
     return (
-      <div className="hidden md:block bg-white border-b shadow-sm">
+      <div className="hidden lg:block bg-white border-b shadow-sm">
         <div className="mx-auto px-4">
           <div className="flex items-center justify-center space-x-8 py-4">
             {[...Array(9)].map((_, index) => (
@@ -191,7 +191,7 @@ function BottomNavBarDesktop() {
   if (navCategories.length === 0) return null;
 
   return (
-    <div className="hidden md:block bg-white border-b shadow-sm">
+    <div className="hidden lg:block bg-white border-b shadow-sm">
       <div className="mx-auto px-4">
         <div className="flex items-center justify-center space-x-6">
           {navCategories.map((category, index) => (
