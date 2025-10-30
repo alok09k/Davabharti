@@ -545,7 +545,7 @@ function Header() {
 
   const serviceMenuItems = [
     {
-      name: <Home className='text-primary font-bold hidden md:block' />,
+      name: <Home className='text-primary font-bold hidden lg:block' />,
       href: '/',
     },
     {
@@ -576,7 +576,7 @@ function Header() {
       <TopNavbar />
 
       {/* Mobile Header - Always visible search bar */}
-      <div className="w-full bg-white border-b border-gray-200 md:hidden sticky top-0 z-30">
+      <div className="w-full bg-white border-b border-gray-200 lg:hidden  sticky top-0 z-30">
         <header>
           <div className="flex items-center justify-between p-4">
             {/* Hamburger Menu Button */}
@@ -670,7 +670,7 @@ function Header() {
 
       {/* Mobile Menu - Slides in from side */}
       {isMenuOpen && (
-        <div className="fixed inset-0 z-50 bg-white md:hidden  overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-white lg:hidden  overflow-y-auto">
           {/* Logo */}
           <Link href="/" className="flex justify-center pt-5">
             <Image src={logo} alt="Logo" className="h-8 w-auto cursor-pointer" />
@@ -686,6 +686,7 @@ function Header() {
             <div className="flex items-center gap-3 bg-white/80 backdrop-blur-sm border border-gray-200 rounded-2xl px-4 py-3 shadow-sm hover:shadow-md transition">
               <LocationBox />
             </div>
+            
 
             {/* Service Menu Items */}
             <div>
@@ -728,7 +729,7 @@ function Header() {
       )}
 
       {/* Desktop Layout - Hidden on mobile */}
-      <div className="hidden md:block sticky top-0 z-30">
+      <div className="hidden lg:block sticky top-0 z-30">
         <header>
           {/* Service Navbar */}
           <div className="w-full bg-white border-b border-gray-200">
@@ -752,7 +753,7 @@ function Header() {
               </div>
 
               {/* Right Section - Quick Order Button */}
-              <div className="hidden md:flex">
+              <div className="hidden lg:flex">
                 {user ? (
                   <Link
                     href="/select-prescription"

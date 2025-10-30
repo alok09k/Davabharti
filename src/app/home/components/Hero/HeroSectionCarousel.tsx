@@ -45,7 +45,7 @@ const HeroSectionCarousel = () => {
   const images = isMobile ? mobileImages : desktopImages;
 
   return (
-    <div className="w-full max-w-[100vw] overflow-hidden md:px-6 lg:px-0 relative">
+    <div className="w-full max-w-[100vw] overflow-hidden  lg:px-0 relative">
       <Slider {...settings}>
         {images.map((image, index) => (
           <div key={index} className="w-full">

@@ -178,7 +178,7 @@ export default function LocationBox() {
   };
 
   return (
-    <div className="relative w-full max-w-sm" ref={wrapRef}>
+    <div className="relative w-full " ref={wrapRef}>
       {/* Input Shell (medium size, clean white) */}
       <div className="flex items-center gap-2 bg-gray-100 px-4 py-2 rounded-lg w-full border border-gray-200">
         <IoLocation className="text-gray-600 text-xl shrink-0" />
