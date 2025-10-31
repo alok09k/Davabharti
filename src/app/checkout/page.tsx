@@ -18,6 +18,7 @@ import { setSelectedAddressForOrder, setShowPatientForm } from '@/features/user-
 import {
   createFamilyMember,
   deleteFamilyMember,
+  fetchFamilyMembers,
   updateFamilyMember,
 } from '@/features/user-profile/userProfileThunks';
 import { useRouter } from 'next/navigation';
@@ -52,6 +53,7 @@ export default function Checkout() {
 
   useEffect(() => {
     dispatch(fetchCart());
+    dispatch(fetchFamilyMembers());
   }, []);
   // Check authentication status
   useEffect(() => {

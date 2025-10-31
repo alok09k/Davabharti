@@ -1057,7 +1057,7 @@ const Medicines = () => {
                     discount: discount > 0 ? `${discount}% OFF` : undefined,
                     rating: 4,
                     reviewCount: 0,
-                    imageSrc: medicine.images?.[0] ?? '/placeholder.jpg',
+                    imageSrc: medicine.images?.[0] ,
                     imageAlt: medicine.product_name,
                     in_stock: medicine.in_stock,
                     href: '#',
