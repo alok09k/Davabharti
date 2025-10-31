@@ -545,6 +545,10 @@ function Header() {
 
   const serviceMenuItems = [
     {
+      name: <Home className='text-primary font-bold hidden md:block' />,
+      href: '/',
+    },
+    {
       name: 'Medicines',
       href: '/',
     },
