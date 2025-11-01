@@ -358,13 +358,13 @@
 //                 </ul>
 //               </div>
 
-//               {/* Right Section - Quick Order Button */}
+//               {/* Right Section - Order Now Button */}
 //               <div className="hidden md:flex">
 //                 <Link
 //                   href="/select-prescription"
 //                   className="inline-flex items-center gap-2 bg-primary text-white text-sm sm:text-base font-medium px-4 sm:px-3 py-2 rounded-md shadow-sm hover:shadow-md hover:opacity-95 transition"
 //                 >
-//                   ⚡ Quick Order
+//                   ⚡ Order Now
 //                 </Link>
 //               </div>
 //             </div>
@@ -482,6 +482,7 @@ import { useAuthModal } from '@/hooks/useAuthModal';
 import { setShowSidebarOpen } from '@/features/user-profile/userProfileSlice';
 import BottomNavBarMobile from './components/BottomNavBarMobile';
 import { Home } from 'lucide-react';
+import { usePathname } from 'next/navigation';
 import { CiGlobe } from "react-icons/ci";
 
 function Header() {
@@ -512,7 +513,7 @@ function Header() {
     setActiveDropdown(activeDropdown === index ? null : index);
   };
 
-  // ✅ Handle Quick Order click with auth check
+  // ✅ Handle Order Now click with auth check
   const handleQuickOrderClick = (e: React.MouseEvent) => {
     if (!user) {
       e.preventDefault();
@@ -550,7 +551,7 @@ function Header() {
     },
     {
       name: 'Medicines',
-      href: '/medicines',
+      href: '/',
     },
     {
       name: 'Diagnostics',
@@ -569,6 +570,9 @@ function Header() {
       href: '/comming-soon',
     },
   ];
+
+  // current pathname to drive active styles
+  const pathname = usePathname();
 
   return (
     <>
@@ -693,14 +697,17 @@ function Header() {
               <h3 className="font-semibold text-gray-900 ">Services</h3>
               <ul className="space-y-2">
                 {serviceMenuItems.map((item, index) => (
-                  <li key={index} className="py-2 px-3 text-gray-700 border-b border-gray-100">
+                  <li
+                    key={index}
+                    className={`py-2 px-3 border-b border-gray-100 ${item.name === 'Medicines' && pathname === '/' ? 'text-primary font-semibold' : 'text-gray-700'}`}
+                  >
                     <Link href={item.href} onClick={() => setIsMenuOpen(false)}>{item.name}</Link>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Quick Order Button in Mobile Menu */}
+            {/* Order Now Button in Mobile Menu */}
             <div className="pt-4">
               {user ? (
                 <Link
@@ -708,7 +715,7 @@ function Header() {
                   className="inline-flex items-center justify-center gap-2 bg-primary text-white text-sm font-medium px-4 py-3 rounded-md shadow-sm hover:shadow-md hover:opacity-95 transition w-full"
                   onClick={() => setIsMenuOpen(false)}
                 >
-                  ⚡ Quick Order
+                  ⚡ Order Now
                 </Link>
               ) : (
                 <button
@@ -718,7 +725,7 @@ function Header() {
                   }}
                   className="inline-flex items-center justify-center gap-2 bg-primary text-white text-sm font-medium px-4 py-3 rounded-md shadow-sm hover:shadow-md hover:opacity-95 transition w-full"
                 >
-                  ⚡ Quick Order
+                  ⚡ Order Now
                 </button>
               )}
             </div>
@@ -740,11 +747,11 @@ function Header() {
                   {serviceMenuItems.map((item, index) => (
                     <li
                       key={index}
-                      className={`block text-sm sm:text-base px-2 sm:px-3 cursor-pointer rounded-sm transition-colors 
-              ${item.name === 'Become a Partner'
+                      className={`block text-sm sm:text-base px-2 sm:px-3 cursor-pointer rounded-sm transition-colors ${
+                        item.name === 'Become a Partner' || (item.name === 'Medicines' && pathname === '/')
                           ? 'text-primary font-semibold'
                           : 'text-gray-900 hover:text-primary'
-                        }`}
+                      }`}
                     >
                       <Link href={item.href}>{item.name}</Link>
                     </li>
@@ -752,21 +759,21 @@ function Header() {
                 </ul>
               </div>
 
-              {/* Right Section - Quick Order Button */}
+              {/* Right Section - Order Now Button */}
               <div className="hidden lg:flex">
                 {user ? (
                   <Link
                     href="/select-prescription"
                     className="inline-flex items-center gap-2 bg-primary text-white text-sm sm:text-base font-medium px-4 sm:px-3 py-2 rounded-md shadow-sm hover:shadow-md hover:opacity-95 transition"
                   >
-                    ⚡ Quick Order
+                    ⚡ Order Now
                   </Link>
                 ) : (
                   <button
                     onClick={handleQuickOrderClick}
                     className="inline-flex items-center gap-2 bg-primary text-white text-sm sm:text-base font-medium px-4 sm:px-3 py-2 rounded-md shadow-sm hover:shadow-md hover:opacity-95 transition"
                   >
-                    ⚡ Quick Order
+                    ⚡ Order Now
                   </button>
                 )}
               </div>
