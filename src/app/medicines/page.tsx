@@ -1042,32 +1042,6 @@ const Medicines = () => {
           <div className="text-sm text-gray-600 mb-4 sm:hidden">Showing {medicines.length} of {total} products</div>
 
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-<<<<<<< HEAD
-            {medicines.map((medicine) => {
-              const mrp = parseFloat(medicine.mrp ?? '0');
-              const salePrice = parseFloat(medicine.sale_price ?? medicine.mrp ?? '0');
-              const discount = mrp ? Math.round(((mrp - salePrice) / mrp) * 100) : 0;
-              return (
-                <MedicineCard
-                  key={medicine.id}
-                  product={{
-                    id: medicine.id,
-                    name: medicine.product_name,
-                    description: medicine.packaging_size ?? '',
-                    price: `₹${salePrice.toFixed(2)}`,
-                    mrp: mrp ? `₹${mrp.toFixed(2)}` : undefined,
-                    discount: discount > 0 ? `${discount}% OFF` : undefined,
-                    rating: 4,
-                    reviewCount: 0,
-                    imageSrc: medicine.images?.[0] ,
-                    imageAlt: medicine.product_name,
-                    in_stock: medicine.in_stock,
-                    href: '#',
-                  }}
-                />
-              );
-            })}
-=======
   {loading ? (
     Array.from({ length: 8 }).map((_, i) => (
       <Shimmer
@@ -1117,7 +1091,6 @@ const Medicines = () => {
     </div>
   )}
 </div>
->>>>>>> 9f28612 (fixed ui/ux issue)
 
 
           {hasMore && !loading && (
