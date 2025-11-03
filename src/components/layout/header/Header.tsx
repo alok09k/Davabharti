@@ -483,6 +483,7 @@ import { setShowSidebarOpen } from '@/features/user-profile/userProfileSlice';
 import BottomNavBarMobile from './components/BottomNavBarMobile';
 import { Home } from 'lucide-react';
 import { CiGlobe } from "react-icons/ci";
+import ToolTip from '@/components/ui/ToolTip';
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -545,20 +546,23 @@ function Header() {
 
   const serviceMenuItems = [
     {
+<<<<<<< HEAD
       name: <Home className='text-primary font-bold hidden md:block' />,
       href: '/',
     },
     {
+=======
+>>>>>>> 9f28612 (fixed ui/ux issue)
       name: 'Medicines',
       href: '/',
     },
     {
       name: 'Diagnostics',
-      href: '/comming-soon',
+      href: '/diagnostics',
     },
     {
       name: 'Doctors',
-      href: '/comming-soon',
+      href: '/doctors',
     },
     {
       name: 'Health Insight ',
@@ -566,7 +570,7 @@ function Header() {
     },
     {
       name: 'Become a Partner',
-      href: '/comming-soon',
+      href: '/becomeapartner',
     },
   ];
 
@@ -686,7 +690,7 @@ function Header() {
             <div className="flex items-center gap-3 bg-white/80 backdrop-blur-sm border border-gray-200 rounded-2xl px-4 py-3 shadow-sm hover:shadow-md transition">
               <LocationBox />
             </div>
-            
+
 
             {/* Service Menu Items */}
             <div>
@@ -736,7 +740,9 @@ function Header() {
             <div className="flex flex-wrap items-center justify-center gap-10 mx-auto max-w-screen-xl px-4 py-3">
               {/* Left Section - Service Menu Items */}
               <div className="items-center justify-center font-medium w-full md:flex md:w-auto ">
+                <Link href="/"><Home className='mr-8' /></Link>
                 <ul className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 font-medium">
+<<<<<<< HEAD
                   {serviceMenuItems.map((item, index) => (
                     <li
                       key={index}
@@ -749,6 +755,36 @@ function Header() {
                       <Link href={item.href}>{item.name}</Link>
                     </li>
                   ))}
+=======
+                  {serviceMenuItems.map((item, index) => {
+                    const tooltipId = `tooltip-${index}`;
+
+                    // ✅ check if current route matches or starts with the item href
+                    const isActive =
+                      pathname === item.href ||
+                      pathname.startsWith(`${item.href}/`);
+
+                    return (
+                      <li
+                        key={index}
+                        className={`block text-sm sm:text-base px-2 sm:px-3 cursor-pointer rounded-sm transition-colors ${isActive
+                            ? "text-primary font-semibold "
+                            : "text-gray-900 hover:text-primary"
+                          }`}
+                      >
+                        <Link
+                          href={item.href}
+                          data-tooltip-id={tooltipId}
+                          data-tooltip-content={`Go to ${item.name}`}
+                        >
+                          {item.name}
+                        </Link>
+
+                        <ToolTip id={tooltipId} content={`Go to ${item.name}`} />
+                      </li>
+                    );
+                  })}
+>>>>>>> 9f28612 (fixed ui/ux issue)
                 </ul>
               </div>
 

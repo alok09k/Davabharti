@@ -91,7 +91,6 @@
 //     );
 // }
 
-
 'use client';
 
 import { useForm } from 'react-hook-form';
@@ -99,37 +98,33 @@ import { useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { setShowReturnDrawer } from '@/features/user-profile/userProfileSlice';
 import { fetchOrderDetail, returnOrder } from '@/features/order/orderThunks';
-import ReturnUploadCard from './ReturnUploadCard'; // ✅ new upload card
+import ReturnUploadCard from './ReturnUploadCard';
 import type { ReturnOrderPayload } from '@/features/order/types';
 
 interface ReturnFormProps {
   orderId: string;
 }
 
+type ReturnFormData = {
+  reasonOfReturn: string;
+  upiIdForCODRefund?: string;
+};
+
 export default function ReturnForm({ orderId }: ReturnFormProps) {
   const dispatch = useAppDispatch();
-  const { register, handleSubmit, reset } = useForm<{ reasonOfReturn: string }>();
+  const { register, handleSubmit, reset } = useForm<ReturnFormData>();
   const [uploadedImages, setUploadedImages] = useState<string[]>([]);
 
-  const onSubmit = (data: { reasonOfReturn: string, upiIdForCODRefund: string }) => {
-    // if (!uploadedImages.length) {
-    //   alert('Please upload at least one image as proof.');
-    //   return;
-    // }
-
-    const { selectedOrder } = useAppSelector((s) => s.order);
-    const order = selectedOrder.order ;
-  
-
-
+  const onSubmit = (data: ReturnFormData) => {
     const payload: ReturnOrderPayload = {
       orderId,
       reasonOfReturn: data.reasonOfReturn,
       images: uploadedImages,
-      upiIdForCODRefund: data.upiIdForCODRefund,
+      upiIdForCODRefund: data.upiIdForCODRefund || '',  // ✅ Now will be included properly
     };
 
     dispatch(returnOrder(payload))
+     console.log(payload)
       .unwrap()
       .then(() => {
         reset();
@@ -142,23 +137,26 @@ export default function ReturnForm({ orderId }: ReturnFormProps) {
       });
   };
 
+  const { selectedOrder } = useAppSelector((s) => s.order);
+  const order = selectedOrder.order;
+
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
       {/* Upload Proof */}
       <label className="block text-sm font-medium mb-1">Upload (optional)</label>
       <ReturnUploadCard onUploadComplete={setUploadedImages} />
 
-      {/* Upi id */}
-      { order.payment.paymentMethod == "COD" &&
+      {/* UPI ID */}
+      {order.payment.paymentMethod === 'COD' && (
         <div>
-          <label className="block text-sm font-medium mb-1">UPI Id *</label>
+          <label className="block text-sm font-medium mb-1">UPI ID *</label>
           <input
             {...register('upiIdForCODRefund', { required: true })}
             className="border border-gray-300 rounded-md w-full px-3 py-2 focus:border-primary focus:ring-1 focus:ring-primary outline-none"
-            placeholder="Write Your upi id..."
+            placeholder="Write your UPI ID..."
           />
         </div>
-      }
+      )}
 
       {/* Reason */}
       <div>

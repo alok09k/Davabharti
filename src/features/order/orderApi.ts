@@ -141,6 +141,7 @@ export const returnOrderApi = async (
     const body = {
       reasonOfReturn: payload.reasonOfReturn,
       images: payload.images,
+      upiIdForCODRefund: payload.upiIdForCODRefund,
     };
 
     const { data } = await api.patch<ReturnOrderResponse>(
