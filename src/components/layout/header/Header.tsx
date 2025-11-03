@@ -484,6 +484,7 @@ import BottomNavBarMobile from './components/BottomNavBarMobile';
 import { Home } from 'lucide-react';
 import { CiGlobe } from "react-icons/ci";
 import ToolTip from '@/components/ui/ToolTip';
+import { usePathname } from 'next/navigation';
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -546,13 +547,6 @@ function Header() {
 
   const serviceMenuItems = [
     {
-<<<<<<< HEAD
-      name: <Home className='text-primary font-bold hidden md:block' />,
-      href: '/',
-    },
-    {
-=======
->>>>>>> 9f28612 (fixed ui/ux issue)
       name: 'Medicines',
       href: '/',
     },
@@ -573,6 +567,8 @@ function Header() {
       href: '/becomeapartner',
     },
   ];
+
+  const pathname = usePathname();
 
   return (
     <>
@@ -742,27 +738,11 @@ function Header() {
               <div className="items-center justify-center font-medium w-full md:flex md:w-auto ">
                 <Link href="/"><Home className='mr-8' /></Link>
                 <ul className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 font-medium">
-<<<<<<< HEAD
-                  {serviceMenuItems.map((item, index) => (
-                    <li
-                      key={index}
-                      className={`block text-sm sm:text-base px-2 sm:px-3 cursor-pointer rounded-sm transition-colors 
-              ${item.name === 'Become a Partner'
-                          ? 'text-primary font-semibold'
-                          : 'text-gray-900 hover:text-primary'
-                        }`}
-                    >
-                      <Link href={item.href}>{item.name}</Link>
-                    </li>
-                  ))}
-=======
                   {serviceMenuItems.map((item, index) => {
                     const tooltipId = `tooltip-${index}`;
 
                     // ✅ check if current route matches or starts with the item href
-                    const isActive =
-                      pathname === item.href ||
-                      pathname.startsWith(`${item.href}/`);
+                    const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
 
                     return (
                       <li
@@ -784,7 +764,6 @@ function Header() {
                       </li>
                     );
                   })}
->>>>>>> 9f28612 (fixed ui/ux issue)
                 </ul>
               </div>
 
