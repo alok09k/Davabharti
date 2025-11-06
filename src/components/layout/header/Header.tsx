@@ -485,7 +485,7 @@ import { Home } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { CiGlobe } from "react-icons/ci";
 import ToolTip from '@/components/ui/ToolTip';
-import { usePathname } from 'next/navigation';
+//import { usePathname } from 'next/navigation';
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
