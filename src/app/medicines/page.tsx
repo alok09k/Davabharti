@@ -718,6 +718,7 @@ import { fetchCategories } from '@/features/categories/categoriesThunks';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import { ArrowUpIcon } from '@heroicons/react/24/solid';
+import { GiMedicines } from "react-icons/gi";
 
 const LIMIT = 20;
 
@@ -1019,13 +1020,13 @@ const Medicines = () => {
                   {chips.map((chip) => (
                     <span key={`${chip.section}-${chip.value}`} className="inline-flex items-center gap-1 bg-gray-100 text-gray-800 text-xs px-3 py-1.5 rounded-full flex-shrink-0 border border-gray-200">
                       {chip.label}
-                      <button onClick={() => removeFilter(chip.section, chip.value)} className="hover:bg-gray-200 rounded-full p-0.5 transition-colors">
+                      <button onClick={() => removeFilter(chip.section, chip.value)} className="hover:bg-gray-200 rounded-full p-0.5 transition-colors cursor-pointer">
                         <XMarkIcon className="h-3 w-3" />
                       </button>
                     </span>
                   ))}
                 </div>
-                <button onClick={clearAll} className="text-sm text-red-500 underline hover:text-red-700 flex-shrink-0 sm:ml-2">Clear All</button>
+                {/* <button onClick={clearAll} className="text-sm text-red-500 underline hover:text-red-700 flex-shrink-0 sm:ml-2">Clear All</button> */}
               </div>
             ) : <div className="flex-1" />}
 
@@ -1041,39 +1042,56 @@ const Medicines = () => {
           <div className="text-sm text-gray-600 mb-4 sm:hidden">Showing {medicines.length} of {total} products</div>
 
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-            {medicines.map((medicine) => {
-              const mrp = parseFloat(medicine.mrp ?? '0');
-              const salePrice = parseFloat(medicine.sale_price ?? medicine.mrp ?? '0');
-              const discount = mrp ? Math.round(((mrp - salePrice) / mrp) * 100) : 0;
-              return (
-                <MedicineCard
-                  key={medicine.id}
-                  product={{
-                    id: medicine.id,
-                    name: medicine.product_name,
-                    description: medicine.packaging_size ?? '',
-                    price: `₹${salePrice.toFixed(2)}`,
-                    mrp: mrp ? `₹${mrp.toFixed(2)}` : undefined,
-                    discount: discount > 0 ? `${discount}% OFF` : undefined,
-                    rating: 4,
-                    reviewCount: 0,
-                    imageSrc: medicine.images?.[0] ?? '/placeholder.jpg',
-                    imageAlt: medicine.product_name,
-                    in_stock: medicine.in_stock,
-                    href: '#',
-                  }}
-                />
-              );
-            })}
+  {loading ? (
+    Array.from({ length: 8 }).map((_, i) => (
+      <Shimmer
+        key={i}
+        className="p-2"
+        elements={[
+          { width: 'w-full', height: 'h-40', rounded: 'rounded-lg' },
+          { width: 'w-3/4', height: 'h-4' },
+          { width: 'w-1/2', height: 'h-4' },
+        ]}
+      />
+    ))
+  ) : medicines.length > 0 ? (
+    medicines.map((medicine) => {
+      const mrp = parseFloat(medicine.mrp ?? '0');
+      const salePrice = parseFloat(medicine.sale_price ?? medicine.mrp ?? '0');
+      const discount = mrp ? Math.round(((mrp - salePrice) / mrp) * 100) : 0;
+      return (
+        <MedicineCard
+          key={medicine.id}
+          product={{
+            id: medicine.id,
+            name: medicine.product_name,
+            description: medicine.packaging_size ?? '',
+            price: `₹${salePrice.toFixed(2)}`,
+            mrp: mrp ? `₹${mrp.toFixed(2)}` : undefined,
+            discount: discount > 0 ? `${discount}% OFF` : undefined,
+            rating: 4,
+            reviewCount: 0,
+            imageSrc: medicine.images?.[0] ?? '/placeholder.jpg',
+            imageAlt: medicine.product_name,
+            in_stock: medicine.in_stock,
+            href: '#',
+          }}
+        />
+      );
+    })
+  ) : (
+    <div className="col-span-full flex flex-col items-center justify-center py-20 text-center">
+      <GiMedicines className='text-5xl'/>
+      <h3 className="text-xl font-semibold text-gray-700">
+        No medicines found
+      </h3>
+      <p className="text-gray-500 mt-2">
+        Try adjusting your filters or browse other categories.
+      </p>
+    </div>
+  )}
+</div>
 
-            {loading && Array.from({ length: 8 }).map((_, i) => (
-              <Shimmer key={i} className="p-2" elements={[
-                { width: 'w-full', height: 'h-40', rounded: 'rounded-lg' },
-                { width: 'w-3/4', height: 'h-4' },
-                { width: 'w-1/2', height: 'h-4' },
-              ]} />
-            ))}
-          </div>
 
           {hasMore && !loading && (
             <div className="flex justify-center mt-6 mb-12">

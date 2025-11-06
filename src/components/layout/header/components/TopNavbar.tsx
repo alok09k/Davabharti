@@ -12,7 +12,7 @@ export default function TopNavbar() {
   if (pathname !== '/' || !visible) return null;
 
   return (
-    <div className="relative w-full bg-primary text-white overflow-hidden">
+    <div className="relative w-full bg-primary text-white overflow-hidden pr-10">
       <div className=" mx-auto  py-2 flex items-center justify-center">
         {/* Scrolling Text */}
         <div className="relative w-full overflow-hidden">

@@ -6,7 +6,18 @@ import mobile_2 from '@/assets/mobile_2.png';
 import apple_store from '@/assets/apple_store.png';
 import google_play from '@/assets/google_play.png';
 
-const Icons = [apple_store, google_play];
+const storeLinks = [
+  {
+    src: apple_store,
+    alt: 'Download on the Apple App Store',
+    href: 'https://apps.apple.com/us/developer/davabharti-health-care-private-limited/id1666771481', // Replace with your actual Apple Store link
+  },
+  {
+    src: google_play,
+    alt: 'Get it on Google Play',
+    href: 'https://play.google.com/store/apps/details?id=com.davaBharti&hl=en', // Replace with your actual Google Play link
+  },
+];
 
 const AppDownloadSection = () => {
   return (
@@ -36,14 +47,22 @@ const AppDownloadSection = () => {
               thousands of products for the need of your health.
             </p>
             {/* Store Buttons */}
+
             <div className="flex flex-wrap justify-center lg:justify-start gap-4 mt-4">
-              {Icons.map((image, index) => (
-                <Image
+              {storeLinks.map((store, index) => (
+                <a
                   key={index}
-                  src={image}
-                  alt={`Store Button ${index}`}
-                  className=" w-35 cursor-pointer rounded-md"
-                />
+                  href={store.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-transform duration-200 hover:scale-105"
+                >
+                  <Image
+                    src={store.src}
+                    alt={store.alt}
+                    className="w-36 cursor-pointer rounded-md"
+                  />
+                </a>
               ))}
             </div>
           </div>
@@ -54,7 +73,7 @@ const AppDownloadSection = () => {
             <Image
               src={mobile}
               alt="App preview left"
-              className="hidden lg:block rotate-180 -mt-[200px] w-24 sm:w-72 lg:w-72 object-contain"
+              className="hidden lg:block  -mt-[280px] w-24 sm:w-72 lg:w-72 object-contain"
             />
           </div>
         </div>

@@ -1,14 +1,20 @@
 'use client';
 import { useForm } from 'react-hook-form';
-import { FaUser, FaPhoneAlt, FaEnvelope, FaNotesMedical } from 'react-icons/fa';
 import { MdEmail } from 'react-icons/md';
 import { FiPhoneCall } from 'react-icons/fi';
 import { RiCustomerService2Fill } from 'react-icons/ri';
-import health from '@/assets/health.jpg';
 import Image from 'next/image';
 import inquiry from '@/assets/Inquiry.jpg';
 import { createInquiry } from '@/features/inquiry/inquiryThunks';
 import { useAppDispatch } from '@/store/hooks';
+import { getToken } from '@/features/auth/utils/tokenManager';
+
+type InquiryFormData = {
+  name: string;
+  phone: string;
+  email?: string;
+  question: string;
+};
 
 export default function InquiryPage() {
   const {
@@ -16,21 +22,23 @@ export default function InquiryPage() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm();
+  } = useForm<InquiryFormData>();
 
   const dispatch = useAppDispatch();
-  const onSubmit = (data: any) => {
-    dispatch(createInquiry(data));
+
+  const onSubmit = (data: InquiryFormData) => {
+    const token = getToken();
+    if (token) {
+      dispatch(createInquiry(data));
+      reset(); // reset form after submit
+    }
   };
 
   return (
     <div className="min-h-screen bg-white text-black flex flex-col">
       {/* ===== Hero Section ===== */}
       <div className="relative w-full h-[40vh] overflow-hidden">
-        {/* Background Image using <img> tag */}
         <Image src={inquiry} alt="Health Inquiry Banner" className="object-cover w-full h-full" />
-
-        {/* Dark Overlay */}
         <div className="absolute inset-0 bg-black/60 flex flex-col justify-center items-center">
           <h1 className="text-4xl font-bold text-white mb-2">Health Inquiry</h1>
           <p className="text-gray-200">
@@ -49,7 +57,10 @@ export default function InquiryPage() {
                 Full Name <span className="text-red-500">*</span>
               </label>
               <input
-                // {...register('name', { required: 'Full name is required' })}
+                {...register('name', {
+                  required: 'Full name is required',
+                  minLength: { value: 2, message: 'Name must be at least 2 characters' },
+                })}
                 className="w-full border rounded-lg px-4 py-2 focus:ring-primary focus:border-primary outline-none"
                 placeholder="Enter your full name"
               />
@@ -62,13 +73,13 @@ export default function InquiryPage() {
                 Phone Number <span className="text-red-500">*</span>
               </label>
               <input
-                // {...register('phone', {
-                //   required: 'Phone number is required',
-                //   pattern: {
-                //     value: /^[6-9]\d{9}$/,
-                //     message: 'Enter a valid phone number',
-                //   },
-                // })}
+                {...register('phone', {
+                  required: 'Phone number is required',
+                  pattern: {
+                    value: /^[6-9]\d{9}$/,
+                    message: 'Enter a valid 10-digit Indian phone number',
+                  },
+                })}
                 className="w-full border rounded-lg px-4 py-2 focus:ring-primary focus:border-primary outline-none"
                 placeholder="Enter your phone number"
               />
@@ -80,10 +91,16 @@ export default function InquiryPage() {
               <label className="block font-medium mb-1">Email (optional)</label>
               <input
                 type="email"
-                // {...register('email')}
+                {...register('email', {
+                  pattern: {
+                    value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                    message: 'Enter a valid email address',
+                  },
+                })}
                 className="w-full border rounded-lg px-4 py-2 focus:ring-primary focus:border-primary outline-none"
                 placeholder="Enter your email address"
               />
+              {errors.email && <p className="text-red-500 text-sm">{errors.email.message}</p>}
             </div>
 
             {/* Question */}
@@ -93,13 +110,17 @@ export default function InquiryPage() {
               </label>
               <textarea
                 {...register('question', {
-                  required: 'Message is required',
+                  required: 'Please describe your health concern',
+                  minLength: {
+                    value: 10,
+                    message: 'Your message should be at least 10 characters long',
+                  },
                 })}
                 className="w-full border rounded-lg px-4 py-2 focus:ring-primary focus:border-primary outline-none resize-none"
                 rows={4}
                 placeholder="Describe your symptoms or concern..."
               ></textarea>
-              {errors.message && <p className="text-red-500 text-sm">{errors.message.message}</p>}
+              {errors.question && <p className="text-red-500 text-sm">{errors.question.message}</p>}
             </div>
 
             {/* Submit Button */}
@@ -113,6 +134,7 @@ export default function InquiryPage() {
         </div>
       </div>
 
+      {/* ===== Contact Section ===== */}
       <section className="bg-white text-black py-12 px-6 mt-5">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-center gap-10 md:gap-16 text-center">
           {/* Email */}
@@ -124,12 +146,7 @@ export default function InquiryPage() {
             <p className="text-gray-800 max-w-xs">
               Email us for general queries, including marketing and partnership opportunities.
             </p>
-            <a
-              // href="care@davabharti.com"
-              className="text-primary font-medium mt-1 hover:underline"
-            >
-              care@davabharti.com
-            </a>
+            <a className="text-primary font-medium mt-1 hover:underline">care@davabharti.com</a>
           </div>
 
           {/* Call */}
@@ -142,7 +159,7 @@ export default function InquiryPage() {
               Call us to speak to a member of our team. We are always happy to help.
             </p>
             <a href="" className="text-primary font-medium mt-1 hover:underline">
-              +91 8955801801 
+              +91 8955801801
             </a>
           </div>
 
@@ -157,7 +174,7 @@ export default function InquiryPage() {
             </p>
             <a
               href="#"
-              className="mt-2 border border-blue-700 text-primary px-4 py-1.5 rounded-lg text-sm  hover:text-white transition"
+              className="mt-2 border border-blue-700 text-primary px-4 py-1.5 rounded-lg text-sm hover:bg-primary hover:text-white transition"
             >
               Support center
             </a>

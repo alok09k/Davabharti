@@ -361,6 +361,8 @@ export default function SearchBar() {
     onLoadMore: handleLoadMore,
   });
   console.log();
+
+
   
 
   return (

@@ -124,6 +124,7 @@ import Loader from '@/components/ui/loader';
 import emptyCart from '@/assets/emptyCart.png';
 import Image from 'next/image';
 import { fetchMe } from '@/features/auth/authThunks';
+import { fetchDeliveryCharge } from '@/features/order/orderThunks';
 
 export default function Cart() {
   const dispatch = useAppDispatch();
@@ -133,8 +134,10 @@ export default function Cart() {
   // Refresh cart when component mounts or when lastUpdate changes
   useEffect(() => {
     dispatch(fetchCart());
+    dispatch(fetchDeliveryCharge());
   }, [dispatch, lastUpdate]);
 
+  const { deliveryCharges } = useAppSelector((state) => state.order);
   // Also refresh when user comes back to the page
   useEffect(() => {
     dispatch(fetchMe());
@@ -192,6 +195,11 @@ export default function Cart() {
 
   const currentCart = carts[0];
 
+  
+  const subTotal = Number(currentCart?.sub_total || 0);
+  const shipping = subTotal < (deliveryCharges?.min_purchase_amount) ? Number(deliveryCharges?.amount) : 0;
+  const total = subTotal + shipping;
+
   return (
     <div className="bg-white">
       <main className="mx-auto max-w-2xl px-4 pt-16 pb-24 sm:px-6 lg:max-w-7xl lg:px-8">
@@ -238,19 +246,19 @@ export default function Cart() {
               <div className="flex items-center justify-between">
                 <dt className="text-sm text-gray-600">Subtotal</dt>
                 <dd className="text-sm font-medium text-gray-900">
-                  ₹{Number(currentCart.sub_total).toFixed(2)}
+                  ₹{subTotal.toFixed(2)}
                 </dd>
               </div>
 
               <div className="flex items-center justify-between border-t border-gray-200 pt-4">
                 <dt className="text-sm text-gray-600">Shipping</dt>
-                <dd className="text-sm font-medium text-gray-900">₹0.00</dd>
+                <dd className="text-sm font-medium text-gray-900">₹{shipping.toFixed(2)}</dd>
               </div>
 
               <div className="flex items-center justify-between border-t border-gray-200 pt-4">
                 <dt className="text-base font-medium text-gray-900">Total</dt>
                 <dd className="text-base font-medium text-gray-900">
-                  ₹{Number(currentCart.sub_total).toFixed(2)}
+                  ₹{total.toFixed(2)}
                 </dd>
               </div>
             </dl>

@@ -7,13 +7,15 @@ import {
   fetchOrderDetail,
   cancelOrder,
   returnOrder,
+  fetchDeliveryCharge,
 } from './orderThunks';
-import type { OrderSummary, OrderDetail } from './types';
+import type { OrderSummary, OrderDetail,Delivery } from './types';
 import { Toast } from '@/components/ui/toast';
 
 interface OrderState {
   orders: OrderSummary[];
   selectedOrder?: OrderDetail | null;
+  deliveryCharges: Delivery[];
   loading: boolean;
   error?: string;
   successMessage?: string;
@@ -22,6 +24,7 @@ interface OrderState {
 const initialState: OrderState = {
   orders: [],
   selectedOrder: null,
+  deliveryCharges: [],
   loading: false,
 };
 
@@ -103,7 +106,7 @@ const orderSlice = createSlice({
         state.error = action.payload;
       })
 
-       // ✅ Cancel Order
+      // ✅ Cancel Order
       .addCase(cancelOrder.pending, (state) => {
         state.loading = true;
         state.error = undefined;
@@ -111,11 +114,11 @@ const orderSlice = createSlice({
       .addCase(cancelOrder.fulfilled, (state, action) => {
         state.loading = false;
         if (state.selectedOrder) {
-    state.selectedOrder = {
-      ...state.selectedOrder,
-      ...action.payload.data,
-    } as OrderDetail; // ✅ assert back to full type
-  }
+          state.selectedOrder = {
+            ...state.selectedOrder,
+            ...action.payload.data,
+          } as OrderDetail; // ✅ assert back to full type
+        }
         Toast(action.payload.message || "Order cancelled successfully.");
       })
       .addCase(cancelOrder.rejected, (state, action) => {
@@ -125,23 +128,34 @@ const orderSlice = createSlice({
         Toast(errorMessage);
       })
       // ✅ Return Order
-  .addCase(returnOrder.pending, (state) => {
-    state.loading = true;
-    state.error = undefined;
-  })
-  .addCase(returnOrder.fulfilled, (state, action) => {
-    state.loading = false;
-    const { message, data } = action.payload;
- 
-    Toast(`${message} | Refund: ₹${data.totalRefundAmount}`);
-  })
-  .addCase(returnOrder.rejected, (state, action) => {
-    state.loading = false;
-    const errorMessage =
-      action.payload || action.error?.message || 'Failed to return order';
-    Toast(errorMessage);
-    state.error = errorMessage;
-  });
+      .addCase(returnOrder.pending, (state) => {
+        state.loading = true;
+        state.error = undefined;
+      })
+      .addCase(returnOrder.fulfilled, (state, action) => {
+        state.loading = false;
+        const { message, data } = action.payload;
+
+        Toast(`${message} | Refund: ₹${data.totalRefundAmount}`);
+      })
+      .addCase(returnOrder.rejected, (state, action) => {
+        state.loading = false;
+        const errorMessage =
+          action.payload || action.error?.message || 'Failed to return order';
+        Toast(errorMessage);
+        state.error = errorMessage;
+      })
+       .addCase(fetchDeliveryCharge.pending, (state) => {
+        state.loading = true;
+      })
+        .addCase(fetchDeliveryCharge.fulfilled, (state, action) => {
+          state.loading = false;
+          state.deliveryCharges = action.payload;
+        })
+        .addCase(fetchDeliveryCharge.rejected, (state, action) => {
+          state.loading = false;
+          state.error = action.payload;
+        })
   },
 });
 

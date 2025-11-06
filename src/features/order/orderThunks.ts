@@ -7,6 +7,7 @@ import {
   fetchOrderDetailApi,
   cancelOrderApi,
   returnOrderApi,
+  fetchDeliveryChargeApi,
 } from './orderApi';
 import type {
   CreateProductOrderPayload,
@@ -18,6 +19,7 @@ import type {
   ReturnOrderPayload,
   CancelOrderResponse,
   CancelOrderParams,
+  Delivery,
 } from './types';
 
 export const createProductOrder = createAsyncThunk<
@@ -132,3 +134,14 @@ export const returnOrder = createAsyncThunk<
     );
   }
 });
+
+export const fetchDeliveryCharge = createAsyncThunk<Delivery[], void, { rejectValue: string }>(
+  'common/delivery-charge',
+  async (_, thunkAPI) => {
+    try {
+      return await fetchDeliveryChargeApi();
+    } catch (err: any) {
+      return thunkAPI.rejectWithValue(err?.response?.data?.message ?? 'Failed to load charges');
+    }
+  }
+);

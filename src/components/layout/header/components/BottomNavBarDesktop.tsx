@@ -37,7 +37,7 @@
 //   // Safe filtering with null checks
 //   const activeCategoriesWithSubcategories = categories.filter((category) => {
 //     if (!category) return false;
-    
+
 //     return (
 //       category.is_active && 
 //       Array.isArray(category.subcategories) && 
@@ -203,17 +203,19 @@ function BottomNavBarDesktop() {
               </div>
 
               {/* Dropdown */}
-              <div className="absolute left-0 top-full hidden group-hover:block bg-white shadow-lg rounded-md w-56 py-2 z-50 border border-gray-200">
-                {category.items.map((item) => (
-                  <a
-                    key={item.id}
-                    href={item.href}
-                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200"
-                  >
-                    {item.name}
-                  </a>
-                ))}
-              </div>
+              {category.items && category.items.length > 0 && (
+                <div className="absolute left-0 top-full hidden group-hover:block bg-white shadow-lg rounded-md w-56 py-2 z-50 border border-gray-200">
+                  {category.items.map((item) => (
+                    <a
+                      key={item.id}
+                      href={item.href}
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200"
+                    >
+                      {item.name}
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           ))}
         </div>

@@ -18,6 +18,7 @@ import { setSelectedAddressForOrder, setShowPatientForm } from '@/features/user-
 import {
   createFamilyMember,
   deleteFamilyMember,
+  fetchFamilyMembers,
   updateFamilyMember,
 } from '@/features/user-profile/userProfileThunks';
 import { useRouter } from 'next/navigation';
@@ -36,6 +37,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { getToken } from '@/features/auth/utils/tokenManager';
 import { selectIsAuthenticated } from '@/features/auth/authSelectors';
+import { fetchDeliveryCharge } from '@/features/order/orderThunks';
 
 export default function Checkout() {
   const [showCoupon, setShowCoupon] = useState(false); // ✅ fixed typo
@@ -43,7 +45,7 @@ export default function Checkout() {
   const [showCartAlert, setShowCartAlert] = useState(false); // ✅ state for empty alert
 
   const [authChecked, setAuthChecked] = useState(false);
-  const { user,selectedAddressForOrder } = useAppSelector((state) => state.userProfile);
+  const { user, selectedAddressForOrder } = useAppSelector((state) => state.userProfile);
 
   const address = user?.addresses?.[0];
   const dispatch = useAppDispatch();
@@ -52,6 +54,7 @@ export default function Checkout() {
 
   useEffect(() => {
     dispatch(fetchCart());
+    dispatch(fetchFamilyMembers());
   }, []);
   // Check authentication status
   useEffect(() => {
@@ -106,12 +109,17 @@ export default function Checkout() {
     router.push("/preview");
   }
 
-    useEffect(() => {
+  useEffect(() => {
     if (authChecked) {
       dispatch(fetchCart());
+      dispatch(fetchDeliveryCharge());
     }
   }, [authChecked]);
 
+  const { deliveryCharges } = useAppSelector((state) => state.order);
+  const subTotal = Number(currentCart?.sub_total || 0);
+  const shipping = subTotal < (deliveryCharges?.min_purchase_amount) ? Number(deliveryCharges?.amount) : 0;
+  const total = subTotal + shipping;
 
 
   // Show loading while checking auth or loading cart
@@ -191,18 +199,18 @@ export default function Checkout() {
 
               <dl className="space-y-3 text-sm sm:text-base">
                 <div className="flex justify-between">
-                  <dt>Total</dt>
-                  <dd>₹{Number(currentCart?.sub_total).toFixed(2)}</dd>
+                  <dt className="text-gray-600">Subtotal</dt>
+                  <dd className="font-medium text-gray-900">₹{subTotal.toFixed(2)}</dd>
                 </div>
 
                 <div className="flex justify-between border-t border-gray-200 pt-2">
-                  <dt>Delivery Charge</dt>
-                  <dd className="font-medium">₹ 0.00</dd>
+                  <dt className="text-gray-600">Shipping</dt>
+                  <dd className="font-medium text-gray-900">₹{shipping.toFixed(2)}</dd>
                 </div>
 
                 <div className="flex justify-between border-t border-gray-200 pt-2 text-base font-semibold">
                   <dt>Total Amount</dt>
-                  <dd>₹{Number(currentCart?.sub_total).toFixed(2)}</dd>
+                  <dd>₹{total.toFixed(2)}</dd>
                 </div>
               </dl>
 
@@ -253,7 +261,7 @@ export default function Checkout() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    
+
 
       <PatientDrawer
         onSubmit={handleFormSubmit}

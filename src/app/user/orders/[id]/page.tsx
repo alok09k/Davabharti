@@ -36,7 +36,7 @@ const OrderDetailPage = () => {
   const isRemarkOpen = useAppSelector((s) => s.userProfile.isRemarkOpen);
   const showReturnDrawer = useAppSelector((state) => state.userProfile.showReturnDrawer);
 
-  
+
 
   if (loading) {
     return (
@@ -87,41 +87,41 @@ const OrderDetailPage = () => {
   // };
 
   const statusTagClass = (status: string) => {
-  switch (status) {
-    // ✅ Delivery & Order Flow
-    case 'Delivered':
-      return 'bg-green-100 text-green-700 ring-1 ring-green-200';
-    case 'Cancelled':
-      return 'bg-red-100 text-red-700 ring-1 ring-red-200';
-    case 'Order Confirmed':
-    case 'Order Placed':
-      return 'bg-blue-100 text-blue-700 ring-1 ring-blue-200';
-    case 'Awaiting Prescription Approval':
-    case 'Waiting for Quotation':
-      return 'bg-amber-100 text-amber-700 ring-1 ring-amber-200';
-    case 'Rejected by Vendor':
-    case 'Rejected by Pharmacist':
-      return 'bg-red-100 text-red-700 ring-1 ring-red-200';
-    case 'Returned':
-      return 'bg-purple-100 text-purple-700 ring-1 ring-purple-200';
+    switch (status) {
+      // ✅ Delivery & Order Flow
+      case 'Delivered':
+        return 'bg-green-100 text-green-700 ring-1 ring-green-200';
+      case 'Cancelled':
+        return 'bg-red-100 text-red-700 ring-1 ring-red-200';
+      case 'Order Confirmed':
+      case 'Order Placed':
+        return 'bg-blue-100 text-blue-700 ring-1 ring-blue-200';
+      case 'Awaiting Prescription Approval':
+      case 'Waiting for Quotation':
+        return 'bg-amber-100 text-amber-700 ring-1 ring-amber-200';
+      case 'Rejected by Vendor':
+      case 'Rejected by Pharmacist':
+        return 'bg-red-100 text-red-700 ring-1 ring-red-200';
+      case 'Returned':
+        return 'bg-purple-100 text-purple-700 ring-1 ring-purple-200';
 
-    // ✅ Return Flow (New)
-    case 'Return Initiated':
-      return 'bg-yellow-100 text-yellow-700 ring-1 ring-yellow-200';
-    case 'Return in Transit':
-      return 'bg-blue-100 text-blue-700 ring-1 ring-blue-200';
-    case 'Return Accepted':
-      return 'bg-green-100 text-green-700 ring-1 ring-green-200';
-    case 'Return Rejected':
-      return 'bg-red-100 text-red-700 ring-1 ring-red-200';
-    case 'Return Processing':
-      return 'bg-amber-100 text-amber-700 ring-1 ring-amber-200';
+      // ✅ Return Flow (New)
+      case 'Return Initiated':
+        return 'bg-yellow-100 text-yellow-700 ring-1 ring-yellow-200';
+      case 'Return in Transit':
+        return 'bg-blue-100 text-blue-700 ring-1 ring-blue-200';
+      case 'Return Accepted':
+        return 'bg-green-100 text-green-700 ring-1 ring-green-200';
+      case 'Return Rejected':
+        return 'bg-red-100 text-red-700 ring-1 ring-red-200';
+      case 'Return Processing':
+        return 'bg-amber-100 text-amber-700 ring-1 ring-amber-200';
 
-    // ✅ Default
-    default:
-      return 'bg-gray-100 text-gray-700 ring-1 ring-gray-200';
-  }
-};
+      // ✅ Default
+      default:
+        return 'bg-gray-100 text-gray-700 ring-1 ring-gray-200';
+    }
+  };
 
 
   const canCancel =
@@ -129,10 +129,10 @@ const OrderDetailPage = () => {
     order?.deliveryStatus !== 'DELIVERED' &&
     order?.deliveryStatus !== 'RETURNED';
 
-const canReturn =
-  order?.deliveryStatus === 'DELIVERED' &&
-  order?.orderStatus === 'COMPLETED' &&
-  !order?.returnStatus;
+  const canReturn =
+    order?.deliveryStatus === 'DELIVERED' &&
+    order?.orderStatus === 'COMPLETED' &&
+    !order?.returnStatus;
 
   const openCancel = () => dispatch(setIsRemarkOpen(true));
 
@@ -156,9 +156,19 @@ const canReturn =
           <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h1 className="text-2xl font-bold text-gray-900">Order #{order.orderNo}</h1>
-              <p className="text-gray-600">
-                Placed on {format(new Date(order.orderDate), 'dd MMM yyyy, hh:mm a')}
-              </p>
+              <div className="text-gray-600 flex items-center">
+                <div>Delivery Date:</div>
+                <div>
+                  {order.deliveryDate ? (
+                    order.deliveryDate
+                  ) : (
+                    <div className='inline-flex items-center px-3 py-1.5 rounded-md font-semibold text-sm'>
+                      Not Scheduled
+                    </div>
+                  )}
+                </div>
+              </div>
+
             </div>
 
             <div className={`inline-flex items-center px-3 py-1.5 rounded-md font-semibold text-sm ${statusTagClass(finalStatus)}`}>
@@ -177,7 +187,7 @@ const canReturn =
           <Card>
             <CardTitle>Order Details</CardTitle>
             <Divider />
-            <InfoRow icon={<CalendarDays className="w-4 h-4 text-gray-400" />} label="Date Added" value={format(new Date(order.orderDate), 'dd/MM/yyyy')} />
+            <InfoRow icon={<CalendarDays className="w-4 h-4 text-gray-400" />} label="Placed on" value={format(new Date(order.orderDate), 'dd MMM yyyy, hh:mm a')} />
             <InfoRow icon={<CreditCard className="w-4 h-4 text-gray-400" />} label="Payment Method" value={order?.payment?.paymentMethod || 'Online'} />
             <InfoRow icon={<Package className="w-4 h-4 text-gray-400" />} label="Order Type" value={(order.orderType as OrderType) || '-'} />
           </Card>
@@ -243,11 +253,11 @@ const canReturn =
                         </div>
                         <div>
                           <div className="font-medium text-gray-900">{item.medicineName}</div>
-                          {item.deliveryDate && (
+                          {/* {item.deliveryDate && (
                             <div className="text-xs text-gray-500">
                               Delivery Date: {format(new Date(item.deliveryDate), 'dd/MM/yyyy')}
                             </div>
-                          )}
+                          )} */}
                         </div>
                       </div>
                     </td>
@@ -344,7 +354,7 @@ const canReturn =
         </div>
       )}
       {showReturnDrawer && (
-        <ReturnDrawer orderId={id as string}  />
+        <ReturnDrawer orderId={id as string} />
       )}
     </div>
   );

@@ -42,5 +42,9 @@ export const ENDPOINTS = Object.freeze({
     CANCEL: (orderId: string) => `/order/customer/cancel/${orderId}`,
     RETURN: (orderId: string) => `/order/customer/return/${orderId}`,
   },
+
+  DELIVERY: {
+    BASE: '/common/delivery-charge',
+  },
   //add endpoints for future features
 });

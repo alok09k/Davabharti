@@ -13,6 +13,8 @@ import type {
   UploadProofResponse,
   CancelOrderRequest,
   CancelOrderResponse,
+  Delivery,
+  DeliveryResponse,
 } from './types';
 import axios from 'axios';
 
@@ -141,6 +143,7 @@ export const returnOrderApi = async (
     const body = {
       reasonOfReturn: payload.reasonOfReturn,
       images: payload.images,
+      upiIdForCODRefund: payload.upiIdForCODRefund,
     };
 
     const { data } = await api.patch<ReturnOrderResponse>(
@@ -186,3 +189,9 @@ export const uploadReturnProofApi = async (file: File): Promise<UploadProofRespo
     url: cloudRes.data.secure_url,
   };
 };
+
+export const fetchDeliveryChargeApi = async (): Promise<Delivery[]> => {
+  const { data } = await api.get<DeliveryResponse>(ENDPOINTS.DELIVERY.BASE);
+  return data.data;
+};
+

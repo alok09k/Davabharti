@@ -128,7 +128,7 @@ export interface ReturnOrderPayload {
   orderId: string;
   reasonOfReturn: string;
   images?: string[];
-  upiIdForCODRefund: string;
+  upiIdForCODRefund?: string;
 }
 
 // ✅ Order Return Response
@@ -153,4 +153,19 @@ export interface ReturnOrderResponse {
 export interface UploadProofResponse {
   success: boolean;
   url: string;
+}
+
+
+export interface Delivery {
+  id: string;
+  amount: number;
+  is_active: boolean;
+  min_purchase_amount: number;
+}
+
+export interface DeliveryResponse {
+  data: Delivery[];
+  status: string;
+  message: string;
+  errors: any;
 }

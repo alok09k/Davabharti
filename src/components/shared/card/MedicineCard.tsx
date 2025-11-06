@@ -154,8 +154,7 @@ const MedicineCard: React.FC<MedicineCardProps> = ({ product }) => {
 
   // Use placeholder if no image
   const placeholderImage ="/no-image.png";
-  const imageUrl =
-    product.imageSrc && product.imageSrc.trim() !== '' ? product.imageSrc : placeholderImage;
+  const imageUrl =product.imageSrc && product.imageSrc.trim() !== '' ? product.imageSrc : placeholderImage;
 
   // Navigate to medicine details page
   const handleClick = (id: string) => {
