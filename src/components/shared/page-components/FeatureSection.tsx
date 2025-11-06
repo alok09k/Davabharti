@@ -7,22 +7,22 @@ import deliverboy from '@/assets/deliveryBoy.svg';
 const statsData = [
   {
     title: '5 Million+',
-    description: 'Registered users as of October, 2025',
+    description: 'Registered users ',
     icon: family,
   },
   {
     title: '7 Million+',
-    description: 'Orders on Davabharti till date',
+    description: 'Orders on Davabharti ',
     icon: deliverboy,
   },
   {
     title: '60000+',
-    description: 'Unique items sold last 6 months',
+    description: 'Unique items sold',
     icon: medicine,
   },
   {
     title: '19000+',
-    description: 'Pin codes serviced till date',
+    description: 'Pin codes serviced ',
     icon: location,
   },
 ];

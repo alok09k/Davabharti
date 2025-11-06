@@ -73,7 +73,7 @@ const AppDownloadSection = () => {
             <Image
               src={mobile}
               alt="App preview left"
-              className="hidden lg:block rotate-180 -mt-[200px] w-24 sm:w-72 lg:w-72 object-contain"
+              className="hidden lg:block  -mt-[280px] w-24 sm:w-72 lg:w-72 object-contain"
             />
           </div>
         </div>

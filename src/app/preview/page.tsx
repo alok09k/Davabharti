@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect } from 'react';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchCart } from '@/features/cart/cartThunks';
-import { createProductOrder } from '@/features/order/orderThunks';
+import { createProductOrder, fetchDeliveryCharge } from '@/features/order/orderThunks';
 import { CartItem } from '@/features/cart/types';
 import PrescriptionSection from '@/components/shared/prescription-section/PrescriptionSection';
 import PreviewCard from './components/PreviewCard';
@@ -37,136 +37,139 @@ export default function PreviewPage() {
 
   useEffect(() => {
     dispatch(fetchCart());
+    dispatch(fetchDeliveryCharge());
   }, [dispatch]);
 
-  
+  const { deliveryCharges } = useAppSelector((state) => state.order);
 
-// const confirmOrderHandler = async (data: BillingSummaryForm) => {
-//   if (!currentCart || !address) {
-//     console.error('Missing cart or address');
-//     return;
-//   }
 
-//   console.log('💰 Payment method from form data:', data.paymentOption); // This should show 'COD'
 
-//   // ✅ Create clean deliveryAddress with ONLY the required fields
-//   const sanitizedAddress: DeliveryAddress = {
-//     name: address.name,
-//     phone_number: address.phone_number,
-//     address_line_1: address.address_line_1,
-//     address_line_2: address.address_line_2,
-//     city_district: address.city_district,
-//     pincode: address.pincode,
-//     state: address.state
-//   };
+  // const confirmOrderHandler = async (data: BillingSummaryForm) => {
+  //   if (!currentCart || !address) {
+  //     console.error('Missing cart or address');
+  //     return;
+  //   }
 
-//   // ✅ Create complete payload matching the backend requirements
-//   const payload: CreateProductOrderPayload = {
-//     deliveryDate: null,
-//     deliveryAddress: sanitizedAddress,
-//     discountAmount: 0, // Set appropriate discount if any
-//     paymentMethod: data.paymentOption, // ✅ Use the payment option from form data
-//     items: currentCart.items.map((item) => ({
-//       medicineId: item.medicine.id,
-//       quantity: item.quantity,
-//     })),
-//     familyMemberIds: selectedFamilyMemberForOrder || [],
-//     prescription: orderSelectedPrescription?.length > 0 ? orderSelectedPrescription : undefined,
-//   };
+  //   console.log('💰 Payment method from form data:', data.paymentOption); // This should show 'COD'
 
-//   console.log('📦 Final order payload:', payload);
-//   console.log('🔍 Payment method in payload:', payload.paymentMethod); // This should be 'COD'
+  //   // ✅ Create clean deliveryAddress with ONLY the required fields
+  //   const sanitizedAddress: DeliveryAddress = {
+  //     name: address.name,
+  //     phone_number: address.phone_number,
+  //     address_line_1: address.address_line_1,
+  //     address_line_2: address.address_line_2,
+  //     city_district: address.city_district,
+  //     pincode: address.pincode,
+  //     state: address.state
+  //   };
 
-//   try {
-//     const order = await dispatch(createProductOrder(payload)).unwrap();
-//     console.log('✅ Order created successfully:', order);
-//      dispatch(clearCart());
+  //   // ✅ Create complete payload matching the backend requirements
+  //   const payload: CreateProductOrderPayload = {
+  //     deliveryDate: null,
+  //     deliveryAddress: sanitizedAddress,
+  //     discountAmount: 0, // Set appropriate discount if any
+  //     paymentMethod: data.paymentOption, // ✅ Use the payment option from form data
+  //     items: currentCart.items.map((item) => ({
+  //       medicineId: item.medicine.id,
+  //       quantity: item.quantity,
+  //     })),
+  //     familyMemberIds: selectedFamilyMemberForOrder || [],
+  //     prescription: orderSelectedPrescription?.length > 0 ? orderSelectedPrescription : undefined,
+  //   };
 
-//     if (data.paymentOption === 'COD') {
-//       console.log('🚚 COD selected - redirecting to orders page');
-//       router.push('/user/orders');
-//       return;
-//     }
+  //   console.log('📦 Final order payload:', payload);
+  //   console.log('🔍 Payment method in payload:', payload.paymentMethod); // This should be 'COD'
 
-//     // Online payment flow...
-//     const returnUrl = `${window.location.origin}/payment/success`;
-//     console.log('🌐 Initiating payment with returnUrl:', returnUrl);
-    
-//     const paymentData = await initiatePaymentApi(order.orderId, returnUrl);
-    
-//     if (paymentData?.html) {
-//       document.open();
-//       document.write(paymentData.html);
-//       document.close();
-//     } else {
-//       router.push('/payment/failed');
-//     }
-//   } catch (error) {
-//     console.error('💥 Order creation failed:', error);
-//     router.push('/payment/failed');
-//   }
-// };
-const confirmOrderHandler = async (data: BillingSummaryForm) => {
-  if (!currentCart || !address) {
-    console.error('Missing cart or address');
-    return;
-  }
+  //   try {
+  //     const order = await dispatch(createProductOrder(payload)).unwrap();
+  //     console.log('✅ Order created successfully:', order);
+  //      dispatch(clearCart());
 
-  console.log('💰 Payment method from form data:', data.paymentOption);
+  //     if (data.paymentOption === 'COD') {
+  //       console.log('🚚 COD selected - redirecting to orders page');
+  //       router.push('/user/orders');
+  //       return;
+  //     }
 
-  // ✅ Create clean deliveryAddress
-  const sanitizedAddress: DeliveryAddress = {
-    name: address.name,
-    phone_number: address.phone_number,
-    address_line_1: address.address_line_1,
-    address_line_2: address.address_line_2,
-    city_district: address.city_district,
-    pincode: address.pincode,
-    state: address.state
-  };
+  //     // Online payment flow...
+  //     const returnUrl = `${window.location.origin}/payment/success`;
+  //     console.log('🌐 Initiating payment with returnUrl:', returnUrl);
 
-  const payload: CreateProductOrderPayload = {
-    deliveryDate: null,
-    deliveryAddress: sanitizedAddress,
-    discountAmount: 0,
-    paymentMethod: data.paymentOption,
-    items: currentCart.items.map((item) => ({
-      medicineId: item.medicine.id,
-      quantity: item.quantity,
-    })),
-    familyMemberIds: selectedFamilyMemberForOrder || [],
-    prescription: orderSelectedPrescription?.length > 0 ? orderSelectedPrescription : undefined,
-  };
+  //     const paymentData = await initiatePaymentApi(order.orderId, returnUrl);
 
-  console.log('📦 Final order payload:', payload);
-
-   try {
-    const order = await dispatch(createProductOrder(payload)).unwrap();
-    console.log('✅ Order created successfully:', order);
-    
-    dispatch(clearCart());
-    dispatch(clearSelectedFamilyMemberForOrder());
-
-    if (data.paymentOption === 'COD') {
-      router.push('/user/orders');
+  //     if (paymentData?.html) {
+  //       document.open();
+  //       document.write(paymentData.html);
+  //       document.close();
+  //     } else {
+  //       router.push('/payment/failed');
+  //     }
+  //   } catch (error) {
+  //     console.error('💥 Order creation failed:', error);
+  //     router.push('/payment/failed');
+  //   }
+  // };
+  const confirmOrderHandler = async (data: BillingSummaryForm) => {
+    if (!currentCart || !address) {
+      console.error('Missing cart or address');
       return;
     }
 
-    const paymentUrl = `${process.env.NEXT_PUBLIC_API_BASE_URL}/payment/initiate?orderId=${order.orderId}`;
-    console.log('🔄 Opening payment gateway:', paymentUrl);
-    
-    // ✅ Open payment in new tab/window
-    window.open(paymentUrl, '_blank');
-   
-    
-    // Optional: Redirect to orders page or stay on current page
-    // router.push('/user/orders');
-    
-  } catch (error) {
-    console.error('💥 Order creation failed: eeeeeeeeeeeeeeeeeeeeee', error);
-    router.push('/payment/failed');
-  }
-};
+    console.log('💰 Payment method from form data:', data.paymentOption);
+
+    // ✅ Create clean deliveryAddress
+    const sanitizedAddress: DeliveryAddress = {
+      name: address.name,
+      phone_number: address.phone_number,
+      address_line_1: address.address_line_1,
+      address_line_2: address.address_line_2,
+      city_district: address.city_district,
+      pincode: address.pincode,
+      state: address.state
+    };
+
+    const payload: CreateProductOrderPayload = {
+      deliveryDate: null,
+      deliveryAddress: sanitizedAddress,
+      discountAmount: 0,
+      paymentMethod: data.paymentOption,
+      items: currentCart.items.map((item) => ({
+        medicineId: item.medicine.id,
+        quantity: item.quantity,
+      })),
+      familyMemberIds: selectedFamilyMemberForOrder || [],
+      prescription: orderSelectedPrescription?.length > 0 ? orderSelectedPrescription : undefined,
+    };
+
+    console.log('📦 Final order payload:', payload);
+
+    try {
+      const order = await dispatch(createProductOrder(payload)).unwrap();
+      console.log('✅ Order created successfully:', order);
+
+      dispatch(clearCart());
+      dispatch(clearSelectedFamilyMemberForOrder());
+
+      if (data.paymentOption === 'COD') {
+        router.push('/user/orders');
+        return;
+      }
+
+      const paymentUrl = `${process.env.NEXT_PUBLIC_API_BASE_URL}/payment/initiate?orderId=${order.orderId}`;
+      console.log('🔄 Opening payment gateway:', paymentUrl);
+
+      // ✅ Open payment in new tab/window
+      window.open(paymentUrl, '_blank');
+
+
+      // Optional: Redirect to orders page or stay on current page
+      // router.push('/user/orders');
+
+    } catch (error) {
+      console.error('💥 Order creation failed: eeeeeeeeeeeeeeeeeeeeee', error);
+      router.push('/payment/failed');
+    }
+  };
 
 
   if (loading)
@@ -179,6 +182,10 @@ const confirmOrderHandler = async (data: BillingSummaryForm) => {
   if (!carts || carts.length === 0) {
     return <div className="text-center py-10">Your cart is empty.</div>;
   }
+
+  const subTotal = Number(currentCart?.sub_total || 0);
+  const shipping = subTotal < (deliveryCharges?.min_purchase_amount) ? Number(deliveryCharges?.amount) : 0;
+  const total = subTotal + shipping;
 
   return (
     <div className="bg-gray-50">
@@ -226,7 +233,7 @@ const confirmOrderHandler = async (data: BillingSummaryForm) => {
 
             onSubmit={handleSubmit(confirmOrderHandler)}
 
-  
+
             className="bg-white px-4 py-6 sm:rounded-lg sm:px-6 lg:grid lg:grid-cols-12 lg:gap-x-8 lg:px-8 lg:py-4"
           >
             {/* 🏠 Address & Payment */}
@@ -284,11 +291,11 @@ const confirmOrderHandler = async (data: BillingSummaryForm) => {
             <dl className="mt-8 divide-y divide-gray-200 text-sm lg:col-span-5 lg:mt-0">
               <div className="flex items-center justify-between pb-4">
                 <dt className="text-gray-600">Subtotal</dt>
-                <dd className="font-medium text-gray-900">₹{Number(currentCart?.sub_total).toFixed(2)}</dd>
+                <dd className="font-medium text-gray-900">₹{subTotal.toFixed(2)}</dd>
               </div>
               <div className="flex items-center justify-between py-4">
                 <dt className="text-gray-600">Shipping</dt>
-                <dd className="font-medium text-gray-900">₹0.00</dd>
+                <dd className="font-medium text-gray-900">₹{shipping.toFixed(2)}</dd>
               </div>
               <div className="flex items-center justify-between py-4">
                 <dt className="text-gray-600">Tax</dt>
@@ -296,7 +303,7 @@ const confirmOrderHandler = async (data: BillingSummaryForm) => {
               </div>
               <div className="flex items-center justify-between pt-4">
                 <dt className="font-semibold text-gray-900">Order Total</dt>
-                <dd className="font-semibold text-primary">₹{Number(currentCart?.sub_total).toFixed(2)}</dd>
+                <dd className="font-semibold text-primary">₹{total.toFixed(2)}</dd>
               </div>
 
               {/* Confirm Order Button */}
