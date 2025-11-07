@@ -125,7 +125,7 @@ export default function PreviewPage() {
       address_line_2: address.address_line_2,
       city_district: address.city_district,
       pincode: address.pincode,
-      state: address.state
+      state: address.state,
     };
 
     const payload: CreateProductOrderPayload = {
@@ -150,10 +150,7 @@ export default function PreviewPage() {
       dispatch(clearCart());
       dispatch(clearSelectedFamilyMemberForOrder());
 
-      if (data.paymentOption === 'COD') {
-        router.push('/user/orders');
-        return;
-      }
+      router.push('/user/orders');
 
       const paymentUrl = `${process.env.NEXT_PUBLIC_API_BASE_URL}/payment/initiate?orderId=${order.orderId}`;
       console.log('🔄 Opening payment gateway:', paymentUrl);
