@@ -578,7 +578,7 @@ function Header() {
       <TopNavbar />
 
       {/* Mobile Header - Always visible search bar */}
-      <div className="w-full bg-white border-b border-gray-200 lg:hidden  sticky top-0 z-30">
+      <div className="w-full bg-white border-b border-gray-200 xl:hidden  sticky top-0 z-30">
         <header>
           <div className="flex items-center justify-between p-4">
             {/* Hamburger Menu Button */}
@@ -672,7 +672,7 @@ function Header() {
 
       {/* Mobile Menu - Slides in from side */}
       {isMenuOpen && (
-        <div className="fixed inset-0 z-50 bg-white lg:hidden  overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-white xl:hidden  overflow-y-auto">
           {/* Logo */}
           <Link href="/" className="flex justify-center pt-5">
             <Image src={logo} alt="Logo" className="h-8 w-auto cursor-pointer" />
@@ -734,7 +734,7 @@ function Header() {
       )}
 
       {/* Desktop Layout - Hidden on mobile */}
-      <div className="hidden lg:block sticky top-0 z-30">
+      <div className="hidden xl:block sticky top-0 z-30">
         <header>
           {/* Service Navbar */}
           <div className="w-full bg-white border-b border-gray-200">
@@ -753,8 +753,8 @@ function Header() {
                       <li
                         key={index}
                         className={`block text-sm sm:text-base px-2 sm:px-3 cursor-pointer rounded-sm transition-colors ${isActive
-                            ? "text-primary font-semibold "
-                            : "text-gray-900 hover:text-primary"
+                          ? "text-primary font-semibold "
+                          : "text-gray-900 hover:text-primary"
                           }`}
                       >
                         <Link
@@ -773,7 +773,7 @@ function Header() {
               </div>
 
               {/* Right Section - Order Now Button */}
-              <div className="hidden lg:flex">
+              <div className="hidden xl:flex">
                 {user ? (
                   <Link
                     href="/select-prescription"
@@ -795,7 +795,7 @@ function Header() {
 
           {/* MainNavbar*/}
           <div className="w-full border-b border-gray-200 bg-white text-black">
-            <div className="max-w-8xl mx-auto flex items-center justify-between gap-5 px-4 sm:px-6 lg:px-20 py-3 relative">
+            <div className="max-w-8xl mx-auto flex items-center justify-between gap-5 px-4 sm:px-6 xl:px-20 py-3 relative">
               {/* Left Section */}
               <div className="flex items-center gap-4">
                 <Link href="/">
@@ -867,7 +867,9 @@ function Header() {
       </div>
 
       {/* Desktop Categories Navbar */}
-      <BottomNavBarDesktop />
+      <div className="hidden xl:block">
+        <BottomNavBarDesktop />
+      </div>
     </>
   );
 }

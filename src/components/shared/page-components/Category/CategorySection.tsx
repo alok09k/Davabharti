@@ -111,7 +111,7 @@ const CategorySection = () => {
 
   return (
     <div className="py-12 bg-white sm:py-16 lg:py-20">
-      <div className="px-4 mx-auto max-w-8xl sm:px-6 lg:px-18">
+      <div className="px-4 mx-auto max-w-8xl sm:px-6 lg:px-8">
         <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">
           Shop by <span className="text-primary">Categories</span>
         </h2>
