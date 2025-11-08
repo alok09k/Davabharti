@@ -3,12 +3,22 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
-    "start": "next start",
-    "lint": "echo 'Skipping lint for now... ✅'",
-    "format": "prettier --write ."
-  },
+  "dev": "next dev --turbopack",
+  "build": "npm run update:version && next build --turbopack",
+  "start": "next start",
+  "lint": "echo 'Skipping lint for now... ✅'",
+  "format": "prettier --write .",
+
+  "update:version": "node ./scripts/update-version.js",
+
+  "version:major": "npm version major -m \"v%s: Major release 🚀\"",
+  "version:minor": "npm version minor -m \"v%s: Minor improvements ✨\"",
+  "version:bugfix": "npm version patch -m \"v%s: Bug fixes 🐞\"",
+  "version:release": "npm version prerelease --preid=beta -m \"v%s: Pre-release build 🧪\"",
+
+  "postversion": "npm run build && git add . && git commit -am \"chore: build for v$(node -p \\\"require('./package.json').version\\\")\" && git push && git push --tags && echo Build complete."
+}
+,
   "dependencies": {
     "@headlessui/react": "^2.2.9",
     "@heroicons/react": "^2.2.0",
@@ -41,6 +51,7 @@
     "redux-persist": "^6.0.0",
     "slick-carousel": "^1.8.1",
     "sonner": "^2.0.7",
+    "standard-version": "^9.5.0",
     "swiper": "^12.0.2",
     "tailwind-merge": "^3.3.1"
   },
