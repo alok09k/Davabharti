@@ -193,8 +193,9 @@
 //   );
 // }
 
+export const dynamic = 'force-dynamic';
 
-import dynamic from 'next/dynamic';
+import nextdynamic from 'next/dynamic';
 import React from 'react';
 
 // ✅ Keep these two static imports
@@ -202,17 +203,18 @@ import AboutUs from '@/components/shared/page-components/about-us/AboutUs';
 import ConsultationCards from '@/components/shared/page-components/ConsultationCards';
 
 // ✅ Dynamic imports (lazy-loaded only when needed)
-const DownloadAppSection = dynamic(() => import('@/components/shared/page-components/DownloadAppSection'));
-const FeatureCards = dynamic(() => import('@/components/shared/card/FeatureCards'));
-const FeatureSection = dynamic(() => import('@/components/shared/page-components/FeatureSection'));
-const HeroSection = dynamic(() => import('@/app/home/components/Hero/HeroSection'));
-const Section = dynamic(() => import('@/app/home/components/Section'));
-const ReferSection = dynamic(() => import('@/components/shared/page-components/ReferSection'));
-const WhyChooseUs = dynamic(() => import('@/components/shared/page-components/why-choose-us/WhyChooseus'));
-const Membership = dynamic(() => import('@/components/shared/page-components/Membership'));
-const BlogSection = dynamic(() => import('@/components/shared/page-components/BlogSection'));
-const CategorySection = dynamic(() => import('@/components/shared/page-components/Category/CategorySection'));
-const SectionTemp = dynamic(() => import('@/app/home/components/SectionTemp'));
+const DownloadAppSection = nextdynamic(() => import('@/components/shared/page-components/DownloadAppSection'));
+const FeatureCards = nextdynamic(() => import('@/components/shared/card/FeatureCards'));
+const FeatureSection = nextdynamic(() => import('@/components/shared/page-components/FeatureSection'));
+const HeroSection = nextdynamic(() => import('@/app/home/components/Hero/HeroSection'));
+const Section = nextdynamic(() => import('@/app/home/components/Section'));
+const ReferSection = nextdynamic(() => import('@/components/shared/page-components/ReferSection'));
+const WhyChooseUs = nextdynamic(() => import('@/components/shared/page-components/why-choose-us/WhyChooseus'));
+const Membership = nextdynamic(() => import('@/components/shared/page-components/Membership'));
+const BlogSection = nextdynamic(() => import('@/components/shared/page-components/BlogSection'));
+const CategorySection = nextdynamic(() => import('@/components/shared/page-components/Category/CategorySection'));
+const SectionTemp = nextdynamic(() => import('@/app/home/components/SectionTemp'));
+
 
 // ✅ Server-side functions and types
 import { fetchSectionsApi } from '@/features/sections/sectionsApi';

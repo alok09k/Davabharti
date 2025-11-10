@@ -160,7 +160,9 @@ const medicinesSlice = createSlice({
         if ((action.payload.offset ?? 0) === 0) {
           state.items = action.payload.items;
         } else {
-          state.items = [...state.items, ...action.payload.items];
+          const existingIds = new Set(state.items.map((i) => i.id));
+const newItems = action.payload.items.filter((i) => !existingIds.has(i.id));
+state.items = [...state.items, ...newItems];
         }
 
         state.total = action.payload.total;
