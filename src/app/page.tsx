@@ -199,7 +199,6 @@ import nextdynamic from 'next/dynamic';
 import React from 'react';
 
 // ✅ Keep these two static imports
-import AboutUs from '@/components/shared/page-components/about-us/AboutUs';
 import ConsultationCards from '@/components/shared/page-components/ConsultationCards';
 
 // ✅ Dynamic imports (lazy-loaded only when needed)
