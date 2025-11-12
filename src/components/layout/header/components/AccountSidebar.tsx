@@ -10,6 +10,7 @@ import {
   FaQuestionCircle,
   FaSignOutAlt,
   FaUserAlt,
+  FaPills,
 } from 'react-icons/fa';
 import { IoClose } from 'react-icons/io5';
 import Link from 'next/link';
@@ -45,7 +46,7 @@ export default function AccountSidebar() {
     router.replace('/');
     router.refresh();
   };
-  
+
   const handleNameClick = () => {
     router.push('/user');
     setOpen(false);
@@ -54,7 +55,7 @@ export default function AccountSidebar() {
   return (
     <>
       {/* 🧍 Trigger Button */}
-          <button
+      <button
         type="button"
         onClick={() => setOpen(true)}
         className="flex items-center justify-center text-gray-700 hover:text-blue-600 transition cursor-pointer"
@@ -137,6 +138,21 @@ export default function AccountSidebar() {
               onClick={() => setOpen(false)}
             >
               <FaClipboardList className="text-gray-500" /> Prescription
+            </Link>
+            <Link
+              href="/Inquiry/medicine-request/list"
+              className="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:bg-gray-100 transition"
+              onClick={() => setOpen(false)}
+            >
+              <FaPills className="text-gray-500" /> Medicine Request
+
+            </Link>
+            <Link
+              href="/Inquiry/query/list"
+              className="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:bg-gray-100 transition"
+              onClick={() => setOpen(false)}
+            >
+              <FaQuestionCircle className="text-gray-500" /> My Inquiry
             </Link>
           </div>
 

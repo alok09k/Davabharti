@@ -53,6 +53,7 @@ import { setShowReqMedicineModal } from '@/features/user-profile/userProfileSlic
 import { useAuthModal } from '@/hooks/useAuthModal';
 import { CiSquareMinus, CiSquarePlus } from "react-icons/ci";
 import ProfileAlertDialog from '@/components/shared/alert/ProfileAlert';
+import { createMedicineRequest } from '@/features/inquiry/inquiryThunks';
 
 const faqData = [
   {
@@ -153,6 +154,12 @@ const medicine = () => {
 
   const showReqMedicineModal = useAppSelector((state) => state.userProfile.showReqMedicineModal);
   console.log(medicine?.images)
+
+  const handleSubmitMedicineRequest = (data: any) => {
+    dispatch(createMedicineRequest(data))
+    setShowReqMedicineModal(false);
+  }
+
   if (loading) {
     return (
       <div className="text-center py-10">
@@ -395,7 +402,7 @@ const medicine = () => {
                 )}
 
                 {medicine?.expertAdvice && (
-                  <FeatureCard heading="Expert Advice" content={medicine.expertAdvice}  />
+                  <FeatureCard heading="Expert Advice" content={medicine.expertAdvice} />
                 )}
 
                 {medicine?.howItWorks && (
@@ -411,7 +418,7 @@ const medicine = () => {
         </main>
         {/* faq */}
         <Faq faqs={faqData} />
-        {showReqMedicineModal && <RequestMedicineModal name={medicine?.productName} />}
+        {showReqMedicineModal && <RequestMedicineModal name={medicine?.productName} onSubmit={handleSubmitMedicineRequest} />}
       </div>
     </>
   );
