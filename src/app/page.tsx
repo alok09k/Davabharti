@@ -214,6 +214,7 @@ const Membership = nextdynamic(() => import('@/components/shared/page-components
 const BlogSection = nextdynamic(() => import('@/components/shared/page-components/BlogSection'));
 const CategorySection = nextdynamic(() => import('@/components/shared/page-components/Category/CategorySection'));
 const SectionTemp = nextdynamic(() => import('@/app/home/components/SectionTemp'));
+const AboutDavaBharti = nextdynamic(() => import('@/components/shared/page-components/about-davabharti/AboutDavaBharti'));
 
 
 // ✅ Server-side functions and types
@@ -255,7 +256,7 @@ export default async function Home() {
           : parseInt(b.sequence as any) || Number.MAX_SAFE_INTEGER;
       return seqA - seqB;
     });
-console.log(sections)
+  console.log(sections)
   // Define the static sections in the order you want
   const staticSections = [
     <CategorySection key="category" />,
@@ -268,30 +269,30 @@ console.log(sections)
   return (
     <main>
       <HeroSection />
-      
-      {/* Interleave dynamic sections with static sections */}
-     {sections.map((section, index) => (
-  <React.Fragment key={section.id}>
-    {/* Render dynamic section conditionally */}
-    {section.imageUrl ? (
-      <SectionTemp
-        key={`temp-${section.id}`}
-        title={section.name}
-        products={mapMedicinesToProducts(section.medicines)}
-        seeAllFilter={section.see_all_filter ?? section.id}
-      />
-    ) : (
-      <Section
-        title={section.name}
-        products={mapMedicinesToProducts(section.medicines)}
-        seeAllFilter={section.see_all_filter ?? section.id}
-      />
-    )}
 
-    {/* Render corresponding static section if it exists */}
-    {staticSections[index] && staticSections[index]}
-  </React.Fragment>
-))}
+      {/* Interleave dynamic sections with static sections */}
+      {sections.map((section, index) => (
+        <React.Fragment key={section.id}>
+          {/* Render dynamic section conditionally */}
+          {section.imageUrl ? (
+            <SectionTemp
+              key={`temp-${section.id}`}
+              title={section.name}
+              products={mapMedicinesToProducts(section.medicines)}
+              seeAllFilter={section.see_all_filter ?? section.id}
+            />
+          ) : (
+            <Section
+              title={section.name}
+              products={mapMedicinesToProducts(section.medicines)}
+              seeAllFilter={section.see_all_filter ?? section.id}
+            />
+          )}
+
+          {/* Render corresponding static section if it exists */}
+          {staticSections[index] && staticSections[index]}
+        </React.Fragment>
+      ))}
       {/* Render remaining static sections if we have more static sections than dynamic ones */}
       {staticSections.slice(sections.length).map((section, index) => (
         <React.Fragment key={`remaining-${index}`}>
@@ -311,6 +312,7 @@ console.log(sections)
 
       {/* <AboutUs /> */}
       <WhyChooseUs />
+      <AboutDavaBharti />
       {/* <ReferSection />
       <BlogSection /> */}
       <DownloadAppSection />

@@ -6,7 +6,7 @@ import PlaceOrderButton from './components/PlaceOrderButton';
 
 function Page() {
   return (
-    <main className="md:min-h-[80dvh] flex flex-col md:flex-row items-center justify-center gap-6 px-6 py-6">
+    <main className="md:min-h-[80dvh] flex flex-col md:flex-row items-start justify-center gap-6 px-6 py-6">
       <section className="w-full md:w-[34dvw] md:min-h-[80dvh] border border-gray-300 shadow flex flex-col">
         {/* Header */}
         <div className="flex justify-between items-center px-8 py-4 border-b border-gray-200">
