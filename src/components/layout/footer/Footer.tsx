@@ -1,14 +1,15 @@
 // components/Footer.tsx
-import Link from 'next/link';
-import { FaFacebookF, FaInstagram, FaTwitter, FaLinkedinIn } from 'react-icons/fa';
-import googlePlay from '@/assets/google_play.png';
 import appStore from '@/assets/apple_store.png';
-import Image from 'next/image';
+import googlePlay from '@/assets/google_play.png';
 import logo from '@/assets/logo.png';
 import { Phone } from 'lucide-react';
 import { MdEmail } from 'react-icons/md';
 import { BiPhone } from 'react-icons/bi';
 import Version from '@/components/shared/version/Version';
+import Image from 'next/image';
+import Link from 'next/link';
+import { BiPhone } from 'react-icons/bi';
+import { MdEmail } from 'react-icons/md';
 
 const Icons = [googlePlay, appStore];
 
