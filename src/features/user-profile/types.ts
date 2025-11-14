@@ -213,6 +213,7 @@ export interface FamilyMember {
 
 // ✅ Prescription
 export interface Prescription {
+  id: string;
   imageUrl: string;
   uploadedAt: string;
 }

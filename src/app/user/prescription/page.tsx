@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import PrescriptionCard from '@/components/shared/card/PrescriptionCard';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { fetchPrescriptions } from '@/features/user-profile/userProfileThunks';
+import { deletePrescriptionById, fetchPrescriptions } from '@/features/user-profile/userProfileThunks';
 import { HiOutlineClipboardList } from 'react-icons/hi';
 
 export default function PrescriptionsPage() {
@@ -13,7 +13,10 @@ export default function PrescriptionsPage() {
   const isSelectionMode = searchParams.get('from') === 'select-prescription';
   const [selectedPrescriptions, setSelectedPrescriptions] = useState<string[]>([]);
 
-  const handleDelete = (id: string | number) => {};
+  const handleDelete = async (id: string | number) => {
+
+    await dispatch(deletePrescriptionById(id.toString()));
+  };
 
   const handleSelect = (id: string | number, image: string) => {
     if (isSelectionMode) {
@@ -43,9 +46,9 @@ export default function PrescriptionsPage() {
   }, []);
 
   const { prescriptions: rawPrescriptions, loading } = useAppSelector((state) => state.userProfile);
-  
+
   // Remove duplicate prescriptions based on imageUrl
-  const prescriptions = rawPrescriptions ? rawPrescriptions.filter((prescription, index, self) => 
+  const prescriptions = rawPrescriptions ? rawPrescriptions.filter((prescription, index, self) =>
     index === self.findIndex(p => p.imageUrl === prescription.imageUrl)
   ) : [];
 
@@ -124,10 +127,10 @@ export default function PrescriptionsPage() {
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
         {prescriptions.map((p, index) => (
-          <PrescriptionCard 
-            key={`prescription-${index}-${p.imageUrl}`} 
-            id={p.imageUrl} 
-            image={p.imageUrl} 
+          <PrescriptionCard
+            key={`prescription-${index}-${p.imageUrl}`}
+            id={p.id}
+            image={p.imageUrl}
             onDelete={handleDelete}
             selectionMode={isSelectionMode}
             onSelect={handleSelect}
