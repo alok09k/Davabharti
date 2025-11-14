@@ -5,6 +5,7 @@ import googlePlay from '@/assets/google_play.png';
 import appStore from '@/assets/apple_store.png';
 import Image from 'next/image';
 import logo from '@/assets/logo.png';
+import Version from '@/components/shared/version/Version';
 
 const Icons = [googlePlay, appStore];
 
@@ -182,6 +183,7 @@ const Footer = () => {
           </div>
         </div>
       </div>
+      <Version />
     </footer>
   );
 };

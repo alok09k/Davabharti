@@ -175,7 +175,7 @@ function BottomNavBarDesktop() {
   // Loading state
   if (loading) {
     return (
-      <div className="hidden lg:block bg-white border-b shadow-sm">
+      <div className="hidden xl:block bg-white border-b shadow-sm">
         <div className="mx-auto px-4">
           <div className="flex items-center justify-center space-x-8 py-4">
             {[...Array(9)].map((_, index) => (
