@@ -5,7 +5,7 @@ import { Pill, Stethoscope, ShieldCheck, PhoneCall } from 'lucide-react'; // tem
 const ConsultationCards = () => {
   const cards = [
     {
-      title: 'Get 20%* off on Medicines',
+      title: 'Get upto 20%* off on Medicines',
       desc: 'Upload your prescription and save instantly on medicines.',
       cta: 'UPLOAD NOW',
       href: '/select-prescription',
