@@ -193,7 +193,7 @@ export const uploadReturnProofApi = async (file: File): Promise<UploadProofRespo
   };
 };
 
-export const fetchDeliveryChargeApi = async (): Promise<Delivery[]> => {
+export const fetchDeliveryChargeApi = async (): Promise<Delivery> => {
   const { data } = await api.get<DeliveryResponse>(ENDPOINTS.DELIVERY.BASE);
   return data.data;
 };

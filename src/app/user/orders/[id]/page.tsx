@@ -4,7 +4,7 @@ import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { fetchOrderDetail, returnOrder } from '@/features/order/orderThunks';
+import { fetchDeliveryCharge, fetchOrderDetail, returnOrder } from '@/features/order/orderThunks';
 import { setIsRemarkOpen } from '@/features/user-profile/userProfileSlice';
 import { getFinalOrderStatus } from '@/utility/getFinalOrderStatus';
 import { setShowReturnDrawer } from '@/features/user-profile/userProfileSlice';
@@ -30,9 +30,10 @@ const OrderDetailPage = () => {
 
   useEffect(() => {
     if (id) dispatch(fetchOrderDetail(id as string));
+    if (id) dispatch(fetchDeliveryCharge());
   }, [id, dispatch]);
 
-  const { selectedOrder, loading } = useAppSelector((s) => s.order);
+  const { deliveryCharges, selectedOrder, loading } = useAppSelector((s) => s.order);
   const isRemarkOpen = useAppSelector((s) => s.userProfile.isRemarkOpen);
   const showReturnDrawer = useAppSelector((state) => state.userProfile.showReturnDrawer);
 
@@ -135,7 +136,7 @@ const OrderDetailPage = () => {
     !order?.returnStatus;
 
   const openCancel = () => dispatch(setIsRemarkOpen(true));
-
+  const shipping = order.totalAmount < (deliveryCharges?.min_purchase_amount!) ? Number(deliveryCharges?.amount) : 0;
   return (
     <div className="min-h-screen bg-neutral-50">
       {/* Top header + breadcrumbs */}
@@ -273,6 +274,10 @@ const OrderDetailPage = () => {
                   <td colSpan={4} className="py-3 text-right text-gray-600">Subtotal</td>
                   <td className="py-3 text-right font-medium">₹{Number(order.totalAmount).toFixed(2)}</td>
                 </tr>
+                <tr className="border-t">
+                  <td colSpan={4} className="py-3 text-right text-gray-600">Shipping</td>
+                  <td className="py-3 text-right font-medium">+₹{Number(shipping).toFixed(2)}</td>
+                </tr>
                 {/* <tr>
                   <td colSpan={4} className="py-3 text-right text-gray-600">VAT (0%)</td>
                   <td className="py-3 text-right font-medium">₹0.00</td>
@@ -317,6 +322,7 @@ const OrderDetailPage = () => {
             <div className="space-y-3">
               <SummaryRow label="Items Total" value={`₹${Number(order.totalAmount).toFixed(2)}`} />
               <SummaryRow label="Discount" value={`-₹${Number(order.discountAmount || 0).toFixed(2)}`} muted />
+              <SummaryRow label="Shipping" value={`+₹${Number(shipping || 0).toFixed(2)}`} muted />
               {/* <SummaryRow label="Delivery" value="FREE" /> */}
               <div className="border-t pt-3 mt-2">
                 <SummaryRow label={<span className="font-semibold text-gray-900">Total Amount</span>} value={<span className="text-primary font-bold">₹{Number(order.finalAmount).toFixed(2)}</span>} />

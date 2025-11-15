@@ -151,7 +151,7 @@ export const returnOrder = createAsyncThunk<
   }
 });
 
-export const fetchDeliveryCharge = createAsyncThunk<Delivery[], void, { rejectValue: string }>(
+export const fetchDeliveryCharge = createAsyncThunk<Delivery, void, { rejectValue: string }>(
   'common/delivery-charge',
   async (_, thunkAPI) => {
     try {
