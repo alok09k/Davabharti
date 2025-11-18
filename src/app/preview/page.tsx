@@ -159,8 +159,9 @@ export default function PreviewPage() {
       dispatch(clearCart());
       dispatch(clearSelectedFamilyMemberForOrder());
 
-      if (data.paymentOption === "COD") {
-        router.push("/user/orders");
+      if (data.paymentOption === 'COD') {
+        console.log('🚚 COD selected - redirecting to orders page');
+        router.push('/user/orders');
         return;
       }
 
