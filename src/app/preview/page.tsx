@@ -1,20 +1,19 @@
 'use client';
-import { useForm, Controller } from 'react-hook-form';
-import Link from 'next/link';
-import { useEffect } from 'react';
-import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { fetchCart } from '@/features/cart/cartThunks';
-import { createProductOrder, fetchDeliveryCharge } from '@/features/order/orderThunks';
-import { CartItem } from '@/features/cart/types';
 import PrescriptionSection from '@/components/shared/prescription-section/PrescriptionSection';
-import PreviewCard from './components/PreviewCard';
-import type { CreateProductOrderPayload, DeliveryAddress } from '@/features/order/types';
 import Loader from '@/components/ui/loader';
-import { GoArrowLeft } from "react-icons/go";
-import { useRouter } from 'next/navigation';
-import { initiatePaymentApi } from '@/features/order/orderApi';
 import { clearCart } from '@/features/cart/cartSlice';
+import { fetchCart } from '@/features/cart/cartThunks';
+import { CartItem } from '@/features/cart/types';
+import { createProductOrder, fetchDeliveryCharge } from '@/features/order/orderThunks';
+import type { CreateProductOrderPayload, DeliveryAddress } from '@/features/order/types';
 import { clearSelectedFamilyMemberForOrder } from '@/features/user-profile/userProfileSlice';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+import { Controller, useForm } from 'react-hook-form';
+import { GoArrowLeft } from "react-icons/go";
+import PreviewCard from './components/PreviewCard';
 
 interface BillingSummaryForm {
   paymentOption: 'Online' | 'COD'; // ⚠️ match API
@@ -150,7 +149,11 @@ export default function PreviewPage() {
       dispatch(clearCart());
       dispatch(clearSelectedFamilyMemberForOrder());
 
-      router.push('/user/orders');
+      if (data.paymentOption === 'COD') {
+        console.log('🚚 COD selected - redirecting to orders page');
+        router.push('/user/orders');
+        return;
+      }
 
       const paymentUrl = `${process.env.NEXT_PUBLIC_API_BASE_URL}/payment/initiate?orderId=${order.orderId}`;
       console.log('🔄 Opening payment gateway:', paymentUrl);
