@@ -61,17 +61,17 @@ export default function PrescriptionOrderPaymentPage() {
         console.log('🚚 COD order confirmed - redirecting to orders page');
         alert('COD order confirmed successfully!');
         router.push('/user/orders');
-        
+
       } else {
         // For Online payment, initiate payment gateway
         console.log('🌐 Initiating online payment for order:', id);
-        
+
         const paymentUrl = `${process.env.NEXT_PUBLIC_API_BASE_URL}/payment/initiate?orderId=${id}`;
         console.log('🔄 Payment gateway URL:', paymentUrl);
-        
+
         // Open payment in new tab
         const newWindow = window.open(paymentUrl, '_blank');
-        
+
         if (newWindow) {
           console.log('✅ Payment gateway opened in new tab');
           // Redirect to orders page after a short delay
@@ -118,13 +118,13 @@ export default function PrescriptionOrderPaymentPage() {
   // Use the same data structure handling as your order detail page
   const order = (selectedOrder as any).order ?? selectedOrder;
   const finalStatus = getFinalOrderStatus(order);
-  
+
   // Safe data access with fallbacks
   const orderNumber = order?.orderNo || 'N/A';
   const finalAmount = order?.finalAmount ? Number(order.finalAmount).toFixed(2) : '0.00';
   const rxStatus = order?.rxApprovalStatus ? order.rxApprovalStatus.replace(/_/g, ' ') : 'N/A';
   const rxStatusColor = order?.rxApprovalStatus === 'APPROVED' ? 'text-green-600' : 'text-orange-600';
-  
+
   const deliveryAddress = order?.deliveryAddress;
   const lineItems = order?.lineItems || [];
 
@@ -132,7 +132,10 @@ export default function PrescriptionOrderPaymentPage() {
   const canCancel =
     order?.orderStatus !== 'CANCELLED_BY_CUSTOMER' &&
     order?.deliveryStatus !== 'DELIVERED' &&
-    order?.deliveryStatus !== 'RETURNED';
+    order?.deliveryStatus !== 'RETURNED' &&
+    order?.rxApprovalStatus !== 'REJECTED' &&
+    order?.vendorApprovalStatus !== 'DECLINED'
+    ;
 
   const statusTagClass = (status: string) => {
     switch (status) {
@@ -205,7 +208,7 @@ export default function PrescriptionOrderPaymentPage() {
         {/* Order Summary */}
         <div className="mt-6 bg-white rounded-lg shadow-sm p-6">
           <h2 className="text-xl font-semibold text-gray-900 mb-4">Order Summary</h2>
-          
+
           <div className="space-y-3">
             <div className="flex justify-between">
               <span className="text-gray-600">Order Number:</span>
@@ -284,7 +287,7 @@ export default function PrescriptionOrderPaymentPage() {
         <div className="mt-6 bg-white rounded-lg shadow-sm p-6">
           <form onSubmit={handleSubmit(confirmPaymentHandler)}>
             <h2 className="text-xl font-semibold text-gray-900 mb-4">Select Payment Method</h2>
-            
+
             <Controller
               name="paymentOption"
               control={control}
@@ -305,7 +308,7 @@ export default function PrescriptionOrderPaymentPage() {
                       </p>
                     </div>
                   </label>
-                  
+
                   <label className="flex items-center gap-3 p-4 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
                     <input
                       type="radio"
@@ -328,7 +331,7 @@ export default function PrescriptionOrderPaymentPage() {
             {/* Payment Flow Explanation */}
             <div className="mt-4 p-4 bg-blue-50 rounded-lg">
               <p className="text-sm text-blue-700">
-                {selectedPayment === 'COD' 
+                {selectedPayment === 'COD'
                   ? 'Your order will be confirmed and our team will contact you for delivery.'
                   : 'You will be redirected to our secure payment gateway to complete your transaction.'
                 }
