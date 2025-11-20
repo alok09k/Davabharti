@@ -108,6 +108,7 @@ export default function PreviewPage() {
   //     router.push('/payment/failed');
   //   }
   // };
+
   const confirmOrderHandler = async (data: BillingSummaryForm) => {
     if (!currentCart || !address) {
       console.error('Missing cart or address');
@@ -116,7 +117,13 @@ export default function PreviewPage() {
 
     console.log('💰 Payment method from form data:', data.paymentOption);
 
-    // ✅ Create clean deliveryAddress
+    // STEP 1️⃣ – Immediately open a blank window (Safari allows this)
+    let payWindow: Window | null = null;
+    if (data.paymentOption !== "COD") {
+      payWindow = window.open("", "_blank"); // EMPTY POPUP CREATED ON USER CLICK
+    }
+
+    // Prepare address
     const sanitizedAddress: DeliveryAddress = {
       name: address.name,
       phone_number: address.phone_number,
@@ -137,39 +144,44 @@ export default function PreviewPage() {
         quantity: item.quantity,
       })),
       familyMemberIds: selectedFamilyMemberForOrder || [],
-      prescription: orderSelectedPrescription?.length > 0 ? orderSelectedPrescription : undefined,
+      prescription:
+        orderSelectedPrescription?.length > 0
+          ? orderSelectedPrescription
+          : undefined,
     };
 
-    console.log('📦 Final order payload:', payload);
+    console.log("📦 Final order payload:", payload);
 
     try {
       const order = await dispatch(createProductOrder(payload)).unwrap();
-      console.log('✅ Order created successfully:', order);
+      console.log("✅ Order created successfully:", order);
 
       dispatch(clearCart());
       dispatch(clearSelectedFamilyMemberForOrder());
 
-      if (data.paymentOption === 'COD') {
-        console.log('🚚 COD selected - redirecting to orders page');
-        router.push('/user/orders');
+      if (data.paymentOption === "COD") {
+        router.push("/user/orders");
         return;
       }
 
+      // STEP 2️⃣ – Redirect the already-opened popup to payment URL
       const paymentUrl = `${process.env.NEXT_PUBLIC_API_BASE_URL}/payment/initiate?orderId=${order.orderId}`;
-      console.log('🔄 Opening payment gateway:', paymentUrl);
 
-      // ✅ Open payment in new tab/window
-      window.open(paymentUrl, '_blank');
+      console.log("🔄 Opening payment gateway:", paymentUrl);
 
-
-      // Optional: Redirect to orders page or stay on current page
-      // router.push('/user/orders');
+      if (payWindow) {
+        payWindow.location.href = paymentUrl;  // SAFARI-SAFE REDIRECT
+      }
 
     } catch (error) {
-      console.error('💥 Order creation failed: eeeeeeeeeeeeeeeeeeeeee', error);
-      router.push('/payment/failed');
+      console.error("💥 Order creation failed:", error);
+
+      if (payWindow) payWindow.close();
+
+      router.push("/payment/failed");
     }
   };
+
 
 
   if (loading)
