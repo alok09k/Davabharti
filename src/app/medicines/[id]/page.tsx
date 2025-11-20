@@ -273,7 +273,7 @@ const medicine = () => {
                       <Image src={rx} alt="Rx" className="w-4 h-4" />
                     </div>
                     <span className="text-gray-700 font-semibold text-sm bg-gray-100 px-2 rounded-lg">
-                      Supplements
+                      required
                     </span>
                   </div>
                 )}
