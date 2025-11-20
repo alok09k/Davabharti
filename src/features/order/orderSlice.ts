@@ -9,13 +9,13 @@ import {
   returnOrder,
   fetchDeliveryCharge,
 } from './orderThunks';
-import type { OrderSummary, OrderDetail,Delivery } from './types';
+import type { OrderSummary, OrderDetail, Delivery } from './types';
 import { Toast } from '@/components/ui/toast';
 
 interface OrderState {
   orders: OrderSummary[];
   selectedOrder?: OrderDetail | null;
-  deliveryCharges: Delivery[];
+  deliveryCharges: Delivery | null;
   loading: boolean;
   error?: string;
   successMessage?: string;
@@ -24,7 +24,7 @@ interface OrderState {
 const initialState: OrderState = {
   orders: [],
   selectedOrder: null,
-  deliveryCharges: [],
+  deliveryCharges: null,
   loading: false,
 };
 
@@ -145,17 +145,17 @@ const orderSlice = createSlice({
         Toast(errorMessage);
         state.error = errorMessage;
       })
-       .addCase(fetchDeliveryCharge.pending, (state) => {
+      .addCase(fetchDeliveryCharge.pending, (state) => {
         state.loading = true;
       })
-        .addCase(fetchDeliveryCharge.fulfilled, (state, action) => {
-          state.loading = false;
-          state.deliveryCharges = action.payload;
-        })
-        .addCase(fetchDeliveryCharge.rejected, (state, action) => {
-          state.loading = false;
-          state.error = action.payload;
-        })
+      .addCase(fetchDeliveryCharge.fulfilled, (state, action) => {
+        state.loading = false;
+        state.deliveryCharges = action.payload;
+      })
+      .addCase(fetchDeliveryCharge.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
   },
 });
 

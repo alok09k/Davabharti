@@ -58,14 +58,24 @@ import { ENDPOINTS } from '@/constants/endpoints';
 export interface FetchMedicinesParams {
   limit?: number;
   offset?: number;
+
   search_term?: string;
-  categoryIds?: string;
-  subCategoryIds?: string;
+
+  /** Old filters (IDs) */
+  categoryIds?: string;       // "1,2,3"
+  subCategoryIds?: string;    // "10,11"
+
+  /** New filters (Names) */
+  categoryNames?: string;     // "Baby Care,Diabetes"
+  subCategoryNames?: string;  // "Pain Relief,Ayurvedic"
+
   brand?: string;
   form?: string;
   condition?: string;
-  column?: string; // Add this for sorting column
-  order_by?: 'ASC' | 'DESC'; // Add this for sorting order
+
+  /** Sorting */
+  column?: string;
+  order_by?: 'ASC' | 'DESC';
 }
 
 // ✅ Fetch list of medicines

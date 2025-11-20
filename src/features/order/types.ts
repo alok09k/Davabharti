@@ -164,7 +164,7 @@ export interface Delivery {
 }
 
 export interface DeliveryResponse {
-  data: Delivery[];
+  data: Delivery;
   status: string;
   message: string;
   errors: any;

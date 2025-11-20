@@ -53,6 +53,7 @@ import { setShowReqMedicineModal } from '@/features/user-profile/userProfileSlic
 import { useAuthModal } from '@/hooks/useAuthModal';
 import { CiSquareMinus, CiSquarePlus } from "react-icons/ci";
 import ProfileAlertDialog from '@/components/shared/alert/ProfileAlert';
+import { createMedicineRequest } from '@/features/inquiry/inquiryThunks';
 
 const faqData = [
   {
@@ -87,6 +88,7 @@ const medicine = () => {
   const router = useRouter();
   const { openLogin } = useAuthModal();
   const { user } = useAppSelector((state) => state.userProfile);
+  const { user: authUser } = useAppSelector((state) => state.auth);
   const [showProfileDialog, setShowProfileDialog] = useState(false);
   //   useEffect(() => {
   //     if (id) {
@@ -153,6 +155,12 @@ const medicine = () => {
 
   const showReqMedicineModal = useAppSelector((state) => state.userProfile.showReqMedicineModal);
   console.log(medicine?.images)
+
+  const handleSubmitMedicineRequest = (data: any) => {
+    dispatch(createMedicineRequest(data))
+    setShowReqMedicineModal(false);
+  }
+
   if (loading) {
     return (
       <div className="text-center py-10">
@@ -319,8 +327,8 @@ const medicine = () => {
                 </div>
               </div> */}
 
-                <div className="mt-3 line-clamp-3">
-                  <h3 className="sr-only">packaging</h3>
+                <div className="mt-3 line-clamp-3 flex items-center justify-start gap-2">
+                  <h3 className="font-semibold">packaging</h3>
                   <div className="space-y-6 text-base text-gray-700" />
                   {medicine?.packagingSize}
                 </div>
@@ -369,15 +377,16 @@ const medicine = () => {
                       <div>
                         <p className="text-sm font-semibold text-amber-900">Out of stock</p>
                         <p className="mt-1 text-sm text-amber-800">
-                          This item is currently unavailable. You can request it and we’ll notify you
-                          when it’s available.
+                          {authUser == null ? "Please login to request medicine" : "This item is currently unavailable. You can request it and we’ll notify youwhen it’s available."}
                         </p>
                       </div>
 
                       <button
                         type="button"
-                        onClick={() => dispatch(setShowReqMedicineModal(true))}
-                        className="shrink-0 rounded-lg bg-primary px-3.5 py-2 text-sm font-medium text-white  focus:outline-none focus:ring focus:ring-blue-300 cursor-pointer"
+
+                        // disabled={authUser == null}
+                        onClick={() => authUser == null ? openLogin() : dispatch(setShowReqMedicineModal(true))}
+                        className="disabled:opacity-55 shrink-0 rounded-lg bg-primary px-3.5 py-2 text-sm font-medium text-white  focus:outline-none focus:ring focus:ring-blue-300 cursor-pointer"
                       >
                         Request medicine
                       </button>
@@ -395,7 +404,7 @@ const medicine = () => {
                 )}
 
                 {medicine?.expertAdvice && (
-                  <FeatureCard heading="Expert Advice" content={medicine.expertAdvice}  />
+                  <FeatureCard heading="Expert Advice" content={medicine.expertAdvice} />
                 )}
 
                 {medicine?.howItWorks && (
@@ -411,7 +420,7 @@ const medicine = () => {
         </main>
         {/* faq */}
         <Faq faqs={faqData} />
-        {showReqMedicineModal && <RequestMedicineModal name={medicine?.productName} />}
+        {showReqMedicineModal && <RequestMedicineModal name={medicine?.productName} onSubmit={handleSubmitMedicineRequest} />}
       </div>
     </>
   );

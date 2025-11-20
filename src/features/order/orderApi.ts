@@ -23,9 +23,9 @@ export const createProductOrderApi = async (
   payload: CreateProductOrderPayload
 ): Promise<{ orderId: string; message: string; status: string }> => {
   console.log('📤 Sending order creation request:', payload);
-  
+
   const response = await api.post(ENDPOINTS.ORDER.CREATE_PRODUCT, payload);
-  
+
   console.log('📥 Order creation response:', response.data);
   console.log('📥 Full response:', response);
 
@@ -49,20 +49,20 @@ export const initiatePaymentApi = async (orderId: string): Promise<{ redirectUrl
   try {
     console.log('Calling payment initiate API with orderId:', orderId);
     localStorage.setItem(`order`, JSON.stringify(orderId));
-    
+
     const response = await axios.get(
       `${process.env.NEXT_PUBLIC_API_BASE_URL}/payment/initiate?orderId=${orderId}`
     );
-    
+
     console.log('Payment API response:', response.data);
-    
+
     // Backend should return the payment gateway URL
     if (response.data.redirectUrl) {
       return { redirectUrl: response.data.redirectUrl };
     }
-    
+
     throw new Error('No redirect URL in response');
-    
+
   } catch (error) {
     console.error('Payment initiation API error:', error);
     throw error;
@@ -82,16 +82,16 @@ export const createPrescriptionOrderApi = async (
 };
 
 export const updatePrescriptionOrderPaymentApi = async (
-  orderId: string, 
+  orderId: string,
   paymentMethod: 'Online' | 'COD'
 ): Promise<{ message: string; status: string }> => {
   console.log('🔄 Updating prescription order payment method:', { orderId, paymentMethod });
-  
+
   const response = await api.patch(
     `${ENDPOINTS.ORDER.BASE}/prescription/${orderId}`,
     { paymentMethod }
   );
-  
+
   console.log('📥 Payment method update response:', response.data);
 
   if (response.data && response.data.status === 'success') {
@@ -107,10 +107,13 @@ export const updatePrescriptionOrderPaymentApi = async (
 
 
 // ✅ Get customer’s all orders
-export const fetchOrdersApi = async (): Promise<OrderSummary[]> => {
-  const { data } = await api.get<OrderListResponse>(ENDPOINTS.ORDER.BASE);
+export const fetchOrdersApi = async (queryString?: string): Promise<OrderSummary[]> => {
+  const url = queryString ? `${ENDPOINTS.ORDER.BASE}?${queryString}` : ENDPOINTS.ORDER.BASE;
+
+  const { data } = await api.get<OrderListResponse>(url);
   return data.data.orders;
 };
+
 
 // ✅ Get single order details
 export const fetchOrderDetailApi = async (id: string): Promise<OrderDetail> => {
@@ -190,7 +193,7 @@ export const uploadReturnProofApi = async (file: File): Promise<UploadProofRespo
   };
 };
 
-export const fetchDeliveryChargeApi = async (): Promise<Delivery[]> => {
+export const fetchDeliveryChargeApi = async (): Promise<Delivery> => {
   const { data } = await api.get<DeliveryResponse>(ENDPOINTS.DELIVERY.BASE);
   return data.data;
 };

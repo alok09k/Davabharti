@@ -14,21 +14,21 @@ interface PrescriptionCardProps {
   isSelected?: boolean;
 }
 
-export default function PrescriptionCard({ 
-  id, 
-  image, 
-  onDelete, 
-  fileType, 
-  selectionMode = false, 
-  onSelect, 
-  isSelected = false 
+export default function PrescriptionCard({
+  id,
+  image,
+  onDelete,
+  fileType,
+  selectionMode = false,
+  onSelect,
+  isSelected = false
 }: PrescriptionCardProps) {
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
-  
+
   // Auto-detect file type if not provided
   const detectedFileType = fileType || (image.toLowerCase().includes('.pdf') ? 'pdf' : 'image');
   const isPdf = detectedFileType === 'pdf';
-  
+
   // Handle download functionality
   const handleDownload = async () => {
     try {
@@ -46,14 +46,14 @@ export default function PrescriptionCard({
       console.error('Download failed:', error);
     }
   };
-  
+
   // Handle card click - selection mode or normal behavior
   const handleCardClick = () => {
     if (selectionMode && onSelect) {
       onSelect(id, image);
       return;
     }
-    
+
     if (isPdf) {
       handleDownload();
       // Also open in new tab
@@ -67,13 +67,12 @@ export default function PrescriptionCard({
     <>
       {/* --- Thumbnail Card --- */}
       <div
-        className={`relative group bg-white border rounded-lg overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer ${
-          selectionMode 
-            ? isSelected 
-              ? 'border-blue-500 border-2 ring-2 ring-blue-200' 
+        className={`relative group bg-white border rounded-lg overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer ${selectionMode
+            ? isSelected
+              ? 'border-blue-500 border-2 ring-2 ring-blue-200'
               : 'border-gray-200 hover:border-blue-300'
             : 'border-gray-200'
-        }`}
+          }`}
         onClick={handleCardClick}
       >
         {isPdf ? (
@@ -115,8 +114,8 @@ export default function PrescriptionCard({
               <FiDownload className="w-4 h-4" />
             </button>
           )}
-          
-          {/* Delete Button (Desktop)
+
+          {/* Delete Button (Desktop) */}
           {!selectionMode && (
             <button
               onClick={(e) => {
@@ -127,7 +126,7 @@ export default function PrescriptionCard({
             >
               <FiTrash2 className="w-4 h-4" />
             </button>
-          )} */}
+          )}
         </div>
 
         {/* Always visible on mobile */}
@@ -144,7 +143,7 @@ export default function PrescriptionCard({
               <FiDownload className="w-4 h-4" />
             </button>
           )}
-          
+
           {/* Delete Button (Mobile) */}
           {!selectionMode && (
             <button

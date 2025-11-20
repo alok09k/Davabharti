@@ -722,13 +722,42 @@ import { GiMedicines } from "react-icons/gi";
 
 const LIMIT = 20;
 
+// Map category ID → name
+const categoryIdToName = (id: string, categories: any[]) =>
+  categories.find((c) => c.id === id)?.name || null;
+
+// Map subCategory ID → name
+const subCategoryIdToName = (id: string, categories: any[]) => {
+  for (const c of categories) {
+    const sub = c.subcategories?.find((s: any) => s.id === id);
+    if (sub) return sub.name;
+  }
+  return null;
+};
+
 /**
- * Utility: Build query params to send to backend from filters
+ * Utility: Build query params (for backend) from filters
+ * -> we send only categoryNames & subCategoryNames (comma separated)
  */
-const buildFilterParams = (filters: AppliedFilters, sort: SortOption | null = null) => {
+const buildFilterParams = (
+  filters: AppliedFilters,
+  sort: SortOption | null = null,
+  categories: any[] = []
+) => {
+  const categoryIds = filters['category'] || [];
+  const subCategoryIds = filters['subCategory'] || [];
+
+  const categoryNamesArr = categoryIds
+    .map((id) => categoryIdToName(id, categories))
+    .filter(Boolean) as string[];
+
+  const subCategoryNamesArr = subCategoryIds
+    .map((id) => subCategoryIdToName(id, categories))
+    .filter(Boolean) as string[];
+
   return {
-    categoryIds: filters['category']?.join(',') || undefined,
-    subCategoryIds: filters['subCategory']?.join(',') || undefined,
+    categoryNames: categoryNamesArr.length ? categoryNamesArr.join(',') : undefined,
+    subCategoryNames: subCategoryNamesArr.length ? subCategoryNamesArr.join(',') : undefined,
     brand: filters['brand']?.join(',') || undefined,
     condition: filters['condition']?.join(',') || undefined,
     form: filters['form']?.join(',') || undefined,
@@ -738,18 +767,53 @@ const buildFilterParams = (filters: AppliedFilters, sort: SortOption | null = nu
 };
 
 /**
- * Parse AppliedFilters from URLSearchParams
+ * Parse AppliedFilters (IDs) from URLSearchParams (names)
  */
-const parseFiltersFromSearchParams = (searchParams: URLSearchParams): AppliedFilters => {
+const parseFiltersFromSearchParams = (
+  searchParams: URLSearchParams,
+  categories: any[]
+): AppliedFilters => {
   const out: AppliedFilters = {};
-  const keys = ['categoryIds', 'subCategoryIds', 'brand', 'condition', 'form'];
-  keys.forEach((k) => {
-    const val = searchParams.get(k);
-    if (val) {
-      const mapTo = k === 'categoryIds' ? 'category' : k === 'subCategoryIds' ? 'subCategory' : k;
-      out[mapTo] = val.split(',').filter(Boolean);
-    }
-  });
+
+  // categoryNames from URL
+  const catNames = searchParams.get('categoryNames');
+  if (catNames) {
+    const namesArr = catNames.split(',').map((n) => n.trim()).filter(Boolean);
+    const ids = namesArr
+      .map((name) => categories.find((c) => c.name === name)?.id)
+      .filter(Boolean) as string[];
+    if (ids.length) out['category'] = ids;
+  }
+
+  // subCategoryNames from URL
+  const subCatNames = searchParams.get('subCategoryNames');
+  if (subCatNames) {
+    const namesArr = subCatNames.split(',').map((n) => n.trim()).filter(Boolean);
+    const ids: string[] = [];
+
+    namesArr.forEach((name) => {
+      for (const c of categories) {
+        const sub = c.subcategories?.find((s: any) => s.name === name);
+        if (sub) {
+          ids.push(sub.id);
+          break;
+        }
+      }
+    });
+
+    if (ids.length) out['subCategory'] = ids;
+  }
+
+  // brand / condition / form remain plain strings
+  const brand = searchParams.get('brand');
+  if (brand) out['brand'] = brand.split(',').filter(Boolean);
+
+  const condition = searchParams.get('condition');
+  if (condition) out['condition'] = condition.split(',').filter(Boolean);
+
+  const form = searchParams.get('form');
+  if (form) out['form'] = form.split(',').filter(Boolean);
+
   return out;
 };
 
@@ -770,7 +834,9 @@ const Medicines = () => {
   const searchParamsHook = useSearchParams();
 
   const { items: medicines, loading, error, total } = useAppSelector((s) => s.medicines);
-  const { items: categories, loading: categoriesLoading } = useAppSelector((s) => s.categories);
+  const { items: categories, loading: categoriesLoading } = useAppSelector(
+    (s) => s.categories
+  );
 
   // page state
   const [page, setPage] = useState(0);
@@ -783,145 +849,132 @@ const Medicines = () => {
 
   // sort & misc
   const [selectedSort, setSelectedSort] = useState<SortOption>(sortOptions[0]);
-  const [initializing, setInitializing] = useState(true); // while we parse URL & categories
+  const [initializing, setInitializing] = useState(true);
   const [showScroll, setShowScroll] = useState(false);
 
-  // refs to avoid loops
   const lastAppliedFromUrlRef = useRef<string | null>(null);
-  const ignoreNextSearchParamsEffect = useRef(false);
 
-  // Keep URLSearchParams as a stable object
-  const searchParams = typeof window !== 'undefined' ? new URLSearchParams(searchParamsHook?.toString() ?? '') : new URLSearchParams();
+  const searchParams =
+    typeof window !== 'undefined'
+      ? new URLSearchParams(searchParamsHook?.toString() ?? '')
+      : new URLSearchParams();
 
-  // ----------------- Fetch categories on mount -----------------
+  // Fetch categories
   useEffect(() => {
     if (categories.length === 0 && !categoriesLoading) {
       dispatch(fetchCategories());
     }
   }, [categories.length, categoriesLoading, dispatch]);
 
-  // ----------------- INITIALIZE from URL -----------------
-  // This effect runs when either the search params or categories change.
-  // It waits for categories to be available if subCategoryIds are present because we may need to map parent categories.
+  // INITIALIZE from URL (names → IDs)
   useEffect(() => {
-    // parse from search params
-    const urlFilters = parseFiltersFromSearchParams(searchParams);
+    // Wait for categories if URL has categoryNames / subCategoryNames
+    const hasNameFilters =
+      searchParams.get('categoryNames') || searchParams.get('subCategoryNames');
+
+    if (hasNameFilters && categories.length === 0) {
+      return;
+    }
+
+    const urlFilters = parseFiltersFromSearchParams(searchParams, categories);
     const urlKey = JSON.stringify(urlFilters);
 
-    // If we've already initialized from the same URL, skip
     if (lastAppliedFromUrlRef.current === urlKey && !initializing) {
       return;
     }
 
-    // If subCategory present but categories not loaded yet -> wait
-    if (urlFilters['subCategory'] && urlFilters['subCategory'].length > 0 && categories.length === 0) {
-      // wait for categories to load
-      return;
-    }
-
-    // If subCategory present and category missing, map parents
-    if ((urlFilters['subCategory']?.length ?? 0) > 0 && !urlFilters['category'] && categories.length > 0) {
-      const parentCategories = new Set<string>();
-      urlFilters['subCategory']!.forEach((subId) => {
-        const parent = categories.find((c) => c.subcategories?.some((s) => s.id === subId));
-        if (parent) parentCategories.add(parent.id);
-      });
-      if (parentCategories.size > 0) {
-        urlFilters['category'] = Array.from(parentCategories);
-      }
-    }
-
-    // mark initialization in progress
     setInitializing(true);
 
-    // clear existing medicines to avoid showing stale data
     dispatch(clearMedicines());
 
-    // set filters in state
     setAppliedFilters(urlFilters);
-    // also set temp filters so filter UI shows same
     setTempFilters(urlFilters);
 
-    // fetch with those filters
     dispatch(
       fetchMedicines({
         limit: LIMIT,
         offset: 0,
-        ...buildFilterParams(urlFilters, selectedSort),
+        ...buildFilterParams(urlFilters, selectedSort, categories),
       })
     );
 
-    // update refs
     lastAppliedFromUrlRef.current = urlKey;
-    // prevent immediate effect loops
-    ignoreNextSearchParamsEffect.current = true;
-
-    // done initializing
     setInitializing(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParamsHook?.toString(), categories.length, dispatch]); // using the hook string avoids URLSearchParams identity issues
+  }, [searchParamsHook?.toString(), categories, dispatch]);
 
-  // ----------------- FETCH when appliedFilters or sort change (user action) -----------------
-  // This effect runs when user changes filters or sort (and not during the initial URL processing).
+  // FETCH when filters / sort change
   useEffect(() => {
     if (initializing) return;
 
-    // fetch medicines according to current appliedFilters & sort
     setPage(0);
+
     dispatch(
       fetchMedicines({
         limit: LIMIT,
         offset: 0,
-        ...buildFilterParams(appliedFilters, selectedSort),
+        ...buildFilterParams(appliedFilters, selectedSort, categories),
       })
     );
 
-    // Update the URL to reflect current filters (shallow replace)
-    // Build query string from appliedFilters
+    // Update URL with NAMES
     const params = new URLSearchParams();
-    if (appliedFilters['category'] && appliedFilters['category'].length > 0) {
-      params.set('categoryIds', appliedFilters['category'].join(','));
+
+    const categoryIds = appliedFilters['category'] || [];
+    const subCategoryIds = appliedFilters['subCategory'] || [];
+
+    const categoryNamesArr = categoryIds
+      .map((id) => categoryIdToName(id, categories))
+      .filter(Boolean) as string[];
+
+    const subCategoryNamesArr = subCategoryIds
+      .map((id) => subCategoryIdToName(id, categories))
+      .filter(Boolean) as string[];
+
+    if (categoryNamesArr.length) {
+      params.set('categoryNames', categoryNamesArr.join(','));
     }
-    if (appliedFilters['subCategory'] && appliedFilters['subCategory'].length > 0) {
-      params.set('subCategoryIds', appliedFilters['subCategory'].join(','));
+    if (subCategoryNamesArr.length) {
+      params.set('subCategoryNames', subCategoryNamesArr.join(','));
     }
     if (appliedFilters['brand'] && appliedFilters['brand'].length > 0) {
       params.set('brand', appliedFilters['brand'].join(','));
     }
-    // add sort if needed (optional)
+    if (appliedFilters['condition'] && appliedFilters['condition'].length > 0) {
+      params.set('condition', appliedFilters['condition'].join(','));
+    }
+    if (appliedFilters['form'] && appliedFilters['form'].length > 0) {
+      params.set('form', appliedFilters['form'].join(','));
+    }
+
     if (selectedSort?.column) {
       params.set('column', selectedSort.column);
       params.set('order_by', selectedSort.order);
     }
 
-    // Prevent rewriting the same URL repeatedly
     const newSearch = params.toString();
     if (newSearch !== (searchParamsHook?.toString() ?? '')) {
-      // shallow replace to avoid full navigation
       router.replace(`/medicines${newSearch ? `?${newSearch}` : ''}`, { scroll: false });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [appliedFilters, selectedSort, initializing, dispatch]);
+  }, [appliedFilters, selectedSort, initializing, dispatch, categories]);
 
-  // ----------------- Load More -----------------
+  // Load more
   const handleLoadMore = () => {
     const next = page + 1;
     setPage(next);
     dispatch(
       fetchMedicines({
         limit: LIMIT,
-        offset: next ,
-        ...buildFilterParams(appliedFilters, selectedSort),
+        offset: next,
+        ...buildFilterParams(appliedFilters, selectedSort, categories),
       })
     );
   };
 
-  // ----------------- Sort handler -----------------
   const handleSortChange = (s: SortOption) => setSelectedSort(s);
 
-  // ----------------- Filter apply / remove helpers -----------------
   const applyFilters = (filters: AppliedFilters) => {
-    // When user applies from the Filter UI
     if (isFiltersEqual(filters, appliedFilters)) return;
     setAppliedFilters(filters);
     setTempFilters(filters);
@@ -938,14 +991,12 @@ const Medicines = () => {
 
   const clearAll = () => setAppliedFilters({});
 
-  // ----------------- Scroll-to-top -----------------
   useEffect(() => {
     const onScroll = () => setShowScroll(window.scrollY > 300);
     window.addEventListener('scroll', onScroll);
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // ----------------- Loading skeleton while initializing -----------------
   if (initializing || categoriesLoading) {
     return (
       <div className="bg-white w-full px-4 sm:px-6 md:px-1 max-w-7xl mx-auto">
@@ -967,11 +1018,15 @@ const Medicines = () => {
           <main className="flex-1 flex flex-col">
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
               {Array.from({ length: 8 }).map((_, i) => (
-                <Shimmer key={i} className="p-2" elements={[
-                  { width: 'w-full', height: 'h-40', rounded: 'rounded-lg' },
-                  { width: 'w-3/4', height: 'h-4' },
-                  { width: 'w-1/2', height: 'h-4' },
-                ]} />
+                <Shimmer
+                  key={i}
+                  className="p-2"
+                  elements={[
+                    { width: 'w-full', height: 'h-40', rounded: 'rounded-lg' },
+                    { width: 'w-3/4', height: 'h-4' },
+                    { width: 'w-1/2', height: 'h-4' },
+                  ]}
+                />
               ))}
             </div>
           </main>
@@ -980,7 +1035,6 @@ const Medicines = () => {
     );
   }
 
-  // ----------------- render chips -----------------
   const renderChips = () => {
     const chips: { section: string; value: string; label: string }[] = [];
     Object.entries(appliedFilters).forEach(([sectionId, values]) => {
@@ -996,12 +1050,10 @@ const Medicines = () => {
 
   const chips = renderChips();
 
-  // ----------------- JSX -----------------
   return (
     <div className="bg-white w-full px-4 sm:px-6 md:px-1 max-w-7xl mx-auto md:mt-4 ">
       <div className="flex flex-col lg:flex-row lg:gap-x-8 relative">
         <aside className="w-full lg:w-64 lg:sticky lg:top-36 h-fit">
-          {/* IMPORTANT: pass appliedFilters down so Filter can mark checkboxes accordingly */}
           <Filter
             appliedFilters={appliedFilters}
             setAppliedFilters={applyFilters}
@@ -1018,7 +1070,10 @@ const Medicines = () => {
               <div className="flex flex-col sm:flex-row sm:items-center gap-3 flex-1 min-w-0">
                 <div className="flex gap-2 items-center flex-wrap overflow-x-auto whitespace-nowrap scrollbar-hidden">
                   {chips.map((chip) => (
-                    <span key={`${chip.section}-${chip.value}`} className="inline-flex items-center gap-1 bg-gray-100 text-gray-800 text-xs px-3 py-1.5 rounded-full flex-shrink-0 border border-gray-200">
+                    <span
+                      key={`${chip.section}-${chip.value}`}
+                      className="inline-flex items-center gap-1 bg-gray-100 text-gray-800 text-xs px-3 py-1.5 rounded-full flex-shrink-0 border border-gray-200"
+                    >
                       {chip.label}
                       <button onClick={() => removeFilter(chip.section, chip.value)} className="hover:bg-gray-200 rounded-full p-0.5 transition-colors cursor-pointer">
                         <XMarkIcon className="h-3 w-3" />
@@ -1026,20 +1081,33 @@ const Medicines = () => {
                     </span>
                   ))}
                 </div>
-                {/* <button onClick={clearAll} className="text-sm text-red-500 underline hover:text-red-700 flex-shrink-0 sm:ml-2">Clear All</button> */}
+                <button
+                  onClick={clearAll}
+                  className="text-sm text-red-500 underline hover:text-red-700 flex-shrink-0 sm:ml-2"
+                >
+                  Clear All
+                </button>
               </div>
-            ) : <div className="flex-1" />}
+            ) : (
+              <div className="flex-1" />
+            )}
 
             <div className="flex-shrink-0 flex items-center justify-between gap-4">
-              <div className="text-sm text-gray-600 hidden sm:block whitespace-nowrap">{medicines.length} of {total}</div>
+              <div className="text-sm text-gray-600 hidden sm:block whitespace-nowrap">
+                {medicines.length} of {total}
+              </div>
               <div className="flex items-center gap-2">
-                {loading && <div className="h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-blue-600" />}
+                {loading && (
+                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-blue-600" />
+                )}
                 <SortingDropdown selectedSort={selectedSort} onSortChange={handleSortChange} />
               </div>
             </div>
           </div>
 
-          <div className="text-sm text-gray-600 mb-4 sm:hidden">Showing {medicines.length} of {total} products</div>
+          <div className="text-sm text-gray-600 mb-4 sm:hidden">
+            Showing {medicines.length} of {total} products
+          </div>
 
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
   {loading ? (
@@ -1095,16 +1163,31 @@ const Medicines = () => {
 
           {hasMore && !loading && (
             <div className="flex justify-center mt-6 mb-12">
-              <button onClick={handleLoadMore} className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 transition" disabled={loading}>Load More</button>
+              <button
+                onClick={handleLoadMore}
+                className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 transition"
+                disabled={loading}
+              >
+                Load More
+              </button>
             </div>
           )}
 
-          {error && <div className="text-red-500 mt-4 text-center">Failed to load medicines: {error}</div>}
+          {error && (
+            <div className="text-red-500 mt-4 text-center">
+              Failed to load medicines: {error}
+            </div>
+          )}
         </main>
       </div>
 
       {showScroll && (
-        <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} title="Move To Top" className="fixed bottom-6 right-6 bg-blue-600 text-white p-3 rounded-full shadow-lg hover:bg-blue-700 transition-all z-50" aria-label="Scroll to top">
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          title="Move To Top"
+          className="fixed bottom-6 right-6 bg-blue-600 text-white p-3 rounded-full shadow-lg hover:bg-blue-700 transition-all z-50"
+          aria-label="Scroll to top"
+        >
           <ArrowUpIcon className="h-5 w-5" />
         </button>
       )}

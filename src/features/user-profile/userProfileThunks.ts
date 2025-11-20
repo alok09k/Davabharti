@@ -84,6 +84,7 @@ import {
   deleteFamilyMemberApi,
   fetchPrescriptionsApi,
   deleteAddressApi,
+  deletePrescriptionByIdApi,
 } from './userProfileApi';
 import type {
   UserProfile,
@@ -232,6 +233,16 @@ export const fetchPrescriptions = createAsyncThunk<Prescription[], void, { rejec
   async (_, thunkAPI) => {
     try {
       return await fetchPrescriptionsApi();
+    } catch (err: any) {
+      return thunkAPI.rejectWithValue('Failed to fetch prescriptions');
+    }
+  }
+);
+export const deletePrescriptionById = createAsyncThunk<string, string, { rejectValue: string }>(
+  'userProfile/deletePrescriptionById',
+  async (id: string, thunkAPI) => {
+    try {
+      return await deletePrescriptionByIdApi(id);
     } catch (err: any) {
       return thunkAPI.rejectWithValue('Failed to fetch prescriptions');
     }

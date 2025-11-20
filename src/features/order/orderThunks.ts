@@ -29,9 +29,9 @@ export const createProductOrder = createAsyncThunk<
 >('order/createProductOrder', async (payload, thunkAPI) => {
   try {
     console.log('🔄 createProductOrder thunk - payload:', payload);
-    
+
     const { orderId, message, status } = await createProductOrderApi(payload);
-    
+
     console.log('✅ createProductOrder thunk - response:', { orderId, message, status });
 
     if (!orderId) {
@@ -48,11 +48,11 @@ export const createProductOrder = createAsyncThunk<
 
   } catch (err: any) {
     console.error('💥 createProductOrder thunk - Error:', err);
-    
-    const errorMsg = err?.response?.data?.message 
-      ?? err?.message 
+
+    const errorMsg = err?.response?.data?.message
+      ?? err?.message
       ?? 'Failed to create product order';
-    
+
     console.log('Error response data:', err?.response?.data);
     return thunkAPI.rejectWithValue(errorMsg);
   }
@@ -75,16 +75,32 @@ export const createPrescriptionOrder = createAsyncThunk<
 });
 
 // ✅ Fetch all orders
-export const fetchOrders = createAsyncThunk<OrderSummary[], void, { rejectValue: string }>(
+export const fetchOrders = createAsyncThunk<
+  OrderSummary[],
+  { search_term?: string; orderStatus?: string } | void,
+  { rejectValue: string }
+>(
   'order/fetchOrders',
-  async (_, thunkAPI) => {
+  async (params, thunkAPI) => {
     try {
-      return await fetchOrdersApi();
+      // Build query string if params exist
+      const query = params
+        ? new URLSearchParams({
+          ...(params.search_term ? { search_term: params.search_term } : {}),
+          ...(params.orderStatus ? { orderStatus: params.orderStatus } : {})
+        }).toString()
+        : '';
+
+      // Call API
+      return await fetchOrdersApi(query);
     } catch (err: any) {
-      return thunkAPI.rejectWithValue(err?.response?.data?.message ?? 'Failed to fetch orders');
+      return thunkAPI.rejectWithValue(
+        err?.response?.data?.message ?? 'Failed to fetch orders'
+      );
     }
   }
 );
+
 
 // ✅ Fetch single order detail
 export const fetchOrderDetail = createAsyncThunk<OrderDetail, string, { rejectValue: string }>(
@@ -135,7 +151,7 @@ export const returnOrder = createAsyncThunk<
   }
 });
 
-export const fetchDeliveryCharge = createAsyncThunk<Delivery[], void, { rejectValue: string }>(
+export const fetchDeliveryCharge = createAsyncThunk<Delivery, void, { rejectValue: string }>(
   'common/delivery-charge',
   async (_, thunkAPI) => {
     try {

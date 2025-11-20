@@ -58,7 +58,7 @@ api.interceptors.response.use(
       if (typeof window !== 'undefined') {
         // Dispatch custom event instead of redirecting
         window.dispatchEvent(new CustomEvent('auth:login-required', {
-          detail: { 
+          detail: {
             returnUrl: window.location.pathname,
             message: 'Session expired. Please log in again.'
           }

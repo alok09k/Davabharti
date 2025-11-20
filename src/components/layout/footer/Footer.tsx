@@ -5,6 +5,9 @@ import googlePlay from '@/assets/google_play.png';
 import appStore from '@/assets/apple_store.png';
 import Image from 'next/image';
 import logo from '@/assets/logo.png';
+import { Phone } from 'lucide-react';
+import { MdEmail } from 'react-icons/md';
+import { BiPhone } from 'react-icons/bi';
 import Version from '@/components/shared/version/Version';
 
 const Icons = [googlePlay, appStore];
@@ -13,7 +16,7 @@ const Footer = () => {
   return (
     <footer className="w-full">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-8 py-10 max-sm:max-w-sm max-sm:mx-auto gap-y-8">
+        <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-7 gap-3 md:gap-8 py-10 max-sm:max-w-sm max-sm:mx-auto gap-y-8">
           <div className="col-span-full mb-10 lg:col-span-2 lg:mb-0">
             <Link href="/" className="flex justify-center lg:justify-start">
               <Image src={logo} className="h-20 w-auto" alt="logo" />
@@ -130,6 +133,23 @@ const Footer = () => {
                   Return Policy
                 </Link>
               </li>
+            </ul>
+          </div>
+          <div className="lg:mx-auto text-center">
+            <h4 className="text-lg text-gray-900 font-medium mb-7"> Contact Us</h4>
+            <ul className="text-sm transition-all duration-500">
+              <li className="mb-6">
+                <a href="tel:+918955801801" className="flex items-center justify-center gap-1 text-gray-600 hover:text-gray-900">
+                  <BiPhone /> +918955801801
+                </a>
+              </li>
+              <li className="mb-6">
+                <a href="mailto:care@davabharti.com" className="flex items-center justify-center gap-1 text-gray-600 hover:text-gray-900">
+                  <MdEmail />  care@davabharti.com
+                </a>
+              </li>
+
+
             </ul>
           </div>
         </div>

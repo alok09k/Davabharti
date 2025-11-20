@@ -301,46 +301,42 @@ const Filter = ({
     if (categories.length === 0) dispatch(fetchCategories());
   }, [categories.length, dispatch]);
 
-  // Generate sub-category options based on selected categories
+  // Build sub-category options from selected category IDs
   useEffect(() => {
     const selectedCategoryIds = appliedFilters['category'] || [];
-    
+
     if (selectedCategoryIds.length > 0) {
-      const allSubCategories: FilterOption[] = [];
-      
-      selectedCategoryIds.forEach(categoryId => {
-        const category = categories.find(cat => cat.id === categoryId);
-        if (category && category.subcategories) {
-          category.subcategories.forEach(subCat => {
-            allSubCategories.push({
-              value: subCat.id,
-              label: subCat.name
-            });
-          });
+      const all: FilterOption[] = [];
+
+      selectedCategoryIds.forEach((catId) => {
+        const category = categories.find((c) => c.id === catId);
+        if (category?.subcategories) {
+          category.subcategories.forEach((s) =>
+            all.push({ value: s.id, label: s.name })
+          );
         }
       });
-      
-      // Remove duplicates in case same subcategory appears in multiple categories
-      const uniqueSubCategories = allSubCategories.filter((subCat, index, self) => 
-        index === self.findIndex(s => s.value === subCat.value)
+
+      const unique = all.filter(
+        (s, i, self) => i === self.findIndex((x) => x.value === s.value)
       );
-      
-      setSubCategoryOptions(uniqueSubCategories);
+
+      setSubCategoryOptions(unique);
     } else {
       setSubCategoryOptions([]);
-      
-      // If no categories selected but subcategories are in appliedFilters, clear them
-      if (appliedFilters['subCategory'] && appliedFilters['subCategory'].length > 0) {
-        setAppliedFilters(prev => {
+
+      // if no categories, clear subCategory filter too
+      if (appliedFilters['subCategory']) {
+        setAppliedFilters((prev) => {
           const updated = { ...prev };
           delete updated['subCategory'];
           return updated;
         });
       }
     }
-  }, [appliedFilters['category'], categories, setAppliedFilters]);
+  }, [appliedFilters['category'], categories, setAppliedFilters, appliedFilters]);
 
-  // Build filter sections dynamically
+  // Build sections (values = IDs)
   filterSections = [
     {
       id: 'category',
@@ -389,65 +385,27 @@ const Filter = ({
 
   const toggleTempOption = (sectionId: string, value: string) => {
     const updated = { ...tempFilters };
-    
-    // If selecting a category, clear sub-categories that don't belong to selected categories
-    if (sectionId === 'category') {
-      if (!updated[sectionId]?.includes(value)) {
-        // Category is being selected - no need to clear sub-categories
-      } else {
-        // Category is being deselected - remove sub-categories that belong to this category
-        const category = categories.find(cat => cat.id === value);
-        if (category && category.subcategories) {
-          const subCatIdsToRemove = category.subcategories.map(subCat => subCat.id);
-          if (updated['subCategory']) {
-            updated['subCategory'] = updated['subCategory'].filter(
-              subCatId => !subCatIdsToRemove.includes(subCatId)
-            );
-            if (updated['subCategory'].length === 0) {
-              delete updated['subCategory'];
-            }
-          }
-        }
-      }
-    }
-    
     if (!updated[sectionId]) updated[sectionId] = [];
+
     updated[sectionId] = updated[sectionId].includes(value)
       ? updated[sectionId].filter((v) => v !== value)
       : [...updated[sectionId], value];
+
     if (updated[sectionId].length === 0) delete updated[sectionId];
+
     setTempFilters(updated);
   };
 
   const toggleAppliedOption = (sectionId: string, value: string) => {
     const updated = { ...appliedFilters };
-    
-    // If selecting a category, clear sub-categories that don't belong to selected categories
-    if (sectionId === 'category') {
-      if (!updated[sectionId]?.includes(value)) {
-        // Category is being selected - no need to clear sub-categories
-      } else {
-        // Category is being deselected - remove sub-categories that belong to this category
-        const category = categories.find(cat => cat.id === value);
-        if (category && category.subcategories) {
-          const subCatIdsToRemove = category.subcategories.map(subCat => subCat.id);
-          if (updated['subCategory']) {
-            updated['subCategory'] = updated['subCategory'].filter(
-              subCatId => !subCatIdsToRemove.includes(subCatId)
-            );
-            if (updated['subCategory'].length === 0) {
-              delete updated['subCategory'];
-            }
-          }
-        }
-      }
-    }
-    
     if (!updated[sectionId]) updated[sectionId] = [];
+
     updated[sectionId] = updated[sectionId].includes(value)
       ? updated[sectionId].filter((v) => v !== value)
       : [...updated[sectionId], value];
+
     if (updated[sectionId].length === 0) delete updated[sectionId];
+
     setAppliedFilters(updated);
   };
 
@@ -456,12 +414,11 @@ const Filter = ({
     setMobileFiltersOpen(false);
   };
 
-  // Initialize temp filters when mobile opens
   useEffect(() => {
     if (mobileFiltersOpen) {
       setTempFilters(appliedFilters);
     }
-  }, [mobileFiltersOpen, appliedFilters]);
+  }, [mobileFiltersOpen, appliedFilters, setTempFilters]);
 
   return (
     <div className="rounded-md p-2">
@@ -483,10 +440,13 @@ const Filter = ({
                 <XMarkIcon className="h-6 w-6" />
               </button>
             </div>
+
             <form className="mt-4 space-y-4">
               {filterSections.map((section) => (
                 <div key={section.id}>
-                  <h3 className="text-sm font-medium text-gray-700 mb-2">{section.name}</h3>
+                  <h3 className="text-sm font-medium text-gray-700 mb-2">
+                    {section.name}
+                  </h3>
                   <div className="space-y-2">
                     {section.options.map((option, idx) => (
                       <Checkbox
@@ -507,6 +467,7 @@ const Filter = ({
                 </div>
               ))}
             </form>
+
             <button
               onClick={applyFilters}
               className="mt-4 w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700"
@@ -521,7 +482,9 @@ const Filter = ({
       <div className="hidden lg:block space-y-4">
         {filterSections.map((section) => (
           <div key={section.id}>
-            <h3 className="text-sm font-medium text-gray-700 mb-2">{section.name}</h3>
+            <h3 className="text-sm font-medium text-gray-700 mb-2">
+              {section.name}
+            </h3>
             <div className="space-y-2">
               {section.options.map((option, idx) => (
                 <Checkbox

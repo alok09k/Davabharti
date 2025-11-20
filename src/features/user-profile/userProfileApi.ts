@@ -138,3 +138,7 @@ export const fetchPrescriptionsApi = async (): Promise<Prescription[]> => {
   const { data } = await api.get<PrescriptionsResponse>(ENDPOINTS.CUSTOMER.PRESCRIPTIONS);
   return data.data;
 };
+export const deletePrescriptionByIdApi = async (id: string): Promise<string> => {
+  const { data } = await api.delete<PrescriptionsResponse>(`${ENDPOINTS.CUSTOMER.PRESCRIPTION}/${id}`);
+  return id;
+};

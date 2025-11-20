@@ -23,6 +23,7 @@ export const ENDPOINTS = Object.freeze({
 
     // Saved  Prescriptions
     PRESCRIPTIONS: '/customer/prescriptions',
+    PRESCRIPTION: '/customer/prescription',
   },
 
   //upload prescription
