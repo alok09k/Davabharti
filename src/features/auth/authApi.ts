@@ -24,6 +24,10 @@ export const getMeApi = async (): Promise<{ data: { user: User } }> => {
   const { data } = await api.get('/customer/me');
   return data as { data: { user: User } };
 };
+export const logOutApi = async (): Promise<null> => {
+  await api.post('/auth/logout');
+  return null;
+};
 
 // For Google OAuth we'll just return the backend URL to redirect to
 export const googleAuthUrl = (frontendRedirectUrl: string) =>

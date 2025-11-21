@@ -73,9 +73,8 @@ const MainNavbar = () => {
               value={loadingLocation ? 'Detecting...' : location || 'Enter location'}
               readOnly
               onClick={handleDetectLocation}
-              className={`flex-1 min-w-[120px] outline-none bg-transparent text-sm placeholder-gray-500 cursor-pointer ${
-                !location && 'text-gray-500'
-              }`}
+              className={`flex-1 min-w-[120px] outline-none bg-transparent text-sm placeholder-gray-500 cursor-pointer ${!location && 'text-gray-500'
+                }`}
             />
 
             <MdOutlineMyLocation

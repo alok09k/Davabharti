@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
-import { sendOtp, verifyOtp, fetchMe } from '../authThunks';
-import { logout as logoutAction, setUser } from '../authSlice';
+import { sendOtp, verifyOtp, fetchMe, logOutThunk } from '../authThunks';
+import { setUser } from '../authSlice';
 import { selectAuthUser, selectIsAuthenticated, selectAuthLoading } from '../authSelectors';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { setSaveMobile } from '@/features/user-profile/userProfileSlice';
@@ -38,7 +38,7 @@ export const useAuth = () => {
 
 
   const logout = useCallback(() => {
-    dispatch(logoutAction());
+    dispatch(logOutThunk());
   }, [dispatch]);
 
   const setUserFromServer = useCallback((u: any) => dispatch(setUser(u)), [dispatch]);

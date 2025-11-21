@@ -161,7 +161,10 @@ const OrderDetailPage = () => {
                 <div>Delivery Date:</div>
                 <div>
                   {order.deliveryDate ? (
-                    order.deliveryDate
+                    <span>
+
+                      {new Date(order.deliveryDate).toLocaleDateString()}
+                    </span>
                   ) : (
                     <div className='inline-flex items-center px-3 py-1.5 rounded-md font-semibold text-sm'>
                       Not Scheduled
