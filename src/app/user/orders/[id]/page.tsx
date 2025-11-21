@@ -4,19 +4,17 @@ import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { fetchDeliveryCharge, fetchOrderDetail, returnOrder } from '@/features/order/orderThunks';
+import { fetchDeliveryCharge, fetchOrderDetail } from '@/features/order/orderThunks';
 import { setIsRemarkOpen } from '@/features/user-profile/userProfileSlice';
 import { getFinalOrderStatus } from '@/utility/getFinalOrderStatus';
 import { setShowReturnDrawer } from '@/features/user-profile/userProfileSlice';
 
 import {
-  Package,
-  MapPin,
-  CalendarDays,
+  Package, CalendarDays,
   FileText,
   CreditCard,
   User,
-  Pill,
+  Pill
 } from 'lucide-react';
 import { format } from 'date-fns';
 import RemarkDrawer from '../components/RemarkDrawer';
@@ -128,7 +126,9 @@ const OrderDetailPage = () => {
   const canCancel =
     order?.orderStatus !== 'CANCELLED_BY_CUSTOMER' &&
     order?.deliveryStatus !== 'DELIVERED' &&
-    order?.deliveryStatus !== 'RETURNED';
+    order?.deliveryStatus !== 'RETURNED' &&
+    order?.rxApprovalStatus !== 'REJECTED' &&
+    order?.vendorApprovalStatus !== 'DECLINED';
 
   const canReturn =
     order?.deliveryStatus === 'DELIVERED' &&
@@ -161,7 +161,10 @@ const OrderDetailPage = () => {
                 <div>Delivery Date:</div>
                 <div>
                   {order.deliveryDate ? (
-                    order.deliveryDate
+                    <span>
+
+                      {new Date(order.deliveryDate).toLocaleDateString()}
+                    </span>
                   ) : (
                     <div className='inline-flex items-center px-3 py-1.5 rounded-md font-semibold text-sm'>
                       Not Scheduled

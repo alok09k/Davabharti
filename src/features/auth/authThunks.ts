@@ -1,5 +1,5 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { sendOtpApi, verifyOtpApi, getMeApi } from './authApi';
+import { sendOtpApi, verifyOtpApi, getMeApi, logOutApi } from './authApi';
 import type { OtpRequestBody, OtpVerifyBody, OtpVerifyResponse, User } from './types';
 import { setToken } from './utils/tokenManager';
 
@@ -112,6 +112,18 @@ export const fetchMe = createAsyncThunk<User, void, { rejectValue: string }>(
     try {
       const resp = await getMeApi();
       return resp.data.user;
+    } catch (err: any) {
+      const message = err?.response?.data?.message ?? err?.message ?? 'Failed to fetch user';
+      return thunkAPI.rejectWithValue(message);
+    }
+  }
+);
+export const logOutThunk = createAsyncThunk<null, void, { rejectValue: string }>(
+  'auth/logout',
+  async (_, thunkAPI) => {
+    try {
+      const resp = await logOutApi();
+      return null;
     } catch (err: any) {
       const message = err?.response?.data?.message ?? err?.message ?? 'Failed to fetch user';
       return thunkAPI.rejectWithValue(message);

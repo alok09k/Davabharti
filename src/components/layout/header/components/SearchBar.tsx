@@ -515,9 +515,9 @@ export default function SearchBar() {
           />
           {query && <IoMdClose className="text-gray-600 text-xl cursor-pointer" onClick={resetSearch} />}
         </div>
-        <button onClick={handleSearchSubmit} className="bg-primary p-3 rounded-md ml-2 cursor-pointer">
+        {/* <button onClick={handleSearchSubmit} className="bg-primary p-3 rounded-md ml-2 cursor-pointer">
           <FiSearch className="text-white text-xl" />
-        </button>
+        </button> */}
       </div>
 
       {/* Dropdown */}

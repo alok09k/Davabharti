@@ -1,8 +1,9 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { getToken, setToken } from './utils/tokenManager';
 import { AuthState, User } from './types';
-import { fetchMe, sendOtp, verifyOtp } from './authThunks';
+import { fetchMe, logOutThunk, sendOtp, verifyOtp } from './authThunks';
 import { clearSelectedAddressForOrder, clearSelectedFamilyMemberForOrder } from '../user-profile/userProfileSlice';
+import { Toast } from '@/components/ui/toast';
 
 const initialState: AuthState = {
   user: null,
@@ -25,10 +26,11 @@ const authSlice = createSlice({
       clearSelectedFamilyMemberForOrder()
       try {
         localStorage.removeItem('persist:userProfile');
-         localStorage.removeItem('persist:prescription');
+        localStorage.removeItem('persist:prescription');
         localStorage.removeItem('persist:root'); // if you persist entire store
         localStorage.removeItem('app_access_token'); // your token key
-      } catch (err) {}
+        Toast('Logout Successfully')
+      } catch (err) { }
     },
 
     setUser: (state, action: PayloadAction<User>) => {
@@ -80,6 +82,20 @@ const authSlice = createSlice({
       // DON'T clear token here - user might be authenticated but profile incomplete
       // state.token = null;
       // setToken(null);
+    });
+
+
+    // logout 
+    builder.addCase(logOutThunk.pending, (state) => {
+      state.loading = true;
+      state.error = null;
+    });
+    builder.addCase(logOutThunk.fulfilled, (state, action) => {
+      authSlice.caseReducers.logout(state);
+    });
+    builder.addCase(logOutThunk.rejected, (state, action) => {
+      state.loading = false;
+      state.error = action.payload ?? 'OTP verification failed';
     });
   },
 });
