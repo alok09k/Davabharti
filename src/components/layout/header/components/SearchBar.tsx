@@ -313,14 +313,14 @@
 
 'use client';
 
-import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
-import { FiSearch } from 'react-icons/fi';
-import { IoMdClose } from 'react-icons/io';
+import { clearMedicines } from '@/features/medicines/medicinesSlice';
+import { fetchMedicines } from '@/features/medicines/medicinesThunks';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { fetchMedicines } from '@/features/medicines/medicinesThunks';
-import { clearMedicines } from '@/features/medicines/medicinesSlice';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { FiSearch } from 'react-icons/fi';
+import { IoMdClose } from 'react-icons/io';
 
 /* ---------------- Debounce Hook ---------------- */
 function useDebounce<T>(callback: (value: T) => void, delay: number) {
