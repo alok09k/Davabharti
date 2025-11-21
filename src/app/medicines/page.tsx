@@ -706,18 +706,18 @@
 
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { useSearchParams, useRouter } from 'next/navigation';
-import Filter, { filterSections, AppliedFilters } from '@/components/shared/filter/Filter';
-import SortingDropdown, { SortOption, sortOptions } from '@/components/shared/sorting/SortingDropdown';
 import MedicineCard from '@/components/shared/card/MedicineCard';
+import Filter, { AppliedFilters, filterSections } from '@/components/shared/filter/Filter';
 import Shimmer from '@/components/shared/shimmer/Shimmer';
-import { fetchMedicines } from '@/features/medicines/medicinesThunks';
-import { clearMedicines } from '@/features/medicines/medicinesSlice';
+import SortingDropdown, { SortOption, sortOptions } from '@/components/shared/sorting/SortingDropdown';
 import { fetchCategories } from '@/features/categories/categoriesThunks';
+import { clearMedicines } from '@/features/medicines/medicinesSlice';
+import { fetchMedicines } from '@/features/medicines/medicinesThunks';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import { ArrowUpIcon } from '@heroicons/react/24/solid';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
 import { GiMedicines } from "react-icons/gi";
 
 const LIMIT = 20;
