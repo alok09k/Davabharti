@@ -1,46 +1,23 @@
 'use client';
-import { Fragment, useState } from 'react';
+import { useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { AiOutlineShoppingCart } from 'react-icons/ai';
 
 import {
-  Dialog,
-  DialogBackdrop,
-  DialogPanel,
-  Disclosure,
-  DisclosureButton,
-  DisclosurePanel,
-  Popover,
-  PopoverButton,
-  PopoverGroup,
-  PopoverPanel,
   Tab,
   TabGroup,
   TabList,
   TabPanel,
-  TabPanels,
+  TabPanels
 } from '@headlessui/react';
-import {
-  Bars3Icon,
-  HeartIcon,
-  MagnifyingGlassIcon,
-  MinusIcon,
-  PlusIcon,
-  ShoppingBagIcon,
-  UserIcon,
-  XMarkIcon,
-} from '@heroicons/react/24/outline';
-import { StarIcon } from '@heroicons/react/20/solid';
 import { fetchMedicineById } from '@/features/medicines/medicinesThunks';
-import { ChevronDownIcon } from 'lucide-react';
 import FeatureCard from '../components/FeatureCard';
 import MedicineInfoCard from '../components/MedicineInfoCard';
 import Faq from '../components/Faq';
 import ShimmerMedicineDetails from '@/components/shared/shimmer/ShimmerMedicineDetails';
 import { addToCart } from '@/features/cart/cartThunks';
-import { useForm, Controller } from 'react-hook-form';
 import { getToken } from '@/features/auth/utils/tokenManager';
 import Loader from '@/components/ui/loader';
 import rx from '@/assets/rx-tag.svg';
@@ -51,7 +28,6 @@ import ImageZoom from '@/components/shared/zoom-image/ImageZoom';
 import RequestMedicineModal from '@/components/shared/requestmedicinemodal/RequestMedicineModal';
 import { setShowReqMedicineModal } from '@/features/user-profile/userProfileSlice';
 import { useAuthModal } from '@/hooks/useAuthModal';
-import { CiSquareMinus, CiSquarePlus } from "react-icons/ci";
 import ProfileAlertDialog from '@/components/shared/alert/ProfileAlert';
 import { createMedicineRequest } from '@/features/inquiry/inquiryThunks';
 
@@ -273,7 +249,7 @@ const medicine = () => {
                       <Image src={rx} alt="Rx" className="w-4 h-4" />
                     </div>
                     <span className="text-gray-700 font-semibold text-sm bg-gray-100 px-2 rounded-lg">
-                      Supplements
+                      Prescription Required
                     </span>
                   </div>
                 )}

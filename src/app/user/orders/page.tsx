@@ -91,7 +91,7 @@ export default function Orders() {
     <div className="relative px-4 py-2 bg-gray-50">
 
       {/* FIXED SEARCH + FILTER */}
-      <div className="mx-auto max-w-6xl space-y-4 sticky top-0 z-40 bg-gray-50 pb-3 pt-2">
+      <div className="mx-auto max-w-6xl space-y-4 bg-gray-50 pb-3 pt-2">
         <h2 className="text-2xl font-semibold text-gray-800">My Orders</h2>
 
         <div className="flex gap-3 items-center bg-white p-3 rounded-lg shadow-sm border">

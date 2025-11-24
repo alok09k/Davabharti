@@ -210,7 +210,7 @@ export default function CartCard({ item, onCartUpdate }: CartCardProps) {
       setDeleting(false);
     }
   };
-const placeholderImage = "/no-image.png";
+  const placeholderImage = "/no-image.png";
   const imageSrc =
     item.medicine.images && item.medicine.images.length > 0
       ? item.medicine.images[0]
@@ -238,14 +238,14 @@ const placeholderImage = "/no-image.png";
       <div className="flex items-start justify-between px-5 py-4 sm:py-5">
         {/* Medicine Image */}
         <div className="w-24 h-20 sm:w-35 sm:h-28 shrink-0">
-        <img
-  src={imageSrc}
-  alt={item?.medicine?.productName || "Product image"}
-  className="w-full h-full p-2 object-contain rounded-md cursor-pointer"
-  onError={(e) => {
-    e.currentTarget.src = placeholderImage;
-  }}
-/>
+          <img
+            src={imageSrc}
+            alt={item?.medicine?.productName || "Product image"}
+            className="w-full h-full p-2 object-contain rounded-md cursor-pointer"
+            onError={(e) => {
+              e.currentTarget.src = placeholderImage;
+            }}
+          />
         </div>
 
         {/* Medicine Details */}
@@ -283,8 +283,8 @@ const placeholderImage = "/no-image.png";
           <p className="mt-1 font-semibold text-gray-900">₹{item.priceAtTime.toFixed(2)}</p>
 
           {/* Delivery Info + Delete */}
-          <div className="mt-3 flex items-center justify-between">
-            <p className="text-xs sm:text-sm text-gray-600">Delivery in 5 days</p>
+          <div className="mt-3 flex items-center justify-end">
+            {/* <p className="text-xs sm:text-sm text-gray-600">Delivery in 5 days</p> */}
 
             <button
               onClick={handleDelete}

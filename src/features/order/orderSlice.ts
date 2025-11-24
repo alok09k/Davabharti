@@ -1,5 +1,4 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { toast } from 'sonner';
 import {
   createProductOrder,
   createPrescriptionOrder,
@@ -136,7 +135,7 @@ const orderSlice = createSlice({
         state.loading = false;
         const { message, data } = action.payload;
 
-        Toast(`${message} | Refund: ₹${data.totalRefundAmount}`);
+        Toast(`${message} | Refund: ₹${data.totalRefundAmount.toFixed(2)}`);
       })
       .addCase(returnOrder.rejected, (state, action) => {
         state.loading = false;

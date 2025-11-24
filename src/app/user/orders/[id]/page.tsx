@@ -98,6 +98,7 @@ const OrderDetailPage = () => {
       case 'Awaiting Prescription Approval':
       case 'Waiting for Quotation':
         return 'bg-amber-100 text-amber-700 ring-1 ring-amber-200';
+      case 'Order Rejected':
       case 'Rejected by Vendor':
       case 'Rejected by Pharmacist':
         return 'bg-red-100 text-red-700 ring-1 ring-red-200';
@@ -130,10 +131,18 @@ const OrderDetailPage = () => {
     order?.rxApprovalStatus !== 'REJECTED' &&
     order?.vendorApprovalStatus !== 'DECLINED';
 
+  const deliveryDate = order?.deliveryDate ? new Date(order.deliveryDate) : null;
+
+  const isWithin7Days =
+    deliveryDate &&
+    (new Date().getTime() - deliveryDate.getTime()) <= 7 * 24 * 60 * 60 * 1000; // 7 days in ms
+
   const canReturn =
     order?.deliveryStatus === 'DELIVERED' &&
     order?.orderStatus === 'COMPLETED' &&
-    !order?.returnStatus;
+    order?.returnStatus !== 'ACCEPTED' &&
+    isWithin7Days;
+
 
   const openCancel = () => dispatch(setIsRemarkOpen(true));
   const shipping = order.totalAmount < (deliveryCharges?.min_purchase_amount!) ? Number(deliveryCharges?.amount) : 0;

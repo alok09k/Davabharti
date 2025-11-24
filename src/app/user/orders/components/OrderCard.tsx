@@ -39,55 +39,56 @@ export default function OrderCard({ order }: { order: Order }) {
   // };
 
   const statusClass = (status: string) => {
-  switch (status) {
-    // ✅ Delivery & Order Flow
-    case 'Delivered':
-      return 'bg-green-100 text-green-700 ring-1 ring-green-200';
-    case 'Cancelled':
-      return 'bg-red-100 text-red-700 ring-1 ring-red-200';
-    case 'Order Confirmed':
-    case 'Order Placed':
-      return 'bg-blue-100 text-blue-700 ring-1 ring-blue-200';
-    case 'Awaiting Prescription Approval':
-    case 'Waiting for Quotation':
-      return 'bg-amber-100 text-amber-700 ring-1 ring-amber-200';
-    case 'Rejected by Vendor':
-    case 'Rejected by Pharmacist':
-      return 'bg-red-100 text-red-700 ring-1 ring-red-200';
-    case 'Returned':
-      return 'bg-purple-100 text-purple-700 ring-1 ring-purple-200';
+    switch (status) {
+      // ✅ Delivery & Order Flow
+      case 'Delivered':
+        return 'bg-green-100 text-green-700 ring-1 ring-green-200';
+      case 'Cancelled':
+        return 'bg-red-100 text-red-700 ring-1 ring-red-200';
+      case 'Order Confirmed':
+      case 'Order Placed':
+        return 'bg-blue-100 text-blue-700 ring-1 ring-blue-200';
+      case 'Awaiting Prescription Approval':
+      case 'Waiting for Quotation':
+        return 'bg-amber-100 text-amber-700 ring-1 ring-amber-200';
+      case 'Order Rejected':
+      case 'Rejected by Vendor':
+      case 'Rejected by Pharmacist':
+        return 'bg-red-100 text-red-700 ring-1 ring-red-200';
+      case 'Returned':
+        return 'bg-purple-100 text-purple-700 ring-1 ring-purple-200';
 
-    // ✅ Return Flow (New)
-    case 'Return Initiated':
-      return 'bg-yellow-100 text-yellow-700 ring-1 ring-yellow-200';
-    case 'Return in Transit':
-      return 'bg-blue-100 text-blue-700 ring-1 ring-blue-200';
-    case 'Return Accepted':
-      return 'bg-green-100 text-green-700 ring-1 ring-green-200';
-    case 'Return Rejected':
-      return 'bg-red-100 text-red-700 ring-1 ring-red-200';
-    case 'Return Processing':
-      return 'bg-amber-100 text-amber-700 ring-1 ring-amber-200';
+      // ✅ Return Flow (New)
+      case 'Return Initiated':
+        return 'bg-yellow-100 text-yellow-700 ring-1 ring-yellow-200';
+      case 'Return in Transit':
+        return 'bg-blue-100 text-blue-700 ring-1 ring-blue-200';
+      case 'Return Accepted':
+        return 'bg-green-100 text-green-700 ring-1 ring-green-200';
+      case 'Return Rejected':
+        return 'bg-red-100 text-red-700 ring-1 ring-red-200';
+      case 'Return Processing':
+        return 'bg-amber-100 text-amber-700 ring-1 ring-amber-200';
 
-    // ✅ Default
-    default:
-      return 'bg-gray-100 text-gray-700 ring-1 ring-gray-200';
-  }
-};
+      // ✅ Default
+      default:
+        return 'bg-gray-100 text-gray-700 ring-1 ring-gray-200';
+    }
+  };
 
 
   // const handleView = () => router.push(`/user/orders/${order.id}`);
-const handleView = () => {
-  // For prescription orders in DRAFT status after RX approval, go to payment page
-  if (order.orderType === 'PRESCRIPTION' && 
-      order.orderStatus === 'DRAFT' && 
+  const handleView = () => {
+    // For prescription orders in DRAFT status after RX approval, go to payment page
+    if (order.orderType === 'PRESCRIPTION' &&
+      order.orderStatus === 'DRAFT' &&
       order.rxApprovalStatus === 'APPROVED') {
-    router.push(`/user/orders/payment/${order.id}`);
-  } else {
-    // For other orders, go to order details
-    router.push(`/user/orders/${order.id}`);
-  }
-};
+      router.push(`/user/orders/payment/${order.id}`);
+    } else {
+      // For other orders, go to order details
+      router.push(`/user/orders/${order.id}`);
+    }
+  };
 
   return (
     <div
@@ -105,7 +106,7 @@ const handleView = () => {
         </span>
       </div>
 
-            {/* Divider */}
+      {/* Divider */}
       <div className="border-t border-gray-100 mb-4"></div>
 
       {/* Info Grid */}
@@ -125,13 +126,12 @@ const handleView = () => {
           <div>
             <p className="text-gray-500 text-xs">Rx Approval</p>
             <p
-              className={`font-medium ${
-                order.rxApprovalStatus === 'APPROVED'
+              className={`font-medium ${order.rxApprovalStatus === 'APPROVED'
                   ? 'text-green-600'
                   : order.rxApprovalStatus === 'REJECTED'
-                  ? 'text-red-600'
-                  : 'text-orange-600'
-              }`}
+                    ? 'text-red-600'
+                    : 'text-orange-600'
+                }`}
             >
               {order.rxApprovalStatus.replace(/_/g, ' ')}
             </p>

@@ -459,19 +459,17 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import { FaRegUser } from 'react-icons/fa';
-import { IoLocation, IoCartOutline } from 'react-icons/io5';
-import { MdOutlineMyLocation } from 'react-icons/md';
+import { IoCartOutline } from 'react-icons/io5';
 import Image from 'next/image';
 import logo from '@/assets/logo.png';
-import { FiSearch } from 'react-icons/fi';
-import { IoIosArrowDown, IoIosClose } from 'react-icons/io';
+import { IoIosClose } from 'react-icons/io';
 import Link from 'next/link';
 import { useAuth } from '@/features/auth/hook/useAuth';
 import AccountSidebar from './components/AccountSidebar';
 import TopNavbar from './components/TopNavbar';
 import BottomNavBarDesktop from './components/BottomNavBarDesktop';
 import SearchBar from './components/SearchBar';
-import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { useAppSelector } from '@/store/hooks';
 import { fetchCart } from '@/features/cart/cartThunks';
 import { setToken, getToken } from '@/features/auth/utils/tokenManager';
 import LocationBox from './components/LocationBox';
@@ -483,7 +481,6 @@ import { setShowSidebarOpen } from '@/features/user-profile/userProfileSlice';
 import BottomNavBarMobile from './components/BottomNavBarMobile';
 import { Home } from 'lucide-react';
 import { usePathname } from 'next/navigation';
-import { CiGlobe } from "react-icons/ci";
 import ToolTip from '@/components/ui/ToolTip';
 //import { usePathname } from 'next/navigation';
 
@@ -802,7 +799,7 @@ function Header() {
                   <Image src={logo} alt="Logo" className="h-16 sm:h-14 w-auto cursor-pointer" />
                 </Link>
                 <div className="hidden sm:block w-px h-8 bg-gray-300" />
-                <div className="hidden sm:flex">
+                <div className="hidden sm:flex w-[200px] flex-shrink-0">
                   <LocationBox />
                 </div>
               </div>

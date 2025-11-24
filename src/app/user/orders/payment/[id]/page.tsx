@@ -149,6 +149,7 @@ export default function PrescriptionOrderPaymentPage() {
       case 'Awaiting Prescription Approval':
       case 'Waiting for Quotation':
         return 'bg-amber-100 text-amber-700 ring-1 ring-amber-200';
+      case 'Order Rejected':
       case 'Rejected by Vendor':
       case 'Rejected by Pharmacist':
         return 'bg-red-100 text-red-700 ring-1 ring-red-200';
