@@ -573,6 +573,7 @@ export default function SearchBar() {
                         className="flex items-center justify-between gap-4 px-4 py-3 hover:bg-gray-50 transition-colors h-20"
                       >
                         <div className="flex items-start gap-3">
+                          {/* Image */}
                           <div className="relative w-12 h-12 rounded-md overflow-hidden bg-gray-100">
                             <img
                               src={imgSrc}
@@ -582,30 +583,44 @@ export default function SearchBar() {
                               onError={(e) => (e.currentTarget.src = placeholder)}
                             />
                           </div>
-                          <div className="flex flex-col">
-                            <span className="font-medium text-gray-900 text-sm line-clamp-1">{med.product_name}</span>
-                            <span className="text-xs text-gray-500">{med.packaging_size}</span>
+
+                          {/* Text */}
+                          <div className="flex flex-col w-[220px]">
+                            <span title={med.product_name} className="font-medium text-gray-900 text-sm line-clamp-1 truncate">
+                              {med.product_name}
+                            </span>
+
+                            <span title={med.packaging_size} className="text-xs text-gray-500 truncate">
+                              {med.packaging_size}
+                            </span>
+
                             <div className="flex items-center gap-2 mt-0.5">
                               <span className="text-sm font-semibold text-gray-800">
                                 ₹{parseFloat(med.sale_price ?? '0').toFixed(2)}
                               </span>
+
                               {med.mrp && med.mrp !== med.sale_price && (
                                 <>
-                                  <span className="text-xs line-through text-gray-400">
+                                  <span className="text-xs line-through text-gray-400 truncate">
                                     ₹{parseFloat(med.mrp).toFixed(2)}
                                   </span>
-                                  <span className="text-xs text-green-600 font-semibold">{discount}% OFF</span>
+                                  <span className="text-xs text-green-600 font-semibold truncate">
+                                    {discount}% OFF
+                                  </span>
                                 </>
                               )}
                             </div>
                           </div>
                         </div>
+
+                        {/* Stock Status */}
                         <div className="hidden sm:flex flex-col items-end text-xs">
-                          <span className={`${med.in_stock ? 'text-green-600' : 'text-red-500'} font-medium`}>
+                          <span className={`${med.in_stock ? 'text-green-600' : 'text-red-500'} font-medium truncate`}>
                             {med.in_stock ? 'In Stock' : 'Out of Stock'}
                           </span>
                         </div>
                       </Link>
+
                     );
                   })}
                 </div>

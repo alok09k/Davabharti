@@ -9,6 +9,7 @@ export enum DisplayOrderStatus {
   AWAITING_VENDOR_CONFIRMATION = "Awaiting Vendor Confirmation",
   REJECTED_BY_VENDOR = "Rejected by Vendor",
   ORDER_CONFIRMED = "Order Confirmed",
+  ORDER_REJECTED = "Order Rejected",
   SHIPPED = "Shipped",
   OUT_FOR_DELIVERY = "Out for Delivery",
   DELIVERED = "Delivered",
@@ -75,10 +76,16 @@ export function getFinalOrderStatus(order: OrderStatusInput): string {
   // 2. CANCELLED / REJECTED
   // -------------------------------------------------
   if (
-    orderStatus === "CANCELLED_BY_CUSTOMER" ||
-    orderStatus === "REJECTED"
+    orderStatus === "CANCELLED_BY_CUSTOMER"
+
   ) {
     return DisplayOrderStatus.CANCELLED;
+  }
+  if (
+    orderStatus === "REJECTED"
+
+  ) {
+    return DisplayOrderStatus.ORDER_REJECTED;
   }
 
   if (rxApprovalStatus === "REJECTED") {

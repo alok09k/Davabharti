@@ -19,7 +19,8 @@ export default function MedicineInfoCard({
     {
       id: 1,
       name: 'Returnable',
-      value: typeof returnable === 'boolean' ? (returnable ? 'Yes' : 'No') : returnable || 'N/A',
+      value:
+        typeof returnable === 'boolean' ? (returnable ? 'Yes' : 'No') : returnable || 'N/A',
       icon: TbTruckDelivery,
     },
     {
@@ -43,33 +44,36 @@ export default function MedicineInfoCard({
 
   return (
     <div className="bg-white py-4 md:py-6 mt-8">
-      <div className="max-w-6xl mx-auto flex flex-wrap md:flex-nowrap justify-center md:justify-between items-center px-3 gap-3 md:gap-6">
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-center items-center px-3 gap-6 md:gap-12">
+
         {info.map((item, index) => {
           const Icon = item.icon;
-          const showDivider = index < info.length - 1; // no divider after last item
-          return (
-            <div
-              key={item.id}
-              className="relative flex items-center justify-center gap-2 md:gap-3 text-center flex-1 min-w-[100px] md:min-w-[180px]"
-            >
-              {/* Divider - visible only on desktop */}
-              {showDivider && (
-                <div className=" absolute right-0 top-1/2 -translate-y-1/2 h-8 w-px bg-gray-300"></div>
-              )}
+          const showDivider = index < info.length - 1;
 
-              <Icon
-                className="h-8 w-8 md:h-10 md:w-10 text-primary flex-shrink-0"
-                aria-hidden="true"
-              />
-              <div className="flex flex-col text-left">
-                <p className="text-xs md:text-sm font-semibold text-gray-900 leading-tight">
-                  {item.name}
-                </p>
-                <p className="text-xs md:text-sm text-gray-600">{item.value}</p>
+          return (
+            <div key={item.id} className="flex items-center">
+
+              {/* Item Block */}
+              <div className="flex items-center gap-3 min-w-[150px]">
+                <Icon className="h-8 w-8 md:h-10 md:w-10 text-primary" />
+                <div className="flex flex-col">
+                  <p className="text-xs md:text-sm font-semibold text-gray-900">
+                    {item.name}
+                  </p>
+                  <p className="text-xs md:text-sm text-gray-600">
+                    {item.value}
+                  </p>
+                </div>
               </div>
+
+              {/* Vertical Divider (desktop only) */}
+              {showDivider && (
+                <div className="hidden md:block mx-6 h-10 w-px bg-gray-300"></div>
+              )}
             </div>
           );
         })}
+
       </div>
     </div>
   );
