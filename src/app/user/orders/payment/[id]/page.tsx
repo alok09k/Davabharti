@@ -39,6 +39,13 @@ export default function PrescriptionOrderPaymentPage() {
     }
   }, [id, dispatch]);
 
+  // if someone access this page if payment done it will redirect to order list 
+  useEffect(() => {
+    if (selectedOrder && selectedOrder.payment !== null) {
+      router.replace(`/user/orders`)
+    }
+  }, [selectedOrder, dispatch]);
+
   const confirmPaymentHandler = async (data: PaymentForm) => {
     if (!selectedOrder || !id) {
       console.error('Missing order data');
@@ -84,6 +91,7 @@ export default function PrescriptionOrderPaymentPage() {
           window.location.href = paymentUrl;
         }
       }
+      router.replace(`/user/orders/${order.id}`);
     } catch (error) {
       console.error('💥 Payment processing failed:', error);
       const errorMessage = error instanceof Error ? error.message : 'Payment processing failed. Please try again.';

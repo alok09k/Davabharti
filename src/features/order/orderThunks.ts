@@ -8,6 +8,7 @@ import {
   cancelOrderApi,
   returnOrderApi,
   fetchDeliveryChargeApi,
+  updateQuotationStatusApi,
 } from './orderApi';
 import type {
   CreateProductOrderPayload,
@@ -111,6 +112,19 @@ export const fetchOrderDetail = createAsyncThunk<OrderDetail, string, { rejectVa
     } catch (err: any) {
       return thunkAPI.rejectWithValue(
         err?.response?.data?.message ?? 'Failed to fetch order details'
+      );
+    }
+  }
+);
+export const updateQuotationStatus = createAsyncThunk<OrderDetail, { id: string, quotationStatus: 'ACCEPTED' | 'REJECTED' }, { rejectValue: string }>(
+  'order/updateQuotationStatus',
+  async ({ id, quotationStatus }, thunkAPI) => {
+    try {
+      console.log({ id, quotationStatus })
+      return await updateQuotationStatusApi(id, quotationStatus);
+    } catch (err: any) {
+      return thunkAPI.rejectWithValue(
+        err?.response?.data?.message ?? 'Failed to update quotation status'
       );
     }
   }

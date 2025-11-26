@@ -120,6 +120,11 @@ export const fetchOrderDetailApi = async (id: string): Promise<OrderDetail> => {
   const { data } = await api.get<OrderDetailResponse>(ENDPOINTS.ORDER.DETAIL(id));
   return data.data;
 };
+export const updateQuotationStatusApi = async (id: string, quotationStatus: 'ACCEPTED' | 'REJECTED'): Promise<OrderDetail> => {
+  console.log(id, quotationStatus)
+  const { data } = await api.patch<OrderDetailResponse>(ENDPOINTS.ORDER.QOUTATION_STATUS_UPDATE(id), { quotationStatus });
+  return data.data;
+};
 
 
 

@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { fetchDeliveryCharge, fetchOrderDetail } from '@/features/order/orderThunks';
+import { fetchDeliveryCharge, fetchOrderDetail, updateQuotationStatus } from '@/features/order/orderThunks';
 import { setIsRemarkOpen } from '@/features/user-profile/userProfileSlice';
 import { getFinalOrderStatus } from '@/utility/getFinalOrderStatus';
 import { setShowReturnDrawer } from '@/features/user-profile/userProfileSlice';
@@ -19,6 +19,8 @@ import {
 import { format } from 'date-fns';
 import RemarkDrawer from '../components/RemarkDrawer';
 import ReturnDrawer from '@/components/shared/return-drawer/ReturnDrawer';
+import { Toast } from '@/components/ui/toast';
+import Loader from '@/components/ui/loader';
 
 type OrderType = 'PRODUCT' | 'PRESCRIPTION';
 
@@ -32,6 +34,7 @@ const OrderDetailPage = () => {
   }, [id, dispatch]);
 
   const { deliveryCharges, selectedOrder, loading } = useAppSelector((s) => s.order);
+  const [loadingAction, setLoadingAction] = useState(false);
   const isRemarkOpen = useAppSelector((s) => s.userProfile.isRemarkOpen);
   const showReturnDrawer = useAppSelector((state) => state.userProfile.showReturnDrawer);
 
@@ -129,7 +132,8 @@ const OrderDetailPage = () => {
     order?.deliveryStatus !== 'DELIVERED' &&
     order?.deliveryStatus !== 'RETURNED' &&
     order?.rxApprovalStatus !== 'REJECTED' &&
-    order?.vendorApprovalStatus !== 'DECLINED';
+    order?.vendorApprovalStatus !== 'DECLINED' &&
+    order.quotationStatus === 'ACCEPTED';
 
   const deliveryDate = order?.deliveryDate ? new Date(order.deliveryDate) : null;
 
@@ -141,7 +145,34 @@ const OrderDetailPage = () => {
     order?.deliveryStatus === 'DELIVERED' &&
     order?.orderStatus === 'COMPLETED' &&
     order?.returnStatus !== 'ACCEPTED' &&
+    order?.returnStatus !== 'RETURN_COMPLETED' &&
     isWithin7Days;
+
+
+  const router = useRouter();
+  const handleQuotationStatus = async (status: 'ACCEPTED' | 'REJECTED') => {
+    try {
+      setLoadingAction(true);
+
+      await dispatch(
+        updateQuotationStatus({ id: order.id, quotationStatus: status })
+      ).unwrap();
+
+      // redirect
+      if (status === 'ACCEPTED') {
+        router.replace(`/user/orders/payment/${order.id}`);
+      }
+      else {
+        router.back()
+      }
+
+    } catch (error) {
+      Toast("Failed to update quotation status");
+    } finally {
+      setLoadingAction(false);
+    }
+  };
+
 
 
   const openCancel = () => dispatch(setIsRemarkOpen(true));
@@ -307,37 +338,87 @@ const OrderDetailPage = () => {
           </div>
         </Card>
 
-        {/* Right-side stack on desktop -> place Summary at bottom of grid for mobile-first, but same column count keeps it neat */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Payment Info */}
-          <Card className="md:col-span-2">
-            <CardTitle>Payment Information</CardTitle>
-            <Divider />
-            <InfoRow icon={<CreditCard className="w-4 h-4 text-gray-400" />} label="Payment Method" value={order?.payment?.paymentMethod || 'Online'} />
-            <InfoRow icon={<CreditCard className="w-4 h-4 text-gray-400" />} label="Payment" value={order.payment?.status || 'N/A'} />
-            <InfoRow icon={<CreditCard className="w-4 h-4 text-gray-400" />} label="Payment Ref" value={order.payment?.paymentRef || 'N/A'} />
-            <InfoRow
-              icon={<CreditCard className="w-4 h-4 text-gray-400" />}
-              label="Payment Date"
-              value={
-                order.payment?.paymentDate
-                  ? format(new Date(order.payment.paymentDate), 'dd MMM yyyy, hh:mm a')
-                  : 'N/A'
-              }
-            />
-          </Card>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
 
-          {/* Order Summary (with Cancel button inside) */}
-          <Card>
+          {/* Payment Info (only when payment exists) */}
+          {order?.payment && (
+            <Card className="col-span-1">
+              <CardTitle>Payment Information</CardTitle>
+              <Divider />
+              <InfoRow icon={<CreditCard className="w-4 h-4 text-gray-400" />} label="Payment Method" value={order.payment?.paymentMethod || 'N/A'} />
+              <InfoRow icon={<CreditCard className="w-4 h-4 text-gray-400" />} label="Payment" value={order.payment?.status || 'N/A'} />
+              <InfoRow icon={<CreditCard className="w-4 h-4 text-gray-400" />} label="Payment Ref" value={order.payment?.paymentRef || 'N/A'} />
+              <InfoRow
+                icon={<CreditCard className="w-4 h-4 text-gray-400" />}
+                label="Payment Date"
+                value={
+                  order.payment?.paymentDate
+                    ? format(new Date(order.payment.paymentDate), 'dd MMM yyyy, hh:mm a')
+                    : 'N/A'
+                }
+              />
+            </Card>
+          )}
+
+          {/* Quotation Box (only when quotation pending) */}
+          {order.quotationStatus === 'PENDING' && !order.payment && (
+            <Card className="p-5 bg-white border border-gray-200 shadow-sm rounded-xl flex flex-col justify-between">
+
+              <div>
+                <h2 className="text-lg font-semibold text-gray-900 mb-3">
+                  Quotation Requires Your Approval
+                </h2>
+
+                <div className="flex items-start gap-3 bg-yellow-50 border border-yellow-200 text-yellow-900 p-4 rounded-lg">
+                  <svg className="w-5 h-5 text-yellow-600 mt-0.5" fill="none" stroke="currentColor"
+                    strokeWidth="2" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round"
+                      d="M12 8v4m0 4h.01M21 12A9 9 0 113 12a9 9 0 0118 0z" />
+                  </svg>
+
+                  <p className="text-sm leading-relaxed">
+                    A custom quotation has been prepared for your order.
+                    Please review and choose to <span className="font-semibold">Accept</span> or
+                    <span className="font-semibold">Reject</span>.
+                    <br />
+                    <span className="font-semibold">Note:</span> Auto expires in 2 days.
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-5 grid grid-cols-2 gap-3">
+                <button
+                  onClick={() => handleQuotationStatus('ACCEPTED')}
+                  className="cursor-pointer py-2.5 rounded-md bg-green-600 text-white font-medium hover:bg-green-700 transition"
+                >
+                  Accept Quotation
+                </button>
+
+                <button
+                  onClick={() => handleQuotationStatus('REJECTED')}
+                  className="cursor-pointer py-2.5 rounded-md bg-red-600 text-white font-medium hover:bg-red-700 transition"
+                >
+                  Reject Quotation
+                </button>
+              </div>
+
+            </Card>
+          )}
+
+
+          {/* Order Summary */}
+          <Card className="col-span-1">
             <CardTitle>Order Summary</CardTitle>
             <Divider />
             <div className="space-y-3">
               <SummaryRow label="Items Total" value={`₹${Number(order.totalAmount).toFixed(2)}`} />
               <SummaryRow label="Discount" value={`-₹${Number(order.discountAmount || 0).toFixed(2)}`} muted />
               <SummaryRow label="Shipping" value={`+₹${Number(shipping || 0).toFixed(2)}`} muted />
-              {/* <SummaryRow label="Delivery" value="FREE" /> */}
               <div className="border-t pt-3 mt-2">
-                <SummaryRow label={<span className="font-semibold text-gray-900">Total Amount</span>} value={<span className="text-primary font-bold">₹{Number(order.finalAmount).toFixed(2)}</span>} />
+                <SummaryRow
+                  label={<span className="font-semibold text-gray-900">Total Amount</span>}
+                  value={<span className="text-primary font-bold">₹{Number(order.finalAmount).toFixed(2)}</span>}
+                />
               </div>
             </div>
 
@@ -351,6 +432,7 @@ const OrderDetailPage = () => {
                 </button>
               </div>
             )}
+
             {canReturn && (
               <div className="mt-5">
                 <button
@@ -363,6 +445,7 @@ const OrderDetailPage = () => {
             )}
           </Card>
         </div>
+
       </div>
 
       {/* Drawer */}
@@ -374,6 +457,12 @@ const OrderDetailPage = () => {
       {showReturnDrawer && (
         <ReturnDrawer orderId={id as string} />
       )}
+      {loadingAction && (
+        <div className="fixed inset-0 z-[200] bg-black/50 flex items-center justify-center">
+          <Loader />
+        </div>
+      )}
+
     </div>
   );
 };

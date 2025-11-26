@@ -15,6 +15,8 @@ interface Order {
   deliveryStatus?: string;
   orderType: string;
   finalAmount: string;
+  supportStaffStatus: string;
+  payment?: any;
 }
 
 export default function OrderCard({ order }: { order: Order }) {
@@ -82,7 +84,9 @@ export default function OrderCard({ order }: { order: Order }) {
     // For prescription orders in DRAFT status after RX approval, go to payment page
     if (order.orderType === 'PRESCRIPTION' &&
       order.orderStatus === 'DRAFT' &&
-      order.rxApprovalStatus === 'APPROVED') {
+      order.supportStaffStatus === 'ACCEPTED' &&
+      order.payment == null
+    ) {
       router.push(`/user/orders/payment/${order.id}`);
     } else {
       // For other orders, go to order details
@@ -127,10 +131,10 @@ export default function OrderCard({ order }: { order: Order }) {
             <p className="text-gray-500 text-xs">Rx Approval</p>
             <p
               className={`font-medium ${order.rxApprovalStatus === 'APPROVED'
-                  ? 'text-green-600'
-                  : order.rxApprovalStatus === 'REJECTED'
-                    ? 'text-red-600'
-                    : 'text-orange-600'
+                ? 'text-green-600'
+                : order.rxApprovalStatus === 'REJECTED'
+                  ? 'text-red-600'
+                  : 'text-orange-600'
                 }`}
             >
               {order.rxApprovalStatus.replace(/_/g, ' ')}

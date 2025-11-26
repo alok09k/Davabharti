@@ -50,6 +50,7 @@ export interface OrderDetail extends OrderSummary {
   deliveryAddress: DeliveryAddress;
   items: OrderItem[];
   discountAmount?: number;
+  payment?: any;
   prescription?: string[];
 }
 

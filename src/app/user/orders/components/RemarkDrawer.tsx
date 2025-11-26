@@ -82,13 +82,14 @@ import { useAppDispatch } from "@/store/hooks";
 import { useForm } from "react-hook-form";
 import { IoClose } from "react-icons/io5";
 import { cancelOrder, fetchOrderDetail } from "@/features/order/orderThunks";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 
 export default function RemarkDrawer() {
   const { register, handleSubmit, reset } = useForm<{ reasonOfCancel: string }>({
     defaultValues: { reasonOfCancel: "" },
   });
+  const router = useRouter()
 
   const [submitting, setSubmitting] = useState(false);
   const params = useParams();
@@ -100,29 +101,30 @@ export default function RemarkDrawer() {
     reset();
   };
 
- const submitHandler = async (data: { reasonOfCancel: string }) => {
-  const { reasonOfCancel } = data;
+  const submitHandler = async (data: { reasonOfCancel: string }) => {
+    const { reasonOfCancel } = data;
 
-  try {
-    setSubmitting(true);
+    try {
+      setSubmitting(true);
 
-    // ✅ FIXED: reasonOfCancel is part of body, not the root object
-    await dispatch(
-      cancelOrder({
-        orderId,
-        body: { reasonOfCancel },
-      })
-    ).unwrap();
+      // ✅ FIXED: reasonOfCancel is part of body, not the root object
+      await dispatch(
+        cancelOrder({
+          orderId,
+          body: { reasonOfCancel },
+        })
+      ).unwrap();
 
-    await dispatch(fetchOrderDetail(orderId));
-    dispatch(setIsRemarkOpen(false));
-    reset();
-  } catch (err) {
-    console.error("Cancel order failed:", err);
-  } finally {
-    setSubmitting(false);
-  }
-};
+      await dispatch(fetchOrderDetail(orderId));
+      dispatch(setIsRemarkOpen(false));
+      reset();
+      router.replace(`/user/orders/${orderId}`)
+    } catch (err) {
+      console.error("Cancel order failed:", err);
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
 
   return (
@@ -162,11 +164,10 @@ export default function RemarkDrawer() {
           <button
             type="submit"
             disabled={submitting}
-            className={`px-4 py-2 rounded-lg text-white font-medium transition cursor-pointer ${
-              submitting
-                ? "bg-gray-400 cursor-not-allowed"
-                : "bg-red-600 hover:bg-red-700"
-            }`}
+            className={`px-4 py-2 rounded-lg text-white font-medium transition cursor-pointer ${submitting
+              ? "bg-gray-400 cursor-not-allowed"
+              : "bg-red-600 hover:bg-red-700"
+              }`}
           >
             {submitting ? "Cancelling..." : "Cancel Order"}
           </button>
