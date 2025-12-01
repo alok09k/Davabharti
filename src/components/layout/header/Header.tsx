@@ -799,7 +799,7 @@ function Header() {
                   <Image src={logo} alt="Logo" className="h-16 sm:h-14 w-auto cursor-pointer" />
                 </Link>
                 <div className="hidden sm:block w-px h-8 bg-gray-300" />
-                <div className="hidden sm:flex w-[200px] flex-shrink-0">
+                <div className="hidden sm:flex w-[240px] flex-shrink-0">
                   <LocationBox />
                 </div>
               </div>
