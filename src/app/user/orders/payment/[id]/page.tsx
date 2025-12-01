@@ -41,7 +41,8 @@ export default function PrescriptionOrderPaymentPage() {
 
   // if someone access this page if payment done it will redirect to order list 
   useEffect(() => {
-    if (selectedOrder && selectedOrder.payment !== null) {
+    if (selectedOrder && selectedOrder.payment) {
+      console.log(selectedOrder)
       router.replace(`/user/orders`)
     }
   }, [selectedOrder, dispatch]);
