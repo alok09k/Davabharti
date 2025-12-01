@@ -36,6 +36,7 @@ export interface User {
   gender: string;
   email?: string;
   roles?: string[];
+  referral_code?: string;
 }
 
 export interface AuthState {

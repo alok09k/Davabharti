@@ -64,6 +64,8 @@ import type {
   FamilyMember,
   PrescriptionsResponse,
   Prescription,
+  Wallet,
+  WalletResponse,
 } from './types';
 
 // ✅ Fetch user profile
@@ -141,4 +143,9 @@ export const fetchPrescriptionsApi = async (): Promise<Prescription[]> => {
 export const deletePrescriptionByIdApi = async (id: string): Promise<string> => {
   const { data } = await api.delete<PrescriptionsResponse>(`${ENDPOINTS.CUSTOMER.PRESCRIPTION}/${id}`);
   return id;
+};
+// ✅ Customer Wallet API
+export const fetchCustomerWalletApi = async (): Promise<Wallet> => {
+  const { data } = await api.get<WalletResponse>('/wallet/customer/me');
+  return data.data.wallet;
 };

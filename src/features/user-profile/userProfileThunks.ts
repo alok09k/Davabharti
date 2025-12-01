@@ -85,6 +85,7 @@ import {
   fetchPrescriptionsApi,
   deleteAddressApi,
   deletePrescriptionByIdApi,
+  fetchCustomerWalletApi,
 } from './userProfileApi';
 import type {
   UserProfile,
@@ -94,6 +95,7 @@ import type {
   FamilyMember,
   CreateFamilyMemberPayload,
   Prescription,
+  Wallet,
 } from './types';
 
 // ✅ Fetch user profile
@@ -248,3 +250,19 @@ export const deletePrescriptionById = createAsyncThunk<string, string, { rejectV
     }
   }
 );
+
+export const fetchCustomerWallet = createAsyncThunk<
+  Wallet,               // Returned data type
+  void,                 // No argument
+  { rejectValue: string }
+>(
+  'userProfile/fetchCustomerWallet',
+  async (_, thunkAPI) => {
+    try {
+      return await fetchCustomerWalletApi(); // The API function you added earlier
+    } catch (err: any) {
+      return thunkAPI.rejectWithValue('Failed to fetch wallet');
+    }
+  }
+);
+

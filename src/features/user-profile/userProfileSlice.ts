@@ -216,7 +216,6 @@
 // export const { clearUserProfile, clearError, clearSuccess } = userProfileSlice.actions;
 // export default userProfileSlice.reducer;
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { toast } from 'sonner';
 import {
   fetchUserProfile,
   updateUserProfile,
@@ -229,12 +228,14 @@ import {
   fetchPrescriptions,
   deleteAddress,
   deletePrescriptionById,
+  fetchCustomerWallet,
 } from './userProfileThunks';
-import type { UserProfile, Address, FamilyMember, Prescription } from './types';
+import type { UserProfile, Address, FamilyMember, Prescription, Wallet } from './types';
 import { Toast } from '@/components/ui/toast';
 
 interface UserProfileState {
   user?: UserProfile | null;
+  wallet: Wallet | null;
   familyMembers: FamilyMember[];
   prescriptions: Prescription[];
   selectedAddressForOrder: Address | null;
@@ -256,6 +257,7 @@ const initialState: UserProfileState = {
   user: null,
   familyMembers: [],
   prescriptions: [],
+  wallet: null,
   selectedAddressForOrder: null,
   selectedFamilyMemberForOrder: [],
   showPatientForm: false,
@@ -504,7 +506,21 @@ const userProfileSlice = createSlice({
         state.loading = false;
         state.error = action.payload ?? 'Failed to delete prescriptions';
         Toast('Failed to delete prescriptions');
-      });
+      })      // ✅ Fetch Customer Wallet
+      .addCase(fetchCustomerWallet.pending, (state) => {
+        state.loading = true;
+        state.error = undefined;
+      })
+      .addCase(fetchCustomerWallet.fulfilled, (state, action) => {
+        state.loading = false;
+        state.wallet = action.payload;
+      })
+      .addCase(fetchCustomerWallet.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload ?? 'Failed to fetch wallet';
+        Toast('Failed to fetch wallet');
+      })
+
   },
 });
 

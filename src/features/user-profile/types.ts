@@ -231,6 +231,7 @@ export interface UserProfile {
   familyMembers?: FamilyMember[];
   is_profile_complete: boolean;
   missing: string[];
+  referral_code: string;
 }
 
 // ✅ API Responses
@@ -305,3 +306,18 @@ export interface AddressResponse {
   errors: any;
 }
 
+export interface Wallet {
+  userId: string;
+  cashBalance: number;
+  coinBalance: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface WalletResponse {
+  status: string;
+  message: string;
+  data: {
+    wallet: Wallet;
+  };
+}

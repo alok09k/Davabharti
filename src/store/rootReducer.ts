@@ -37,6 +37,7 @@ import orderReducer from '@/features/order/orderSlice';
 import userProfileReducer from '@/features/user-profile/userProfileSlice';
 import prescriptionReducer from '@/features/prescriptions/prescriptionSlice';
 import inquiryReducer from '@/features/inquiry/inquirySlice';
+import offerReducer from '@/features/offers/offerSlice';
 
 // ✅ Persist configs only for specific slices
 const userProfilePersistConfig = {
@@ -59,6 +60,7 @@ export const rootReducer = combineReducers({
   userProfile: persistReducer(userProfilePersistConfig, userProfileReducer),
   prescription: persistReducer(prescriptionPersistConfig, prescriptionReducer),
   inquiry: inquiryReducer,
+  offers: offerReducer,
 });
 
 export type RootState = ReturnType<typeof rootReducer>;

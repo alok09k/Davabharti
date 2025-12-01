@@ -2,8 +2,6 @@
 import { useEffect, useState } from 'react';
 import { useAppSelector } from '@/store/hooks';
 import SelectAddress from '@/components/shared/select-address/SelectAddress';
-import { HiChevronRight } from 'react-icons/hi';
-import { FaPercentage } from 'react-icons/fa';
 import CouponsAndOffers from './components/CouponsAndOffers'; // ✅ import modal
 import Link from 'next/link';
 import { useAppDispatch } from '@/store/hooks';
@@ -14,12 +12,10 @@ import PrescriptionSection from '@/components/shared/prescription-section/Prescr
 import Loader from '@/components/ui/loader';
 import { GoArrowLeft } from 'react-icons/go';
 import PatientDrawer from '@/components/shared/patient-drawer/PatientDrawer';
-import { setSelectedAddressForOrder, setShowPatientForm } from '@/features/user-profile/userProfileSlice';
+import { setShowPatientForm } from '@/features/user-profile/userProfileSlice';
 import {
-  createFamilyMember,
-  deleteFamilyMember,
-  fetchFamilyMembers,
-  updateFamilyMember,
+  createFamilyMember, fetchFamilyMembers,
+  updateFamilyMember
 } from '@/features/user-profile/userProfileThunks';
 import { useRouter } from 'next/navigation';
 import { setEditingPatient, setIsEditing } from "@/features/user-profile/userProfileSlice";
@@ -27,17 +23,18 @@ import { setEditingPatient, setIsEditing } from "@/features/user-profile/userPro
 // Import shadcn alert dialog components
 import {
   AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
+  AlertDialogAction, AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogTitle,
+  AlertDialogTitle
 } from "@/components/ui/alert-dialog";
 import { getToken } from '@/features/auth/utils/tokenManager';
 import { selectIsAuthenticated } from '@/features/auth/authSelectors';
 import { fetchDeliveryCharge } from '@/features/order/orderThunks';
+import { Offer } from '@/features/offers/offerApi';
+import { FaPercentage } from 'react-icons/fa';
+import { HiChevronRight } from 'react-icons/hi';
 
 export default function Checkout() {
   const [showCoupon, setShowCoupon] = useState(false); // ✅ fixed typo
@@ -121,6 +118,12 @@ export default function Checkout() {
   const shipping = subTotal < (deliveryCharges?.min_purchase_amount) ? Number(deliveryCharges?.amount) : 0;
   const total = subTotal + shipping;
 
+  const handleApplyOffer = (appliedOffer: Offer) => {
+    console.log("Applied Offer:", appliedOffer);
+  };
+
+
+
 
   // Show loading while checking auth or loading cart
   if (!authChecked || loading) {
@@ -177,7 +180,7 @@ export default function Checkout() {
           {/* 💰 Right Section (Coupons + Summary) */}
           <div className="space-y-6 sm:space-y-8">
             {/* Coupon Section */}
-            {/* <section className="bg-white rounded-lg shadow-sm border border-gray-200 p-2 sm:p-3 md:p-3">
+            <section className="bg-white rounded-lg shadow-sm border border-gray-200 p-2 sm:p-3 md:p-3">
               <button
                 type="button"
                 onClick={() => setShowCoupon(true)} // ✅ open modal
@@ -191,7 +194,7 @@ export default function Checkout() {
                 </div>
                 <HiChevronRight className="text-gray-500 text-lg sm:text-xl" />
               </button>
-            </section> */}
+            </section>
 
             {/* Shopping Summary */}
             <section className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6 md:p-7">
