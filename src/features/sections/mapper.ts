@@ -54,7 +54,7 @@ const PLACEHOLDER_IMAGE = '/placeholder.jpg'; // make sure file exists in public
 export const mapMedicineToProduct = (m: SectionMedicine): Product => ({
   id: m.id,
   name: m.product_name,
-  price: m.sale_price ?? m.mrp ?? 0,
+  price: m.mrp ?? m.mrp ?? 0,
   discount: m.mrp && m.sale_price ? Math.round(((m.mrp - m.sale_price) / m.mrp) * 100) : undefined,
   description: m.packaging_size ?? 'Health product', // always string
   images: m.images?.[0],
